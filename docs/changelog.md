@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### v0.0.1 (M1, branch `m1-scaffold`)
+- App shell: a Next.js 16.4.6 static export with four tabs (Today, Path, Progress, Settings), design tokens, and self-hosted fonts.
+- Always current: the build id, an uncached `/version.json`, a reload once on return to the front, held during a session or typed input, and no service worker.
+- Tests: Vitest unit tests; Playwright layout, accessibility and update tests in WebKit and Chromium.
+- `./start.sh` modes: run, preview, test.
+
+### Planning
+
 - 2026-11-10: Level 1 curriculum architecture written; owner approved its shape.
 - 2026-11-10: Recorded owner decisions on teacher review, TTS audio, adult learners, and the first build's scope.
 - 2026-11-10: Drafted the app plan: requirements, architecture, data model, security, design brief, decision log, risk register, QA checklist, UAT plan, backlog, project status. No application code yet.

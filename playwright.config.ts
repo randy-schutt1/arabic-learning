@@ -1,0 +1,36 @@
+import { defineConfig, devices } from '@playwright/test';
+
+// Browser tests run against the production export served by scripts/serve.mjs
+// on a separate port. Set E2E_BASE_URL to run them against a deployed copy.
+const PORT = Number(process.env.E2E_PORT ?? 3047);
+const HOSTED = process.env.E2E_BASE_URL;
+
+export default defineConfig({
+  testDir: 'tests/e2e',
+  fullyParallel: false,
+  workers: 1,
+  retries: 0,
+  timeout: 60_000,
+  expect: { timeout: 8_000 },
+  reporter: [['list']],
+  outputDir: 'test-results',
+  use: {
+    baseURL: HOSTED ?? `http://localhost:${PORT}`,
+    trace: 'retain-on-failure',
+    serviceWorkers: 'allow',
+    locale: 'en-US',
+  },
+  webServer: HOSTED
+    ? undefined
+    : {
+        command: `node scripts/serve.mjs --port ${PORT}`,
+        url: `http://localhost:${PORT}/version.json`,
+        reuseExistingServer: false,
+        timeout: 30_000,
+      },
+  projects: [
+    { name: 'phone-webkit', use: { ...devices['iPhone 14'] } },
+    { name: 'phone-chromium', use: { ...devices['Pixel 7'] } },
+    { name: 'desktop-chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } }, testMatch: /layout\.spec\.ts/ },
+  ],
+});

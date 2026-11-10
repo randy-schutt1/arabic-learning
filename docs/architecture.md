@@ -10,7 +10,7 @@ The layering and most of the libraries come from **Quran Class Mastery** (`apps/
 
 | Concern | Choice | Pinned version (at plan time) | Reused from |
 |---|---|---|---|
-| Framework | Next.js App Router, `output: "export"` | 16.4.x | QCM |
+| Framework | Next.js App Router, `output: "export"` | 16.4.6 (16.4.0 had critical advisories; see the decision log) | QCM |
 | UI | React 19, Tailwind 4, shadcn-style accessible primitives | — | QCM |
 | Local storage | Dexie (IndexedDB) | 4.4.x | QCM |
 | Scheduler | `ts-fsrs` | 5.4.x | QCM |

@@ -2,7 +2,7 @@
 
 A private, mobile-first, mastery-based course in Modern Standard Arabic for the owner and adult family members. It also builds toward Qur'anic Arabic. The course structure follows an approved curriculum aligned with *Al-ʿArabiyyah Bayna Yadayk* 1.1 and the *Madinah Arabic Reader* 1, but all lesson content is original.
 
-**Status:** planning. The curriculum shape was approved on 2026-11-10, and the app plan is awaiting approval. **There is no application code yet.**
+**Status:** building. The curriculum and app plan were approved on 2026-11-10. M1, the app shell, is done. No lessons exist yet.
 
 ## Purpose
 To turn two classroom textbooks into a daily, self-correcting study habit, with audio, spaced review, honest mastery tracking, and teacher-approved content.
@@ -21,16 +21,25 @@ Details: [docs/requirements.md](docs/requirements.md).
 ```
 docs/curriculum/   Approved curriculum architecture (deliverables 01–08, schema, examples, source notes)
 docs/              App plan: requirements, architecture, data model, security, design, QA, UAT, …
-placeholder/       Temporary page served by ./start.sh until the app is scaffolded (M1)
+src/app/           Routes: Today, Path, Progress, Settings (static export)
+src/components/    App shell and tab navigation; the keep-current hook
+src/lib/           keep-current.ts (update check), update-hold.ts (no reload mid-session)
+scripts/           build-app.mjs (build id + /version.json), serve.mjs (local static server)
+tests/             unit/ (Vitest), e2e/ (Playwright: layout, accessibility, Principle 7 updates)
 start.sh           Local launcher (also used by the Forge Portal card)
 ```
-The app's own folders (`src/`, `content/`, `scripts/`, `supabase/`, `tests/`) are created at milestone M1. See [docs/architecture.md](docs/architecture.md).
+`content/` and `supabase/` arrive at milestones M2 and M8. See [docs/architecture.md](docs/architecture.md).
 
 ## How to run locally
 1. `./start.sh`
 2. Open http://localhost:3037
 
-Until milestone M1, this serves a placeholder page. From M1 onward, it installs dependencies on the first run and starts the dev server on the same port. `./start.sh test` runs the tests from M1 onward.
+`./start.sh` installs dependencies on the first run and starts the dev server. Other modes:
+
+- `./start.sh preview` builds the production export and serves it the way Vercel does, on the same port.
+- `./start.sh test` runs everything: typecheck, lint, unit tests, the build, and the browser tests in WebKit and Chromium at phone and desktop sizes.
+
+Node 22 or later is required. The browser tests need Playwright's WebKit and Chromium (`npx playwright install webkit chromium`).
 
 ## Required setup (planned)
 - Node 22 or later

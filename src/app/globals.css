@@ -1,0 +1,80 @@
+@import 'tailwindcss';
+
+/* Design tokens: docs/design-brief.md § 2. Light by default, dark by system setting. */
+:root {
+  --paper: #f7f3ea;
+  --surface: #fffdf8;
+  --ink: #1e1b16;
+  --muted: #6b6458;
+  --line: #e4ddcf;
+  --accent: #0f5e5a;
+  --accent-ink: #ffffff;
+  --mastery: #a67c1f;
+  --correct: #2f7d4f;
+  --wrong: #b4492f;
+  --draft: #7a4fb4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #15130f;
+    --surface: #1e1b16;
+    --ink: #efe9dc;
+    --muted: #a39b8c;
+    --line: #34302a;
+    --accent: #4fb3a9;
+    --accent-ink: #0d1a19;
+    --mastery: #d9b25a;
+    --correct: #5cc08a;
+    --wrong: #e07a5f;
+    --draft: #b18ae8;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-mastery: var(--mastery);
+  --color-correct: var(--correct);
+  --color-wrong: var(--wrong);
+  --color-draft: var(--draft);
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-serif: 'IBM Plex Serif', Georgia, serif;
+  --font-arabic: 'Noto Naskh Arabic', 'Geeza Pro', serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Every Arabic run: lang="ar" dir="rtl" and this class (design brief § 3). Tall line-height keeps harakat from clipping. */
+.ar {
+  font-family: var(--font-arabic);
+  line-height: 2;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

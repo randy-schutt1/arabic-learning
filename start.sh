@@ -1,35 +1,28 @@
 #!/bin/bash
 # Start Arabic Learning locally.
 #
-#   ./start.sh          run the app on http://localhost:3037
-#   ./start.sh test     run the tests (from milestone M1 onward)
-#
-# Until the app is scaffolded (milestone M1), "run" serves a placeholder page
-# so the Forge Portal card has something to open.
+#   ./start.sh            development server on http://localhost:3037 (Forge Portal uses this)
+#   ./start.sh preview    production build, served the way Vercel serves it, on port 3037
+#   ./start.sh test       typecheck, lint, unit tests, build, browser tests (WebKit + Chromium)
 set -euo pipefail
 cd "$(dirname "$0")"
 
 PORT=3037
+[ -d node_modules ] || npm install --no-audit --no-fund
 
 case "${1:-run}" in
   run)
-    if [ -f package.json ]; then
-      [ -d node_modules ] || npm install
-      exec npm run dev -- --port "$PORT"
-    fi
-    echo "Arabic Learning: app not scaffolded yet; serving placeholder on http://localhost:$PORT"
-    exec /usr/bin/python3 -m http.server "$PORT" --bind 127.0.0.1 --directory placeholder
+    exec npm run dev
+    ;;
+  preview)
+    npm run build
+    exec node scripts/serve.mjs --port "$PORT"
     ;;
   test)
-    if [ ! -f package.json ]; then
-      echo "No tests yet: the app is scaffolded at milestone M1."
-      exit 0
-    fi
-    [ -d node_modules ] || npm install
-    exec npm test
+    exec npm run check
     ;;
   *)
-    echo "usage: ./start.sh [run|test]"
+    echo "usage: ./start.sh [run|preview|test]"
     exit 2
     ;;
 esac

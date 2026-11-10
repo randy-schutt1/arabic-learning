@@ -1,6 +1,6 @@
 # Project Status — Arabic Learning
 
-**Current phase:** M0 done (2026-11-10); next is M1 (scaffold)
+**Current phase:** M1 done on branch `m1-scaffold` (2026-11-10); next is M2 (content pipeline)
 **Overall status:** plan approved 2026-11-10; building
 **Last updated:** 2026-11-10
 
@@ -16,6 +16,15 @@
   - Forge Portal wiring is on branch `feat/register-arabic-learning`: launcher entry, Ilm card and Resource OS seed entry. It was tested with a copy of the launcher on port 4011, and the portal tests pass (46).
 
 - M0 portal step: the wiring was committed on the live portal branch `codex/forge-resource-os` (local commit `429a62d`, not pushed, like the 6 commits before it). Only the new entries were committed; the pending Resource OS edits were left as they were. The launcher agent was reloaded after a manual test. Pressing the real portal's Launch button started the app on port 3037.
+
+- M1 (branch `m1-scaffold`):
+  - A Next.js 16.4.6 static export with Tailwind 4, self-hosted IBM Plex and Noto Naskh Arabic, and the design tokens in light and dark.
+  - The app shell: Today, Path, Progress and Settings, with a bottom bar on phones and a side rail on desktop.
+  - The build id with `/version.json`, and keep-current with update holds. There is no service worker, and the build fails if one appears.
+  - `scripts/serve.mjs` and `vercel.json`.
+  - `./start.sh` runs dev, preview or test.
+  - Checks: 6 unit tests and 22 Playwright tests pass (phone WebKit, phone Chromium, desktop Chromium), covering fit, 44 px targets, axe WCAG 2.2 AA, no console errors, and the Principle 7 update test.
+  - The update test was mutation-checked: reloading during a session, and reloading over typed text, each make it fail.
 
 ## Open items
 - The Qur'an translation is still open. It isn't needed until U01.QB.
@@ -43,4 +52,4 @@ Each milestone ends with a commit on a feature branch, plus checks. Merging to `
 - None.
 
 ## Next action
-- M1: scaffold Next 16 static export, keep-current, tab shell; phone layout + WebKit update tests.
+- The owner decides whether to merge `m1-scaffold` into `main`. Then M2: the content pipeline (validators, prerequisite closure, tashkil and grammar checks, the Tanzil check, separate approved and draft bundles).

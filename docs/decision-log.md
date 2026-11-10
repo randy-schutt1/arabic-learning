@@ -18,4 +18,7 @@
 | 2026-11-10 | Rename the folder to `apps/arabic-learning`; GitHub repo `randy-schutt1/arabic-learning` | Workspace kebab-case naming rule | Moves the folder this session works in (done at M0) | **Decided (owner)** |
 | 2026-11-10 | Sync in v0.1 through a new `arabic_learning` schema in the existing Supabase project | Phone + Mac; the teacher queue needs it | Each migration still needs the owner's yes when it is applied | **Decided (owner)** |
 | 2026-11-10 | TTS: generate the same 10 sample words with 2–3 cloud Arabic voices; the owner and teacher choose by ear | Owner choice | Needs one API key in `.env.local` | **Decided (owner)**; the voice itself is chosen at M6 |
+| 2026-11-10 | Pin Next.js 16.4.6 rather than 16.4.0 | `npm audit` reported critical advisories for 16.0.0–16.4.0 (GHSA-2464-fhr4-w9xw, GHSA-p3m5-59mp-jv5r, GHSA-673q-mjm6-r5xr), fixed in 16.4.6. A static export doesn't use the affected server features, but there's no reason to ship them | None | Decided (M1) |
+| 2026-11-10 | Pin `playwright-core` 1.64.0 alongside `@axe-core/playwright` 4.14.0 | axe pulled in a second `playwright-core` (1.65), which broke type checking in the build | Keep the three Playwright packages on one version when upgrading | Decided (M1) |
+| 2026-11-10 | The reload hold is generic: `holdUpdates()` or any `data-hold-updates` element | The lesson player (M5) and tests (M1) share one mechanism | — | Decided (M1) |
 | — | Qur'an translation for the Qur'an Bridge | Licensing | — | **Open: owner + teacher** |
