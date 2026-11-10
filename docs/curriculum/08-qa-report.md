@@ -157,14 +157,16 @@ All of T1–T10 needs sign-off by a teacher with Tajweed qualification (ideally 
 
 ---
 
-## 7. Open decisions for you (before implementation)
+## 7. Decisions (recorded 2026-11-10)
 
-1. ~~**Approve the overall shape:**~~ **Approved 2026-11-10.**
-   - Foundations → Units 1–12, plus a Qur'an Bridge lesson in every unit and an optional Tajweed track
-   - the Unit 12 gap-fill
-   - verbs held back as fixed phrases until Unit 7
-2. **Teacher:** do you have a qualified teacher who can review? This decides whether content can move from `draft` to `approved`.
-3. **Audio:** record original audio (whose voice?) or use TTS drafts until recordings exist.
-4. **Translation** for Qur'an Bridge displays.
-5. **Family profiles:** confirm the ages, so child-mode defaults (session length, typing vs tiles) can be tuned.
-6. **Printable worksheets** for handwriting: yes or no.
+| # | Decision | Answer |
+|---|---|---|
+| 1 | Overall shape: Foundations → Units 1–12, a Qur'an Bridge lesson in every unit, an optional Tajweed track, the Unit 12 gap-fill, and verbs held back as fixed phrases until Unit 7 | **Approved** |
+| 2 | Teacher review | **A qualified teacher is available.** The app needs a review queue so the teacher can move content from `draft` to `approved` |
+| 3 | Audio | **TTS drafts first, replaced with real recordings over time.** TTS is never used for Qur'anic text. Each audio asset records whether it is `tts` or `recorded`, and whether it is verified |
+| 4 | Learners | **Adults only for now.** Child mode is designed but can wait. The defaults are typing, full grammar notes, and 15-minute sessions |
+| 5 | First build | **Foundations + Core Unit 1** (about 31 lessons), to prove the engine: lessons, spaced repetition, mastery, profiles, and the review queue |
+
+**Still open:**
+- **Qur'an translation:** which one to license for the Qur'an Bridge displays. This isn't needed until Unit 1's QB lesson.
+- **Printable handwriting worksheets:** yes or no.
