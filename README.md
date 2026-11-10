@@ -1,0 +1,45 @@
+# Arabic Learning
+
+A private, mobile-first, mastery-based course in Modern Standard Arabic for the owner and adult family members. It also builds toward Qur'anic Arabic. The course structure follows an approved curriculum aligned with *Al-ʿArabiyyah Bayna Yadayk* 1.1 and the *Madinah Arabic Reader* 1, but all lesson content is original.
+
+**Status:** planning. The curriculum shape was approved on 2026-11-10, and the app plan is awaiting approval. **There is no application code yet.**
+
+## Purpose
+To turn two classroom textbooks into a daily, self-correcting study habit, with audio, spaced review, honest mastery tracking, and teacher-approved content.
+
+## Planned features (v0.1: Foundations + Unit 1)
+- Script, harakat, pronunciation and reading fluency (Foundations F1–F4), then Unit 1, Greetings & introductions
+- About 20 interactive exercise types, with audio on every Arabic item
+- FSRS spaced repetition for each word and skill; mastery earned only through delayed recall
+- Remediation when the same mistake repeats; checkpoint and unit tests
+- Profiles, sync between phone and Mac via a passphrase, export and import
+- A teacher review queue, so learners see only approved content
+
+Details: [docs/requirements.md](docs/requirements.md).
+
+## Folder structure
+```
+docs/curriculum/   Approved curriculum architecture (deliverables 01–08, schema, examples, source notes)
+docs/              App plan: requirements, architecture, data model, security, design, QA, UAT, …
+```
+The app's own folders (`src/`, `content/`, `scripts/`, `supabase/`, `tests/`) are created at milestone M1. See [docs/architecture.md](docs/architecture.md).
+
+## How to run locally
+Not available yet. Once milestone M0 is done:
+1. `./start.sh` (installs dependencies on first run)
+2. Open http://localhost:3037
+
+## Required setup (planned)
+- Node 22 or later
+- `.env.local`, copied from `.env.example`. Sync and audio generation are optional for local study.
+
+## Security notes
+No secrets go in code or commits. TTS and service-role keys are used only by local scripts. Learner passphrases are never stored. See [docs/security.md](docs/security.md).
+
+## Known limitations (planned v0.1)
+- Needs a connection to open (no offline mode, by workspace rule)
+- Speaking and tracing are self-checked, not machine-graded
+- Generated audio is labelled until it is replaced by recordings
+
+## Source textbooks
+The two textbook PDFs are kept in this folder for reference only. They are gitignored, and they are never read by the build or shipped.

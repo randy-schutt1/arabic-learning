@@ -1,0 +1,111 @@
+# Architecture — Arabic Learning v0.1
+
+**Status:** draft plan, awaiting owner approval · **Date:** 2026-11-10
+
+## 1. Summary
+
+This is a **Next.js 16 static export** written in TypeScript with Tailwind 4. All lesson content is built into the app. Learner data lives in **IndexedDB** through Dexie. Synced profiles also go to the owner's existing **Supabase** project, under a dedicated `arabic_learning` schema. The app is hosted on **Vercel**. It has no service worker: every opening loads the app from the server (Principle 7).
+
+The layering and most of the libraries come from **Quran Class Mastery** (`apps/quran-class-mastery`), which already runs this pattern in production for the owner. Reusing it lowers risk. [decision-log](decision-log.md) records the choice and the alternative that was rejected (Vite, as in 99 Names).
+
+| Concern | Choice | Pinned version (at plan time) | Reused from |
+|---|---|---|---|
+| Framework | Next.js App Router, `output: "export"` | 16.4.x | QCM |
+| UI | React 19, Tailwind 4, shadcn-style accessible primitives | — | QCM |
+| Local storage | Dexie (IndexedDB) | 4.4.x | QCM |
+| Scheduler | `ts-fsrs` | 5.4.x | QCM |
+| Validation | `zod` at runtime; `ajv` for JSON Schema in the build | zod 4.6.x | QCM (zod) |
+| Sync | `@supabase/supabase-js`, passphrase-derived key | — | QCM `passphrase.ts`, `sync.ts` pattern |
+| Staying current | `keep-current.ts` + `build-app.mjs` + `/version.json` | — | QCM |
+| Unit tests | Vitest | 5.x | QCM |
+| Browser tests | Playwright (WebKit + Chromium) | — | QCM, 99 Names `e2e/update.mjs` |
+| Speech | `speechSynthesis` fallback, `MediaRecorder`, optional `webkitSpeechRecognition` | — | 99 Names `ui/speech.ts` |
+
+Versions are pinned exactly in `package.json`, as QCM does.
+
+## 2. Layers
+
+```
+src/app/            Next.js routes (thin): /, /path, /lesson/[id], /review-session, /progress, /settings, /teacher
+src/features/       Screens and step components (one component per Step.type)
+src/services/       Application commands: startLesson, submitAnswer, buildDailyReview, runSync, exportBackup…
+src/domain/         PURE rules: scheduler adapter, mastery, gating, remediation, assessment blueprint draw, grading
+src/lib/            arabic.ts (THE single Arabic comparison + normalisation module), keep-current.ts, passphrase.ts, time.ts, random.ts
+src/storage/        Dexie database, repositories, migrations
+src/content/        Generated at build: content index (approved items only) + typed accessors
+content/            SOURCE content (JSON, per schema): banks/, levels/L1/, audio manifest
+scripts/            build-content.mjs, validate-content.mjs, gen-audio.mjs, reviews-pull.mjs, scan-bundle.mjs, build-app.mjs
+supabase/           migrations for the arabic_learning schema + README (apply only on owner's yes)
+tests/unit/         domain + lib tests, scenario fixtures
+tests/e2e/          Playwright: walkthrough, layout (phone), update (Principle 7), sync, teacher-review
+public/audio/       generated/recorded clips (content-hashed filenames)
+public/fonts/       self-hosted Arabic + Latin fonts
+```
+
+**Rules:**
+- Components never call the scheduler or Dexie directly. They call a service, or read through a live view.
+- `src/domain` imports nothing from the browser, storage, or the clock. The time and any randomness (a seed for blueprint draws and option shuffles) are passed in as arguments. This keeps every rule testable and deterministic.
+- All Arabic comparison and normalisation goes through `src/lib/arabic.ts`. No other file compares Arabic strings.
+
+## 3. Content pipeline (deterministic; Workspace Principle 1)
+
+```
+content/*.json ──validate-content──▶ errors? fail build
+        │                 (schema · ids exist · prereq closure · grammar dependsOn acyclic
+        │                  · tashkil completeness · grammar lint · Qur'an text = Tanzil · audio present)
+        ├──build-content──▶ src/content/index.generated.ts   (approved items only; draft bundle separate)
+        └──gen-audio (local, needs TTS key)──▶ public/audio/*.mp3 + audio.manifest.json
+teacher decisions (Supabase) ──reviews-pull──▶ diff to content/*.json ──owner commits──▶ CI build
+```
+
+- **Prerequisite closure** is the key correctness check. Every bank id used anywhere in a lesson's steps must be in that lesson's `introduces`, or in something introduced earlier on its hard-prerequisite path. See [curriculum 07 § 5](curriculum/07-lesson-schema.md#5-validation-the-build-must-run-deterministic-not-ai).
+- The **draft bundle** is a separate generated module. It loads only in draft preview or teacher mode, so the learner bundle cannot include draft content even by accident. `scan-bundle.mjs` checks this after every build.
+- The **Qur'an text** comes from Tanzil's Uthmani text, committed unedited with a checksum, as QCM does. Qur'anic strings in content refer to `surah:ayah` plus a word range. The displayed text is taken from Tanzil, never typed in by hand.
+
+## 4. Data flow: answering a step
+
+1. The step component collects the answer and calls `services.submitAnswer(stepId, response)`.
+2. The service gets the step and its grading rule from content. It calls `domain.grade()` (through `lib/arabic.ts` for Arabic), then gets `{correct, errorTag, facet, targets}`.
+3. Inside **one Dexie transaction**, the service appends an `AnswerEvent` and updates the projections: the `ItemMemory` for each (target, facet) through `domain.schedule()`, the lesson progress, and any error-tag counter.
+4. The event is queued for sync, and the UI gets the feedback to show.
+5. If the transaction fails, nothing is shown as saved. The learner sees an error, and the answer can be retried.
+
+The projections (`ItemMemory`, `LessonProgress`, `MasteryState`) can **always be rebuilt** from the answer events by replaying them through the domain. Import, sync merges and migrations rely on this.
+
+## 5. Sync
+
+- **Model:** append-only events plus last-writer-wins settings documents. This is the model QCM proved.
+- **Identity:** the learner chooses a passphrase. It goes through PBKDF2 with a fixed salt and fixed rounds to make a profile key. The database stores only `sha256(key)`. RLS and a security-definer RPC check the key hash on every read and write. The salt and the number of rounds are fixed forever (a QCM lesson: changing either would orphan every profile).
+- **Schedule:** sync runs on open, on returning to the front, after each lesson, and every 5 minutes while the app is open. It runs offline-tolerantly: a failure queues the work and does not block studying.
+- **Teacher decisions** live in `arabic_learning.content_reviews`. They are written with a teacher code (hashed) and read only by the `reviews-pull` script.
+
+## 6. Staying current (Principle 7)
+
+`build-app.mjs` stamps a build id into the bundle and into `/version.json`, which is served with `Cache-Control: no-store` through `vercel.json`. `keep-current.ts` checks `/version.json` on `visibilitychange` and `pageshow` and reloads once when the id has changed. It is **held off** while a lesson, test or typed input is open, and applies the update on the next safe screen. The app has never shipped a service worker, so no retire script is needed. A test asserts that none is ever registered.
+
+## 7. Audio
+
+- `audio.manifest.json` maps each audio id to `{file, source: tts|recorded|recitation, voice, verified, textHash}`.
+- `gen-audio.mjs` generates a clip only when the text's hash has changed, so cost stays at roughly a single run over the content. Filenames include the content hash, so a clip can never be stale.
+- **Playback order:** the manifest file first, then the device's Arabic voice (except for Qur'anic text), then "no audio available".
+
+## 8. Hosting and environments
+
+| Environment | Where | Data |
+|---|---|---|
+| Local dev | `./start.sh` → `next dev` on **port 3037** | IndexedDB in the dev browser; sync off unless `.env.local` has keys |
+| Local preview | `./start.sh preview` → static `out/` served | Same |
+| Hosted | Vercel, built from `main`; preview deploys for branches | Synced profiles use Supabase `arabic_learning` |
+
+## 9. Future backend path
+
+The app already has a real backend (Supabase), but only for sync and teacher decisions. Content stays static in the build. Adding units means adding JSON files: no schema change and no new service. If a person-reviewed speaking queue is added in V2, recordings will go to a private Supabase storage bucket gated by the profile key, the same pattern as QCM's private files. That needs the owner's yes.
+
+## 10. Known trade-offs
+
+| Trade-off | Accepted because |
+|---|---|
+| The app needs a connection to open (no offline shell) | Principle 7. Study data is still local, so an answer is never lost if the connection drops mid-lesson. |
+| Static content means a deploy for every content change | It keeps content reviewable in git. Teacher approval → commit → deploy is an auditable path. |
+| No automatic pronunciation grading | Browser ASR can't grade fine phonemes ([curriculum 05 § 7](curriculum/05-exercise-assessment-framework.md#7-speaking-practice-honest-limits)). |
+| Tracing is self-checked in v0.1 | Stroke scoring needs stroke data per letter form. That is deferred to V2, after the stroke guides are teacher-approved. |
