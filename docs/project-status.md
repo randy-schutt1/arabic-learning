@@ -1,6 +1,6 @@
 # Project Status — Arabic Learning
 
-**Current phase:** M0 (housekeeping): done except the live portal reload
+**Current phase:** M0 done (2026-11-10); next is M1 (scaffold)
 **Overall status:** plan approved 2026-11-10; building
 **Last updated:** 2026-11-10
 
@@ -15,9 +15,11 @@
   - `./start.sh` serves a placeholder on port 3037.
   - Forge Portal wiring is on branch `feat/register-arabic-learning`: launcher entry, Ilm card and Resource OS seed entry. It was tested with a copy of the launcher on port 4011, and the portal tests pass (46).
 
+- M0 portal step: the wiring was committed on the live portal branch `codex/forge-resource-os` (local commit `429a62d`, not pushed, like the 6 commits before it). Only the new entries were committed; the pending Resource OS edits were left as they were. The launcher agent was reloaded after a manual test. Pressing the real portal's Launch button started the app on port 3037.
+
 ## Open items
-- **Portal integration (needs the owner's go-ahead).** The live portal checkout is on `codex/forge-resource-os` and has uncommitted Resource OS edits, including `src/data/resources.js`. So the wiring branch can't be fast-forwarded into it. It has to be applied the way the Quran Class Mastery registration was: commit only the new entries, then reload both LaunchAgents and check `/health`.
 - The Qur'an translation is still open. It isn't needed until U01.QB.
+- Forge Portal's `codex/forge-resource-os` branch (with this commit) is not on GitHub. Push it when that branch's own work is ready.
 
 ## Build steps (once approved)
 Each milestone ends with a commit on a feature branch, plus checks. Merging to `main` and publishing happen only when the owner asks.
@@ -38,7 +40,7 @@ Each milestone ends with a commit on a feature branch, plus checks. Merging to `
 | M11 | Release: QA checklist, UAT with the owner, deploy (owner's yes), live Principle 7 check, portfolio status set to MVP | Definition of Done in the build standard is met |
 
 ## Blockers
-- None for M1. The portal reload waits on the owner.
+- None.
 
 ## Next action
 - M1: scaffold Next 16 static export, keep-current, tab shell; phone layout + WebKit update tests.
