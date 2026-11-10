@@ -26,7 +26,9 @@ The content entities (Lesson, Step, VocabItem, GrammarPoint, Assessment, ArabicT
 | draftPreview | boolean | owner only |
 | updatedAt | ISO string | for last-writer-wins |
 
-### AnswerEvent (append-only; the source of truth)
+### AnswerEvent and ExposureEvent (append-only; the source of truth)
+
+The engine's types are in `src/domain/types.ts`. Each event has a `kind`: `answer` (graded) or `exposure` (an item was presented, which makes it Introduced). Each also has a `runId` for one lesson sitting, review session, remediation pack or assessment attempt. The exit check and assessment scoring read the first answer per step within a run.
 | Field | Type | Req | Notes |
 |---|---|---|---|
 | id | string (uuid v7) | yes | Sortable by time; the merge key for sync |
@@ -42,6 +44,10 @@ The content entities (Lesson, Step, VocabItem, GrammarPoint, Assessment, ArabicT
 | correct | boolean | yes | |
 | errorTag | string? | | |
 | hinted | boolean | yes | A hint used makes the FSRS grade Hard at best |
+| retried | boolean | no | A second try within the step: Hard at best |
+| selfRating | again \| hard \| good \| easy | no | Self-graded steps (flashcard, speaking, tracing) |
+| kind | `answer` \| `exposure` | yes | Exposure events carry only `targets` |
+| runId | string | yes | Groups one sitting; a remediation pack's run id is the pack id |
 | latencyMs | number | yes | |
 
 ### ItemMemory (projection; can be rebuilt)

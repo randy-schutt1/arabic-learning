@@ -4,6 +4,8 @@
 The full list is in [requirements § 2.1](requirements.md#21-mvp-v01-build-now). In summary: Foundations + Unit 1 content approved by the teacher; the engine (FSRS, mastery, gating, remediation, assessments); profiles, sync and backup; audio and speaking; the teacher review queue; the content pipeline; always-current deploys; Forge wiring.
 
 ## Should have (V2)
+- Linked-item partial credit in review (curriculum 05 § 4.1), deferred in M3; needs a design that doesn't distort FSRS
+- Validator rule: each item a lesson introduces appears in ≥ 3 graded steps of that lesson (needed for Familiar in one sitting; see the decision log)
 - Core Units 2–6 and the midterm, added through the same pipeline, one unit at a time
 - Recorded audio replacing TTS, item by item
 - Stroke-similarity scoring for `trace_letter` (needs teacher-approved stroke data)

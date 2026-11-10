@@ -1,6 +1,6 @@
 # Project Status — Arabic Learning
 
-**Current phase:** M2 done and merged to `main` (2026-11-10); next is M3 (domain engine)
+**Current phase:** M3 done on branch `m3-domain-engine` (2026-11-10); next is M4 (storage and services)
 **Overall status:** plan approved 2026-11-10; building
 **Last updated:** 2026-11-10
 
@@ -35,6 +35,21 @@
     - 61 unit tests pass, including a planted fault for each of the 17 error codes against a good fixture.
     - End to end, an unvowelled word stops the real build, and draft text imported into a page stops it at the scan.
 
+- M3 (branch `m3-domain-engine`): the learning engine in `src/domain/`. It is pure, with no clock, randomness or storage, and every number is in `params.ts` with a citation to curriculum 05. It covers:
+  - grading for every step type, through `arabic.mjs`;
+  - FSRS (ts-fsrs 5.4.2, fuzz off) per item and facet, rebuilt from events;
+  - mastery states 0–5 for items and objectives;
+  - the exit check;
+  - lesson and unit states, with lock reasons;
+  - the review-debt cap;
+  - blueprint draws and scoring with area floors;
+  - remediation triggers and packs, including the sound loop;
+  - review sessions with confusables;
+  - retention checks;
+  - the next action on Today.
+
+  44 scenario tests use a fake clock. A purity scan forbids clock, random, storage and network calls in `src/domain`. Mutating each of 14 rule parameters makes at least one test fail.
+
 ## Open items
 - The Qur'an translation is still open. It isn't needed until U01.QB.
 - Forge Portal's `codex/forge-resource-os` branch (with this commit) is not on GitHub. Push it when that branch's own work is ready.
@@ -61,4 +76,4 @@ Each milestone ends with a commit on a feature branch, plus checks. Merging to `
 - None.
 
 ## Next action
-- M3: the domain engine (grading, the ts-fsrs adapter, mastery states, gating, remediation, blueprint draws).
+- The owner decides whether to merge `m3-domain-engine`. Then M4: storage and services (the Dexie schema, transactional `submitAnswer`, projection rebuild, export and import).

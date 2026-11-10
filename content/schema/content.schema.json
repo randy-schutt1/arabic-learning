@@ -408,7 +408,7 @@
         },
         "payload": {
           "type": "object",
-          "description": "Type-specific content. Shapes are documented in 07-lesson-schema.md; validated by type-specific sub-schemas in the build.",
+          "description": "Type-specific content. Shapes are documented in 07-lesson-schema.md; validated by type-specific sub-schemas in the build. Tile steps may map distractor tiles to error tags in payload.distractorTags.",
           "additionalProperties": true
         },
         "answer": {
@@ -474,6 +474,12 @@
         },
         "review": {
           "$ref": "#/$defs/Review"
+        },
+        "role": {
+          "enum": [
+            "exit"
+          ],
+          "description": "Part of the lesson's exit check (curriculum 05 § 3 step 7). If no step in a lesson is marked, its last 3 graded steps are the exit check."
         }
       }
     },
@@ -893,6 +899,10 @@
                 "items": {
                   "$ref": "#/$defs/Id"
                 }
+              },
+              "area": {
+                "type": "string",
+                "description": "A named area with its own pass floor (passRule.areaFloors), e.g. the Foundations checkpoint's 'letters', 'forms', 'reading', 'vowel_length'."
               }
             }
           }
@@ -918,6 +928,15 @@
                 "repeat_unit_core"
               ],
               "default": "targeted_remediation"
+            },
+            "areaFloors": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "description": "Minimum score per blueprint area (FR-041: letters ≥ 0.95, forms ≥ 0.90, reading ≥ 0.90, vowel length ≥ 0.85)."
             }
           }
         },

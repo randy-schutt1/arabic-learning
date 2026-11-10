@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### M3 (branch `m3-domain-engine`)
+- Learning engine `src/domain/`: grading, the FSRS adapter, memory replay from events, mastery states 0–5, exit check, gating with lock reasons, review-debt cap, assessments (blueprint draw and scoring, area floors, retakes), remediation packs, review sessions, retention checks, the next action, weakest objectives.
+- `src/lib/random.ts`: seeded randomness (the engine never calls `Math.random`).
+- Schema: `Step.role: "exit"`, `blueprint[].area`, `passRule.areaFloors`.
+- Tests: 44 scenario tests (105 unit tests in all); parameter mutation check.
+
 ### M2 (branch `m2-content-pipeline`)
 - Content pipeline:
   - `content/` with schema v0.2, banks and unit files.
