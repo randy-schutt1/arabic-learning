@@ -1,6 +1,6 @@
 # Project Status — Arabic Learning
 
-**Current phase:** M1 done on branch `m1-scaffold` (2026-11-10); next is M2 (content pipeline)
+**Current phase:** M1 done and merged to `main` (2026-11-10); next is M2 (content pipeline)
 **Overall status:** plan approved 2026-11-10; building
 **Last updated:** 2026-11-10
 
@@ -52,4 +52,4 @@ Each milestone ends with a commit on a feature branch, plus checks. Merging to `
 - None.
 
 ## Next action
-- The owner decides whether to merge `m1-scaffold` into `main`. Then M2: the content pipeline (validators, prerequisite closure, tashkil and grammar checks, the Tanzil check, separate approved and draft bundles).
+- M2: the content pipeline (validators, prerequisite closure, tashkil and grammar checks, the Tanzil check, separate approved and draft bundles).
