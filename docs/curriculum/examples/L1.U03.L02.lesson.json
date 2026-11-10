@@ -1,0 +1,196 @@
+{
+  "kind": "lesson",
+  "id": "L1.U03.L02",
+  "schemaVersion": "0.1",
+  "contentVersion": 1,
+  "title": { "ar": "الْ: التَّعْرِيفُ", "en": "The: the definite article", "diacritics": "full" },
+  "unit": "L1.U03",
+  "order": 2,
+  "track": "core",
+  "estimatedMinutes": 12,
+
+  "objectives": [
+    { "id": "obj.L1.U03.L02.1", "canDo": "I can make a noun definite with ال and drop its tanwīn.", "skill": "grammar" },
+    { "id": "obj.L1.U03.L02.2", "canDo": "I can hear the difference between بَيْتٌ (a house) and الْبَيْتُ (the house).", "skill": "listening" },
+    { "id": "obj.L1.U03.L02.3", "canDo": "I can read ال correctly before sun and moon letters.", "skill": "pronunciation" }
+  ],
+
+  "prerequisites": {
+    "hard": ["L1.U03.L01", "L1.F2.L07"],
+    "soft": ["L1.U02.L01"]
+  },
+
+  "introduces": {
+    "grammar": ["g.al.definite"],
+    "vocab": [],
+    "sounds": ["s.al.sun", "s.al.moon"]
+  },
+  "recycles": ["v.bayt", "v.kitab", "v.qalam", "v.bab", "v.sayyara", "g.tanwin.indef", "g.al.sunmoon"],
+
+  "steps": [
+    {
+      "id": "ex.L1.U03.L02.01",
+      "type": "flashcard",
+      "objective": "obj.L1.U03.L02.1",
+      "targets": ["v.bayt"],
+      "facet": "recall",
+      "difficulty": 1,
+      "prompt": { "ar": "بَيْتٌ", "en": "a house", "audio": "a.v.bayt" },
+      "grading": { "mode": "self_report" }
+    },
+    {
+      "id": "ex.L1.U03.L02.02",
+      "type": "explain",
+      "objective": "obj.L1.U03.L02.1",
+      "targets": ["g.al.definite"],
+      "prompt": {
+        "ar": "بَيْتٌ ← الْبَيْتُ",
+        "en": "Add ال to the front of a noun to say “the”. The noun then loses its tanwīn: the double vowel becomes a single vowel.",
+        "literal": "a house → the house"
+      },
+      "payload": {
+        "examples": [
+          { "ar": "كِتَابٌ ← الْكِتَابُ", "en": "a book → the book", "audio": "a.ex.kitab-alkitab" },
+          { "ar": "سَيَّارَةٌ ← السَّيَّارَةُ", "en": "a car → the car (sun letter: say as-sayyāratu)", "audio": "a.ex.sayyara-assayyara" }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.U03.L02.03",
+      "type": "listen_choose",
+      "objective": "obj.L1.U03.L02.2",
+      "targets": ["g.al.definite", "v.bayt"],
+      "facet": "listen",
+      "difficulty": 2,
+      "prompt": { "ar": "", "en": "Which did you hear?", "audio": "a.v.al-bayt" },
+      "payload": {
+        "options": [
+          { "id": "o1", "text": { "ar": "بَيْتٌ", "en": "a house" }, "errorTag": "missed_al" },
+          { "id": "o2", "text": { "ar": "الْبَيْتُ", "en": "the house" } }
+        ]
+      },
+      "answer": "o2",
+      "grading": { "mode": "exact" },
+      "feedback": {
+        "correct": "Yes. You heard the “al” at the start, and only one -u at the end.",
+        "byError": {
+          "missed_al": { "message": "Listen for “al-” at the start. A noun with ال never ends in -un.", "remediate": "rem.al.listen" }
+        }
+      }
+    },
+    {
+      "id": "ex.L1.U03.L02.04",
+      "type": "match",
+      "objective": "obj.L1.U03.L02.1",
+      "targets": ["g.al.definite", "v.kitab", "v.qalam", "v.bab", "v.sayyara"],
+      "facet": "recognize",
+      "difficulty": 2,
+      "prompt": { "ar": "", "en": "Match each noun with its “the” form." },
+      "payload": {
+        "left": [
+          { "id": "l1", "text": { "ar": "كِتَابٌ", "en": "a book" } },
+          { "id": "l2", "text": { "ar": "قَلَمٌ", "en": "a pen" } },
+          { "id": "l3", "text": { "ar": "بَابٌ", "en": "a door" } },
+          { "id": "l4", "text": { "ar": "سَيَّارَةٌ", "en": "a car" } }
+        ],
+        "right": [
+          { "id": "r1", "text": { "ar": "السَّيَّارَةُ", "en": "the car" } },
+          { "id": "r2", "text": { "ar": "الْكِتَابُ", "en": "the book" } },
+          { "id": "r3", "text": { "ar": "الْبَابُ", "en": "the door" } },
+          { "id": "r4", "text": { "ar": "الْقَلَمُ", "en": "the pen" } }
+        ]
+      },
+      "answer": { "l1": "r2", "l2": "r4", "l3": "r3", "l4": "r1" },
+      "grading": { "mode": "set_match" }
+    },
+    {
+      "id": "ex.L1.U03.L02.05",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U03.L02.1",
+      "targets": ["g.al.definite", "g.tanwin.indef"],
+      "facet": "analyze",
+      "difficulty": 3,
+      "prompt": { "ar": "", "en": "Which one is written correctly?" },
+      "payload": {
+        "options": [
+          { "id": "o1", "text": { "ar": "الْقَلَمٌ", "en": "" }, "errorTag": "al_with_tanwin" },
+          { "id": "o2", "text": { "ar": "الْقَلَمُ", "en": "the pen" } },
+          { "id": "o3", "text": { "ar": "قَلَمُ", "en": "" }, "errorTag": "missing_tanwin" }
+        ]
+      },
+      "answer": "o2",
+      "grading": { "mode": "exact" },
+      "feedback": {
+        "byError": {
+          "al_with_tanwin": { "message": "ال and tanwīn never go together. ال means “the”, and tanwīn means “a”.", "remediate": "rem.al.tanwin" },
+          "missing_tanwin": { "message": "Without ال, a noun on its own ends in tanwīn: قَلَمٌ.", "remediate": "rem.al.tanwin" }
+        }
+      }
+    },
+    {
+      "id": "ex.L1.U03.L02.06",
+      "type": "read_aloud",
+      "objective": "obj.L1.U03.L02.3",
+      "targets": ["s.al.sun", "s.al.moon"],
+      "facet": "produce_spoken",
+      "difficulty": 2,
+      "prompt": { "ar": "الْقَمَرُ — الشَّمْسُ", "en": "the moon — the sun", "translit": "al-qamaru — ash-shamsu", "audio": "a.ex.qamar-shams" },
+      "payload": { "modelAudio": "a.ex.qamar-shams", "acceptKeywords": ["الْقَمَرُ", "الشَّمْسُ"], "allowSelfReport": true },
+      "grading": { "mode": "asr_similarity", "threshold": 0.7 },
+      "review": { "status": "draft", "needsTeacherReview": true, "flags": ["pronunciation", "audio_quality"] }
+    },
+    {
+      "id": "ex.L1.U03.L02.07",
+      "type": "sentence_build",
+      "objective": "obj.L1.U03.L02.1",
+      "targets": ["g.al.definite", "v.bab"],
+      "facet": "produce_written",
+      "difficulty": 3,
+      "prompt": { "ar": "", "en": "Build: “the door”" },
+      "payload": { "tiles": ["الْبَابُ", "بَابٌ", "الْبَابٌ"], "distractors": ["بَابٌ", "الْبَابٌ"] },
+      "answer": ["الْبَابُ"],
+      "grading": { "mode": "order_match" },
+      "feedback": {
+        "byError": {
+          "al_with_tanwin": { "message": "Drop the tanwīn when you add ال.", "remediate": "rem.al.tanwin" }
+        }
+      }
+    },
+    {
+      "id": "ex.L1.U03.L02.08",
+      "type": "listen_choose",
+      "objective": "obj.L1.U03.L02.2",
+      "targets": ["g.al.definite", "v.kitab"],
+      "facet": "listen",
+      "difficulty": 3,
+      "prompt": { "ar": "", "en": "Exit check: what did you hear?", "audio": "a.v.kitab-indef" },
+      "payload": {
+        "options": [
+          { "id": "o1", "text": { "ar": "", "en": "a book" } },
+          { "id": "o2", "text": { "ar": "", "en": "the book" }, "errorTag": "heard_al_wrongly" }
+        ]
+      },
+      "answer": "o1",
+      "grading": { "mode": "exact" }
+    }
+  ],
+
+  "mastery": {
+    "minAccuracy": 0.85,
+    "minFacets": 2,
+    "requireDelayedRecall": true,
+    "requireSpeaking": false
+  },
+
+  "sources": [
+    { "book": "MAR1", "locator": "Lesson 3, pp.17–27 (definite article; Sun/Moon table p.24)", "relation": "aligned" },
+    { "book": "ABY1.1", "locator": "Unit 2 structures, p.39 (ال shown by shadda, unexplained)", "relation": "fills_gap" }
+  ],
+
+  "review": {
+    "status": "draft",
+    "needsTeacherReview": true,
+    "flags": ["diacritics", "pronunciation"],
+    "notes": "Sample lesson that shows the schema. Original content. Every Arabic string needs teacher sign-off before it is approved."
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "kind": "vocab_bank",
+  "items": [
+    {
+      "id": "v.bayt",
+      "lemma": { "ar": "بَيْتٌ", "arBare": "بيت", "translit": "baytun", "en": "house", "audio": "a.v.bayt", "pausalForm": "بَيْتْ" },
+      "pos": "noun",
+      "gloss": ["house", "home"],
+      "root": "ب ي ت",
+      "pattern": "فَعْل",
+      "gender": "m",
+      "plural": { "ar": "بُيُوتٌ", "en": "houses" },
+      "pluralType": "broken",
+      "register": "msa_and_quranic",
+      "quran": { "rootFrequencyBand": "medium", "exampleRefs": ["106:3"], "note": "Band is a placeholder until the corpus check; ref to verify." },
+      "introducedIn": "L1.U02.L01",
+      "sources": [ { "book": "MAR1", "locator": "Lesson 1 vocabulary, p.12" }, { "book": "ABY1.1", "locator": "Unit 2, p.37; Unit 3, p.57" } ],
+      "review": { "status": "draft", "needsTeacherReview": true, "flags": ["quranic_citation"] }
+    },
+    {
+      "id": "v.kitab",
+      "lemma": { "ar": "كِتَابٌ", "arBare": "كتاب", "en": "book", "audio": "a.v.kitab", "pausalForm": "كِتَابْ" },
+      "pos": "noun",
+      "gloss": ["book"],
+      "root": "ك ت ب",
+      "pattern": "فِعَال",
+      "gender": "m",
+      "plural": { "ar": "كُتُبٌ", "en": "books" },
+      "pluralType": "broken",
+      "register": "msa_and_quranic",
+      "quran": { "rootFrequencyBand": "high", "exampleRefs": ["2:2"], "note": "Band is a placeholder until the corpus check." },
+      "introducedIn": "L1.U02.L01",
+      "sources": [ { "book": "MAR1", "locator": "Lesson 1 vocabulary, p.12" }, { "book": "ABY1.1", "locator": "Unit 4, p.87" } ],
+      "review": { "status": "draft", "needsTeacherReview": true, "flags": ["quranic_citation"] }
+    },
+    {
+      "id": "v.qalam",
+      "lemma": { "ar": "قَلَمٌ", "arBare": "قلم", "en": "pen", "audio": "a.v.qalam", "pausalForm": "قَلَمْ" },
+      "pos": "noun",
+      "gloss": ["pen"],
+      "root": "ق ل م",
+      "pattern": "فَعَل",
+      "gender": "m",
+      "plural": { "ar": "أَقْلَامٌ", "en": "pens" },
+      "pluralType": "broken",
+      "register": "msa_and_quranic",
+      "introducedIn": "L1.U02.L01",
+      "sources": [ { "book": "MAR1", "locator": "Lesson 1 vocabulary, p.12" } ],
+      "review": { "status": "draft", "needsTeacherReview": false }
+    },
+    {
+      "id": "v.bab",
+      "lemma": { "ar": "بَابٌ", "arBare": "باب", "en": "door", "audio": "a.v.bab", "pausalForm": "بَابْ" },
+      "pos": "noun",
+      "gloss": ["door", "gate"],
+      "root": "ب و ب",
+      "gender": "m",
+      "plural": { "ar": "أَبْوَابٌ", "en": "doors" },
+      "pluralType": "broken",
+      "register": "msa_and_quranic",
+      "introducedIn": "L1.U02.L01",
+      "sources": [ { "book": "MAR1", "locator": "Lesson 1 vocabulary, p.12" }, { "book": "ABY1.1", "locator": "Unit 3, p.59" } ],
+      "review": { "status": "draft", "needsTeacherReview": false }
+    },
+    {
+      "id": "v.sayyara",
+      "lemma": { "ar": "سَيَّارَةٌ", "arBare": "سيارة", "en": "car", "audio": "a.v.sayyara", "pausalForm": "سَيَّارَهْ" },
+      "pos": "noun",
+      "gloss": ["car"],
+      "root": "س ي ر",
+      "pattern": "فَعَّالَة",
+      "gender": "f",
+      "plural": { "ar": "سَيَّارَاتٌ", "en": "cars" },
+      "pluralType": "sound_f",
+      "register": "msa",
+      "confusables": [],
+      "introducedIn": "L1.U02.L03",
+      "sources": [ { "book": "ABY1.1", "locator": "Unit 4, p.83" } ],
+      "review": { "status": "draft", "needsTeacherReview": false }
+    }
+  ]
+}

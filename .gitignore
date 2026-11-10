@@ -1,0 +1,8 @@
+# Source textbooks: copyrighted, large, kept locally only
+*.pdf
+
+.DS_Store
+node_modules/
+.next/
+.env
+.env.local
