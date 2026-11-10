@@ -1,0 +1,712 @@
+{
+  "kind": "lesson",
+  "id": "L1.U01.L05",
+  "schemaVersion": "0.2",
+  "contentVersion": 1,
+  "title": {
+    "ar": "مِنْ أَيْنَ أَنْتَ؟",
+    "en": "Where are you from?"
+  },
+  "unit": "L1.U01",
+  "order": 1,
+  "track": "core",
+  "estimatedMinutes": 10,
+  "objectives": [
+    {
+      "id": "obj.L1.U01.L05.1",
+      "canDo": "I can ask where someone is from and say where I am from.",
+      "skill": "speaking"
+    },
+    {
+      "id": "obj.L1.U01.L05.2",
+      "canDo": "I can say a nationality for a man and for a woman.",
+      "skill": "grammar"
+    },
+    {
+      "id": "obj.L1.U01.L05.3",
+      "canDo": "I can understand which country someone names.",
+      "skill": "listening"
+    }
+  ],
+  "prerequisites": {
+    "hard": []
+  },
+  "introduces": {
+    "vocab": [
+      "v.misr",
+      "v.suriya",
+      "v.pakistan",
+      "v.amrika",
+      "v.misri",
+      "v.suri",
+      "v.pakistani",
+      "v.amriki"
+    ],
+    "phrases": [
+      "p.min.ayna"
+    ],
+    "grammar": [
+      "g.nisba"
+    ]
+  },
+  "steps": [
+    {
+      "id": "ex.L1.U01.L05.01",
+      "type": "dialogue",
+      "objective": "obj.L1.U01.L05.1",
+      "targets": [
+        "p.min.ayna",
+        "v.amrika",
+        "v.amriki",
+        "v.misr",
+        "v.misri"
+      ],
+      "payload": {
+        "lines": [
+          {
+            "speaker": "Khalid",
+            "text": {
+              "ar": "مِنْ أَيْنَ أَنْتِ؟",
+              "en": "Where are you from?"
+            }
+          },
+          {
+            "speaker": "Sarah",
+            "text": {
+              "ar": "أَنَا مِنْ أَمْرِيكَا. أَنَا أَمْرِيكِيَّةٌ. وَأَنْتَ؟",
+              "en": "I'm from America. I'm American. And you?"
+            }
+          },
+          {
+            "speaker": "Khalid",
+            "text": {
+              "ar": "أَنَا مِنْ مِصْرَ. أَنَا مِصْرِيٌّ.",
+              "en": "I'm from Egypt. I'm Egyptian."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.U01.L05.02",
+      "type": "explain",
+      "objective": "obj.L1.U01.L05.2",
+      "targets": [
+        "g.nisba"
+      ],
+      "prompt": {
+        "ar": "مِصْرُ ← مِصْرِيٌّ / مِصْرِيَّةٌ",
+        "en": "Add ـِيٌّ to a country for a man, ـِيَّةٌ for a woman. A final ā drops: أَمْرِيكَا ← أَمْرِيكِيٌّ."
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "سُورِيٌّ / سُورِيَّةٌ",
+            "en": "Syrian (man / woman)"
+          },
+          {
+            "ar": "بَاكِسْتَانِيٌّ / بَاكِسْتَانِيَّةٌ",
+            "en": "Pakistani (man / woman)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.U01.L05.03",
+      "type": "listen_choose",
+      "objective": "obj.L1.U01.L05.3",
+      "targets": [
+        "v.suriya",
+        "p.min.ayna"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Where is she from?"
+      },
+      "payload": {
+        "say": {
+          "ar": "أَنَا مِنْ سُورِيَا.",
+          "en": "I'm from Syria."
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "Egypt"
+            },
+            "errorTag": "country_confusion"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "Syria"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "Pakistan"
+            },
+            "errorTag": "country_confusion"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L05.04",
+      "type": "listen_choose",
+      "objective": "obj.L1.U01.L05.3",
+      "targets": [
+        "v.pakistan"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Where is he from?"
+      },
+      "payload": {
+        "say": {
+          "ar": "أَنَا مِنْ بَاكِسْتَانَ.",
+          "en": "I'm from Pakistan."
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "America"
+            },
+            "errorTag": "country_confusion"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "Syria"
+            },
+            "errorTag": "country_confusion"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "Pakistan"
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L05.05",
+      "type": "match",
+      "objective": "obj.L1.U01.L05.2",
+      "targets": [
+        "v.misr",
+        "v.suriya",
+        "v.pakistan",
+        "v.amrika",
+        "v.misri",
+        "v.suri",
+        "v.pakistani",
+        "v.amriki",
+        "g.nisba"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "",
+        "en": "Match each country to its nationality (for a man)."
+      },
+      "payload": {
+        "left": [
+          {
+            "id": "l1",
+            "text": {
+              "ar": "مِصْرُ",
+              "en": "Egypt"
+            }
+          },
+          {
+            "id": "l2",
+            "text": {
+              "ar": "سُورِيَا",
+              "en": "Syria"
+            }
+          },
+          {
+            "id": "l3",
+            "text": {
+              "ar": "بَاكِسْتَانُ",
+              "en": "Pakistan"
+            }
+          },
+          {
+            "id": "l4",
+            "text": {
+              "ar": "أَمْرِيكَا",
+              "en": "America"
+            }
+          }
+        ],
+        "right": [
+          {
+            "id": "r1",
+            "text": {
+              "ar": "أَمْرِيكِيٌّ",
+              "en": "American"
+            }
+          },
+          {
+            "id": "r2",
+            "text": {
+              "ar": "مِصْرِيٌّ",
+              "en": "Egyptian"
+            }
+          },
+          {
+            "id": "r3",
+            "text": {
+              "ar": "بَاكِسْتَانِيٌّ",
+              "en": "Pakistani"
+            }
+          },
+          {
+            "id": "r4",
+            "text": {
+              "ar": "سُورِيٌّ",
+              "en": "Syrian"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r3",
+        "l4": "r1"
+      },
+      "grading": {
+        "mode": "set_match"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L05.06",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L05.2",
+      "targets": [
+        "v.suri",
+        "v.suriya",
+        "g.nisba"
+      ],
+      "facet": "analyze",
+      "prompt": {
+        "ar": "هِيَ مِنْ سُورِيَا. هِيَ ___",
+        "en": "She is from Syria. She is ___"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "سُورِيٌّ",
+              "en": "Syrian (man)"
+            },
+            "errorTag": "nisba_gender"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "سُورِيَّةٌ",
+              "en": "Syrian (woman)"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "سُورِيَا",
+              "en": "Syria"
+            },
+            "errorTag": "country_vs_nisba"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L05.07",
+      "type": "sentence_build",
+      "objective": "obj.L1.U01.L05.1",
+      "targets": [
+        "v.misr",
+        "p.min.ayna"
+      ],
+      "facet": "produce_written",
+      "prompt": {
+        "ar": "",
+        "en": "Build: I'm from Egypt."
+      },
+      "payload": {
+        "tiles": [
+          "مِصْرِيٌّ",
+          "أَنَا",
+          "مِصْرَ",
+          "مِنْ"
+        ],
+        "distractors": [
+          "مِصْرِيٌّ"
+        ],
+        "distractorTags": {
+          "مِصْرِيٌّ": "country_vs_nisba"
+        }
+      },
+      "answer": [
+        "أَنَا مِنْ مِصْرَ"
+      ],
+      "grading": {
+        "mode": "order_match"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L05.08",
+      "type": "fill_blank",
+      "objective": "obj.L1.U01.L05.2",
+      "targets": [
+        "v.pakistani",
+        "g.nisba"
+      ],
+      "facet": "recall",
+      "prompt": {
+        "ar": "",
+        "en": "She is Pakistani."
+      },
+      "payload": {
+        "template": "هِيَ ___",
+        "bank": [
+          "بَاكِسْتَانِيٌّ",
+          "بَاكِسْتَانِيَّةٌ",
+          "بَاكِسْتَانُ"
+        ]
+      },
+      "answer": "بَاكِسْتَانِيَّةٌ",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L05.09",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L05.2",
+      "targets": [
+        "v.amriki",
+        "v.amrika"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "هُوَ مِنْ أَمْرِيكَا. هُوَ ___",
+        "en": "He is from America. He is ___"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "أَمْرِيكِيٌّ",
+              "en": "American (man)"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "أَمْرِيكَا",
+              "en": "America"
+            },
+            "errorTag": "country_vs_nisba"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "أَمْرِيكِيَّةٌ",
+              "en": "American (woman)"
+            },
+            "errorTag": "nisba_gender"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L05.10",
+      "type": "speak_respond",
+      "objective": "obj.L1.U01.L05.1",
+      "targets": [
+        "p.min.ayna"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "مِنْ أَيْنَ أَنْتَ؟",
+        "en": "Answer aloud with your own country: أَنَا مِنْ …"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L05.14",
+      "type": "listen_choose",
+      "objective": "obj.L1.U01.L05.3",
+      "targets": [
+        "v.amrika"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Where is she from?"
+      },
+      "payload": {
+        "say": {
+          "ar": "أَنَا مِنْ أَمْرِيكَا.",
+          "en": "I'm from America."
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "America"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "Egypt"
+            },
+            "errorTag": "country_confusion"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "Syria"
+            },
+            "errorTag": "country_confusion"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L05.15",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L05.2",
+      "targets": [
+        "v.misri",
+        "v.misr",
+        "g.nisba"
+      ],
+      "facet": "analyze",
+      "prompt": {
+        "ar": "هُوَ مِنْ مِصْرَ. هُوَ ___",
+        "en": "He is from Egypt. He is ___"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "مِصْرُ",
+              "en": "Egypt"
+            },
+            "errorTag": "country_vs_nisba"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "مِصْرِيَّةٌ",
+              "en": "Egyptian (woman)"
+            },
+            "errorTag": "nisba_gender"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "مِصْرِيٌّ",
+              "en": "Egyptian (man)"
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L05.11",
+      "type": "listen_choose",
+      "objective": "obj.L1.U01.L05.3",
+      "targets": [
+        "v.misri",
+        "g.nisba"
+      ],
+      "facet": "listen",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Who is speaking?"
+      },
+      "payload": {
+        "say": {
+          "ar": "أَنَا مِصْرِيَّةٌ.",
+          "en": "I'm Egyptian (woman)."
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "An Egyptian man"
+            },
+            "errorTag": "nisba_gender"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "An Egyptian woman"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "A Syrian woman"
+            },
+            "errorTag": "country_confusion"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L05.12",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L05.1",
+      "targets": [
+        "v.pakistan",
+        "v.pakistani",
+        "v.misr"
+      ],
+      "facet": "recognize",
+      "role": "exit",
+      "prompt": {
+        "ar": "هُوَ بَاكِسْتَانِيٌّ. هُوَ مِنْ ___",
+        "en": "He is Pakistani. He is from ___"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "مِصْرَ",
+              "en": "Egypt"
+            },
+            "errorTag": "country_confusion"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "بَاكِسْتَانَ",
+              "en": "Pakistan"
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L05.13",
+      "type": "sentence_build",
+      "objective": "obj.L1.U01.L05.2",
+      "targets": [
+        "v.amriki",
+        "v.suri"
+      ],
+      "facet": "produce_written",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Build: I'm American. (said by a man)"
+      },
+      "payload": {
+        "tiles": [
+          "أَمْرِيكِيَّةٌ",
+          "أَنَا",
+          "أَمْرِيكِيٌّ"
+        ],
+        "distractors": [
+          "أَمْرِيكِيَّةٌ"
+        ],
+        "distractorTags": {
+          "أَمْرِيكِيَّةٌ": "nisba_gender"
+        }
+      },
+      "answer": [
+        "أَنَا أَمْرِيكِيٌّ"
+      ],
+      "grading": {
+        "mode": "order_match"
+      }
+    }
+  ],
+  "mastery": {
+    "minAccuracy": 0.85,
+    "minFacets": 2,
+    "requireDelayedRecall": true
+  },
+  "sources": [
+    {
+      "book": "ABY1.1",
+      "locator": "Unit 1, Dialogue 2 and structures, pp.4–5, 10–13"
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "needsTeacherReview": true,
+    "flags": [
+      "diacritics",
+      "translation",
+      "pronunciation"
+    ],
+    "notes": "Pilot lesson (M5). Original dialogue and sentences. Earlier Unit 1 lessons (L01–L04) don't exist yet, so this pilot introduces its own items. أَمْرِيكَا spelling and the nisba explanation need teacher review."
+  }
+}

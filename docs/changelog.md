@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### M5 (branch `m5-lesson-player`)
+- Three draft pilot lessons (F1.L01, F2.L07, U01.L05) and their letter, grammar and vocabulary items.
+- The lesson player (`src/features/lesson/`) and step components (`src/features/steps/`), with the copybook baseline under Arabic.
+- `/preview/` and `/lesson/?id=…&mode=preview`; Settings links to the draft preview.
+- `PreviewSink` and `StoreSink`.
+- Device-voice playback as a stopgap until M6.
+- Tests: lesson playability unit tests; end-to-end lesson tests in WebKit and Chromium at phone size.
+
 ### M4 (branch `m4-storage`)
 - Storage: Dexie database (profiles, settings, events, sessions, attempts, packs, sync queue) with typed storage errors.
 - `ProgressStore`: profiles and settings, runs with resume, transactional answers and exposures (idempotent by event id), live projection kept equal to a full rebuild.

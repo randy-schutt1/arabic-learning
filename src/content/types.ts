@@ -1,0 +1,83 @@
+// Shapes of the content bundles written by scripts/content/build.mjs
+// (src/content/approved.generated.json and public/content/draft.json).
+// The full contract is content/schema/content.schema.json.
+
+import type { ContentBundle, ContentLesson, ContentStep, Facet, Skill } from '@/domain/types';
+
+export interface ArabicText {
+  ar: string;
+  en: string;
+  translit?: string;
+  literal?: string;
+  audio?: string;
+  diacritics?: 'full' | 'case_endings_omitted' | 'partial' | 'none';
+  pausalForm?: string;
+}
+
+export interface Option {
+  id: string;
+  text?: ArabicText;
+  errorTag?: string;
+}
+
+export interface Step extends Omit<ContentStep, 'payload'> {
+  prompt?: ArabicText;
+  payload?: Record<string, unknown> & {
+    say?: ArabicText;
+    options?: Option[];
+    examples?: ArabicText[];
+    lines?: { speaker: string; text: ArabicText }[];
+    left?: { id: string; text: ArabicText }[];
+    right?: { id: string; text: ArabicText }[];
+    tiles?: string[];
+    distractors?: string[];
+    template?: string;
+    bank?: string[];
+    letter?: string;
+    form?: string;
+    allowSelfReport?: boolean;
+    text?: string;
+    credit?: string;
+  };
+  review?: { status: string };
+}
+
+export interface Lesson extends Omit<ContentLesson, 'steps'> {
+  title: ArabicText;
+  track?: 'core' | 'foundations' | 'quran_bridge' | 'tajweed';
+  estimatedMinutes?: number;
+  objectives: { id: string; canDo: string; skill: Skill }[];
+  steps: Step[];
+  review?: { status: string };
+}
+
+export interface BankItem {
+  id: string;
+  lemma?: ArabicText;
+  name?: ArabicText;
+  letter?: string;
+  feminine?: ArabicText;
+  confusables?: string[];
+  contrasts?: string[];
+}
+
+export interface Bundle {
+  units: { id: string; order: number; title: { en: string; ar?: string }; track: string; prerequisites: { hard?: string[] }; lessons: { id: string; status: 'available' | 'awaiting_review' }[]; assessments: string[] }[];
+  lessons: Lesson[];
+  vocab: BankItem[];
+  grammar: BankItem[];
+  sounds: BankItem[];
+  assessments: ContentBundle['assessments'];
+}
+
+export type { Facet };
+
+/** The rules' view of a content bundle: lessons as they are, plus confusable items. */
+export function toDomainBundle(b: Bundle): ContentBundle {
+  const confusables: Record<string, string[]> = {};
+  for (const item of [...b.vocab, ...b.sounds]) {
+    const linked = [...(item.confusables ?? []), ...(item.contrasts ?? [])];
+    if (linked.length) confusables[item.id] = linked;
+  }
+  return { units: b.units, lessons: b.lessons, assessments: b.assessments, confusables };
+}

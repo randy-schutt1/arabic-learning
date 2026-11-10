@@ -1,4 +1,183 @@
 {
   "kind": "grammar_bank",
-  "items": []
+  "items": [
+    {
+      "id": "g.al.sunmoon",
+      "name": {
+        "en": "Reading ال: sun and moon letters",
+        "ar": "الْحُرُوفُ الشَّمْسِيَّةُ وَالْقَمَرِيَّةُ"
+      },
+      "level": "use",
+      "explanation": {
+        "short": "Before a moon letter you hear the l of al-. Before a sun letter the l is silent and the next letter is doubled (it carries a shadda)."
+      },
+      "examples": [
+        {
+          "ar": "الْقَمَرُ",
+          "en": "the moon",
+          "translit": "al-qamaru"
+        },
+        {
+          "ar": "الشَّمْسُ",
+          "en": "the sun",
+          "translit": "ash-shamsu"
+        },
+        {
+          "ar": "النُّورُ",
+          "en": "the light",
+          "translit": "an-nūru"
+        }
+      ],
+      "commonErrors": [
+        {
+          "tag": "sun_letter_assimilation",
+          "wrong": "al-shamsu",
+          "right": "ash-shamsu",
+          "why": "ش is a sun letter: the l is not pronounced."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "grammar_explanation",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "MAR1",
+          "locator": "Lesson 3, pp.24–25 (table)"
+        },
+        {
+          "book": "DUR1",
+          "locator": "Lesson 3, printed pp.14–20"
+        }
+      ]
+    },
+    {
+      "id": "g.hamzat.wasl",
+      "name": {
+        "en": "Linking alif (hamzat al-waṣl)",
+        "ar": "هَمْزَةُ الْوَصْلِ"
+      },
+      "level": "use",
+      "explanation": {
+        "short": "The a of al- is said only at the start. After another word, such as وَ (and), skip it: wal-qamaru, not wa-al-qamaru."
+      },
+      "examples": [
+        {
+          "ar": "وَالْقَمَرُ",
+          "en": "and the moon",
+          "translit": "wal-qamaru"
+        },
+        {
+          "ar": "وَالشَّمْسُ",
+          "en": "and the sun",
+          "translit": "wash-shamsu"
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "grammar_explanation",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "MAR1",
+          "locator": "Lesson 3, p.24; Lesson 5, p.42"
+        }
+      ]
+    },
+    {
+      "id": "g.pausal",
+      "name": {
+        "en": "Stopping on a word (pausal form)",
+        "ar": "الْوَقْفُ"
+      },
+      "level": "use",
+      "explanation": {
+        "short": "When you stop at the end of a sentence, drop the final short vowel and any tanwīn: baytun becomes bayt."
+      },
+      "examples": [
+        {
+          "ar": "بَيْتٌ",
+          "en": "a house",
+          "translit": "baytun → bayt",
+          "pausalForm": "بَيْتْ"
+        },
+        {
+          "ar": "كِتَابٌ",
+          "en": "a book",
+          "translit": "kitābun → kitāb",
+          "pausalForm": "كِتَابْ"
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "grammar_explanation",
+          "pronunciation"
+        ]
+      }
+    },
+    {
+      "id": "g.nisba",
+      "name": {
+        "en": "Nationality adjectives (nisba)",
+        "ar": "النِّسْبَةُ"
+      },
+      "level": "use",
+      "explanation": {
+        "short": "Add ـِيٌّ to a country for a man and ـِيَّةٌ for a woman. A country ending in ā drops it: أَمْرِيكَا becomes أَمْرِيكِيٌّ."
+      },
+      "pattern": "COUNTRY (without a final -ā) + ـِيٌّ (m) / ـِيَّةٌ (f)",
+      "examples": [
+        {
+          "ar": "مِصْرِيٌّ",
+          "en": "Egyptian (man)"
+        },
+        {
+          "ar": "مِصْرِيَّةٌ",
+          "en": "Egyptian (woman)"
+        },
+        {
+          "ar": "أَمْرِيكِيٌّ",
+          "en": "American (man)"
+        }
+      ],
+      "commonErrors": [
+        {
+          "tag": "nisba_gender",
+          "wrong": "هِيَ مِصْرِيٌّ",
+          "right": "هِيَ مِصْرِيَّةٌ",
+          "why": "A woman takes the feminine ending ـِيَّةٌ."
+        },
+        {
+          "tag": "country_vs_nisba",
+          "wrong": "أَنَا مِصْرُ",
+          "right": "أَنَا مِصْرِيٌّ",
+          "why": "Use the nationality word to say what you are, and مِنْ + country to say where you are from."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "grammar_explanation",
+          "translation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1, Dialogue 2, pp.4–5"
+        }
+      ]
+    }
+  ]
 }

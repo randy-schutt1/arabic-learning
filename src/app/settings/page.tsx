@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Card, PageTitle } from '@/components/ui';
 
 const VERSION = process.env.NEXT_PUBLIC_APP_VERSION ?? 'unknown';
@@ -7,6 +8,13 @@ export default function SettingsPage() {
   return (
     <>
       <PageTitle lead="Profiles, daily goal, audio, sync and backup arrive in later milestones.">Settings</PageTitle>
+      <Card className="mb-4">
+        <h2 className="font-serif text-xl font-semibold">Draft preview</h2>
+        <p className="mt-2 text-muted">Try lessons that are waiting for your teacher&rsquo;s approval. Nothing you answer there is saved.</p>
+        <Link href="/preview/" className="mt-4 inline-flex min-h-12 items-center rounded-xl border border-accent px-5 font-medium text-accent">
+          Open draft preview
+        </Link>
+      </Card>
       <Card>
         <h2 className="font-serif text-xl font-semibold">About this app</h2>
         <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">

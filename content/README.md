@@ -37,5 +37,12 @@ schema/           the JSON Schema
 
 **Writing Qur'anic text:** don't type it. Give `payload.ref` and `payload.words` and the build fills in the exact Tanzil text. A hand-typed copy of 2:2 failed this check because it lacked one invisible tatweel.
 
+## Authoring conventions (from the M5 pilots)
+- **Listening steps** put what is spoken in `payload.say` (an `ArabicText`), so it is checked like any other Arabic. The prompt carries only the English instruction.
+- **Isolated letters** are written with `"diacritics": "none"`: a bare letter has no haraka by nature.
+- **Every item a lesson introduces gets at least 3 graded steps**, so the lesson can reach Familiar in one sitting (decision log, M3).
+- **Exit-check steps** (`"role": "exit"`) come last.
+- **Wrong options** carry an `errorTag`. **Tile distractors** map to tags in `payload.distractorTags`.
+
 ## What reaches learners
 A lesson is playable only when the lesson, each of its steps, and every bank item it introduces, recycles or targets are `approved`. Otherwise its unit lists it as `awaiting_review`. The learner bundle leaves out source citations and reviewer notes. After `next build`, `scripts/content/scan-bundle.mjs` fails the build if any draft-only id or Arabic text, textbook material, or the full Qur'an file appears in the learner files. Only `out/content/draft.json` may hold draft content.

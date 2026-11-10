@@ -13,6 +13,9 @@
   --correct: #2f7d4f;
   --wrong: #b4492f;
   --draft: #7a4fb4;
+  --rule: #d8ccb4;
+  --correct-wash: #e6f1ea;
+  --wrong-wash: #f7e6e0;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -28,6 +31,9 @@
     --correct: #5cc08a;
     --wrong: #e07a5f;
     --draft: #b18ae8;
+    --rule: #4a4338;
+    --correct-wash: #1c2b22;
+    --wrong-wash: #33201b;
   }
 }
 
@@ -43,6 +49,9 @@
   --color-correct: var(--correct);
   --color-wrong: var(--wrong);
   --color-draft: var(--draft);
+  --color-rule: var(--rule);
+  --color-correct-wash: var(--correct-wash);
+  --color-wrong-wash: var(--wrong-wash);
   --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
   --font-serif: 'IBM Plex Serif', Georgia, serif;
   --font-arabic: 'Noto Naskh Arabic', 'Geeza Pro', serif;
@@ -63,6 +72,34 @@ body {
 .ar {
   font-family: var(--font-arabic);
   line-height: 2;
+}
+
+/* The copybook baseline: Arabic set on a ruled line, as in a كُرَّاسَة (the one bold device of the player). */
+.copybook {
+  position: relative;
+  display: inline-block;
+  padding-inline: 1.25rem;
+}
+.copybook::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0.62em;
+  border-bottom: 1.5px solid var(--rule);
+  z-index: -1;
+}
+
+/* Feedback sheet: the player's one motion, answering the learner's Check. */
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.sheet-up {
+  animation: sheet-up 180ms ease-out;
 }
 
 :focus-visible {

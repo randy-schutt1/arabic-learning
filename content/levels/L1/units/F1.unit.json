@@ -10,7 +10,9 @@
   "prerequisites": {
     "hard": []
   },
-  "lessons": [],
+  "lessons": [
+    "L1.F1.L01"
+  ],
   "assessments": [],
   "review": {
     "status": "draft",

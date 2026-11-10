@@ -1,6 +1,6 @@
 # Project Status — Arabic Learning
 
-**Current phase:** M4 done and merged to `main` (2026-11-10); next is M5 (lesson player and 3 pilot lessons)
+**Current phase:** M5 done on branch `m5-lesson-player` (2026-11-10); next is M6 (audio)
 **Overall status:** plan approved 2026-11-10; building
 **Last updated:** 2026-11-10
 
@@ -59,6 +59,18 @@
   - Two guarantees were mutation-checked: dropping the post-commit update, and running the import outside a transaction, each fail a test.
   - Engine change: `applyEvent` for incremental replay.
 
+- M5 (branch `m5-lesson-player`):
+  - **Three pilot lessons** written as drafts for teacher review: F1.L01 (letters ا ب ت ث), F2.L07 (ال, sun and moon letters, linking alif, pausal form) and U01.L05 (Where are you from?, nisba).
+  - **New bank items:** 4 letters, 4 grammar points, 8 country and nationality words, and 1 phrase.
+  - **The lesson player:** focus mode, a progress bar, Check and Continue, a feedback sheet, wrong answers repeated before the exit check, a leave dialog, an end screen, and updates held off while a lesson is open.
+  - **Step components:** choice, match, tiles, fill, speak (self-rated), trace (self-checked), explain and dialogue.
+  - **Draft preview routes** (`/preview/`).
+  - **Two answer sinks:** preview (saves nothing) and study (through the M4 store, with resume).
+  - **Tests:**
+    - 7 new unit tests: every pilot step can be answered, and its own answer grades correct; the queue rules; both sinks.
+    - 6 browser tests: each pilot is played end to end at phone size with layout and accessibility checks, plus a wrong-answer repeat, feedback, and the leave dialog.
+  - **Findings fixed along the way:** a dependency between two rules that the validator correctly refused; three items with too little practice; word tiles narrower than 44 px.
+
 ## Open items
 - The Qur'an translation is still open. It isn't needed until U01.QB.
 - Forge Portal's `codex/forge-resource-os` branch (with this commit) is not on GitHub. Push it when that branch's own work is ready.
@@ -85,4 +97,4 @@ Each milestone ends with a commit on a feature branch, plus checks. Merging to `
 - None.
 
 ## Next action
-- M5: the lesson player and the step components for 3 pilot lessons (F1.L01, F2.L07, U01.L05).
+- The owner decides whether to merge `m5-lesson-player`. Then M6: audio (TTS voice comparison, `gen-audio.mjs`, the manifest, source labels, recording for speaking steps).

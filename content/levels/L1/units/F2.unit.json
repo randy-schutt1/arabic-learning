@@ -12,7 +12,9 @@
       "L1.F1"
     ]
   },
-  "lessons": [],
+  "lessons": [
+    "L1.F2.L07"
+  ],
   "assessments": [],
   "review": {
     "status": "draft",

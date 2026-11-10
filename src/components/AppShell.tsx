@@ -25,6 +25,8 @@ function isActive(pathname: string, href: string): boolean {
 export function AppShell({ children }: { children: ReactNode }) {
   useLatestBuild();
   const pathname = usePathname() ?? '/';
+  // Lessons run in focus mode: no tab bar (design brief § 4).
+  if (pathname.startsWith('/lesson')) return <>{children}</>;
 
   const tabs = TABS.map((tab) => {
     const active = isActive(pathname, tab.href);

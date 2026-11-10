@@ -1,4 +1,276 @@
 {
   "kind": "vocab_bank",
-  "items": []
+  "items": [
+    {
+      "id": "v.misr",
+      "lemma": {
+        "ar": "مِصْرُ",
+        "en": "Egypt"
+      },
+      "pos": "proper_noun",
+      "gloss": [
+        "Egypt"
+      ],
+      "gender": "f",
+      "declension": "diptote",
+      "introducedIn": "L1.U01.L05",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1, p.5"
+        }
+      ]
+    },
+    {
+      "id": "v.suriya",
+      "lemma": {
+        "ar": "سُورِيَا",
+        "en": "Syria"
+      },
+      "pos": "proper_noun",
+      "gloss": [
+        "Syria"
+      ],
+      "gender": "f",
+      "declension": "indeclinable",
+      "introducedIn": "L1.U01.L05",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1, p.5"
+        }
+      ]
+    },
+    {
+      "id": "v.pakistan",
+      "lemma": {
+        "ar": "بَاكِسْتَانُ",
+        "en": "Pakistan"
+      },
+      "pos": "proper_noun",
+      "gloss": [
+        "Pakistan"
+      ],
+      "gender": "f",
+      "declension": "diptote",
+      "introducedIn": "L1.U01.L05",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1, p.5"
+        }
+      ]
+    },
+    {
+      "id": "v.amrika",
+      "lemma": {
+        "ar": "أَمْرِيكَا",
+        "en": "America"
+      },
+      "pos": "proper_noun",
+      "gloss": [
+        "America"
+      ],
+      "gender": "f",
+      "declension": "indeclinable",
+      "introducedIn": "L1.U01.L05",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1, p.5"
+        }
+      ],
+      "genderNote": "Also written أَمِيرْكَا; teacher to choose one spelling."
+    },
+    {
+      "id": "v.misri",
+      "lemma": {
+        "ar": "مِصْرِيٌّ",
+        "en": "Egyptian (man)"
+      },
+      "feminine": {
+        "ar": "مِصْرِيَّةٌ",
+        "en": "Egyptian (woman)"
+      },
+      "pos": "adjective",
+      "gloss": [
+        "Egyptian"
+      ],
+      "gender": "both",
+      "pattern": "فِعْلِيّ",
+      "introducedIn": "L1.U01.L05",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1, p.5, p.10"
+        }
+      ]
+    },
+    {
+      "id": "v.suri",
+      "lemma": {
+        "ar": "سُورِيٌّ",
+        "en": "Syrian (man)"
+      },
+      "feminine": {
+        "ar": "سُورِيَّةٌ",
+        "en": "Syrian (woman)"
+      },
+      "pos": "adjective",
+      "gloss": [
+        "Syrian"
+      ],
+      "gender": "both",
+      "pattern": "فِعْلِيّ",
+      "introducedIn": "L1.U01.L05",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1, p.5, p.10"
+        }
+      ]
+    },
+    {
+      "id": "v.pakistani",
+      "lemma": {
+        "ar": "بَاكِسْتَانِيٌّ",
+        "en": "Pakistani (man)"
+      },
+      "feminine": {
+        "ar": "بَاكِسْتَانِيَّةٌ",
+        "en": "Pakistani (woman)"
+      },
+      "pos": "adjective",
+      "gloss": [
+        "Pakistani"
+      ],
+      "gender": "both",
+      "pattern": "فِعْلِيّ",
+      "introducedIn": "L1.U01.L05",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1, p.5, p.10"
+        }
+      ]
+    },
+    {
+      "id": "v.amriki",
+      "lemma": {
+        "ar": "أَمْرِيكِيٌّ",
+        "en": "American (man)"
+      },
+      "feminine": {
+        "ar": "أَمْرِيكِيَّةٌ",
+        "en": "American (woman)"
+      },
+      "pos": "adjective",
+      "gloss": [
+        "American"
+      ],
+      "gender": "both",
+      "pattern": "فِعْلِيّ",
+      "introducedIn": "L1.U01.L05",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1, p.5, p.10"
+        }
+      ]
+    },
+    {
+      "id": "p.min.ayna",
+      "lemma": {
+        "ar": "مِنْ أَيْنَ أَنْتَ؟",
+        "en": "Where are you from? (to a man)"
+      },
+      "pos": "phrase",
+      "gloss": [
+        "Where are you from?"
+      ],
+      "feminine": {
+        "ar": "مِنْ أَيْنَ أَنْتِ؟",
+        "en": "Where are you from? (to a woman)"
+      },
+      "introducedIn": "L1.U01.L05",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1, Dialogue 2, p.4"
+        }
+      ]
+    }
+  ]
 }

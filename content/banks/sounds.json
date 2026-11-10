@@ -1,4 +1,150 @@
 {
   "kind": "sound_bank",
-  "items": []
+  "items": [
+    {
+      "id": "s.alif",
+      "letter": "ا",
+      "name": {
+        "ar": "أَلِفٌ",
+        "en": "alif",
+        "translit": "alif"
+      },
+      "forms": {
+        "isolated": "ا",
+        "final": "ـا"
+      },
+      "connectsLeft": false,
+      "family": "alif",
+      "articulation": "Alif carries a long ā after a fatḥa; on its own it has no consonant sound.",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 2 writing, p.51",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "s.ba",
+      "letter": "ب",
+      "name": {
+        "ar": "بَاءٌ",
+        "en": "bā'",
+        "translit": "bā'"
+      },
+      "forms": {
+        "isolated": "ب",
+        "initial": "بـ",
+        "medial": "ـبـ",
+        "final": "ـب"
+      },
+      "connectsLeft": true,
+      "family": "ba",
+      "sun": false,
+      "articulation": "Both lips together, voiced, like English b.",
+      "contrasts": [
+        "s.ta",
+        "s.tha"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 2 writing, p.49",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "s.ta",
+      "letter": "ت",
+      "name": {
+        "ar": "تَاءٌ",
+        "en": "tā'",
+        "translit": "tā'"
+      },
+      "forms": {
+        "isolated": "ت",
+        "initial": "تـ",
+        "medial": "ـتـ",
+        "final": "ـت"
+      },
+      "connectsLeft": true,
+      "family": "ba",
+      "sun": true,
+      "articulation": "Tongue tip behind the upper teeth, light, like English t without a puff of air.",
+      "contrasts": [
+        "s.ba",
+        "s.tha"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 2 writing, p.49",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "s.tha",
+      "letter": "ث",
+      "name": {
+        "ar": "ثَاءٌ",
+        "en": "thā'",
+        "translit": "thā'"
+      },
+      "forms": {
+        "isolated": "ث",
+        "initial": "ثـ",
+        "medial": "ـثـ",
+        "final": "ـث"
+      },
+      "connectsLeft": true,
+      "family": "ba",
+      "sun": true,
+      "articulation": "Tongue tip between the teeth, like th in 'think'.",
+      "contrasts": [
+        "s.ta",
+        "s.ba"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 2 writing, p.49",
+          "relation": "reorders"
+        }
+      ]
+    }
+  ]
 }
