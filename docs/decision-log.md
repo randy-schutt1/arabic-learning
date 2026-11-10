@@ -15,7 +15,7 @@
 | 2026-11-10 | Teacher decisions go to Supabase, are pulled into content by script, and must be committed by the owner | Keeps content auditable in git; the teacher needs no git | One extra step per review cycle | Proposed |
 | 2026-11-10 | Tracing is self-checked in v0.1 | Stroke scoring needs teacher-approved stroke data | Less objective in the Foundations script work | Proposed |
 | 2026-11-10 | Speaking: record, compare and self-rate; ASR shown only as "heard: …" | Browser ASR cannot grade pronunciation | Speaking mastery is self-reported in v0.1 | Proposed |
-| — | Folder rename to `apps/arabic-learning` and repo `randy-schutt1/arabic-learning` | Workspace kebab-case naming rule | Moves the folder this session works in | **Open: owner** |
-| — | Sync in v0.1 (yes recommended) | Phone + Mac; the teacher queue needs it | The Supabase schema must be applied (needs the owner's yes) | **Open: owner** |
-| — | TTS provider | — | Cost and key handling | **Open: owner** |
+| 2026-11-10 | Rename the folder to `apps/arabic-learning`; GitHub repo `randy-schutt1/arabic-learning` | Workspace kebab-case naming rule | Moves the folder this session works in (done at M0) | **Decided (owner)** |
+| 2026-11-10 | Sync in v0.1 through a new `arabic_learning` schema in the existing Supabase project | Phone + Mac; the teacher queue needs it | Each migration still needs the owner's yes when it is applied | **Decided (owner)** |
+| 2026-11-10 | TTS: generate the same 10 sample words with 2–3 cloud Arabic voices; the owner and teacher choose by ear | Owner choice | Needs one API key in `.env.local` | **Decided (owner)**; the voice itself is chosen at M6 |
 | — | Qur'an translation for the Qur'an Bridge | Licensing | — | **Open: owner + teacher** |

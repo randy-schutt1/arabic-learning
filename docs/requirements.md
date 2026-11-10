@@ -222,11 +222,12 @@ See [security.md](security.md). In short:
 
 ---
 
-## 9. Open questions for the owner
-These need answers before the build starts. Each has a recommended default, and [decision-log.md](decision-log.md) records each one.
+## 9. Owner decisions on the open questions (2026-11-10)
 
-1. **Folder and repo name.** Recommended: rename `apps/Arabic Learning` to `apps/arabic-learning`, to match the `apps/` kebab-case rule and create the GitHub repo `randy-schutt1/arabic-learning`.
-2. **Sync in v0.1.** Recommended: yes, using the existing Supabase project and a new `arabic_learning` schema. Both the teacher review queue and phone + Mac use depend on it. Alternative: v0.1 local only, with teacher review done through exported files.
-3. **TTS provider for draft audio.** Recommended: one cloud neural TTS voice with good MSA. Generate clips with a local script, label them "generated", and fall back to the device voice. Candidates to compare by ear: Azure, Google and ElevenLabs Arabic voices. This needs a key in `.env.local`, the cost is a few dollars at most for v0.1, and it is cached per text. Alternative: device voice only, which is free but varies by device and often reads harakat badly.
-4. **Qur'an translation** for the Unit 1 Qur'an Bridge display. Recommended: an openly licensed translation, credited by name, chosen with the teacher. It is needed only at U01.QB.
-5. **Teacher access.** The teacher gets their own code and opens the hosted app on their own device. Please confirm this suits them, or say whether they prefer a printed review packet.
+| # | Question | Answer |
+|---|---|---|
+| 1 | Folder and repo name | **Rename to `apps/arabic-learning`; repo `randy-schutt1/arabic-learning`.** Done at M0. |
+| 2 | Sync in v0.1 | **Yes.** It uses a new `arabic_learning` schema in the existing Supabase project. Each migration still needs the owner's yes when it is applied. |
+| 3 | TTS provider | **Compare 2–3 cloud Arabic voices on the same 10 sample words.** The owner and teacher choose by ear at M6. This needs one key in `.env.local`. |
+| 4 | Qur'an translation | **Still open.** It is not needed until U01.QB. Choose it with the teacher. |
+| 5 | Teacher access | **Assumed:** the teacher uses their own code on the hosted app. Confirm this with the teacher at M7. A printable packet is the fallback. |

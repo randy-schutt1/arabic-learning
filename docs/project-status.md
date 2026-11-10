@@ -7,12 +7,12 @@
 ## Completed
 - Source analysis of ABY1.1 and MAR1, with page citations (`docs/curriculum/source-notes/`)
 - Level 1 curriculum architecture. Its shape was **approved by the owner on 2026-11-10**.
-- Owner decisions recorded: a teacher is available; TTS drafts first; adults only; first build is Foundations + Unit 1
+- Owner decisions recorded: a teacher is available; TTS drafts first; adults only; first build is Foundations + Unit 1; rename the folder to `arabic-learning`; sync in v0.1; compare cloud TTS voices
 - App plan drafted: requirements, architecture, data model, security, design brief, decision log, risks, QA, UAT, backlog
 
 ## Open items (blocking build start)
 - Owner approval of this plan
-- The open decisions in [requirements § 9](requirements.md#9-open-questions-for-the-owner): folder rename, sync in v0.1, TTS provider, Qur'an translation, teacher access
+- Open decisions are mostly answered ([requirements § 9](requirements.md#9-owner-decisions-on-the-open-questions-2026-11-10)). The Qur'an translation is still open, but it is not needed until U01.QB.
 
 ## Build steps (once approved)
 Each milestone ends with a commit on a feature branch, plus checks. Merging to `main` and publishing happen only when the owner asks.
@@ -36,4 +36,4 @@ Each milestone ends with a commit on a feature branch, plus checks. Merging to `
 - None technical. Waiting on the owner's approval and the open decisions.
 
 ## Next action
-- The owner reviews `docs/requirements.md` § 9 and approves the plan, or asks for changes.
+- The owner approves the plan, which starts M0 (rename, repo, `start.sh`, Forge wiring).
