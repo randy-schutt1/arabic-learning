@@ -1,18 +1,23 @@
 # Project Status — Arabic Learning
 
-**Current phase:** app planning (pre-code)
-**Overall status:** plan drafted, awaiting owner approval
+**Current phase:** M0 (housekeeping): done except the live portal reload
+**Overall status:** plan approved 2026-11-10; building
 **Last updated:** 2026-11-10
 
 ## Completed
 - Source analysis of ABY1.1 and MAR1, with page citations (`docs/curriculum/source-notes/`)
 - Level 1 curriculum architecture. Its shape was **approved by the owner on 2026-11-10**.
 - Owner decisions recorded: a teacher is available; TTS drafts first; adults only; first build is Foundations + Unit 1; rename the folder to `arabic-learning`; sync in v0.1; compare cloud TTS voices
-- App plan drafted: requirements, architecture, data model, security, design brief, decision log, risks, QA, UAT, backlog
+- App plan drafted and **approved by the owner on 2026-11-10**
+- M0:
+  - Folder renamed to `apps/arabic-learning`.
+  - Private repo https://github.com/randy-schutt1/arabic-learning created and pushed.
+  - `./start.sh` serves a placeholder on port 3037.
+  - Forge Portal wiring is on branch `feat/register-arabic-learning`: launcher entry, Ilm card and Resource OS seed entry. It was tested with a copy of the launcher on port 4011, and the portal tests pass (46).
 
-## Open items (blocking build start)
-- Owner approval of this plan
-- Open decisions are mostly answered ([requirements § 9](requirements.md#9-owner-decisions-on-the-open-questions-2026-11-10)). The Qur'an translation is still open, but it is not needed until U01.QB.
+## Open items
+- **Portal integration (needs the owner's go-ahead).** The live portal checkout is on `codex/forge-resource-os` and has uncommitted Resource OS edits, including `src/data/resources.js`. So the wiring branch can't be fast-forwarded into it. It has to be applied the way the Quran Class Mastery registration was: commit only the new entries, then reload both LaunchAgents and check `/health`.
+- The Qur'an translation is still open. It isn't needed until U01.QB.
 
 ## Build steps (once approved)
 Each milestone ends with a commit on a feature branch, plus checks. Merging to `main` and publishing happen only when the owner asks.
@@ -33,7 +38,7 @@ Each milestone ends with a commit on a feature branch, plus checks. Merging to `
 | M11 | Release: QA checklist, UAT with the owner, deploy (owner's yes), live Principle 7 check, portfolio status set to MVP | Definition of Done in the build standard is met |
 
 ## Blockers
-- None technical. Waiting on the owner's approval of the plan.
+- None for M1. The portal reload waits on the owner.
 
 ## Next action
-- The owner approves the plan, which starts M0 (rename, repo, `start.sh`, Forge wiring).
+- M1: scaffold Next 16 static export, keep-current, tab shell; phone layout + WebKit update tests.
