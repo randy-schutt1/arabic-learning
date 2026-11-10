@@ -1,6 +1,6 @@
 # Project Status — Arabic Learning
 
-**Current phase:** M4 done on branch `m4-storage` (2026-11-10); next is M5 (lesson player and 3 pilot lessons)
+**Current phase:** M4 done and merged to `main` (2026-11-10); next is M5 (lesson player and 3 pilot lessons)
 **Overall status:** plan approved 2026-11-10; building
 **Last updated:** 2026-11-10
 
@@ -85,4 +85,4 @@ Each milestone ends with a commit on a feature branch, plus checks. Merging to `
 - None.
 
 ## Next action
-- The owner decides whether to merge `m4-storage`. Then M5: the lesson player and the step components for 3 pilot lessons (F1.L01, F2.L07, U01.L05).
+- M5: the lesson player and the step components for 3 pilot lessons (F1.L01, F2.L07, U01.L05).
