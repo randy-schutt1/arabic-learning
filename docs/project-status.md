@@ -19,7 +19,7 @@ Each milestone ends with a commit on a feature branch, plus checks. Merging to `
 
 | # | Milestone | Done when |
 |---|---|---|
-| M0 | Housekeeping: rename the folder (if approved), create the GitHub repo, write `start.sh`, add the Forge Portal launcher entry (port 3037) and card | `./start.sh` serves a placeholder; the portal card launches it |
+| M0 | Housekeeping: rename the folder to `arabic-learning`, create the GitHub repo, write `start.sh`, add the Forge Portal launcher entry (port 3037) and card | `./start.sh` serves a placeholder; the portal card launches it |
 | M1 | Scaffold: Next 16 static export, Tailwind, fonts, the keep-current module and `/version.json`, the tab shell | Phone-size layout test passes; the Principle 7 update test passes locally in WebKit |
 | M2 | Content pipeline: copy the schema and validators into `scripts/`; prerequisite closure, tashkil check, grammar lint, Tanzil check, separate draft and approved bundles, bundle scan | Bad fixtures fail the build; good fixtures pass |
 | M3 | Domain engine: grading through `lib/arabic.ts`, the ts-fsrs adapter, mastery states, gating, remediation, blueprint draws | Unit tests and scenario fixtures cover each rule in curriculum 05 § 4–6 |
@@ -33,7 +33,7 @@ Each milestone ends with a commit on a feature branch, plus checks. Merging to `
 | M11 | Release: QA checklist, UAT with the owner, deploy (owner's yes), live Principle 7 check, portfolio status set to MVP | Definition of Done in the build standard is met |
 
 ## Blockers
-- None technical. Waiting on the owner's approval and the open decisions.
+- None technical. Waiting on the owner's approval of the plan.
 
 ## Next action
 - The owner approves the plan, which starts M0 (rename, repo, `start.sh`, Forge wiring).
