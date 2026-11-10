@@ -66,11 +66,11 @@ teacher decisions (Supabase) ──reviews-pull──▶ diff to content/*.json 
 
 1. The step component collects the answer and calls `services.submitAnswer(stepId, response)`.
 2. The service gets the step and its grading rule from content. It calls `domain.grade()` (through `lib/arabic.mjs` for Arabic), then gets `{correct, errorTag, facet, targets}`.
-3. Inside **one Dexie transaction**, the service appends an `AnswerEvent` and updates the projections: the `ItemMemory` for each (target, facet) through `domain.schedule()`, the lesson progress, and any error-tag counter.
+3. Inside **one Dexie transaction**, the service appends the `AnswerEvent` (a repeated event id is recognised and saved once) and moves the session's resume point. *After* the transaction commits, the in-memory projection folds the event in (`domain.applyEvent`), or replays in full if the event is out of order. Projections are not stored (M4 decision).
 4. The event is queued for sync, and the UI gets the feedback to show.
 5. If the transaction fails, nothing is shown as saved. The learner sees an error, and the answer can be retried.
 
-The projections (`ItemMemory`, `LessonProgress`, `MasteryState`) can **always be rebuilt** from the answer events by replaying them through the domain. Import, sync merges and migrations rely on this.
+The projections (item memory, mastery, lesson states) are **always rebuilt** from the events by replaying them through the domain, on load and after an import or sync merge. `ProgressStore.rebuild` does exactly this, and a test holds the live projection equal to it. A refusal by the rules (wrong run, unknown or ungraded step) is a `ProgressError`. A storage problem is a `StorageError` (`unavailable`, `quota` or `failed`), and the UI explains it without claiming a save.
 
 ## 5. Sync
 

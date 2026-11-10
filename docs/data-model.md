@@ -50,20 +50,35 @@ The engine's types are in `src/domain/types.ts`. Each event has a `kind`: `answe
 | runId | string | yes | Groups one sitting; a remediation pack's run id is the pack id |
 | latencyMs | number | yes | |
 
-### ItemMemory (projection; can be rebuilt)
-`[profileId+itemId+facet]` → FSRS card fields (`due`, `stability`, `difficulty`, `reps`, `lapses`, `state`, `lastReview`), plus `masteryState` 0–5, `firstSeenAt`, `lastCorrectAt`.
+**As built (M4, `src/storage/db.ts`).** Tables: `profiles`, `settings`, `events`, `sessions`, `attempts`, `packs`, `syncQueue`.
 
-### LessonProgress (projection)
-`[profileId+lessonId]` → `status` (locked, available, in_progress, familiar, mastered), `currentStepIndex`, `exitCheckPassedAt`, `masteredAt`.
+**Projections are not stored** (decision log, M4). Item memory (FSRS cards per item and facet, attempts, first exposure), mastery levels, and lesson and unit states are computed from `events` by `src/domain`:
+- loaded once per profile, by replaying the profile's events;
+- then kept in step by folding in each new event after its transaction commits.
+
+A test checks that this live projection equals a full rebuild after hundreds of answers, and equals what a reopened app computes. Replaying 20,000 events is well within the test's 3-second limit.
+
+### Session (one sitting; its id is the events' `runId`)
+`id`, `profileId`, `kind` (lesson, review, remediation, assessment, preview), `lessonId?`, `assessmentId?`, `packId?`, `status` (open, done, abandoned), `stepIndex` (the next step to show, for resuming, FR-023), `startedAt`, `updatedAt`, `endedAt?`.
 
 ### AssessmentAttempt
-`id`, `profileId`, `assessmentId`, `seed`, `startedAt`, `finishedAt`, `itemIds[]`, `scoreOverall`, `scoreBySkill{}`, `passed`, `retakeAfter`.
+`id`, `profileId`, `assessmentId`, `seed`, `items[]` (stepId, skill, area), `startedAt`, `finishedAt?`, `overall?`, `bySkill?`, `byArea?`, `passed?`.
 
 ### RemediationPack
-`id`, `profileId`, `errorTag`, `createdAt`, `stepIds[]`, `status` (active, passed, dismissed), `clearedAt`.
+`id`, `profileId`, `tag`, `createdAt`, `explainStepId?`, `itemStepIds[]`, `exitStepId`, `clearedAt?`.
 
-### SyncQueue
-`eventId`, `table`, `attempts`, `lastError`.
+### SyncQueue (used from M8)
+`eventId`, `profileId`, `attempts`, `lastError?`.
+
+### Backup file (`src/services/backup.ts`)
+`{format: "arabic-learning-backup", version: 1, exportedAt, app, profile, settings, events, sessions, attempts, packs}`, validated in full with zod before anything is written.
+
+Import adds only:
+- events, sessions, attempts and packs are merged by id;
+- settings go to whichever copy was changed last;
+- nothing is deleted.
+
+The whole import runs in one transaction. A bad file, or an id already used by another profile on the device, changes nothing.
 
 ### Local storage keys (localStorage)
 Only non-critical conveniences go here: `al.activeProfileId`, `al.lastBuildId`. Nothing in localStorage is needed to rebuild progress.

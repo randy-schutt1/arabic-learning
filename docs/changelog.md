@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### M4 (branch `m4-storage`)
+- Storage: Dexie database (profiles, settings, events, sessions, attempts, packs, sync queue) with typed storage errors.
+- `ProgressStore`: profiles and settings, runs with resume, transactional answers and exposures (idempotent by event id), live projection kept equal to a full rebuild.
+- Backup: versioned export; validated, add-only, single-transaction import.
+- Engine: `applyEvent` (incremental replay).
+- Tests: 15 storage tests (121 unit tests in all).
+
 ### Curriculum: third source (2026-11-10)
 - Analysed *Durūs al-Lughah al-ʿArabiyyah* Book 1 (adult Madinah course, 23 lessons). Added cited notes `source-notes/DUR1_*.md` and `curriculum/09-durus-comparison.md`. Proposed changes P1–P6.
 - Applied P1, P2, P3 and P5 (owner approved): syllabus Units 4, 11 and 12; lesson rows (core 92); progression maps; coverage matrix (90 rows); schema `DUR1`, `declension` and `pluralDeclension`; validator code `diptote_tanwin` with a test.

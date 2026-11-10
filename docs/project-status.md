@@ -1,6 +1,6 @@
 # Project Status — Arabic Learning
 
-**Current phase:** M3 done and merged to `main` (2026-11-10); next is M4 (storage and services)
+**Current phase:** M4 done on branch `m4-storage` (2026-11-10); next is M5 (lesson player and 3 pilot lessons)
 **Overall status:** plan approved 2026-11-10; building
 **Last updated:** 2026-11-10
 
@@ -52,6 +52,13 @@
 
 - A third source was analysed (2026-11-10): the adult *Durūs al-Lughah* Book 1, all 23 lessons and every page, in [curriculum 09](curriculum/09-durus-comparison.md). It confirms the grammar spine and Unit 12. **The owner approved P1, P2, P3 and P5, and they are applied and merged to `main`:** non-human plural agreement and diptotes in U12, the numbers 3–10 rule in U11, and past-tense phrases from U4. Core goes from 89 to 92 lessons, and a `diptote_tanwin` build check was added. The dual stays in Level 2.
 
+- M4 (branch `m4-storage`):
+  - Dexie database (`src/storage/db.ts`) and the `ProgressStore` service: profiles, settings, runs with resume, transactional `submitAnswer` and `recordExposure`, a live projection kept in step after each commit, `rebuild`, attempts and packs.
+  - Backup export and an all-or-nothing, add-only import (`src/services/backup.ts`).
+  - 15 storage tests on an in-memory IndexedDB. They cover live = rebuild = reopened app over 241 answers in 40 days, a failed save that leaves nothing behind, five kinds of bad backup file that change nothing, idempotent re-import, and settings last-writer-wins.
+  - Two guarantees were mutation-checked: dropping the post-commit update, and running the import outside a transaction, each fail a test.
+  - Engine change: `applyEvent` for incremental replay.
+
 ## Open items
 - The Qur'an translation is still open. It isn't needed until U01.QB.
 - Forge Portal's `codex/forge-resource-os` branch (with this commit) is not on GitHub. Push it when that branch's own work is ready.
@@ -78,4 +85,4 @@ Each milestone ends with a commit on a feature branch, plus checks. Merging to `
 - None.
 
 ## Next action
-- M4: storage and services (the Dexie schema, transactional `submitAnswer`, projection rebuild, export and import).
+- The owner decides whether to merge `m4-storage`. Then M5: the lesson player and the step components for 3 pilot lessons (F1.L01, F2.L07, U01.L05).
