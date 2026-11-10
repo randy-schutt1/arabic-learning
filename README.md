@@ -21,13 +21,16 @@ Details: [docs/requirements.md](docs/requirements.md).
 ```
 docs/curriculum/   Approved curriculum architecture (deliverables 01–08, schema, examples, source notes)
 docs/              App plan: requirements, architecture, data model, security, design, QA, UAT, …
+placeholder/       Temporary page served by ./start.sh until the app is scaffolded (M1)
+start.sh           Local launcher (also used by the Forge Portal card)
 ```
 The app's own folders (`src/`, `content/`, `scripts/`, `supabase/`, `tests/`) are created at milestone M1. See [docs/architecture.md](docs/architecture.md).
 
 ## How to run locally
-Not available yet. Once milestone M0 is done:
-1. `./start.sh` (installs dependencies on first run)
+1. `./start.sh`
 2. Open http://localhost:3037
+
+Until milestone M1, this serves a placeholder page. From M1 onward, it installs dependencies on the first run and starts the dev server on the same port. `./start.sh test` runs the tests from M1 onward.
 
 ## Required setup (planned)
 - Node 22 or later
