@@ -1,6 +1,6 @@
 # Project Status — Arabic Learning
 
-**Current phase:** M3 done on branch `m3-domain-engine` (2026-11-10); next is M4 (storage and services)
+**Current phase:** M3 done and merged to `main` (2026-11-10); next is M4 (storage and services)
 **Overall status:** plan approved 2026-11-10; building
 **Last updated:** 2026-11-10
 
@@ -76,4 +76,4 @@ Each milestone ends with a commit on a feature branch, plus checks. Merging to `
 - None.
 
 ## Next action
-- The owner decides whether to merge `m3-domain-engine`. Then M4: storage and services (the Dexie schema, transactional `submitAnswer`, projection rebuild, export and import).
+- M4: storage and services (the Dexie schema, transactional `submitAnswer`, projection rebuild, export and import).
