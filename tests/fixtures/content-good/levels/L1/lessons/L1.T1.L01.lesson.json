@@ -1,0 +1,80 @@
+{
+  "kind": "lesson",
+  "id": "L1.T1.L01",
+  "schemaVersion": "0.2",
+  "title": {
+    "ar": "بَابٌ",
+    "en": "A door"
+  },
+  "unit": "L1.T1",
+  "order": 1,
+  "objectives": [
+    {
+      "id": "obj.L1.T1.L01.1",
+      "canDo": "I can recognise two words.",
+      "skill": "vocabulary"
+    }
+  ],
+  "prerequisites": {
+    "hard": []
+  },
+  "introduces": {
+    "sounds": [
+      "s.ba",
+      "s.ta"
+    ],
+    "vocab": [
+      "v.bab",
+      "v.bayt"
+    ],
+    "grammar": [
+      "g.tanwin.indef"
+    ]
+  },
+  "steps": [
+    {
+      "id": "ex.L1.T1.L01.01",
+      "type": "listen_choose",
+      "objective": "obj.L1.T1.L01.1",
+      "targets": [
+        "v.bab"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?",
+        "audio": "a.v.bab"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "بَابٌ",
+              "en": "a door"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "بَيْتٌ",
+              "en": "a house"
+            },
+            "errorTag": "word_confusion"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    }
+  ],
+  "mastery": {
+    "minAccuracy": 0.85,
+    "minFacets": 2
+  },
+  "review": {
+    "status": "approved"
+  }
+}

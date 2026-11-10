@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### M2 (branch `m2-content-pipeline`)
+- Content pipeline:
+  - `content/` with schema v0.2, banks and unit files.
+  - `scripts/content/` with the validator, the bundles and the export scan.
+  - `npm run content`, `npm run content:check`; `npm run build` now runs content, then the app, then the scan.
+- `src/lib/arabic.mjs`: the one Arabic module (harakat completeness, spelling lint, grading comparison, Qur'an word splitting).
+- Tanzil Uthmani text added, unchanged and checksummed.
+- Tests: 61 unit tests (Arabic rules; a planted fault for each of the 17 validator error codes; bundles; scan).
+
 ### v0.0.1 (M1, branch `m1-scaffold`)
 - App shell: a Next.js 16.4.6 static export with four tabs (Today, Path, Progress, Settings), design tokens, and self-hosted fonts.
 - Always current: the build id, an uncached `/version.json`, a reload once on return to the front, held during a session or typed input, and no service worker.

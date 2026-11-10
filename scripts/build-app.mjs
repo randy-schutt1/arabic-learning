@@ -30,6 +30,11 @@ const build = process.env.BUILD_NAME || Date.now().toString(36);
 const env = { ...process.env, NEXT_PUBLIC_BUILD: build };
 delete env.NEXT_DEPLOYMENT_ID;
 
+// Content first: validate content/ and write the approved and draft bundles
+// (scripts/content/build.mjs). Any content error stops the build here.
+const content = spawnSync(process.execPath, [join(ROOT, 'scripts', 'content', 'build.mjs')], { cwd: ROOT, stdio: 'inherit' });
+if (content.status !== 0) process.exit(content.status ?? 1);
+
 const next = spawnSync(process.execPath, [join(ROOT, 'node_modules', 'next', 'dist', 'bin', 'next'), 'build'], {
   cwd: ROOT,
   stdio: 'inherit',
@@ -56,6 +61,10 @@ if (forbidden.length) {
   console.error(`The export contains offline-caching files, which this app must not ship:\n${forbidden.join('\n')}`);
   process.exit(1);
 }
+
+// The learner files must hold no draft-only content, textbook material or full Qur'an file.
+const scan = spawnSync(process.execPath, [join(ROOT, 'scripts', 'content', 'scan-bundle.mjs'), 'out'], { cwd: ROOT, stdio: 'inherit' });
+if (scan.status !== 0) process.exit(scan.status ?? 1);
 
 writeFileSync(join(OUT, 'version.json'), `${JSON.stringify({ build })}\n`);
 

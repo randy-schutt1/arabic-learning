@@ -1,0 +1,21 @@
+{
+  "kind": "unit",
+  "id": "L1.F3",
+  "level": "L1",
+  "order": 3,
+  "title": {
+    "en": "Articulation"
+  },
+  "track": "foundations",
+  "prerequisites": {
+    "hard": [
+      "L1.F2"
+    ]
+  },
+  "lessons": [],
+  "assessments": [],
+  "review": {
+    "status": "draft",
+    "needsTeacherReview": true
+  }
+}

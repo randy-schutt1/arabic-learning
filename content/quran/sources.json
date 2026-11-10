@@ -1,0 +1,16 @@
+{
+  "files": [
+    {
+      "path": "content/quran/quran-uthmani.txt",
+      "what": "The Qur'an, Uthmani text, one ayah per line as surah|ayah|text",
+      "source": "Tanzil Project, Tanzil Quran Text (Uthmani, Version 1.1)",
+      "url": "https://tanzil.net/pub/download/index.php?quranType=uthmani&outType=txt-2&agree=true&marks=true&sajdah=true&rub=true&tatweel=true",
+      "licence": "Creative Commons Attribution 3.0; verbatim copies only, changing the text is not allowed; name Tanzil Project as the source and link to tanzil.net; keep the copyright block",
+      "obtained": "Copied unchanged on 2026-11-10 from apps/quran-class-mastery/quran/text/quran-uthmani.txt (downloaded there from tanzil.net on 2026-10-10); same SHA-256",
+      "bytes": 1396684,
+      "sha256": "7f30c647331a61100ebf24a80507dc0fcdd9f2df97f1312b5b2dfcb982a7f326",
+      "ayahs": 6236,
+      "surahs": 114
+    }
+  ]
+}

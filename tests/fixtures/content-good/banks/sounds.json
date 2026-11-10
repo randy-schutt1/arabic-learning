@@ -1,0 +1,39 @@
+{
+  "kind": "sound_bank",
+  "items": [
+    {
+      "id": "s.ba",
+      "letter": "ب",
+      "name": {
+        "ar": "بَاءٌ",
+        "en": "bā'"
+      },
+      "forms": {
+        "isolated": "ب",
+        "initial": "بـ",
+        "medial": "ـبـ",
+        "final": "ـب"
+      },
+      "connectsLeft": true,
+      "family": "ba",
+      "sun": false,
+      "review": {
+        "status": "approved"
+      }
+    },
+    {
+      "id": "s.ta",
+      "letter": "ت",
+      "name": {
+        "ar": "تَاءٌ",
+        "en": "tā'"
+      },
+      "connectsLeft": true,
+      "family": "ba",
+      "sun": true,
+      "review": {
+        "status": "approved"
+      }
+    }
+  ]
+}

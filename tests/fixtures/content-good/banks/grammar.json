@@ -1,0 +1,54 @@
+{
+  "kind": "grammar_bank",
+  "items": [
+    {
+      "id": "g.tanwin.indef",
+      "name": {
+        "en": "Tanwin means 'a'",
+        "ar": "التَّنْوِينُ"
+      },
+      "explanation": {
+        "short": "Tanwin marks an indefinite noun."
+      },
+      "examples": [
+        {
+          "ar": "بَابٌ",
+          "en": "a door"
+        },
+        {
+          "ar": "بَيْتٌ",
+          "en": "a house"
+        }
+      ],
+      "review": {
+        "status": "approved"
+      }
+    },
+    {
+      "id": "g.al.definite",
+      "name": {
+        "en": "The definite article",
+        "ar": "أَلْ"
+      },
+      "explanation": {
+        "short": "ال makes a noun definite and removes tanwin."
+      },
+      "examples": [
+        {
+          "ar": "الْبَابُ",
+          "en": "the door"
+        },
+        {
+          "ar": "التَّاجِرُ",
+          "en": "the merchant"
+        }
+      ],
+      "dependsOn": [
+        "g.tanwin.indef"
+      ],
+      "review": {
+        "status": "approved"
+      }
+    }
+  ]
+}

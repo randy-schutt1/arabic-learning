@@ -1,0 +1,21 @@
+{
+  "kind": "unit",
+  "id": "L1.U01",
+  "level": "L1",
+  "order": 5,
+  "title": {
+    "en": "Greetings & introductions"
+  },
+  "track": "core",
+  "prerequisites": {
+    "hard": [
+      "L1.F4"
+    ]
+  },
+  "lessons": [],
+  "assessments": [],
+  "review": {
+    "status": "draft",
+    "needsTeacherReview": true
+  }
+}

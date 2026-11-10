@@ -16,7 +16,7 @@ This is a private, mobile-first, mastery-based MSA course for adult family membe
 ## Content rules (highest priority)
 - **Never write Arabic, a Qur'anic citation, a translation or a gloss from memory and present it as approved.** New content is `review.status: "draft"` until the teacher approves it. The learner build includes only approved items.
 - Qur'anic text is taken **only** from the committed Tanzil file, never typed by hand, never spoken by TTS, and always credited.
-- Harakat are part of the spelling. Do not strip, normalise or re-encode Arabic except through `src/lib/arabic.ts`, the **only** Arabic comparison module.
+- Harakat are part of the spelling. Do not strip, normalise or re-encode Arabic except through `src/lib/arabic.mjs`, the **only** Arabic comparison module (plain JS so build scripts and the app share it).
 - Do not reproduce textbook passages, dialogues, exercises, images or audio. `docs/curriculum/source-notes/` and the PDFs never reach the app bundle.
 - Tajweed is a separate optional track. Never put Tajweed rules into core objectives or core grading.
 

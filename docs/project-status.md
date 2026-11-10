@@ -1,6 +1,6 @@
 # Project Status — Arabic Learning
 
-**Current phase:** M1 done and merged to `main` (2026-11-10); next is M2 (content pipeline)
+**Current phase:** M2 done on branch `m2-content-pipeline` (2026-11-10); next is M3 (domain engine)
 **Overall status:** plan approved 2026-11-10; building
 **Last updated:** 2026-11-10
 
@@ -26,6 +26,15 @@
   - Checks: 6 unit tests and 22 Playwright tests pass (phone WebKit, phone Chromium, desktop Chromium), covering fit, 44 px targets, axe WCAG 2.2 AA, no console errors, and the Principle 7 update test.
   - The update test was mutation-checked: reloading during a session, and reloading over typed text, each make it fail.
 
+- M2 (branch `m2-content-pipeline`):
+  - The content folder: banks, unit files for F1–F4 and U01 (English titles, draft), and schema v0.2.
+  - The Tanzil text, copied from QCM with a checksum check.
+  - `src/lib/arabic.mjs`: tashkil completeness, spelling and grammar lint, and comparison.
+  - The validator, covering 17 error codes, plus the approved and draft bundles and the export scan, all wired into `npm run build`.
+  - Checks:
+    - 61 unit tests pass, including a planted fault for each of the 17 error codes against a good fixture.
+    - End to end, an unvowelled word stops the real build, and draft text imported into a page stops it at the scan.
+
 ## Open items
 - The Qur'an translation is still open. It isn't needed until U01.QB.
 - Forge Portal's `codex/forge-resource-os` branch (with this commit) is not on GitHub. Push it when that branch's own work is ready.
@@ -38,7 +47,7 @@ Each milestone ends with a commit on a feature branch, plus checks. Merging to `
 | M0 | Housekeeping: rename the folder to `arabic-learning`, create the GitHub repo, write `start.sh`, add the Forge Portal launcher entry (port 3037) and card | `./start.sh` serves a placeholder; the portal card launches it |
 | M1 | Scaffold: Next 16 static export, Tailwind, fonts, the keep-current module and `/version.json`, the tab shell | Phone-size layout test passes; the Principle 7 update test passes locally in WebKit |
 | M2 | Content pipeline: copy the schema and validators into `scripts/`; prerequisite closure, tashkil check, grammar lint, Tanzil check, separate draft and approved bundles, bundle scan | Bad fixtures fail the build; good fixtures pass |
-| M3 | Domain engine: grading through `lib/arabic.ts`, the ts-fsrs adapter, mastery states, gating, remediation, blueprint draws | Unit tests and scenario fixtures cover each rule in curriculum 05 § 4–6 |
+| M3 | Domain engine: grading through `lib/arabic.mjs`, the ts-fsrs adapter, mastery states, gating, remediation, blueprint draws | Unit tests and scenario fixtures cover each rule in curriculum 05 § 4–6 |
 | M4 | Storage and services: Dexie schema, transactional `submitAnswer`, projection rebuild, export/import | Rebuild-from-events equals the live projections; an import that fails changes nothing |
 | M5 | Lesson player plus the step components needed by **3 pilot lessons** (F1.L01, F2.L07, U01.L05) | The pilot lessons play end to end at phone size |
 | M6 | Audio: `gen-audio.mjs` (TTS), the manifest, the playback chain, source labels, recording and self-check | Pilot audio generated; Qur'an never goes to TTS (tested) |
@@ -52,4 +61,4 @@ Each milestone ends with a commit on a feature branch, plus checks. Merging to `
 - None.
 
 ## Next action
-- M2: the content pipeline (validators, prerequisite closure, tashkil and grammar checks, the Tanzil check, separate approved and draft bundles).
+- The owner decides whether to merge `m2-content-pipeline`. Then M3: the domain engine (grading, the ts-fsrs adapter, mastery states, gating, remediation, blueprint draws).

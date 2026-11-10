@@ -1,0 +1,21 @@
+{
+  "kind": "unit",
+  "id": "L1.F2",
+  "level": "L1",
+  "order": 2,
+  "title": {
+    "en": "Reading mechanics"
+  },
+  "track": "foundations",
+  "prerequisites": {
+    "hard": [
+      "L1.F1"
+    ]
+  },
+  "lessons": [],
+  "assessments": [],
+  "review": {
+    "status": "draft",
+    "needsTeacherReview": true
+  }
+}

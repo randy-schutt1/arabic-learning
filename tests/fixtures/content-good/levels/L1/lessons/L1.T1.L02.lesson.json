@@ -1,0 +1,161 @@
+{
+  "kind": "lesson",
+  "id": "L1.T1.L02",
+  "schemaVersion": "0.2",
+  "title": {
+    "ar": "الْكِتَابُ",
+    "en": "The book"
+  },
+  "unit": "L1.T1",
+  "order": 2,
+  "objectives": [
+    {
+      "id": "obj.L1.T1.L02.1",
+      "canDo": "I can make a noun definite.",
+      "skill": "grammar"
+    }
+  ],
+  "prerequisites": {
+    "hard": [
+      "L1.T1.L01"
+    ]
+  },
+  "introduces": {
+    "grammar": [
+      "g.al.definite"
+    ],
+    "vocab": [
+      "v.kitab"
+    ]
+  },
+  "recycles": [
+    "v.bab",
+    "g.tanwin.indef"
+  ],
+  "steps": [
+    {
+      "id": "ex.L1.T1.L02.01",
+      "type": "match",
+      "objective": "obj.L1.T1.L02.1",
+      "targets": [
+        "g.al.definite",
+        "v.kitab",
+        "v.bab"
+      ],
+      "facet": "recognize",
+      "payload": {
+        "left": [
+          {
+            "id": "l1",
+            "text": {
+              "ar": "كِتَابٌ",
+              "en": "a book"
+            }
+          },
+          {
+            "id": "l2",
+            "text": {
+              "ar": "بَابٌ",
+              "en": "a door"
+            }
+          }
+        ],
+        "right": [
+          {
+            "id": "r1",
+            "text": {
+              "ar": "الْبَابُ",
+              "en": "the door"
+            }
+          },
+          {
+            "id": "r2",
+            "text": {
+              "ar": "الْكِتَابُ",
+              "en": "the book"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "l1": "r2",
+        "l2": "r1"
+      },
+      "grading": {
+        "mode": "set_match"
+      }
+    },
+    {
+      "id": "ex.L1.T1.L02.02",
+      "type": "multiple_choice",
+      "objective": "obj.L1.T1.L02.1",
+      "targets": [
+        "g.al.definite"
+      ],
+      "facet": "analyze",
+      "prompt": {
+        "ar": "",
+        "en": "Which is written correctly?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "الْبَابٌ",
+              "en": ""
+            },
+            "errorTag": "al_with_tanwin"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "الْبَابُ",
+              "en": "the door"
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.T1.L02.03",
+      "type": "sentence_build",
+      "objective": "obj.L1.T1.L02.1",
+      "targets": [
+        "g.al.definite",
+        "v.kitab"
+      ],
+      "facet": "produce_written",
+      "prompt": {
+        "ar": "",
+        "en": "Build: the book"
+      },
+      "payload": {
+        "tiles": [
+          "الْكِتَابُ",
+          "الْكِتَابٌ"
+        ],
+        "distractors": [
+          "الْكِتَابٌ"
+        ]
+      },
+      "answer": [
+        "الْكِتَابُ"
+      ],
+      "grading": {
+        "mode": "order_match"
+      }
+    }
+  ],
+  "mastery": {
+    "minAccuracy": 0.85,
+    "minFacets": 2
+  },
+  "review": {
+    "status": "approved"
+  }
+}

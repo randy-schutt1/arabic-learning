@@ -30,7 +30,7 @@ src/app/            Next.js routes (thin): /, /path, /lesson/[id], /review-sessi
 src/features/       Screens and step components (one component per Step.type)
 src/services/       Application commands: startLesson, submitAnswer, buildDailyReview, runSync, exportBackup…
 src/domain/         PURE rules: scheduler adapter, mastery, gating, remediation, assessment blueprint draw, grading
-src/lib/            arabic.ts (THE single Arabic comparison + normalisation module), keep-current.ts, passphrase.ts, time.ts, random.ts
+src/lib/            arabic.mjs (THE single Arabic comparison + normalisation module, shared with scripts), keep-current.ts, passphrase.ts, time.ts, random.ts
 src/storage/        Dexie database, repositories, migrations
 src/content/        Generated at build: content index (approved items only) + typed accessors
 content/            SOURCE content (JSON, per schema): banks/, levels/L1/, audio manifest
@@ -45,7 +45,7 @@ public/fonts/       self-hosted Arabic + Latin fonts
 **Rules:**
 - Components never call the scheduler or Dexie directly. They call a service, or read through a live view.
 - `src/domain` imports nothing from the browser, storage, or the clock. The time and any randomness (a seed for blueprint draws and option shuffles) are passed in as arguments. This keeps every rule testable and deterministic.
-- All Arabic comparison and normalisation goes through `src/lib/arabic.ts`. No other file compares Arabic strings.
+- All Arabic comparison and normalisation goes through `src/lib/arabic.mjs`. No other file compares Arabic strings.
 
 ## 3. Content pipeline (deterministic; Workspace Principle 1)
 
@@ -65,7 +65,7 @@ teacher decisions (Supabase) ──reviews-pull──▶ diff to content/*.json 
 ## 4. Data flow: answering a step
 
 1. The step component collects the answer and calls `services.submitAnswer(stepId, response)`.
-2. The service gets the step and its grading rule from content. It calls `domain.grade()` (through `lib/arabic.ts` for Arabic), then gets `{correct, errorTag, facet, targets}`.
+2. The service gets the step and its grading rule from content. It calls `domain.grade()` (through `lib/arabic.mjs` for Arabic), then gets `{correct, errorTag, facet, targets}`.
 3. Inside **one Dexie transaction**, the service appends an `AnswerEvent` and updates the projections: the `ItemMemory` for each (target, facet) through `domain.schedule()`, the lesson progress, and any error-tag counter.
 4. The event is queued for sync, and the UI gets the feedback to show.
 5. If the transaction fails, nothing is shown as saved. The learner sees an error, and the answer can be retried.

@@ -2,6 +2,8 @@
 
 **Status:** shape approved 2026-11-10 · content pending teacher review · **Machine-readable schema:** [`schema/lesson.schema.json`](schema/lesson.schema.json) · **Worked example:** [`examples/L1.U03.L02.lesson.json`](examples/L1.U03.L02.lesson.json)
 
+> **Implemented (M2, 2026-11-10).** The canonical schema is now [`content/schema/content.schema.json`](../../content/schema/content.schema.json) (v0.2, which adds the `unit` and `sound_bank` kinds). The checks in § 5 are implemented in `scripts/content/validate.mjs`; see [`content/README.md`](../../content/README.md). The file in `schema/` here is kept as the v0.1 design record.
+
 ## 1. Why the content is shaped this way
 
 * **Content banks are separate from lessons.** Vocabulary, grammar points, sounds, and audio each live once, in a bank file. Lessons only *reference* them by id. One word is then one memory state, whichever lesson it appears in, and a teacher's correction to a diacritic fixes it everywhere.

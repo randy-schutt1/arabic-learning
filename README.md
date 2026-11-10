@@ -21,14 +21,15 @@ Details: [docs/requirements.md](docs/requirements.md).
 ```
 docs/curriculum/   Approved curriculum architecture (deliverables 01–08, schema, examples, source notes)
 docs/              App plan: requirements, architecture, data model, security, design, QA, UAT, …
+content/           Lesson content (JSON) + schema + Tanzil Qur'an text; see content/README.md
 src/app/           Routes: Today, Path, Progress, Settings (static export)
 src/components/    App shell and tab navigation; the keep-current hook
-src/lib/           keep-current.ts (update check), update-hold.ts (no reload mid-session)
-scripts/           build-app.mjs (build id + /version.json), serve.mjs (local static server)
+src/lib/           arabic.mjs (the one Arabic module), keep-current.ts, update-hold.ts
+scripts/           build-app.mjs (content → app → scan → version.json), serve.mjs, content/ (validate, bundle, scan)
 tests/             unit/ (Vitest), e2e/ (Playwright: layout, accessibility, Principle 7 updates)
 start.sh           Local launcher (also used by the Forge Portal card)
 ```
-`content/` and `supabase/` arrive at milestones M2 and M8. See [docs/architecture.md](docs/architecture.md).
+`supabase/` arrives at milestone M8. See [docs/architecture.md](docs/architecture.md).
 
 ## How to run locally
 1. `./start.sh`

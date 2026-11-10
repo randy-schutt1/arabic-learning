@@ -1,0 +1,21 @@
+{
+  "kind": "unit",
+  "id": "L1.T2",
+  "level": "L1",
+  "order": 2,
+  "title": {
+    "en": "Test unit two"
+  },
+  "prerequisites": {
+    "hard": [
+      "L1.T1"
+    ]
+  },
+  "lessons": [
+    "L1.T2.L01"
+  ],
+  "assessments": [],
+  "review": {
+    "status": "approved"
+  }
+}

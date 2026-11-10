@@ -1,0 +1,80 @@
+{
+  "kind": "vocab_bank",
+  "items": [
+    {
+      "id": "v.bab",
+      "lemma": {
+        "ar": "بَابٌ",
+        "arBare": "باب",
+        "en": "a door",
+        "pausalForm": "بَابْ"
+      },
+      "pos": "noun",
+      "gloss": [
+        "door"
+      ],
+      "gender": "m",
+      "introducedIn": "L1.T1.L01",
+      "review": {
+        "status": "approved"
+      }
+    },
+    {
+      "id": "v.bayt",
+      "lemma": {
+        "ar": "بَيْتٌ",
+        "en": "a house"
+      },
+      "pos": "noun",
+      "gloss": [
+        "house"
+      ],
+      "gender": "m",
+      "introducedIn": "L1.T1.L01",
+      "review": {
+        "status": "approved"
+      }
+    },
+    {
+      "id": "v.kitab",
+      "lemma": {
+        "ar": "كِتَابٌ",
+        "en": "a book"
+      },
+      "pos": "noun",
+      "gloss": [
+        "book"
+      ],
+      "gender": "m",
+      "introducedIn": "L1.T1.L02",
+      "quran": {
+        "exampleRefs": [
+          "2:2"
+        ]
+      },
+      "review": {
+        "status": "approved",
+        "flags": [
+          "quranic_citation"
+        ]
+      }
+    },
+    {
+      "id": "v.qalam",
+      "lemma": {
+        "ar": "قَلَمٌ",
+        "en": "a pen"
+      },
+      "pos": "noun",
+      "gloss": [
+        "pen"
+      ],
+      "gender": "m",
+      "introducedIn": "L1.T2.L01",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true
+      }
+    }
+  ]
+}

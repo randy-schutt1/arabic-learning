@@ -1,0 +1,73 @@
+{
+  "kind": "lesson",
+  "id": "L1.T2.L01",
+  "schemaVersion": "0.2",
+  "title": {
+    "ar": "قَلَمٌ",
+    "en": "A pen"
+  },
+  "unit": "L1.T2",
+  "order": 1,
+  "objectives": [
+    {
+      "id": "obj.L1.T2.L01.1",
+      "canDo": "I can spot a known word in an ayah.",
+      "skill": "reading"
+    }
+  ],
+  "prerequisites": {
+    "hard": [
+      "L1.T1"
+    ]
+  },
+  "introduces": {
+    "vocab": [
+      "v.qalam"
+    ]
+  },
+  "recycles": [
+    "v.kitab"
+  ],
+  "steps": [
+    {
+      "id": "ex.L1.T2.L01.01",
+      "type": "quran_spot",
+      "objective": "obj.L1.T2.L01.1",
+      "targets": [
+        "v.kitab",
+        "g.al.definite"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "",
+        "en": "Tap the word for 'the book'."
+      },
+      "payload": {
+        "ref": "2:2",
+        "words": [
+          1,
+          2
+        ],
+        "text": "ذَٰلِكَ ٱلْكِتَـٰبُ",
+        "task": "tap_known_word",
+        "targetIds": [
+          "v.kitab"
+        ]
+      },
+      "answer": "2",
+      "review": {
+        "status": "approved",
+        "flags": [
+          "quranic_citation"
+        ]
+      }
+    }
+  ],
+  "mastery": {
+    "minAccuracy": 0.85,
+    "minFacets": 2
+  },
+  "review": {
+    "status": "approved"
+  }
+}

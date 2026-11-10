@@ -1,0 +1,1104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arabic-learning.local/schema/content.schema.json",
+  "title": "Arabic Learning — Content Schema v0.2 (canonical; docs/curriculum/schema holds the v0.1 design record)",
+  "description": "One schema file describes every content object. A lesson file holds one Lesson; shared banks (vocabulary, grammar points, sounds, audio) are separate files that lessons reference by id. Content is original; textbook references are alignment citations only.",
+  "type": "object",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Lesson"
+    },
+    {
+      "$ref": "#/$defs/Unit"
+    },
+    {
+      "$ref": "#/$defs/VocabBank"
+    },
+    {
+      "$ref": "#/$defs/GrammarBank"
+    },
+    {
+      "$ref": "#/$defs/SoundBank"
+    },
+    {
+      "$ref": "#/$defs/Assessment"
+    }
+  ],
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9]+(\\.[A-Za-z0-9-]+)+$",
+      "description": "Dotted, stable, never reused. e.g. L1.U03.L02, v.bayt, g.idafa, s.ain, ex.L1.U03.L02.07"
+    },
+    "Review": {
+      "type": "object",
+      "description": "Editorial state. Nothing reaches learners until status = approved.",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "draft",
+            "ai_checked",
+            "teacher_review",
+            "approved",
+            "retired"
+          ]
+        },
+        "needsTeacherReview": {
+          "type": "boolean",
+          "default": false
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "diacritics",
+              "translation",
+              "grammar_explanation",
+              "pronunciation",
+              "tajweed",
+              "quranic_citation",
+              "religious_content",
+              "audio_quality",
+              "cultural_note",
+              "dialect_leak"
+            ]
+          }
+        },
+        "notes": {
+          "type": "string"
+        },
+        "reviewedBy": {
+          "type": "string"
+        },
+        "reviewedAt": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "SourceRef": {
+      "type": "object",
+      "description": "Where a concept is ALIGNED with a textbook. Never a copy of textbook text.",
+      "required": [
+        "book",
+        "locator"
+      ],
+      "properties": {
+        "book": {
+          "enum": [
+            "ABY1.1",
+            "MAR1"
+          ]
+        },
+        "locator": {
+          "type": "string",
+          "description": "e.g. 'U3 Dialogue 2, p.60' or 'Lesson 4, p.28'"
+        },
+        "relation": {
+          "enum": [
+            "aligned",
+            "extends",
+            "fills_gap",
+            "reorders"
+          ],
+          "default": "aligned"
+        }
+      }
+    },
+    "ArabicText": {
+      "type": "object",
+      "required": [
+        "ar",
+        "en"
+      ],
+      "properties": {
+        "ar": {
+          "type": "string",
+          "description": "Fully vowelled (tashkil) Arabic, NFC-normalised, no tatweel."
+        },
+        "arBare": {
+          "type": "string",
+          "description": "Same text without harakat; generated, used for spelling checks and fading."
+        },
+        "translit": {
+          "type": "string",
+          "description": "Optional. Shown only in Foundations and on demand afterward."
+        },
+        "en": {
+          "type": "string"
+        },
+        "literal": {
+          "type": "string",
+          "description": "Word-for-word gloss for sentence building, e.g. 'this — (a) house'."
+        },
+        "audio": {
+          "$ref": "#/$defs/Id"
+        },
+        "diacritics": {
+          "enum": [
+            "full",
+            "case_endings_omitted",
+            "partial",
+            "none"
+          ],
+          "default": "full"
+        },
+        "pausalForm": {
+          "type": "string",
+          "description": "Form when stopping (waqf), e.g. بَيْتْ for بَيْتٌ. Taught as reading convention, not Tajweed."
+        }
+      }
+    },
+    "Lesson": {
+      "type": "object",
+      "required": [
+        "kind",
+        "id",
+        "title",
+        "unit",
+        "order",
+        "objectives",
+        "prerequisites",
+        "steps",
+        "mastery",
+        "review"
+      ],
+      "properties": {
+        "kind": {
+          "const": "lesson"
+        },
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "schemaVersion": {
+          "enum": [
+            "0.1",
+            "0.2"
+          ]
+        },
+        "contentVersion": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "$ref": "#/$defs/ArabicText"
+        },
+        "unit": {
+          "$ref": "#/$defs/Id"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "track": {
+          "enum": [
+            "core",
+            "foundations",
+            "quran_bridge",
+            "tajweed"
+          ],
+          "default": "core"
+        },
+        "estimatedMinutes": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 30
+        },
+        "objectives": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "canDo",
+              "skill"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/Id"
+              },
+              "canDo": {
+                "type": "string",
+                "description": "Learner-facing 'I can …' statement."
+              },
+              "skill": {
+                "enum": [
+                  "listening",
+                  "speaking",
+                  "reading",
+                  "writing",
+                  "grammar",
+                  "vocabulary",
+                  "pronunciation",
+                  "script"
+                ]
+              }
+            }
+          }
+        },
+        "prerequisites": {
+          "type": "object",
+          "description": "Hard prerequisites gate the lesson; soft ones only change recommendations.",
+          "properties": {
+            "hard": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Id"
+              }
+            },
+            "soft": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Id"
+              }
+            }
+          }
+        },
+        "introduces": {
+          "type": "object",
+          "properties": {
+            "vocab": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Id"
+              }
+            },
+            "grammar": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Id"
+              }
+            },
+            "sounds": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Id"
+              }
+            },
+            "phrases": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Id"
+              }
+            }
+          }
+        },
+        "recycles": {
+          "type": "array",
+          "description": "Earlier items this lesson deliberately reuses (feeds the coverage checker).",
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/Step"
+          }
+        },
+        "mastery": {
+          "$ref": "#/$defs/MasteryRule"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          }
+        },
+        "review": {
+          "$ref": "#/$defs/Review"
+        }
+      }
+    },
+    "Step": {
+      "type": "object",
+      "required": [
+        "id",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "type": {
+          "enum": [
+            "explain",
+            "dialogue",
+            "listen_choose",
+            "listen_transcribe",
+            "minimal_pair",
+            "read_aloud",
+            "shadow",
+            "speak_respond",
+            "flashcard",
+            "match",
+            "multiple_choice",
+            "image_choose",
+            "sentence_build",
+            "word_order",
+            "fill_blank",
+            "vocalize",
+            "transform",
+            "translate_ar_en",
+            "translate_en_ar",
+            "trace_letter",
+            "write_letter_form",
+            "dictation",
+            "error_spot",
+            "quran_spot"
+          ]
+        },
+        "objective": {
+          "$ref": "#/$defs/Id"
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "description": "Vocab/grammar/sound ids this step practises; drives SRS credit."
+        },
+        "facet": {
+          "enum": [
+            "recognize",
+            "recall",
+            "listen",
+            "spell",
+            "produce_spoken",
+            "produce_written",
+            "analyze"
+          ],
+          "description": "Which memory facet a correct answer strengthens."
+        },
+        "difficulty": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "scaffold": {
+          "type": "object",
+          "properties": {
+            "showHarakat": {
+              "type": "boolean",
+              "default": true
+            },
+            "showTranslit": {
+              "type": "boolean",
+              "default": false
+            },
+            "showEnglish": {
+              "type": "boolean",
+              "default": true
+            },
+            "hintIds": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Id"
+              }
+            }
+          }
+        },
+        "prompt": {
+          "$ref": "#/$defs/ArabicText"
+        },
+        "payload": {
+          "type": "object",
+          "description": "Type-specific content. Shapes are documented in 07-lesson-schema.md; validated by type-specific sub-schemas in the build.",
+          "additionalProperties": true
+        },
+        "answer": {
+          "description": "Canonical answer(s). Arrays mean any listed answer is accepted.",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object"
+            }
+          ]
+        },
+        "grading": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "exact",
+                "ignore_harakat",
+                "ignore_case_endings",
+                "set_match",
+                "order_match",
+                "asr_similarity",
+                "self_report"
+              ]
+            },
+            "threshold": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "feedback": {
+          "type": "object",
+          "description": "Diagnostic feedback keyed by error tag, so wrong answers feed remediation.",
+          "properties": {
+            "correct": {
+              "type": "string"
+            },
+            "byError": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "message": {
+                    "type": "string"
+                  },
+                  "remediate": {
+                    "$ref": "#/$defs/Id"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "review": {
+          "$ref": "#/$defs/Review"
+        }
+      }
+    },
+    "MasteryRule": {
+      "type": "object",
+      "description": "A lesson is mastered by evidence, not completion.",
+      "required": [
+        "minAccuracy",
+        "minFacets"
+      ],
+      "properties": {
+        "minAccuracy": {
+          "type": "number",
+          "default": 0.85
+        },
+        "minFacets": {
+          "type": "integer",
+          "default": 2,
+          "description": "Distinct facets with a correct answer per target item."
+        },
+        "requireDelayedRecall": {
+          "type": "boolean",
+          "default": true,
+          "description": "At least one correct recall ≥ 48 h after first exposure."
+        },
+        "requireSpeaking": {
+          "type": "boolean",
+          "default": false
+        },
+        "checkpoint": {
+          "$ref": "#/$defs/Id",
+          "description": "Optional assessment that must be passed."
+        }
+      }
+    },
+    "VocabItem": {
+      "type": "object",
+      "required": [
+        "id",
+        "lemma",
+        "pos",
+        "gloss",
+        "review"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "lemma": {
+          "$ref": "#/$defs/ArabicText"
+        },
+        "pos": {
+          "enum": [
+            "noun",
+            "adjective",
+            "verb",
+            "particle",
+            "pronoun",
+            "demonstrative",
+            "interrogative",
+            "preposition",
+            "number",
+            "phrase",
+            "proper_noun"
+          ]
+        },
+        "gloss": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "root": {
+          "type": "string",
+          "description": "Space-separated radicals, e.g. 'ك ت ب'."
+        },
+        "pattern": {
+          "type": "string",
+          "description": "Wazn on ف ع ل, e.g. فَاعِل, مَفْعَل."
+        },
+        "gender": {
+          "enum": [
+            "m",
+            "f",
+            "both",
+            "n/a"
+          ]
+        },
+        "genderNote": {
+          "type": "string",
+          "description": "e.g. 'feminine without ة' for شَمْس."
+        },
+        "plural": {
+          "$ref": "#/$defs/ArabicText"
+        },
+        "pluralType": {
+          "enum": [
+            "sound_m",
+            "sound_f",
+            "broken",
+            "none"
+          ]
+        },
+        "feminine": {
+          "$ref": "#/$defs/ArabicText"
+        },
+        "verb": {
+          "type": "object",
+          "properties": {
+            "past": {
+              "type": "string"
+            },
+            "present": {
+              "type": "string"
+            },
+            "imperative": {
+              "type": "string"
+            },
+            "masdar": {
+              "type": "string"
+            },
+            "form": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "transitivity": {
+              "enum": [
+                "intransitive",
+                "transitive",
+                "via_preposition"
+              ]
+            },
+            "preposition": {
+              "type": "string"
+            }
+          }
+        },
+        "register": {
+          "enum": [
+            "msa",
+            "msa_and_quranic",
+            "quranic_classical",
+            "religious_formula"
+          ],
+          "default": "msa"
+        },
+        "quran": {
+          "type": "object",
+          "description": "Qur'anic bridge data. Every reference must be verified against a muṣḥaf text before approval.",
+          "properties": {
+            "rootFrequencyBand": {
+              "enum": [
+                "very_high",
+                "high",
+                "medium",
+                "low",
+                "not_found"
+              ]
+            },
+            "exampleRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[0-9]{1,3}:[0-9]{1,3}$"
+              }
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "image": {
+          "type": "string"
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ArabicText"
+          }
+        },
+        "confusables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "introducedIn": {
+          "$ref": "#/$defs/Id"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          }
+        },
+        "review": {
+          "$ref": "#/$defs/Review"
+        }
+      }
+    },
+    "VocabBank": {
+      "type": "object",
+      "required": [
+        "kind",
+        "items"
+      ],
+      "properties": {
+        "kind": {
+          "const": "vocab_bank"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VocabItem"
+          }
+        }
+      }
+    },
+    "GrammarPoint": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "explanation",
+        "review"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "name": {
+          "type": "object",
+          "required": [
+            "en",
+            "ar"
+          ],
+          "properties": {
+            "en": {
+              "type": "string"
+            },
+            "ar": {
+              "type": "string",
+              "description": "Traditional term, e.g. الإِضَافَة."
+            }
+          }
+        },
+        "level": {
+          "enum": [
+            "notice",
+            "use",
+            "explain"
+          ],
+          "description": "notice = used in chunks only; use = productive; explain = can name and analyse (Qur'an-bridge depth)."
+        },
+        "explanation": {
+          "type": "object",
+          "properties": {
+            "short": {
+              "type": "string",
+              "description": "≤ 40 words, shown in lesson."
+            },
+            "full": {
+              "type": "string",
+              "description": "Markdown, shown on 'Learn more'."
+            },
+            "table": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "pattern": {
+          "type": "string",
+          "description": "Template, e.g. '[N1 indefinite, no ال] + [N2 with ال, genitive]'."
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ArabicText"
+          },
+          "minItems": 2
+        },
+        "commonErrors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tag": {
+                "type": "string"
+              },
+              "wrong": {
+                "type": "string"
+              },
+              "right": {
+                "type": "string"
+              },
+              "why": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "dependsOn": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "quranBridge": {
+          "type": "string",
+          "description": "How the point shows up in Qur'anic text; references verified before approval."
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          }
+        },
+        "review": {
+          "$ref": "#/$defs/Review"
+        }
+      }
+    },
+    "GrammarBank": {
+      "type": "object",
+      "required": [
+        "kind",
+        "items"
+      ],
+      "properties": {
+        "kind": {
+          "const": "grammar_bank"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GrammarPoint"
+          }
+        }
+      }
+    },
+    "Assessment": {
+      "type": "object",
+      "required": [
+        "kind",
+        "id",
+        "scope",
+        "blueprint",
+        "passRule",
+        "review"
+      ],
+      "properties": {
+        "kind": {
+          "const": "assessment"
+        },
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "type": {
+          "enum": [
+            "placement",
+            "lesson_check",
+            "unit_mastery",
+            "checkpoint",
+            "level_exam",
+            "spaced_retention"
+          ]
+        },
+        "scope": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "description": "Lessons/units covered."
+        },
+        "blueprint": {
+          "type": "array",
+          "description": "Items are drawn per row at test time from the step pool, so retakes differ.",
+          "items": {
+            "type": "object",
+            "required": [
+              "skill",
+              "count"
+            ],
+            "properties": {
+              "skill": {
+                "enum": [
+                  "listening",
+                  "speaking",
+                  "reading",
+                  "writing",
+                  "grammar",
+                  "vocabulary",
+                  "pronunciation",
+                  "script"
+                ]
+              },
+              "stepTypes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "targets": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Id"
+                }
+              }
+            }
+          }
+        },
+        "passRule": {
+          "type": "object",
+          "properties": {
+            "overall": {
+              "type": "number",
+              "default": 0.8
+            },
+            "perSkillFloor": {
+              "type": "number",
+              "default": 0.7
+            },
+            "retakeAfterHours": {
+              "type": "integer",
+              "default": 24
+            },
+            "onFail": {
+              "enum": [
+                "targeted_remediation",
+                "repeat_unit_core"
+              ],
+              "default": "targeted_remediation"
+            }
+          }
+        },
+        "timeLimitMinutes": {
+          "type": "integer"
+        },
+        "review": {
+          "$ref": "#/$defs/Review"
+        }
+      }
+    },
+    "Unit": {
+      "type": "object",
+      "required": [
+        "kind",
+        "id",
+        "level",
+        "order",
+        "title",
+        "lessons",
+        "review"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "unit"
+        },
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "level": {
+          "const": "L1"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "type": "object",
+          "required": [
+            "en"
+          ],
+          "properties": {
+            "en": {
+              "type": "string"
+            },
+            "ar": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "track": {
+          "enum": [
+            "core",
+            "foundations",
+            "quran_bridge",
+            "tajweed"
+          ],
+          "default": "core"
+        },
+        "prerequisites": {
+          "type": "object",
+          "properties": {
+            "hard": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Id"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Units that must be mastered first. All their lessons count as known to this unit's lessons."
+        },
+        "lessons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "description": "In order. Each lesson implicitly requires the one before it."
+        },
+        "assessments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "review": {
+          "$ref": "#/$defs/Review"
+        }
+      }
+    },
+    "SoundItem": {
+      "type": "object",
+      "required": [
+        "id",
+        "letter",
+        "name",
+        "review"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "letter": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3
+        },
+        "name": {
+          "$ref": "#/$defs/ArabicText"
+        },
+        "forms": {
+          "type": "object",
+          "properties": {
+            "isolated": {
+              "type": "string"
+            },
+            "initial": {
+              "type": "string"
+            },
+            "medial": {
+              "type": "string"
+            },
+            "final": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "connectsLeft": {
+          "type": "boolean"
+        },
+        "family": {
+          "type": "string",
+          "description": "Skeleton family, e.g. 'ba' for ب ت ث ن ي."
+        },
+        "articulation": {
+          "type": "string",
+          "description": "Learner-facing articulation note (language pronunciation, not Tajweed)."
+        },
+        "contrasts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "sun": {
+          "type": "boolean"
+        },
+        "audio": {
+          "$ref": "#/$defs/Id"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          }
+        },
+        "review": {
+          "$ref": "#/$defs/Review"
+        }
+      }
+    },
+    "SoundBank": {
+      "type": "object",
+      "required": [
+        "kind",
+        "items"
+      ],
+      "properties": {
+        "kind": {
+          "const": "sound_bank"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SoundItem"
+          }
+        }
+      }
+    }
+  }
+}
