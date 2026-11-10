@@ -1,6 +1,6 @@
 # Project Status — Arabic Learning
 
-**Current phase:** M2 done on branch `m2-content-pipeline` (2026-11-10); next is M3 (domain engine)
+**Current phase:** M2 done and merged to `main` (2026-11-10); next is M3 (domain engine)
 **Overall status:** plan approved 2026-11-10; building
 **Last updated:** 2026-11-10
 
@@ -61,4 +61,4 @@ Each milestone ends with a commit on a feature branch, plus checks. Merging to `
 - None.
 
 ## Next action
-- The owner decides whether to merge `m2-content-pipeline`. Then M3: the domain engine (grading, the ts-fsrs adapter, mastery states, gating, remediation, blueprint draws).
+- M3: the domain engine (grading, the ts-fsrs adapter, mastery states, gating, remediation, blueprint draws).
