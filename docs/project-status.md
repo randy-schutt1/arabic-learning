@@ -50,7 +50,10 @@
 
   44 scenario tests use a fake clock. A purity scan forbids clock, random, storage and network calls in `src/domain`. Mutating each of 14 rule parameters makes at least one test fail.
 
+- A third source was analysed (2026-11-10): the adult *Durūs al-Lughah* Book 1, all 23 lessons and every page, in [curriculum 09](curriculum/09-durus-comparison.md). It confirms the grammar spine and Unit 12. It proposes P1–P6: non-human plural agreement, diptotes, numbers 3–10 with gender polarity, the dual, early past-tense chunks, and possibly a Unit 13. **None are applied yet.**
+
 ## Open items
+- The owner decides on the curriculum proposals P1–P6 in curriculum 09 § 5. They don't affect the first build (Foundations + Unit 1).
 - The Qur'an translation is still open. It isn't needed until U01.QB.
 - Forge Portal's `codex/forge-resource-os` branch (with this commit) is not on GitHub. Push it when that branch's own work is ready.
 

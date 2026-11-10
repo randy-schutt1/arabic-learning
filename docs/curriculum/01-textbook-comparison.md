@@ -23,6 +23,8 @@
 | Stated pacing | 1 lesson ≈ 1 class hour. The full series is 600 lessons, 24–120 weeks depending on hours per week (ABY p.ح) | None |
 | Audio | Required (CD). About 10 audio-dependent tasks per unit; scripts are printed at ABY pp.248–257 | None, and none referenced |
 
+> **Update 2026-11-10:** the owner supplied the adult *Durūs* Book 1. It was read in full, and the [INF] below is **verified**: MAR1 matches DUR1 Lessons 1–10 lesson for lesson. See [09-durus-comparison.md](09-durus-comparison.md).
+
 **Important identification note.** MAR1's cover and title page carry the Arabic heading *دُرُوسُ اللُّغَةِ العَرَبِيَّةِ لِغَيْرِ النَّاطِقِينَ بِهَا*, the same title as the 3-volume adult "Madinah Books" (*Durūs al-Lughah*). MAR1 is **not** that series (MAR PDF 1, 3, 84). **[INF]** Its grammar order matches *Durūs* Vol. 1, Lessons 1–10, very closely. It reads as an illustrated, English-supported repackaging of roughly the first 40% of that volume.
 
 ---

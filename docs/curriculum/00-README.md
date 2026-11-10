@@ -25,6 +25,7 @@ The textbook PDFs are in the project root.
 | 6 | Vocabulary and grammar progression maps | [06-progression-maps.md](06-progression-maps.md) |
 | 7 | Proposed JSON lesson schema | [07-lesson-schema.md](07-lesson-schema.md), [schema/lesson.schema.json](schema/lesson.schema.json), [examples/](examples/) |
 | 8 | Curriculum quality assurance report | [08-qa-report.md](08-qa-report.md) |
+| 9 | Third source: the adult *Durūs al-Lughah* Book 1, compared, with proposed changes (not yet applied) | [09-durus-comparison.md](09-durus-comparison.md) |
 | — | Cited page-by-page source notes (planning only; not for the app bundle) | [source-notes/](source-notes/) |
 
 ## The shape in one paragraph
