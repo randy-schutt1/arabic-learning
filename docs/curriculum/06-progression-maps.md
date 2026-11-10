@@ -30,9 +30,9 @@ The **grammar levels** below match `GrammarPoint.level` in the schema:
 | 9 | 40 | 400 | 5 | prayers, mosque, travel, state participles | 4, 7 |
 | 10 | 40 | 440 | 5 | subjects, study places, school verbs | 7–9 |
 | 11 | 40 | 480 | 5 | professions (12), workplaces, clock fractions | 1, 3, 7, 10 |
-| 12 | 35 | 515 | — | plurals of known nouns, people nouns | all |
+| 12 | 40 | 520 | — | plurals of known nouns, people nouns, diptote plurals and names | all |
 
-**Totals:** about 515 items including the F4 formulas (about 490 Core words), plus about 60 recognition-only items.
+**Totals:** about 520 items including the F4 formulas (about 495 Core words), plus about 60 recognition-only items.
 
 **Benchmarks:**
 
@@ -104,7 +104,7 @@ The unified total is about the union of the two books plus the gap-fill sets. Th
 | 26 | `g.adj.aan` ـَان | | | | | | | use | | | | | | |
 | 27 | `g.rel.alladhi` الَّذِي / الَّتِي | | | | | | | use | | | | | | |
 | 28 | `g.kam.tamyiz` | | | | | | | use | | | | | | |
-| 29 | `g.num.3to10.chunk` | | | | | | | notice | | notice | | | notice | |
+| 29 | `g.num.3to10` (gender polarity; DUR1 L19–20) | | | | | | | notice | | notice | | | explain | |
 | 30 | `g.verb.chunks` أَسْكُنُ، أُرِيدُ… | | notice | notice | notice | notice | notice | notice | | | | | | |
 | 31 | `g.present.sg` paradigm | | | | | | | | explain | | | | | |
 | 32 | `g.q.verbal` مَاذَا مَتَى أَيْنَ كَيْفَ + verb | | | | | | | | use | | | | | |
@@ -118,7 +118,7 @@ The unified total is about the union of the two books plus the gap-fill sets. Th
 | 40 | `g.limadha.li` purpose | | | | | | | | | | use | | | |
 | 41 | `g.mubtada.khabar` (terms) | | | | | | | | | | explain | | | |
 | 42 | `g.participle.predicate` | | | | | | | | | | use | | | |
-| 43 | `g.past.sg` paradigm | | | | | | | | | | | explain | | |
+| 43 | `g.past.sg` paradigm (chunks ذَهَبَ/خَرَجَ from U4; DUR1 L4) | | | | | notice | | | | | | explain | | |
 | 44 | `g.neg.ma.past` | | | | | | | | | | | use | | |
 | 45 | `g.kana.notice` سَأَكُونُ | | | | | | | | | | | notice | | |
 | 46 | `g.aw.ayy` أَوْ / أَيّ | | | | | | | | | | | use | | |
@@ -128,9 +128,11 @@ The unified total is about the union of the two books plus the gap-fill sets. Th
 | 50 | `g.pron.plural` (independent and attached) | | | | | | | | | | | | | explain |
 | 51 | `g.plural.sound` | | | | | | | | | | | | | use |
 | 52 | `g.dem.plural` هٰؤُلَاءِ / أُولٰئِكَ | | | | | | | | | | | | | use |
+| 52a | `g.plural.nonhuman` feminine singular agreement (DUR1 L16–17) | | | | | | | | | | | | | explain |
 | 53 | `g.present.pl` | | | | | | | | | | | | | use |
 | 54 | `g.rel.alladhina` | | | | | | | | | | | | | use |
 | 55 | `g.past.pl.recog` | | | | | | | | | | | | | notice |
+| 56 | `g.diptote` المَمْنُوعُ مِنَ الصَّرْفِ, common classes (DUR1 L22–23; MAR1 L8 for ‑ā words) | | notice (names) | | | | notice | | | | | | | use |
 
 ### 2.2 Prerequisite graph (`dependsOn`)
 
@@ -142,14 +144,15 @@ script.harakat ─┬─ al.sunmoon ── al.definite ─┬─ adj.predicate �
                 └─ nominal.sentence ── pron.indep.sg ── pron.attached.sg ─┬─ idafa
                                                                           ├─ li.possession ── khabar.muqaddam
                                                                           └─ pron.plural (U12)
-gender.taa ── dem.near.far ── dem.plus.al ── dem.plural
+gender.taa ── dem.near.far ── dem.plus.al ── dem.plural ── plural.nonhuman (also needs naat.agreement, plural.sound)
            └─ naat.agreement ── rel.alladhi ── rel.alladhina
 verb.chunks ── present.sg ─┬─ neg.la.present
                            ├─ future.sa ── kana.notice
                            ├─ prohibition ── imperative
                            ├─ past.sg ── neg.ma.past ── past.pl.recog
                            └─ present.pl
-q.ma.man ── q.verbal ── kam.tamyiz (needs case.acc chunk) ── num.3to10.chunk
+q.ma.man ── q.verbal ── kam.tamyiz (needs case.acc chunk) ── num.3to10 (U11)
+case.nom.gen + idafa ── diptote (U12)
 ```
 
 **Checks:**
@@ -160,11 +163,12 @@ q.ma.man ── q.verbal ── kam.tamyiz (needs case.acc chunk) ── num.3to
 
 | Point | Reason |
 |---|---|
-| Number–noun agreement rules (3–10 polarity, 11–99) | High complexity and low payoff at A1. Covered as chunks in Units 6, 8 and 11 |
+| Numbers 11–99 and their agreement | 3–10 with gender polarity moved into Unit 11 (D11, from DUR1 L19–20); the rest is beyond A1 |
 | كَانَ and its sisters (full treatment) | Needs the accusative case and the past paradigm to be mastered first |
 | Weak-verb system (hollow, defective, assimilated) | Level 1 teaches the needed forms as words, flagged "learn as is" |
 | Broken-plural patterns (أَفْعَال، فُعُول…) | Level 1 teaches them as vocabulary only |
-| Dual | Low frequency in everyday speech. In the Qur'an it is common enough to deserve a Level 2 Qur'an Bridge |
+| Dual | Low frequency in everyday speech; DUR1 teaches its nominative in L18 (proposal P4, not adopted). In the Qur'an it is common enough to deserve a Level 2 Qur'an Bridge |
+| Full diptote classification | Level 1 covers the common classes in U12 (D11); the rest comes in Level 2 |
 | Remaining "five nouns" (حَمٌ، فُو، ذُو) | Rare. ذُو is deferred to Level 2 |
 | Colours | The adjective pattern أَفْعَلُ / فَعْلَاءُ is irregular |
 | Verb forms II–X as a system | Unit 11 gives root awareness only |

@@ -90,7 +90,8 @@
         "book": {
           "enum": [
             "ABY1.1",
-            "MAR1"
+            "MAR1",
+            "DUR1"
           ]
         },
         "locator": {
@@ -679,6 +680,21 @@
         },
         "review": {
           "$ref": "#/$defs/Review"
+        },
+        "declension": {
+          "enum": [
+            "triptote",
+            "diptote",
+            "indeclinable"
+          ],
+          "description": "diptote = المَمْنُوعُ مِنَ الصَّرْفِ: never takes tanwīn; genitive with a single fatḥa when indefinite and not in iḍāfa (curriculum 03, Unit 12; DUR1 L22–23). The validator rejects tanwīn on it anywhere in content."
+        },
+        "pluralDeclension": {
+          "enum": [
+            "triptote",
+            "diptote"
+          ],
+          "description": "Declension of `plural` (e.g. مَسَاجِدُ is diptote)."
         }
       }
     },

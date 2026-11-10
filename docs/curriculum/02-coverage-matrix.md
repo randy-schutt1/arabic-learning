@@ -5,7 +5,7 @@
 How to read this file:
 - Each row is one concept.
 - The columns show where the concept appears in each source and where it sits in the unified curriculum.
-- Page references point to the source notes in [`source-notes/`](source-notes/).
+- Page references point to the source notes in [`source-notes/`](source-notes/). The third source, DUR1 (*Durūs al-Lughah* Book 1), is mapped lesson by lesson in [09 § 2](09-durus-comparison.md#2-lesson-map); this matrix cites it only where it changed the unified column (decision D11).
 
 | Code | Meaning |
 |---|---|
@@ -71,6 +71,9 @@ How to read this file:
 | مُبْتَدَأ / خَبَر terminology | ◐ (index U6, never named) | ○ | **U9** ● |
 | Active participle as predicate | ◐ U6 (p.145) | — | **U9** ● |
 | Sound plurals ـُونَ / ـَات | — | — | **U12** ● *gap* |
+| Non-human plural → feminine singular agreement | — | — | **U12** ● (DUR1 L16–17) |
+| Diptotes (المَمْنُوعُ مِنَ الصَّرْفِ) | — | ◐ ‑ā words only (L8) | **U12** ● common classes (DUR1 L22–23); full classification in *L2* |
+| Dual | — | — | *L2* (DUR1 L18; proposal P4 not adopted) |
 | Broken plurals | ○ lexical only (غُرَف، أَوْلَاد) | — | **U4–U12** taught as vocabulary; system in *L2* |
 | Case names (مرفوع / مجرور / منصوب) | — | ● L4 (nom. and gen.) | **U4** ● nom./gen., **U8** ● acc. |
 
@@ -87,7 +90,7 @@ How to read this file:
 | Future سَـ | ◐ U4 (p.92) | — | **U8** ● |
 | Prohibition | ◐ 2sg m only (p.119) | — | **U8** ● m and f |
 | Imperative | ◐ m only (p.147, p.174) | — | **U9** ● m and f, with the waṣl vowel rule |
-| Past tense | ○ U8 (p.207) | ◐ ذَهَبَ / ذَهَبْتَ / ذَهَبْتُ (L4, L10) | **U10** ● singular paradigm |
+| Past tense | ○ U8 (p.207) | ◐ ذَهَبَ / ذَهَبْتَ / ذَهَبْتُ (L4, L10) | **U4** chunks (DUR1 L4), **U10** ● singular paradigm |
 | مَا + past | — | ● L10 (p.80) | **U10** ● |
 | كَانَ / سَأَكُونُ + predicate | ◐ U7 (p.172) | — | **U10** ◐ (notice); *L2* full |
 | Weak verbs (يُصَلِّي، يَنَامُ) | ○ unflagged | — | **U7** flagged "learn as is"; system in *L2* |
@@ -104,7 +107,7 @@ How to read this file:
 | لِمَاذَا | ◐ U6 | — | **U9** ● |
 | أَيّ | ◐ U3, U7 | — | **U10** ● |
 | Numbers 1–10 (counting) | ● U1–2 (pp.9, 35) | ○ وَاحِدٌ only | **U1–U2** ● |
-| Number + noun 3–10 | ◐ U3, U8 (p.198) | — | **U6 / U8** chunks; rule in *L2* |
+| Number + noun 3–10 | ◐ U3, U8 (p.198) | — | **U6 / U8** chunks, **U11** ● gender-polarity rule (DUR1 L19–20) |
 | Ordinals m 1–10 | ● U4 (p.89), U6 (p.143) | — | **U4** floors, **U7** ● |
 | Ordinals f 1–10 | ● 1–5 U5 (p.117), 6–10 U7 (p.171) | — | **U7** ● (with clock time) |
 | Days of the week | ● U3 (p.63), never used again | — | **U7** ● taught, **U9** used with يَوْمَ |
@@ -134,14 +137,14 @@ These counts were taken from this file's own tables by script.
 
 | Count | Number |
 |---|---|
-| Rows tracked (concepts, themes and skills) | 87 |
+| Rows tracked (concepts, themes and skills) | 90 |
 | Rows ABY1.1 teaches explicitly (●) | 22 |
 | Rows MAR1 teaches explicitly (●) | 29 |
-| Rows the unified curriculum teaches explicitly (●) | 68 |
+| Rows the unified curriculum teaches explicitly (●) | 71 |
 | Theme and skill rows (section E), each mapped to a unit or to every lesson | 13 |
-| Rows taught only partly (◐ or chunks), with the rest deferred to Level 2 | 5 |
+| Rows taught only partly (◐ or chunks) or deferred to Level 2 | 5 |
 | Rows in the separate Tajweed track | 1 |
 
-The items deferred to Level 2 are: number-agreement rules, full كَانَ, the weak-verb system, the broken-plural system, colours and the remaining "five nouns".
+The items deferred to Level 2 are: numbers above 10, full كَانَ, the weak-verb system, the broken-plural system, the dual, the full diptote classification, colours and the remaining "five nouns". Number agreement for 3–10 moved into Level 1 (U11) under decision D11.
 
 Every concept that ABY1.1 or MAR1 only uses or exposes (◐ or ○) is either taught explicitly at a named point or deliberately deferred. None is left as an implicit expectation.

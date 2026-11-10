@@ -118,7 +118,7 @@
 | U04.L02 | In, on, from, to | use فِي، عَلَى، مِنْ، إِلَى with a genitive noun (G) | U03.L02 |
 | U04.L03 | Nominative and genitive | name مَرْفُوع and مَجْرُور and put the right ending on a noun (G) | — |
 | U04.L04 | Under, in front, behind, beside | use تَحْتَ، أَمَامَ، خَلْفَ، بِجَانِبِ، فَوْقَ (G, V) | — |
-| U04.L05 | Where is…? | ask أَيْنَ…؟ and answer with a place phrase or هٰذَا هُوَ… (S, G) | — |
+| U04.L05 | Where is…? Where did he go? | ask أَيْنَ…؟ and answer with a place phrase or هٰذَا هُوَ… (S, G); understand and answer أَيْنَ ذَهَبَ / ذَهَبَتْ…؟ with ذَهَبَ إِلَى… as a fixed phrase (G-notice) | — |
 | U04.L06 | Places in town and furniture | name 8 places and 8 furniture items (V); follow a "where is" listening task (L) | — |
 | U04.L07 | Describe my home | read and write a 5-sentence description of a home (R, W) | — |
 | U04.QB | Qur'an Bridge 4 | identify preposition + genitive in short verified phrases (e.g. 97:1) (R, G) | — |
@@ -208,7 +208,8 @@
 | U11.L03 | Working hours, clock time | tell the time with half, quarter and to (G, V, L) | U07.L05 |
 | U11.L04 | I have…: لِي + noun | use the fronted predicate لِي / لَهُ… and ask هَلْ لَكَ…؟ (G) | U05.L04 |
 | U11.L05 | Roots and patterns | find the root of a word; recognise فَاعِل (doer) and مَفْعَل/مَفْعَلَة (place) (G, V) | — |
-| U11.L06 | Interview: my job | hold a 6-turn job conversation (S, L) | — |
+| U11.L06 | Counting 3 to 10 | count people and things from 3 to 10 with the number taking the opposite gender and the noun a genitive plural (ثَلَاثَةُ أَوْلَادٍ، ثَلَاثُ بَنَاتٍ) (G, V) | U06.L06, U07.L05 |
+| U11.L07 | Interview: my job | hold a 6-turn job conversation, including how many hours, children and colleagues (S, L) | — |
 | U11.QB | Qur'an Bridge 11 | find the root families ك ت ب and ع ل م in verified phrases (R) | — |
 
 ### Unit 12: We and they (نَحْنُ وَهُمْ)
@@ -219,10 +220,12 @@
 | U12.L02 | Our, your (pl.), their | attach ـنَا، ـكُمْ، ـهُمْ (G) | U03.L04 |
 | U12.L03 | Sound plurals | form ـُونَ/ـِينَ and ـَاتٌ plurals of known nouns (G) | U04.L03 |
 | U12.L04 | Common broken plurals | learn 10 high-value broken plurals as words (V) | — |
-| U12.L05 | These and those | use هٰؤُلَاءِ / أُولٰئِكَ with people (G) | U02.L04 |
-| U12.L06 | We do, they do: present plural | conjugate نَفْعَلُ، تَفْعَلُونَ، يَفْعَلُونَ (G) | U07.L01 |
-| U12.L07 | Those who: الَّذِينَ; past plural (recognition) | read الَّذِينَ and recognise ـنَا / ـتُمْ / ـُوا (G, R) | U10.L02 |
-| U12.QB | Qur'an Bridge 12: Al-Fātiḥah | read Al-Fātiḥah word by word and identify every structure taught in Level 1 (R, G) | U05.QB, U10.QB |
+| U12.L05 | Things in the plural: هٰذِهِ بُيُوتٌ | use feminine singular agreement with non-human plurals: demonstrative, pronoun and adjective (هٰذِهِ بُيُوتٌ، هِيَ كَبِيرَةٌ) (G) | U06.L01 |
+| U12.L06 | These and those | use هٰؤُلَاءِ / أُولٰئِكَ for people and هٰذِهِ / تِلْكَ for non-human plurals (G) | U02.L04 |
+| U12.L07 | We do, they do: present plural | conjugate نَفْعَلُ، تَفْعَلُونَ، يَفْعَلُونَ (G) | U07.L01 |
+| U12.L08 | Those who: الَّذِينَ; past plural (recognition) | read الَّذِينَ and recognise ـنَا / ـتُمْ / ـُوا (G, R) | U10.L02 |
+| U12.L09 | Names and plurals with no tanwīn | read and write diptotes: no tanwīn, and a single fatḥa in the genitive (مِنْ زَيْنَبَ، فِي مَسَاجِدَ); recognise the common classes (names, مَفَاعِلُ / مَفَاعِيلُ / أَفْعِلَاءُ plurals, أَفْعَلُ) (G, R) | U04.L03, U05.L01 |
+| U12.QB | Qur'an Bridge 12: Al-Fātiḥah | read Al-Fātiḥah word by word and identify every structure taught in Level 1; read prophets' names without tanwīn in short verified phrases (R, G) | U05.QB, U10.QB |
 | U12.FIN | **Level 1 final exam** | pass at 80% overall and 70% in every skill, with speaking reviewed by a person | all |
 
 ---
@@ -231,4 +234,4 @@
 
 The Tajweed lessons are listed in [03 § 5](03-level1-syllabus.md#5-tajweed-track-separate-optional). They are not part of language mastery or gating.
 
-**Count:** 24 Foundations lessons and 1 checkpoint; 89 Core lessons (12 of them QB); 1 midterm and 1 final. Unit mastery tests and the 6 checkpoints are separate assessment objects, defined in 05.
+**Count:** 24 Foundations lessons and 1 checkpoint; 92 Core lessons (12 of them QB); 1 midterm and 1 final. Unit mastery tests and the 6 checkpoints are separate assessment objects, defined in 05.

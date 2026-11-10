@@ -18,7 +18,7 @@ This report covers six things:
 
 | Check | Tool | Result |
 |---|---|---|
-| Every "Also requires" prerequisite in [04](04-lesson-objectives.md) points to a lesson that exists and comes **earlier** | Python parse of 04 | **116 lessons, 0 problems** |
+| Every "Also requires" prerequisite in [04](04-lesson-objectives.md) points to a lesson that exists and comes **earlier** | Python parse of 04 | **116 lessons, 0 problems**; re-run after the D11 revision: **119 entries, 0 problems** |
 | Lesson counts agree between [03](03-level1-syllabus.md) and [04](04-lesson-objectives.md) | Python count | Fixed during QA. Units 4 and 9 have 8 lessons each, so Core = **89** lessons |
 | Coverage-matrix totals match the table rows | Python count of [02](02-coverage-matrix.md) | Fixed during QA. The totals were recounted from the table |
 | The schema is valid JSON Schema (2020-12), and both example files validate against it | `jsonschema` in an isolated venv | **Pass**: [`examples/L1.U03.L02.lesson.json`](examples/L1.U03.L02.lesson.json), [`examples/vocab.sample.json`](examples/vocab.sample.json) |

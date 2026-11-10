@@ -1,6 +1,6 @@
 # 09 — Third Source: *Durūs al-Lughah al-ʿArabiyyah*, Book 1 (the adult Madinah book)
 
-**Status:** analysis done 2026-11-10. The proposed curriculum changes in § 5 are **not applied** and await the owner's decision.
+**Status:** analysis done 2026-11-10. **The owner approved P1, P2, P3 and P5 the same day, and they are applied** (decision D11 in [03](03-level1-syllabus.md#1-design-decisions-and-the-evidence-for-them)). P4 (the dual) and P6 (a Unit 13) were not adopted.
 
 **Source:** `دروس-اللغة-العربية-Madinah-Book-1.pdf` (gitignored).
 - *Durūs al-Lughah al-ʿArabiyyah li-Ghayr al-Nāṭiqīn bihā*, Book 1, by Dr. V. ʿAbdur-Raḥīm, Islamic University of Madinah, 1418 AH. This copy is the Fatwa-Online scan with a UK Islamic Academy "Arabic Course for English-Speaking Students" cover.
@@ -81,7 +81,7 @@ ABY1.1 covers the present, the imperative and the future, so the three books com
    - Two of our three sources put it in the first book.
 5. **Diptotes (L22–23)** are absent from our Level 1. They govern how very common Qur'anic and Islamic names and plurals take their endings: إِبْرَاهِيمُ, مَسَاجِدُ, the genitive مِنْ زَيْنَبَ. A learner who reads with harakat needs to know why these words have no tanwīn.
 
-## 5. Proposed changes to the approved Level 1 (owner decides; none applied yet)
+## 5. Proposed changes to the approved Level 1 (P1, P2, P3, P5 applied 2026-11-10)
 
 | # | Change | Where | Effect | Recommendation |
 |---|---|---|---|---|

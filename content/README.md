@@ -32,6 +32,7 @@ schema/           the JSON Schema
 | `tashkil` | A word in a fully vowelled string is missing harakat (allowed bare: ا ى آ ٱ, long و/ي, and the lām of ال before a sun letter), contains tatweel, or isn't NFC-normalised |
 | `grammar_lint` | Harakat present but wrong: ال with tanwīn; tanwīn mid-word; two vowels on one letter; a sun letter after ال without shadda, or a marked lām before it; a moon-letter lām without sukūn, or a shadda on the moon letter. Error-tagged options and listed distractors are exempt, because they are wrong on purpose |
 | `ar_bare_mismatch` | `arBare` isn't the vowelled text with its harakat removed |
+| `diptote_tanwin` | Tanwīn on a word that a vocabulary item marks as a diptote (`declension: "diptote"`, or `pluralDeclension: "diptote"` for its plural), with or without a one-letter proclitic (وَ فَ بِ لِ كَ). Error-tagged options and distractors are exempt |
 | `quran_ref`, `quran_text_mismatch`, `quran_flag_missing`, `quran_text_changed` | An ayah or word range doesn't exist; `text` differs from Tanzil by even one character; a Qur'anic item isn't flagged `quranic_citation` for teacher approval; the Tanzil file was changed |
 
 **Writing Qur'anic text:** don't type it. Give `payload.ref` and `payload.words` and the build fills in the exact Tanzil text. A hand-typed copy of 2:2 failed this check because it lacked one invisible tatweel.

@@ -3,7 +3,8 @@
 ## Unreleased
 
 ### Curriculum: third source (2026-11-10)
-- Analysed *Durūs al-Lughah al-ʿArabiyyah* Book 1 (adult Madinah course, 23 lessons). Added cited notes `source-notes/DUR1_*.md` and `curriculum/09-durus-comparison.md`. Proposed changes P1–P6 await the owner.
+- Analysed *Durūs al-Lughah al-ʿArabiyyah* Book 1 (adult Madinah course, 23 lessons). Added cited notes `source-notes/DUR1_*.md` and `curriculum/09-durus-comparison.md`. Proposed changes P1–P6.
+- Applied P1, P2, P3 and P5 (owner approved): syllabus Units 4, 11 and 12; lesson rows (core 92); progression maps; coverage matrix (90 rows); schema `DUR1`, `declension` and `pluralDeclension`; validator code `diptote_tanwin` with a test.
 
 ### M3 (branch `m3-domain-engine`)
 - Learning engine `src/domain/`: grading, the FSRS adapter, memory replay from events, mastery states 0–5, exit check, gating with lock reasons, review-debt cap, assessments (blueprint draw and scoring, area floors, retakes), remediation packs, review sessions, retention checks, the next action, weakest objectives.

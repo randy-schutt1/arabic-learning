@@ -140,6 +140,31 @@ describe('content validation: each planted fault is caught', () => {
     expect(codes(f)).toEqual([]);
   });
 
+  it('tanwīn on a word the content marks as a diptote (curriculum D11, DUR1 L22–23)', () => {
+    const withDiptotes = () => {
+      const f = fixture();
+      file(f, 'banks/vocab.json').items.push(
+        { id: 'v.masjid', lemma: { ar: 'مَسْجِدٌ', en: 'a mosque' }, plural: { ar: 'مَسَاجِدُ', en: 'mosques' }, pluralDeclension: 'diptote', pos: 'noun', gloss: ['mosque'], review: { status: 'approved' } },
+        { id: 'v.zaynab', lemma: { ar: 'زَيْنَبُ', en: 'Zaynab' }, declension: 'diptote', pos: 'proper_noun', gloss: ['Zaynab'], review: { status: 'approved' } },
+      );
+      return f;
+    };
+    const examples = (f: File[]) => file(f, 'banks/grammar.json').items[0].examples;
+    const ok = withDiptotes();
+    examples(ok)[0].ar = 'مَسَاجِدُ';
+    examples(ok)[1].ar = 'وَزَيْنَبُ';
+    expect(codes(ok)).toEqual([]);
+    const plural = withDiptotes();
+    examples(plural)[0].ar = 'مَسَاجِدٌ';
+    expect(codes(plural)).toEqual(['diptote_tanwin']);
+    const name = withDiptotes();
+    examples(name)[1].ar = 'وَزَيْنَبٌ';
+    expect(codes(name)).toEqual(['diptote_tanwin']);
+    const onPurpose = withDiptotes();
+    lesson(onPurpose, 'L1.T1.L02').steps[1].payload.options[0].text.ar = 'مَسَاجِدٌ';
+    expect(codes(onPurpose)).toEqual([]);
+  });
+
   it('arBare that is not the vowelled text without harakat', () => {
     const f = fixture();
     vocab(f, 'v.bab').lemma.arBare = 'بيت';

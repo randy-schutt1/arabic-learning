@@ -6,11 +6,11 @@
 //   json_parse, quran_text_changed, schema, duplicate_id, missing_ref, unit_mismatch,
 //   introduced_twice, introduced_in_mismatch, used_before_taught, grammar_cycle,
 //   grammar_dependency_later, tashkil, grammar_lint, ar_bare_mismatch,
-//   quran_ref, quran_text_mismatch, quran_flag_missing
+//   quran_ref, quran_text_mismatch, quran_flag_missing, diptote_tanwin
 
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
-import { arabicWords, grammarLintProblems, quranWords, stripHarakat, tashkilProblems } from '../../src/lib/arabic.mjs';
+import { arabicWords, DAMMATAN, FATHATAN, grammarLintProblems, KASRATAN, quranWords, stripHarakat, tashkilProblems } from '../../src/lib/arabic.mjs';
 
 const BANK_ID = /^(v|g|s|p)\.[A-Za-z0-9.-]+$/;
 
@@ -257,12 +257,24 @@ export function validateContent(files, quran, validateSchema) {
   };
   for (const [id, { kind }] of byId) if (kind === 'grammar') visit(id, []);
 
-  // 8. Arabic spelling: harakat completeness, grammar lint, arBare.
+  // 8. Arabic spelling: harakat completeness, grammar lint, arBare, and no tanwīn on a known diptote.
+  const diptotes = new Set();
+  for (const [, { kind, obj }] of byId) {
+    if (kind !== 'vocab' && kind !== 'phrase') continue;
+    if (obj.declension === 'diptote' && obj.lemma?.ar) diptotes.add(stripHarakat(obj.lemma.ar));
+    if (obj.pluralDeclension === 'diptote' && obj.plural?.ar) diptotes.add(stripHarakat(obj.plural.ar));
+  }
+  const tanwin = new RegExp(`[${FATHATAN}${DAMMATAN}${KASRATAN}]`, 'u');
+  const isDiptote = (w) => {
+    const bare = stripHarakat(w);
+    return diptotes.has(bare) || ('وفبلك'.includes(bare[0]) && diptotes.has(bare.slice(1)));
+  };
   for (const { path, data } of files) {
     for (const { text, lint, obj } of arabicStrings(data)) {
       for (const w of arabicWords(text.replace(/_+/g, ' '))) {
         for (const p of tashkilProblems(w)) err(path, 'tashkil', `"${w}": ${p}`);
         if (lint) for (const p of grammarLintProblems(w)) err(path, 'grammar_lint', `"${w}": ${p}`);
+        if (lint && tanwin.test(w) && isDiptote(w)) err(path, 'diptote_tanwin', `"${w}": a diptote (المَمْنُوعُ مِنَ الصَّرْفِ) never takes tanwīn`);
       }
       if (obj && typeof obj.arBare === 'string' && obj.ar === text && obj.arBare !== stripHarakat(text)) {
         err(path, 'ar_bare_mismatch', `arBare "${obj.arBare}" is not "${text}" without harakat`);

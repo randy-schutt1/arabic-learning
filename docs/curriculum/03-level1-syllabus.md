@@ -1,6 +1,6 @@
 # 03 — Unified Level 1 Syllabus
 
-**Status:** shape approved 2026-11-10 · content pending teacher review · **Sources aligned:** ABY1.1 = *Al-ʿArabiyyah Bayna Yadayk*, Book 1 Part 1 (2nd ed., 2014); MAR1 = *Madinah Arabic Reader*, Book 1 (V. Abdur Rahim, Goodword 2005/2008)
+**Status:** shape approved 2026-11-10; revised the same day with P1, P2, P3 and P5 from [09](09-durus-comparison.md#5-proposed-changes-to-the-approved-level-1-p1-p2-p3-p5-applied-2026-11-10) (owner approved) · content pending teacher review · **Sources aligned:** ABY1.1 = *Al-ʿArabiyyah Bayna Yadayk*, Book 1 Part 1 (2nd ed., 2014); MAR1 = *Madinah Arabic Reader*, Book 1 (V. Abdur Rahim, Goodword 2005/2008); DUR1 = *Durūs al-Lughah al-ʿArabiyyah*, Book 1 (V. ʿAbdur-Raḥīm, Islamic University of Madinah, 1418 AH)
 **Exit target for Level 1:** roughly CEFR A1 → low A2 in MSA. The learner can read and write fully vowelled Arabic, hold short everyday exchanges, and analyse the core noun-phrase grammar that runs through Qur'anic text.
 
 ---
@@ -19,6 +19,7 @@
 | D8 | **Tajweed is a separate optional track.** | General pronunciation (makhārij, vowel length, shadda, pausal form) is part of the language and is graded. Tajweed rules of recitation are taught in their own track, are not graded in language mastery, and need teacher approval (see [08 § 5](08-qa-report.md)). |
 | D9 | **Grammar terms come in two layers.** | Every point gets an English explanation (MAR1 style). The Arabic term is added at *explain* level (مُبْتَدَأ، خَبَر، مُضَاف، نَعْت…), because later Qur'anic study and Arabic-medium books use those terms. |
 | D10 | **Days, ordinals, and time are recycled.** | ABY1.1 teaches the days of the week (p.63) and the ordinals (pp.89, 117, 143) as isolated lists that are never used again. Here they come back in later units' dialogues and review. |
+| D11 | **Adopt four DUR1 findings** (owner, 2026-11-10): non-human plural agreement and diptotes (Unit 12), numbers 3–10 with gender polarity (Unit 11), past-tense chunks from Unit 4. The dual stays in Level 2. | DUR1 L16–17, L22–23, L19–20, L4 ([09](09-durus-comparison.md)). Two of the three sources put number agreement in their first book. Diptotes and non-human agreement are frequent in Qur'anic text. |
 
 ---
 
@@ -33,7 +34,7 @@
 | **1** | التَّحِيَّةُ وَالتَّعَارُفُ — Greetings & introductions | Greet, name, origin, nationality | Verbless sentence, singular pronouns, tanwīn = "a", nisba ـِيّ/ـِيَّة, هَلْ / نَعَمْ / لَا, مِنْ أَيْنَ | 45 | 7 | ABY1.1 U1 (pp.1–26); MAR1 L1 notes (p.12) |
 | **2** | هٰذَا وَذٰلِكَ — This and that | Identify people & things | هٰذَا/هٰذِهِ/ذٰلِكَ/تِلْكَ, مَا vs مَنْ, أَ-questions, وَ, ة feminine | 40 | 7 | MAR1 L1, L2, L6, L7 (pp.3–16, 45–55); ABY1.1 U1 D3 (p.6), U2 (p.44) |
 | **3** | الأُسْرَةُ — Family | Introduce family, jobs | ال definite vs indefinite, adjective predicate (البَيْتُ كَبِيرٌ), attached ـِي/ـكَ/ـكِ/ـهُ/ـهَا | 40 | 7 | ABY1.1 U2 (pp.27–52); MAR1 L3, L10 (pp.17–27, 72–80) |
-| **4** | البَيْتُ — Where is it? | Locate people & things at home | أَيْنَ, حُرُوفُ الجَرِّ + genitive (case named), ظَرْف: تَحْتَ/أَمَامَ/خَلْفَ/بِجَانِبِ, هٰذَا هُوَ… | 45 | 8 | ABY1.1 U2 D3 (p.32), U3 (pp.55–80); MAR1 L4, L5, L8 (pp.28–44, 56–61) |
+| **4** | البَيْتُ — Where is it? | Locate people & things at home | أَيْنَ, حُرُوفُ الجَرِّ + genitive (case named), ظَرْف: تَحْتَ/أَمَامَ/خَلْفَ/بِجَانِبِ, هٰذَا هُوَ…; past chunks ذَهَبَ/خَرَجَ (notice) | 45 | 8 | ABY1.1 U2 D3 (p.32), U3 (pp.55–80); MAR1 L4, L5, L8 (pp.28–44, 56–61); DUR1 L4, L8 |
 | **5** | لِمَنْ هٰذَا؟ — Whose is it? | Possession, having | إِضَافَة, لِـ / لِمَنْ, عِنْدَ / لَدَى, لِي…, أَبُو/أَخُو | 35 | 7 | MAR1 L5, L6, L9, L10 (pp.37–51, 62–80); ABY1.1 U3 لَدَيْنَا (p.66), U8 لِي… |
 | **6** | الصِّفَاتُ — Describing | Describe home, people, things | نَعْت agreement (gender, definiteness, case), هٰذَا البَيْتُ vs هٰذَا بَيْتٌ, ـَان adjectives, الَّذِي/الَّتِي, كَمْ + tamyīz | 40 | 7 | MAR1 L8, L9 (pp.56–71); ABY1.1 U3 (pp.64–67) |
 | — | **Midterm** (Units F–6) | | | | | ABY1.1 midterm (pp.217–222) as structural model |
@@ -41,12 +42,12 @@
 | **8** | الطَّعَامُ وَالشَّرَابُ — Food & drink | Meals, ordering, preferences | سَـ future; أُرِيدُ + accusative; نَهْي لَا تَفْعَلْ / لَا تَفْعَلِي; numbers 1–10 with nouns (3–10 + plural, intro); ordinals review | 45 | 7 | ABY1.1 U5 (pp.109–134), U4 (p.92) |
 | **9** | الصَّلَاةُ — Prayer & the mosque | Prayer times, places, reasons, apologies | Imperative m & f (فِعْلُ الأَمْرِ), لِمَاذَا … لِـ, مُبْتَدَأ/خَبَر named, active participle predicate (ذَاهِبٌ، مُسَافِرٌ), days of week + يَوْمَ | 40 | 8 | ABY1.1 U6 (pp.135–160), U3 days (p.63) |
 | **10** | الدِّرَاسَةُ — Study | School, subjects, plans | Past tense singular (ذَهَبْتُ/ذَهَبْتَ/ذَهَبَ/ذَهَبَتْ), مَا + past negation, كَانَ (intro), أَوْ, قَرِيبٌ مِنْ / بَعِيدٌ عَنْ, فِي أَيِّ…؟ | 40 | 8 | ABY1.1 U7 (pp.163–188); MAR1 L10 (pp.72–80) |
-| **11** | العَمَلُ — Work | Jobs, workplaces, hours | Clock time (half/quarter), fronted predicate لِي…, أَيْضًا, هَلْ + present review, root & pattern awareness (فَاعِل، مَفْعَل) | 40 | 7 | ABY1.1 U8 (pp.189–214) |
-| **12** | نَحْنُ وَهُمْ — We and they | Talk about groups | Plural pronouns (نَحْنُ، أَنْتُمْ، هُمْ، هُنَّ intro), suffixes ـنَا/ـكُمْ/ـهُمْ, sound plurals ـُونَ/ـَات, هٰؤُلَاءِ/أُولٰئِكَ, الَّذِينَ, plural present (نَـ، تَـ…ُونَ، يَـ…ُونَ) | 35 | 8 | *fills_gap* (in neither source) |
+| **11** | العَمَلُ — Work | Jobs, workplaces, hours | Clock time (half/quarter), fronted predicate لِي…, أَيْضًا, هَلْ + present review, root & pattern awareness (فَاعِل، مَفْعَل), **numbers 3–10 + noun with gender polarity** | 40 | 8 | ABY1.1 U8 (pp.189–214); DUR1 L19–20 |
+| **12** | نَحْنُ وَهُمْ — We and they | Talk about groups | Plural pronouns (نَحْنُ، أَنْتُمْ، هُمْ، هُنَّ intro), suffixes ـنَا/ـكُمْ/ـهُمْ, sound plurals ـُونَ/ـَات, **non-human plural → feminine singular agreement**, هٰؤُلَاءِ/أُولٰئِكَ, الَّذِينَ, plural present (نَـ، تَـ…ُونَ، يَـ…ُونَ), **diptotes (المَمْنُوعُ مِنَ الصَّرْفِ)** | 40 | 10 | *fills_gap* in ABY1.1 and MAR1; DUR1 L13–17, L22–23 |
 | — | **Final exam** (Level 1) | | | | | |
 | **T** | Tajweed track (optional, parallel) | Recitation rules | See [§ 5](#5-tajweed-track-separate-optional) | — | 10 | *Separate*; teacher-gated |
 
-**Totals (Core path):** F1–F4 = 24 lessons + checkpoint; Units 1–12 = 89 lessons (including 12 Qur'an Bridge lessons); 6 checkpoints, 2 level exams. About **490 productive vocabulary items** plus about 60 recognition-only formulas and words.
+**Totals (Core path):** F1–F4 = 24 lessons + checkpoint; Units 1–12 = 92 lessons (including 12 Qur'an Bridge lessons); 6 checkpoints, 2 level exams. About **495 productive vocabulary items** plus about 60 recognition-only formulas and words.
 
 **Pacing (mastery-based, so this is only indicative).** At 15 minutes a day, 5–6 days a week, an adult finishes Foundations in 3–5 weeks and Level 1 in about 7–9 months. Children (8–12) take about 1.5× as long in child mode.
 
@@ -114,13 +115,13 @@ Each unit below gives **objectives, prerequisites, vocabulary targets, grammar t
 * **Objectives:** ask and say where people and things are; use place prepositions; recognise the genitive after a preposition and name nominative vs genitive.
 * **Prerequisites:** Unit 3.
 * **Vocabulary (≈ 45):** rooms (غُرْفَةٌ، مَطْبَخٌ، حَمَّامٌ، غُرْفَةُ النَّوْمِ…), furniture (سَرِيرٌ، كُرْسِيٌّ، مَائِدَةٌ، ثَلَّاجَةٌ…), places (مَسْجِدٌ، مَدْرَسَةٌ، سُوقٌ، شَارِعٌ، مُسْتَشْفًى، جَامِعَةٌ), prepositions and adverbs (فِي، عَلَى، مِنْ، إِلَى، تَحْتَ، أَمَامَ، خَلْفَ، بِجَانِبِ، فَوْقَ، هُنَا، هُنَاكَ).
-* **Grammar:** أَيْنَ + noun; preposition + genitive (فِي البَيْتِ، عَلَى المَكْتَبِ); مَرْفُوع vs مَجْرُور named; هٰذَا هُوَ… / هٰذِهِ هِيَ… (ABY1.1 p.36, p.39) as a presentative; أَسْكُنُ فِي… as a chunk.
+* **Grammar:** أَيْنَ + noun; preposition + genitive (فِي البَيْتِ، عَلَى المَكْتَبِ); مَرْفُوع vs مَجْرُور named; هٰذَا هُوَ… / هٰذِهِ هِيَ… (ABY1.1 p.36, p.39) as a presentative; أَسْكُنُ فِي… as a chunk; **past-tense chunks** ذَهَبَ / خَرَجَ / ذَهَبَتْ in "where did he/she go?" exchanges (*notice* level, as DUR1 L4 does; the paradigm comes in Unit 10).
 * **Qur'an Bridge:** فِي + genitive in short phrases (e.g. فِي لَيْلَةِ القَدْرِ, 97:1). Ref verified before approval.
 
 ### Core Unit 5 — Whose is it?
 * **Objectives:** express possession three ways (إِضَافَة، لِـ، عِنْدَ); ask لِمَنْ هٰذَا؟; say what you have; use أَبُو/أَخُو in names and constructs.
 * **Prerequisites:** Units 3–4 (ال, genitive).
-* **Vocabulary (≈ 35):** personal items (حَقِيبَةٌ، دَفْتَرٌ، نَظَّارَةٌ، مِعْطَفٌ، قَمِيصٌ، مِنْدِيلٌ), اِسْمٌ، رَقْمٌ، عُنْوَانٌ, more people nouns.
+* **Vocabulary (≈ 40):** personal items (حَقِيبَةٌ، دَفْتَرٌ، نَظَّارَةٌ، مِعْطَفٌ، قَمِيصٌ، مِنْدِيلٌ), اِسْمٌ، رَقْمٌ، عُنْوَانٌ, more people nouns.
 * **Grammar:** إِضَافَة: the first noun takes no ال and no tanwīn, the second noun is genitive (بَابُ البَيْتِ، كِتَابُ مُحَمَّدٍ); لِـ + noun / pronoun (لِي، لَكَ، لَهُ، لَهَا); عِنْدِي، عِنْدَكَ…; لَدَيْنَا as a chunk; أَبُوكَ / أَخُوهُ. The rule contrasting عِنْدَ / لِـ / مَعَ follows MAR1's English note (pp.79–80).
 * **Qur'an Bridge:** iḍāfa is the most productive structure for Qur'an reading: رَبِّ العَالَمِينَ, مَالِكِ يَوْمِ الدِّينِ (1:2, 1:4), plus ـكَ in رَبُّكَ. All refs verified.
 
@@ -128,7 +129,7 @@ Each unit below gives **objectives, prerequisites, vocabulary targets, grammar t
 * **Objectives:** describe things with attributive adjectives that agree; contrast the sentence هٰذَا بَيْتٌ with the phrase هٰذَا البَيْتُ…; use الَّذِي/الَّتِي; ask كَمْ.
 * **Prerequisites:** Unit 5.
 * **Vocabulary (≈ 40):** adjectives in opposite pairs (كَبِير/صَغِير، جَدِيد/قَدِيم، نَظِيف/وَسِخ، قَرِيب/بَعِيد، كَثِير/قَلِيل، سَمِين/نَحِيف), ـَان adjectives (جَوْعَانُ، عَطْشَانُ، كَسْلَانُ، غَضْبَانُ), colours (deferred to Level 2 because colour adjectives have irregular feminine forms).
-* **Grammar:** نَعْت/مَنْعُوت agreement in gender, definiteness, and case (MAR1 L9); demonstrative + ال noun (MAR1 L8, p.56); الَّذِي/الَّتِي; كَمْ + accusative singular (ABY1.1 p.66); numbers 3–10 + genitive plural as **chunks** (غُرَفٍ).
+* **Grammar:** نَعْت/مَنْعُوت agreement in gender, definiteness, and case (MAR1 L9); demonstrative + ال noun (MAR1 L8, p.56); الَّذِي/الَّتِي; كَمْ + accusative singular (ABY1.1 p.66); numbers 3–10 + genitive plural as **chunks** (غُرَفٍ); the rule is taught in Unit 11.
 * **Qur'an Bridge:** ذٰلِكَ الكِتَابُ (2:2) comes back for full analysis; الَّذِي in 96:1 (recognition).
 * **Midterm follows.**
 
@@ -143,7 +144,7 @@ Each unit below gives **objectives, prerequisites, vocabulary targets, grammar t
 * **Objectives:** talk about meals; order politely; state preferences; tell someone not to do something (to a man or a woman); talk about plans with سَـ.
 * **Prerequisites:** Unit 7.
 * **Vocabulary (≈ 45):** foods and drinks (خُبْزٌ، أَرُزٌّ، لَحْمٌ، دَجَاجٌ، سَمَكٌ، تَمْرٌ، فَاكِهَةٌ، مَاءٌ، حَلِيبٌ، شَايٌ، قَهْوَةٌ), meals (فَطُورٌ، غَدَاءٌ، عَشَاءٌ، وَجْبَةٌ), restaurant words (مَطْعَمٌ، قَائِمَةٌ، حِسَابٌ), جَوْعَانُ/عَطْشَانُ (recycled), قَلِيلٌ/كَثِيرٌ, أُحِبُّ، أُفَضِّلُ.
-* **Grammar:** سَـ + present (future), with the full singular persons; أُرِيدُ + indefinite accusative (سَمَكًا) and the accusative case named (مَنْصُوب); the prohibition لَا تَأْكُلْ / لَا تَأْكُلِي, where ABY1.1 has only the masculine form (pp.118–121); number + noun 1–10 as simplified patterns, with the full rules deferred to Level 2.
+* **Grammar:** سَـ + present (future), with the full singular persons; أُرِيدُ + indefinite accusative (سَمَكًا) and the accusative case named (مَنْصُوب); the prohibition لَا تَأْكُلْ / لَا تَأْكُلِي, where ABY1.1 has only the masculine form (pp.118–121); number + noun 1–10 as simplified patterns; the gender-polarity rule for 3–10 is taught in Unit 11, and numbers above 10 in Level 2.
 * **Qur'an Bridge:** كُلُوا وَاشْرَبُوا (e.g. 7:31) as recognition of the imperative *root*; flagged for teacher review of context.
 
 ### Core Unit 9 — Prayer & the mosque
@@ -162,18 +163,18 @@ Each unit below gives **objectives, prerequisites, vocabulary targets, grammar t
 * **Qur'an Bridge:** اِقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ (96:1): imperative, iḍāfa with a suffix, الَّذِي, and a past verb. A capstone of Units 5–10.
 
 ### Core Unit 11 — Work
-* **Objectives:** introduce your job and workplace; ask and tell working hours and clock times (including half and quarter hours); talk about family members' jobs; notice roots and patterns.
+* **Objectives:** introduce your job and workplace; ask and tell working hours and clock times (including half and quarter hours); talk about family members' jobs; count people and things from 3 to 10 with the right gender; notice roots and patterns.
 * **Prerequisites:** Unit 10.
 * **Vocabulary (≈ 40):** professions (طَبِيبٌ، مُمَرِّضٌ، مُهَنْدِسٌ، مُعَلِّمٌ، تَاجِرٌ، شُرْطِيٌّ، فَلَّاحٌ، طَبَّاخٌ، مُوَظَّفٌ), workplaces (مُسْتَشْفًى، مَكْتَبٌ، مَصْنَعٌ، مَزْرَعَةٌ، مَطْعَمٌ، مَتْجَرٌ), time (نِصْفٌ، رُبْعٌ، إِلَّا، دَقِيقَةٌ).
-* **Grammar:** clock time with وَالنِّصْفُ / وَالرُّبْعُ / إِلَّا رُبْعًا; fronted predicate لِي/عِنْدِي + noun (ABY1.1 U8); root and pattern awareness: فَاعِل (doer), مَفْعَل/مَفْعَلَة (place), and how professions and places share roots (كَتَبَ → كَاتِبٌ، مَكْتَبٌ، مَكْتَبَةٌ). This sets up the dictionary skills that Qur'anic study depends on.
+* **Grammar:** clock time with وَالنِّصْفُ / وَالرُّبْعُ / إِلَّا رُبْعًا; fronted predicate لِي/عِنْدِي + noun (ABY1.1 U8); root and pattern awareness: فَاعِل (doer), مَفْعَل/مَفْعَلَة (place), and how professions and places share roots (كَتَبَ → كَاتِبٌ، مَكْتَبٌ، مَكْتَبَةٌ). This sets up the dictionary skills that Qur'anic study depends on. **Numbers 3–10 + noun:** the number takes the opposite gender to the singular noun (ثَلَاثَةُ أَوْلَادٍ، ثَلَاثُ بَنَاتٍ), and the noun is a genitive plural. ABY1.1 U8 drills this without teaching it (p.198); DUR1 L19–20 teaches it through examples. Here it is taught explicitly and then practised by counting hours, children and workplaces.
 * **Qur'an Bridge:** root families: the learner finds ك ت ب and ع ل م in short verified phrases (recognition).
 
-### Core Unit 12 — We and they *(fills a gap in both sources)*
-* **Objectives:** talk about groups (we, you all, they); use the plural possessives; read sound plurals; recognise plural verb forms; use هٰؤُلَاءِ/أُولٰئِكَ and الَّذِينَ.
+### Core Unit 12 — We and they *(fills a gap in ABY1.1 and MAR1; aligned with DUR1 L13–17, L22–23)*
+* **Objectives:** talk about groups (we, you all, they); use the plural possessives; read sound plurals; describe things in the plural with correct agreement (هٰذِهِ بُيُوتٌ كَبِيرَةٌ); recognise plural verb forms; use هٰؤُلَاءِ/أُولٰئِكَ and الَّذِينَ; read names and plurals that take no tanwīn.
 * **Prerequisites:** Units 7 and 10 (verb paradigms), Unit 6 (agreement).
-* **Vocabulary (≈ 35):** sound-plural nouns from known words (مُسْلِمُونَ، مُعَلِّمُونَ، مُعَلِّمَاتٌ، طَالِبَاتٌ), high-value broken plurals learned as words (أَوْلَادٌ، بُيُوتٌ، كُتُبٌ، رِجَالٌ، نِسَاءٌ، أَصْدِقَاءُ), and نَاسٌ.
-* **Grammar:** نَحْنُ، أَنْتُمْ، هُمْ (هُنَّ and أَنْتُنَّ for recognition); ـنَا، ـكُمْ، ـهُمْ; present plural نَفْعَلُ، تَفْعَلُونَ، يَفْعَلُونَ; past ـنَا، ـتُمْ، ـُوا (recognition); sound plurals ـُونَ/ـِينَ (case pair introduced) and ـَاتٌ; هٰؤُلَاءِ، أُولٰئِكَ، الَّذِينَ.
-* **Qur'an Bridge (capstone):** إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ (1:5), الَّذِينَ in 1:7, هُمْ / ـهُمْ in short phrases. Learners read Al-Fātiḥah word by word with all its grammar already known.
+* **Vocabulary (≈ 35):** sound-plural nouns from known words (مُسْلِمُونَ، مُعَلِّمُونَ، مُعَلِّمَاتٌ، طَالِبَاتٌ), high-value broken plurals learned as words (أَوْلَادٌ، بُيُوتٌ، كُتُبٌ، رِجَالٌ، نِسَاءٌ، أَصْدِقَاءُ), and نَاسٌ; diptote plurals and names met so far (مَسَاجِدُ، مَدَارِسُ، مَكَاتِبُ، أَصْدِقَاءُ; زَيْنَبُ، فَاطِمَةُ، إِبْرَاهِيمُ).
+* **Grammar:** نَحْنُ، أَنْتُمْ، هُمْ (هُنَّ and أَنْتُنَّ for recognition); ـنَا، ـكُمْ، ـهُمْ; present plural نَفْعَلُ، تَفْعَلُونَ، يَفْعَلُونَ; past ـنَا، ـتُمْ، ـُوا (recognition); sound plurals ـُونَ/ـِينَ (case pair introduced) and ـَاتٌ; **non-human plurals take feminine singular agreement** (هٰذِهِ بُيُوتٌ، الْبُيُوتُ كَبِيرَةٌ، هِيَ…), with the plural demonstratives split by near/far and human/non-human (DUR1 L16–17); هٰؤُلَاءِ، أُولٰئِكَ، الَّذِينَ; **diptotes** (المَمْنُوعُ مِنَ الصَّرْفِ, DUR1 L22–23): no tanwīn, and a single fatḥa for the genitive (مِنْ زَيْنَبَ، فِي مَسَاجِدَ). Taught at *use* level for the common classes: foreign and feminine names, the أَفْعَالُ / مَفَاعِلُ / مَفَاعِيلُ plural patterns, and أَفْعَلُ adjectives. The full classification comes in Level 2.
+* **Qur'an Bridge (capstone):** إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ (1:5), الَّذِينَ in 1:7, هُمْ / ـهُمْ in short phrases, and prophets' names without tanwīn (e.g. إِبْرَاهِيمُ, مُوسَى) in short verified phrases. Learners read Al-Fātiḥah word by word with all its grammar already known.
 * **Final exam follows.**
 
 ---
