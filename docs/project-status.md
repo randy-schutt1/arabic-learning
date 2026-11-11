@@ -1,6 +1,6 @@
 # Project Status — Arabic Learning
 
-**Current phase:** M7b (the teaching layer, curriculum 05 § 9) built on branch `m7b-teaching-layer`; then merge, deploy and the teacher's code (each at the owner's yes). M7 is live at https://arabic-learning-three.vercel.app
+**Current phase:** M7b (the teaching layer) merged to `main` (2026-11-11) and being deployed; the teacher's code is next. Live at https://arabic-learning-three.vercel.app
 **Overall status:** plan approved 2026-11-10; building
 **Last updated:** 2026-11-10
 
