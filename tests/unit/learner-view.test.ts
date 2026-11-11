@@ -8,7 +8,6 @@ import { learnerView, practiceSession, streakOf, type ViewInput } from '../../sr
 // What Today, Path and Progress show (M8 "start studying"), from the content and a learner's events.
 // The fixture course: T1.L01 and T1.L02 approved, T2.L01 awaiting review.
 
-type Any = any;
 const quran = loadQuran('content/quran');
 const bundle = bundleContent(loadContentDir('tests/fixtures/content-good').files, quran).approved as Bundle;
 const index = buildIndex(toDomainBundle(bundle));
