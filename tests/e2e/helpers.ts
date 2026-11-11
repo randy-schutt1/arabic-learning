@@ -21,6 +21,8 @@ export async function smallTargets(page: Page): Promise<string[]> {
       const r = el.getBoundingClientRect();
       const style = getComputedStyle(el);
       if (r.width === 0 || r.height === 0 || style.display === 'none' || style.visibility === 'hidden') continue;
+      // A visually hidden input inside its label (e.g. radio cards): the label is the target.
+      if (el.classList.contains('sr-only') && el.closest('label')) continue;
       if (r.width < 44 || r.height < 44) out.push(`${el.tagName.toLowerCase()} "${el.textContent?.trim().slice(0, 30)}" ${Math.round(r.width)}x${Math.round(r.height)}`);
     }
     return out;

@@ -79,7 +79,11 @@ test('Notes: learners see only approved content; the draft notes hold every lett
   await page.goto('/');
   await page.locator('nav[aria-label="Main"]:visible').getByRole('link', { name: 'Notes' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Notes' })).toBeVisible();
-  await expect(page.getByText('Notes fill in as your lessons are approved')).toBeVisible();
+  // Learners see what the teacher approved (L1.F1.L01's four letters, 2026-11-11) and nothing else.
+  await expect(page.locator('#letters [data-learn="letter"]')).toHaveCount(4);
+  await expect(page.locator('#lessons [data-summary]')).toHaveCount(1);
+  await expect(page.locator('#grammar')).toContainText('None yet.');
+  await expect(page.locator('#words')).toContainText('None yet.');
   await checks(page, 'learner notes');
 
   await page.goto('/notes/?mode=preview');

@@ -1,6 +1,6 @@
 # Project Status — Arabic Learning
 
-**Current phase:** live at https://arabic-learning-three.vercel.app with M7 and M7b. **Ustadh Yassin is reviewing** (code registered 2026-11-11). He approved all of L1.F1.L01 (5 decisions) on 2026-11-11, and they would apply cleanly (dry-run pull). L1.F2.L07 and L1.U01.L05 are still waiting for his review. Then `npm run reviews:pull`, commit, and deploy, which completes M7
+**Current phase:** live at https://arabic-learning-three.vercel.app with M7 and M7b. **Ustadh Yassin is reviewing** (code registered 2026-11-11). He approved all of L1.F1.L01 on 2026-11-11, and it was **pulled the same day** at the owner's request (`a6032b5`), so it is the first learner lesson. L1.F2.L07 and L1.U01.L05 are still waiting for his review. Then `npm run reviews:pull`, commit, and deploy, which completes M7
 **Overall status:** plan approved 2026-11-10; building
 **Last updated:** 2026-11-10
 
@@ -104,7 +104,19 @@
   - **The build** refuses anything tested before it is taught.
   - **Deployed 2026-11-11** at the owner's "Yes, merge and deploy". Hosted browser tests, now including teaching: 54 pass, with 2 local-only tests skipped. The Principle 7 live update check in WebKit passed all 12 checks.
 
+- M8 "start studying" (branch `m8-start-studying`). The owner wants to start using the app with his wife, each on their own phone, so the screens planned for M10 come first.
+  - **First open:** "Who's studying on this phone?" asks for a name and minutes a day, or restores from a backup.
+  - **Saved lessons:** approved lessons save every answer, in one transaction, and resume where they were left.
+  - **Today:** reviews that are due come first, then the next lesson, or "done for now" with the next review time and the streak.
+  - **Path:** every unit, with each lesson's status and the reason it's locked.
+  - **Practice:** the due reviews within the daily goal, played as steps from lessons already seen.
+  - **Progress:** days, streak, lessons familiar and mastered, and items by mastery level.
+  - **Settings:** daily goal, more people on a shared device, and backup (save, and restore onto a new phone, add-only).
+  - **Tests:** the unit tests, `tests/e2e/study.spec.ts` (both browsers), and 5 rules mutation-checked, including "a lesson that saves nothing fails the test".
+
 ## Open items
+- **Sync between devices** (each person's phone, and the Mac) is the next milestone. Until then progress lives on each device: save a backup now and then.
+- **Content is the limit:** learners can study only what the teacher approves. After F1.L01, the next lesson in order (F1.L02) is not written yet. Drafting the rest of Foundations in batches for Ustadh Yassin is the other next step.
 - **Review card layout fixed and deployed 2026-11-11** (the owner's screenshot): tables as learners see them, stacked Arabic rows, the right option marked. Live check: no card faults at phone or desktop width.
 - **Teaching layer approved (curriculum 05 § 9, T1–T6), being built as M7b on branch `m7b-teaching-layer`.** The pilots are updated *before* the teacher's code is made, so the teacher reviews each lesson once, in its final form.
 - **M7 needs, each at the owner's yes:**
@@ -131,7 +143,8 @@ Each milestone ends with a commit on a feature branch, plus checks. Merging to `
 | M5 | Lesson player plus the step components needed by **3 pilot lessons** (F1.L01, F2.L07, U01.L05) | The pilot lessons play end to end at phone size |
 | M6 | Audio: `gen-audio.mjs` (TTS), the manifest, the playback chain, source labels, recording and self-check | Pilot audio generated; Qur'an never goes to TTS (tested) |
 | M7 | Teacher review: the Review screen, the teacher code, the `content_reviews` table, `reviews-pull.mjs` | **The teacher approves the 3 pilot lessons** on their own device; the pull, commit and build show them as approved |
-| M8 | Sync: the passphrase profile, the `arabic_learning` migration (owner's yes), the event sync, settings documents | Phone and Mac share progress; repeated sync is idempotent |
+| M8 | **Start studying** (reordered 2026-11-11, owner): profiles, saved lessons, Today, Path, practice, Progress, backup | The owner and his wife can study approved lessons on their own phones, with progress kept |
+| M8b | Sync: the passphrase profile, the `arabic_learning` migration (owner's yes), the event sync, settings documents | Phone and Mac share progress; repeated sync is idempotent |
 | M9 | Content production: the remaining 28 lessons, the Foundations checkpoint and the Unit 1 test, in batches → teacher review | All 31 lessons and 2 assessments approved |
 | M10 | Today, Path and Progress screens; remediation UI; review session | All of the UAT passes |
 | M11 | Release: QA checklist, UAT with the owner, deploy (owner's yes), live Principle 7 check, portfolio status set to MVP | Definition of Done in the build standard is met |

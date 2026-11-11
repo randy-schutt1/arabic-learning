@@ -38,7 +38,8 @@ function decide(files: Any[], itemId: string, extra: Record<string, unknown> = {
 }
 const item = (files: Any[], id: string) => indexItems(files).get(id)!.get();
 const playable = (files: Any[]) => bundleContent(files, quran).approved.lessons.map((l: Any) => l.id);
-const blockersOf = (lessonId: string) => bundleContent(realFiles, quran).report.awaitingReview[lessonId] as string[];
+const blockersOf = (lessonId: string) => (bundleContent(realFiles, quran).report.awaitingReview[lessonId] ?? []) as string[];
+const playableNow = playable(realFiles);
 
 describe('applying the teacher’s decisions', () => {
   it('approve sets the status, the reviewer, the date and the decision id', () => {
@@ -130,19 +131,24 @@ describe('applying the teacher’s decisions', () => {
 describe('from decisions to the learner build', () => {
   it('a lesson reaches learners only when it and every item it uses are approved', () => {
     const files = fresh();
-    const blockers = blockersOf('L1.F1.L01');
-    expect(blockers).toEqual(['L1.F1.L01', 's.alif', 's.ba', 's.ta', 's.tha']);
+    const blockers = blockersOf('L1.F2.L07');
+    expect(blockers).toEqual(['L1.F2.L07', 'g.al.sunmoon', 'g.hamzat.wasl', 'g.pausal']);
     applyReviews(files, blockers.slice(0, -1).map((id) => decide(files, id)), { validate });
-    expect(playable(files)).toEqual([]);
-    applyReviews(files, [decide(files, 's.tha')], { validate });
-    expect(playable(files)).toEqual(['L1.F1.L01']);
+    expect(playable(files)).toEqual(playableNow);
+    applyReviews(files, [decide(files, 'g.pausal')], { validate });
+    expect(playable(files).sort()).toEqual([...playableNow, 'L1.F2.L07'].sort());
+  });
+
+  it('L1.F1.L01 is in the learner build, approved by the teacher (pulled 2026-11-11)', () => {
+    expect(playableNow).toContain('L1.F1.L01');
+    expect(blockersOf('L1.F1.L01')).toEqual([]);
   });
 
   it('a returned item keeps its lesson out of the learner build', () => {
     const files = fresh();
     const blockers = blockersOf('L1.F2.L07');
     applyReviews(files, blockers.map((id) => decide(files, id, id === 'g.pausal' ? { decision: 'return', note: 'Explain waqf more simply.' } : {})), { validate });
-    expect(playable(files)).toEqual([]);
+    expect(playable(files)).not.toContain('L1.F2.L07');
     expect(bundleContent(files, quran).report.awaitingReview['L1.F2.L07']).toEqual(['g.pausal']);
   });
 

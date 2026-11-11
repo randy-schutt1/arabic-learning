@@ -17,7 +17,9 @@ describe('the review queue', () => {
     const groups = buildQueue(draft as Bundle);
     const queued = new Set(groups.flatMap((g) => g.items.map((i) => i.id)));
     expect(queued).toEqual(new Set(Object.values(report.awaitingReview as Record<string, string[]>).flat()));
-    expect(groups.map((g) => g.lessonId)).toEqual(['L1.F1.L01', 'L1.F2.L07', 'L1.U01.L05']);
+    // Every lesson still awaiting review has its group, in course order (F1.L01 was approved on 2026-11-11).
+    expect(groups.map((g) => g.lessonId)).toEqual(Object.keys(report.awaitingReview));
+    expect(groups.map((g) => g.lessonId)).not.toContain('L1.F1.L01');
     for (const g of groups) {
       expect(g.items.at(-1)!.kind).toBe('lesson');
       for (const i of g.items) expect(i.hash).toMatch(/^[0-9a-f]{32}$/);

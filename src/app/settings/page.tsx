@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Card, PageTitle } from '@/components/ui';
 import { approvedBundle } from '@/content/source';
 import { VoicePicker } from '@/features/audio/VoicePicker';
+import { BackupCard, YouCard } from '@/features/learner/SettingsCards';
 
 const VERSION = process.env.NEXT_PUBLIC_APP_VERSION ?? 'unknown';
 const BUILD = process.env.NEXT_PUBLIC_BUILD ?? 'development';
@@ -9,7 +10,8 @@ const BUILD = process.env.NEXT_PUBLIC_BUILD ?? 'development';
 export default function SettingsPage() {
   return (
     <>
-      <PageTitle lead="Profiles, daily goal, sync and backup arrive in later milestones.">Settings</PageTitle>
+      <PageTitle lead="Your profile, voice and backup. Sync between devices comes next.">Settings</PageTitle>
+      <YouCard />
       <Card className="mb-4">
         <h2 className="font-serif text-xl font-semibold">Voice</h2>
         <p className="mt-2 text-muted">Choose the voice you like best. You can change it any time.</p>
@@ -18,6 +20,7 @@ export default function SettingsPage() {
           sampleNote={(approvedBundle.voices ?? []).some((v) => v.sample) ? undefined : 'To hear them, open the draft preview: it has a sample of each.'}
         />
       </Card>
+      <BackupCard />
       <Card className="mb-4">
         <h2 className="font-serif text-xl font-semibold">Draft preview</h2>
         <p className="mt-2 text-muted">Try lessons that are waiting for your teacher&rsquo;s approval. Nothing you answer there is saved.</p>

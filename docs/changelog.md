@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### M8: start studying (branch `m8-start-studying`)
+- Pulled Ustadh Yassin's approval of L1.F1.L01, the first learner lesson (`npm run reviews:pull`: review records only).
+- **Profiles:** "Who's studying on this phone?" on first open (a name and minutes a day), or restore from a backup. The current profile is kept on the device; Settings switches profiles or adds one.
+- **Study mode:** approved lessons save every answer through the M4 store and resume where they were left. Locked lessons say why.
+- **Today:** due reviews first, then the next lesson, then "done for now" with the next review time, plus days in a row.
+- **Path:** units and lessons with status and lock reasons. Lessons awaiting review are counted per unit.
+- **Practice** (`/practice/`): the due reviews within the daily goal, built by the engine, played in the lesson player in focus mode, saved as a review run.
+- **Progress:** days of study, days in a row, lessons familiar and mastered, items by mastery level.
+- **Settings:** your name, daily goal, other people on the device, and Backup (save a file; restore, add-only, also on first run).
+- `src/features/learner/view.ts`: the pure view behind these screens, with the learner's local day.
+- Tests (`npm run check`: 207 unit, 80 browser): 5 learner-view unit tests; 5 study browser tests in both browsers (first run, saved lesson, resume, practice ten days later, backup restored onto a new phone, unapproved lesson refused). 5 rules mutation-checked. The Review and Notes tests now follow the approval state.
+
 ### Fix: the Review card layout (2026-11-11, owner's screenshot; deployed the same day)
 - A grammar point's table was drawn field by field: a stray "rows" label, letter groups run together, Play buttons spilling out of the card, and English and Arabic overlapping. Review now shows the table and the full explanation exactly as learners see them under "More".
 - Each Arabic line in Review stacks: the Arabic, then its meaning and the voices, wrapping as needed. Long tags break.

@@ -31,8 +31,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   useLatestBuild();
   const pathname = usePathname() ?? '/';
   const teacher = useTeacherCode();
-  // Lessons run in focus mode: no tab bar (design brief § 4).
-  if (pathname.startsWith('/lesson')) return <>{children}</>;
+  // Lessons and practice run in focus mode: no tab bar (design brief § 4).
+  if (pathname.startsWith('/lesson') || pathname.startsWith('/practice')) return <>{children}</>;
 
   const tabs = [...TABS, ...(teacher || pathname.startsWith('/review') ? [REVIEW_TAB] : [])].map((tab) => {
     const active = isActive(pathname, tab.href);

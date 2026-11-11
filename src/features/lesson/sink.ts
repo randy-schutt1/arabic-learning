@@ -68,3 +68,37 @@ export class StoreSink implements LessonSink {
     if (this.runId) await this.store.endRun(this.runId, status);
   }
 }
+
+/**
+ * A practice session (review, FR-034): always a fresh run, built from what is due now, so an
+ * unfinished one is closed rather than resumed (its answers are already saved).
+ */
+export class PracticeSink implements LessonSink {
+  readonly mode = 'study' as const;
+  private runId?: string;
+  constructor(
+    private readonly store: ProgressStore,
+    private readonly profileId: string,
+  ) {}
+
+  async start() {
+    for (let open = await this.store.openRun(this.profileId, 'review'); open; open = await this.store.openRun(this.profileId, 'review')) await this.store.endRun(open.id, 'abandoned');
+    this.runId = (await this.store.startRun({ profileId: this.profileId, kind: 'review' })).id;
+    return { resumeAt: 0 };
+  }
+
+  async expose(step: Step) {
+    if (!this.runId) throw new Error('PracticeSink.start() was not called');
+    await this.store.recordExposure({ profileId: this.profileId, runId: this.runId, eventId: eventId(), targets: step.targets ?? [], stepId: step.id });
+  }
+
+  async answer(step: Step, response: Response, meta: AnswerMeta) {
+    if (!this.runId) throw new Error('PracticeSink.start() was not called');
+    const out = await this.store.submitAnswer({ profileId: this.profileId, runId: this.runId, eventId: eventId(), stepId: step.id, response, ...meta });
+    return out.grade;
+  }
+
+  async finish(status: 'done' | 'abandoned') {
+    if (this.runId) await this.store.endRun(this.runId, status);
+  }
+}
