@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-### M8: start studying (branch `m8-start-studying`)
+### M8: start studying (deployed 2026-11-11)
 - Pulled Ustadh Yassin's approval of L1.F1.L01, the first learner lesson (`npm run reviews:pull`: review records only).
 - **Profiles:** "Who's studying on this phone?" on first open (a name and minutes a day), or restore from a backup. The current profile is kept on the device; Settings switches profiles or adds one.
 - **Study mode:** approved lessons save every answer through the M4 store and resume where they were left. Locked lessons say why.

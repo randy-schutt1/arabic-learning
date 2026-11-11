@@ -113,6 +113,7 @@
   - **Progress:** days, streak, lessons familiar and mastered, and items by mastery level.
   - **Settings:** daily goal, more people on a shared device, and backup (save, and restore onto a new phone, add-only).
   - **Tests:** the unit tests, `tests/e2e/study.spec.ts` (both browsers), and 5 rules mutation-checked, including "a lesson that saves nothing fails the test".
+  - **Deployed 2026-11-11** at the owner's "Yes, merge and deploy". Hosted browser tests, now including the study flow: 64 pass, with 2 local-only tests skipped. The Principle 7 live update check passed all 12 checks.
 
 ## Open items
 - **Sync between devices** (each person's phone, and the Mac) is the next milestone. Until then progress lives on each device: save a backup now and then.
