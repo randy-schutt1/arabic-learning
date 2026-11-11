@@ -1,6 +1,6 @@
 # Project Status — Arabic Learning
 
-**Current phase:** M7 (teacher review) built on branch `m7-teacher-review`, and its migration is applied (2026-11-11); exposing the schema, the deploy and the teacher's code each need the owner's yes
+**Current phase:** M7 (teacher review) built on branch `m7-teacher-review`; its schema is applied and exposed (2026-11-11). The public values, the deploy and the teacher's code each need the owner's yes
 **Overall status:** plan approved 2026-11-10; building
 **Last updated:** 2026-11-10
 
@@ -90,7 +90,7 @@
 
 ## Open items
 - **M7 needs, each at the owner's yes:**
-  1. ~~Apply the migration~~ (done 2026-11-11). Expose `arabic_learning` by appending it to the list.
+  1. ~~Apply the migration, and expose `arabic_learning`~~ (both done 2026-11-11; the real API answers as tested).
   2. Put the two public Supabase values in `.env.local` and Vercel.
   3. Deploy, for the first time (a new Vercel project).
   4. Make the teacher's code and send the link.

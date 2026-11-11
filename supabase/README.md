@@ -7,7 +7,7 @@ Holds the teacher's review decisions (M7). Profiles and sync arrive in M8, in th
 | Piece | State |
 |---|---|
 | `migrations/20261110230000_arabic_learning_reviews.sql` | **Applied on 2026-11-11 at the owner's "Yes, apply it"**, in one transaction, and recorded in the migration history as `20261110230000` (57 versions before, 58 after) |
-| `arabic_learning` in the API's exposed schemas | **Not yet**: a separate step, also at the owner's yes. Until then the API answers nothing for this schema |
+| `arabic_learning` in the API's exposed schemas | **Appended on 2026-11-11 at the owner's "Yes, expose it"**, to the list in force on the `authenticator` role. The list read just before was unchanged since the morning; nothing was removed. **The dashboard's project setting (Data API) was not changed**: see "How this project lists exposed schemas" |
 | A teacher code | None yet (`npm run teacher:code`) |
 | The app's database address | Not yet in `.env.local` or Vercel (the two public values, names in `.env.example`) |
 
@@ -23,7 +23,17 @@ Holds the teacher's review decisions (M7). Profiles and sync arrive in M8, in th
   - a stranger's code: `whoami` gave `{"teacher": null}`; it saw 0 code rows; `my_reviews` gave `[]`; `submit_reviews` was refused (42501);
   - a temporary teacher registered inside that transaction: `whoami` named it; one decision was stored, and sending it again stored 0; `my_reviews` showed it under the code's name; update and delete were both refused (42501).
 - **After the rollback:** 0 codes and 0 decisions, and the exposed-schema list exactly as before. No other schema was touched.
-- **Not yet seen on the real service:** the API itself answering for `arabic_learning`, which needs the schema exposed first.
+- **Exposing it:**
+  - Appended `, arabic_learning` to `pgrst.db_schemas` on `authenticator`, then `notify pgrst, 'reload config'`.
+  - The API then accepted the schema but could not find its functions, until `notify pgrst, 'reload schema'` as well. **Both notifications are needed.**
+- **Through the real API, from outside, with the public key:**
+  - `whoami` with no code, and with a stranger's code: 200 `{"teacher": null}`;
+  - `submit_reviews` with a stranger's code, and with none: 401, code 42501;
+  - `my_reviews` with a stranger's code: 200 `[]`;
+  - a browser preflight from another origin allows the `x-al-teacher` header;
+  - each of the ten schemas exposed before still answers as exposed, and `quran_mastery.summary` still answers;
+  - 0 codes and 0 decisions are left.
+- **Not yet seen on the real service:** a real teacher code opening Review in the hosted app. That comes once a code exists and the app is deployed.
 
 ## How access works
 
@@ -61,6 +71,7 @@ supabase db query --linked "select rolconfig from pg_roles where rolname = 'auth
 #    then set pgrst.db_schemas to that same list plus ", arabic_learning", and append it in the dashboard
 #    (Data API → exposed schemas) too, as Quran Class Mastery's supabase/README.md describes. Then:
 supabase db query --linked "notify pgrst, 'reload config'"
+supabase db query --linked "notify pgrst, 'reload schema'"   # without this the functions aren't found (PGRST202)
 
 # 4. A teacher code: writes the link to .teacher-codes/ (never printed) and prints one insert to run.
 npm run teacher:code -- --name "<teacher's name>" --site https://<the hosted app>
@@ -69,6 +80,10 @@ npm run teacher:code -- --name "<teacher's name>" --site https://<the hosted app
 Then put the two public values in `.env.local` and in the Vercel project, deploy (owner's yes), and send the teacher the link from `.teacher-codes/`.
 
 `supabase db push` is never used: the project is shared, and its migration history holds other apps' versions.
+
+## How this project lists exposed schemas
+
+The list in force is the setting on the database role `authenticator` (`select rolconfig from pg_roles where rolname = 'authenticator';`). As of 2026-11-11 it is `public, graphql_public, amanah_ledger, quran_ht, amanah, brightwave, tcthh, hifdh, quran_mastery, names99, arabic_learning`. The dashboard's Data API setting is a second, shorter list (Quran Class Mastery's `supabase/README.md`), and it was **not** touched here. **Before saving anything in the dashboard's Data API page, compare its list with the one above.** Saving a shorter list could stop the other apps' schemas from answering.
 
 ## Bringing decisions into the course
 
