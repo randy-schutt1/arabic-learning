@@ -657,6 +657,291 @@
           "relation": "reorders"
         }
       ]
+    },
+    {
+      "id": "g.lam.alif",
+      "name": {
+        "ar": "",
+        "en": "Lām-alif: the shape لا"
+      },
+      "level": "use",
+      "explanation": {
+        "short": "Lām followed by alif is always written as one joined shape, لا, read lā. Lām is the tall letter you meet fully in the next lesson. On its own, لَا means “no”.",
+        "full": "Lām (ل) is a tall letter that joins to the letter after it. When that letter is alif, the two are not written side by side: they always join into one special shape, لا. It is still two letters, lām then alif, and it is read lā.\n\nAlif never joins forward, so the writing breaks after لا, as it does after any alif. Lām can still join to the letter before it: in talā (تَلَا), tā' joins on to the lām-alif.\n\nRead it as part of the word, from the right: lām first, then alif. Say lā, never al.\n\nOn its own, لَا is a common word: it means “no”.",
+        "table": {
+          "head": [
+            "Where",
+            "Shape",
+            "Example"
+          ],
+          "rows": [
+            [
+              "alone, or after a letter that doesn't join",
+              "لا",
+              {
+                "ar": "لَا",
+                "en": "lā (no)",
+                "translit": "lā"
+              }
+            ],
+            [
+              "after a letter that joins",
+              "ـلا",
+              {
+                "ar": "تَلَا",
+                "en": "talā (to recite)",
+                "translit": "ta-lā"
+              }
+            ]
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ar": "لَا",
+          "en": "lā (no)",
+          "translit": "lā"
+        },
+        {
+          "ar": "تَلَا",
+          "en": "talā (to recite)",
+          "translit": "ta-lā"
+        },
+        {
+          "ar": "بِلَا",
+          "en": "bilā (without)",
+          "translit": "bi-lā"
+        }
+      ],
+      "commonErrors": [
+        {
+          "tag": "lam_alif_order",
+          "wrong": "reading لا as al",
+          "right": "lā: lām first, then alif",
+          "why": "Like every Arabic word, the shape is read from the right, so lām comes first."
+        },
+        {
+          "tag": "lam_alif_shape",
+          "wrong": "counting لا as one letter",
+          "right": "two letters: lām and alif",
+          "why": "لا is lām and alif joined into one shape; it is still two letters."
+        }
+      ],
+      "dependsOn": [
+        "g.non.connectors"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "grammar_explanation",
+          "diacritics"
+        ],
+        "notes": "Draft note for the teacher: the Arabic name of this point is left blank on purpose. Please give the name you would like learners to see (for example لام ألف, vowelled as you say it)."
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 7 writing, p.185 (لا / لأ)",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "g.alphabet.order",
+      "name": {
+        "ar": "الْحُرُوفُ الْهِجَائِيَّةُ",
+        "en": "The alphabet in order"
+      },
+      "level": "use",
+      "explanation": {
+        "short": "The 28 letters have a fixed order, from alif to yā'. Letters that share a body stand together in it: ب ت ث, ج ح خ, د ذ, ر ز, س ش, ص ض, ط ظ, ع غ.",
+        "full": "Arabic has 28 letters, and they always come in the same order, from alif to yā'. Dictionaries and word lists follow it.\n\nThe order is easier to hold in groups, because most letters that share a body stand side by side: ب ت ث, ج ح خ, د ذ, ر ز, س ش, ص ض, ط ظ, ع غ, ف ق.\n\nNot every look-alike is kept together. Nūn has the same tooth as bā' at the start of a word, but it comes near the end: ك ل م ن, then ه و ي. Yā' is the last letter.",
+        "table": {
+          "head": [
+            "#",
+            "Letter",
+            "Name"
+          ],
+          "rows": [
+            [
+              "1",
+              "ا",
+              "alif"
+            ],
+            [
+              "2",
+              "ب",
+              "bā'"
+            ],
+            [
+              "3",
+              "ت",
+              "tā'"
+            ],
+            [
+              "4",
+              "ث",
+              "thā'"
+            ],
+            [
+              "5",
+              "ج",
+              "jīm"
+            ],
+            [
+              "6",
+              "ح",
+              "ḥā'"
+            ],
+            [
+              "7",
+              "خ",
+              "khā'"
+            ],
+            [
+              "8",
+              "د",
+              "dāl"
+            ],
+            [
+              "9",
+              "ذ",
+              "dhāl"
+            ],
+            [
+              "10",
+              "ر",
+              "rā'"
+            ],
+            [
+              "11",
+              "ز",
+              "zāy"
+            ],
+            [
+              "12",
+              "س",
+              "sīn"
+            ],
+            [
+              "13",
+              "ش",
+              "shīn"
+            ],
+            [
+              "14",
+              "ص",
+              "ṣād"
+            ],
+            [
+              "15",
+              "ض",
+              "ḍād"
+            ],
+            [
+              "16",
+              "ط",
+              "ṭā'"
+            ],
+            [
+              "17",
+              "ظ",
+              "ẓā'"
+            ],
+            [
+              "18",
+              "ع",
+              "ʿayn"
+            ],
+            [
+              "19",
+              "غ",
+              "ghayn"
+            ],
+            [
+              "20",
+              "ف",
+              "fā'"
+            ],
+            [
+              "21",
+              "ق",
+              "qāf"
+            ],
+            [
+              "22",
+              "ك",
+              "kāf"
+            ],
+            [
+              "23",
+              "ل",
+              "lām"
+            ],
+            [
+              "24",
+              "م",
+              "mīm"
+            ],
+            [
+              "25",
+              "ن",
+              "nūn"
+            ],
+            [
+              "26",
+              "ه",
+              "hā'"
+            ],
+            [
+              "27",
+              "و",
+              "wāw"
+            ],
+            [
+              "28",
+              "ي",
+              "yā'"
+            ]
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ar": "ا ب ت ث",
+          "en": "the first four: alif, bā', tā', thā'",
+          "diacritics": "none"
+        },
+        {
+          "ar": "ن ه و ي",
+          "en": "the last four: nūn, hā', wāw, yā'",
+          "diacritics": "none"
+        }
+      ],
+      "commonErrors": [
+        {
+          "tag": "alphabet_order",
+          "wrong": "nūn straight after thā', because they share a tooth",
+          "right": "ج ح خ come after ث; nūn comes near the end, before ه و ي",
+          "why": "Most look-alikes stand together in the order, but nūn and yā' come near the end."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "grammar_explanation"
+        ],
+        "notes": "Draft note for the teacher: this is the usual order ending ن ه و ي. Please say if you teach a different order."
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 2 writing, p.52 (all letters to date); Unit 7 writing, p.185",
+          "relation": "reorders"
+        }
+      ]
     }
   ]
 }

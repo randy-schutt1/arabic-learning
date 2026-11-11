@@ -56,4 +56,5 @@
 | 2026-11-11 | One profile per phone; the current profile and voice choice are kept on the device; several profiles per device are still supported (a switcher in Settings) | The owner and his wife each use their own phone | — | Decided (M8, owner's answer) |
 | 2026-11-11 | A practice session is always a fresh run built from what is due now; an unfinished one is closed rather than resumed | The due set changes with every answer; its answers are already saved | Leaving practice part way doesn't keep its place (lessons do) | Decided (M8) |
 | 2026-11-11 | Study days and streaks use the learner's local day | A late-evening session must count for that evening | — | Decided (M8) |
+| 2026-11-11 | لا stays in F1.L07, one lesson before ل itself (F1.L08), as curriculum 04 has it. The lesson's note offers the teacher a move to F1.L08 | Follows the approved syllabus; لا can be read as a shape (lā) before ل is taught on its own | Learners meet ل inside لا a lesson early | Decided (M9 batch 2); **open to the teacher** |
 | — | Qur'an translation for the Qur'an Bridge | Licensing | — | **Open: owner + teacher** |

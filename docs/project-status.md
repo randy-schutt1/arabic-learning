@@ -2,7 +2,7 @@
 
 **Current phase:** live at https://arabic-learning-three.vercel.app with M7 and M7b. **Ustadh Yassin is reviewing** (code registered 2026-11-11). He approved all of L1.F1.L01 on 2026-11-11, and it was **pulled the same day** at the owner's request (`a6032b5`), so it is the first learner lesson. L1.F2.L07 and L1.U01.L05 are still waiting for his review. Then `npm run reviews:pull`, commit, and deploy, which completes M7
 **Overall status:** plan approved 2026-11-10; building
-**Last updated:** 2026-11-10
+**Last updated:** 2026-11-11
 
 ## Completed
 - Source analysis of ABY1.1 and MAR1, with page citations (`docs/curriculum/source-notes/`)
@@ -118,7 +118,7 @@
 ## Open items
 - **Known edge (keep-current):** a phone brought to the front during the few seconds of Vercel's alias switch-over can reload onto the old build. It corrects itself the next time it comes to the front. Seen once in `npm run updates:live` on 2026-11-11; the check now waits for a steady build.
 - **Sync between devices** (each person's phone, and the Mac) is the next milestone. Until then progress lives on each device: save a backup now and then.
-- **Content is the limit:** learners study only what the teacher approves. **Batch 1 (F1.L02–L04) is drafted and live in Review** (deployed 2026-11-11) for Ustadh Yassin: 28 items now wait for him, with no layout faults on the live site. F1.L05–L08 come next.
+- **Content is the limit:** learners study only what the teacher approves. **Batch 1 (F1.L02–L04) is drafted and live in Review** (deployed 2026-11-11) for Ustadh Yassin: 28 items now wait for him, with no layout faults on the live site. **Batch 2 (F1.L05–L08) is drafted** on branch `m9-f1-batch2` (2026-11-11), not yet merged or deployed: the last 17 letters, لا, and the alphabet order, which completes F1. Then sync (M8b).
 - **Review card layout fixed and deployed 2026-11-11** (the owner's screenshot): tables as learners see them, stacked Arabic rows, the right option marked. Live check: no card faults at phone or desktop width.
 - **Teaching layer approved (curriculum 05 § 9, T1–T6), being built as M7b on branch `m7b-teaching-layer`.** The pilots are updated *before* the teacher's code is made, so the teacher reviews each lesson once, in its final form.
 - **M7 needs, each at the owner's yes:**

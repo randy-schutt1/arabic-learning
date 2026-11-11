@@ -422,6 +422,651 @@
           "relation": "reorders"
         }
       ]
+    },
+    {
+      "id": "s.jim",
+      "letter": "ج",
+      "name": {
+        "ar": "جِيمٌ",
+        "en": "jīm",
+        "translit": "jīm"
+      },
+      "forms": {
+        "isolated": "ج",
+        "initial": "جـ",
+        "medial": "ـجـ",
+        "final": "ـج"
+      },
+      "connectsLeft": true,
+      "family": "jim",
+      "sun": false,
+      "articulation": "The middle of the tongue presses up against the hard palate, voiced, like j in “jam”.",
+      "contrasts": [
+        "s.hha",
+        "s.kha"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 3 writing, pp.77–78",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "s.hha",
+      "letter": "ح",
+      "name": {
+        "ar": "حَاءٌ",
+        "en": "ḥā'",
+        "translit": "ḥā'"
+      },
+      "forms": {
+        "isolated": "ح",
+        "initial": "حـ",
+        "medial": "ـحـ",
+        "final": "ـح"
+      },
+      "connectsLeft": true,
+      "family": "jim",
+      "sun": false,
+      "articulation": "A strong, breathy h from the middle of the throat: narrow the throat and push the air through, with no scrape. Stronger than English h.",
+      "contrasts": [
+        "s.kha",
+        "s.jim"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 3 writing, pp.77–78",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "s.kha",
+      "letter": "خ",
+      "name": {
+        "ar": "خَاءٌ",
+        "en": "khā'",
+        "translit": "khā'"
+      },
+      "forms": {
+        "isolated": "خ",
+        "initial": "خـ",
+        "medial": "ـخـ",
+        "final": "ـخ"
+      },
+      "connectsLeft": true,
+      "family": "jim",
+      "sun": false,
+      "articulation": "A rasp at the back of the mouth, like ch in Scottish “loch” or German “Bach”.",
+      "contrasts": [
+        "s.hha",
+        "s.jim"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 3 writing, pp.77–78",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "s.sin",
+      "letter": "س",
+      "name": {
+        "ar": "سِينٌ",
+        "en": "sīn",
+        "translit": "sīn"
+      },
+      "forms": {
+        "isolated": "س",
+        "initial": "سـ",
+        "medial": "ـسـ",
+        "final": "ـس"
+      },
+      "connectsLeft": true,
+      "family": "sin",
+      "sun": true,
+      "articulation": "Like English s in “sun”.",
+      "contrasts": [
+        "s.shin",
+        "s.tha"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 4 writing, pp.103–104",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "s.shin",
+      "letter": "ش",
+      "name": {
+        "ar": "شِينٌ",
+        "en": "shīn",
+        "translit": "shīn"
+      },
+      "forms": {
+        "isolated": "ش",
+        "initial": "شـ",
+        "medial": "ـشـ",
+        "final": "ـش"
+      },
+      "connectsLeft": true,
+      "family": "sin",
+      "sun": true,
+      "articulation": "Like English sh in “ship”.",
+      "contrasts": [
+        "s.sin",
+        "s.tha"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 4 writing, pp.103–104",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "s.sad",
+      "letter": "ص",
+      "name": {
+        "ar": "صَادٌ",
+        "en": "ṣād",
+        "translit": "ṣād"
+      },
+      "forms": {
+        "isolated": "ص",
+        "initial": "صـ",
+        "medial": "ـصـ",
+        "final": "ـص"
+      },
+      "connectsLeft": true,
+      "family": "sad",
+      "sun": true,
+      "articulation": "A heavy s: say s with the back of the tongue raised. The vowel after it sounds deeper, so ṣa is darker than sa.",
+      "contrasts": [
+        "s.sin",
+        "s.dad"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 4 writing, pp.105–106",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "s.dad",
+      "letter": "ض",
+      "name": {
+        "ar": "ضَادٌ",
+        "en": "ḍād",
+        "translit": "ḍād"
+      },
+      "forms": {
+        "isolated": "ض",
+        "initial": "ضـ",
+        "medial": "ـضـ",
+        "final": "ـض"
+      },
+      "connectsLeft": true,
+      "family": "sad",
+      "sun": true,
+      "articulation": "A heavy d: tongue as for d, with the back of the tongue raised, so the sound is deep and full. The vowel after it sounds deeper.",
+      "contrasts": [
+        "s.dal",
+        "s.sad"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 4 writing, pp.105–106",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "s.tta",
+      "letter": "ط",
+      "name": {
+        "ar": "طَاءٌ",
+        "en": "ṭā'",
+        "translit": "ṭā'"
+      },
+      "forms": {
+        "isolated": "ط",
+        "initial": "طـ",
+        "medial": "ـطـ",
+        "final": "ـط"
+      },
+      "connectsLeft": true,
+      "family": "tta",
+      "sun": true,
+      "articulation": "A heavy t: tongue as for t, with the back of the tongue raised and no puff of air. The vowel after it sounds deeper.",
+      "contrasts": [
+        "s.ta",
+        "s.zza"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 2 writing, pp.51–52",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "s.zza",
+      "letter": "ظ",
+      "name": {
+        "ar": "ظَاءٌ",
+        "en": "ẓā'",
+        "translit": "ẓā'"
+      },
+      "forms": {
+        "isolated": "ظ",
+        "initial": "ظـ",
+        "medial": "ـظـ",
+        "final": "ـظ"
+      },
+      "connectsLeft": true,
+      "family": "tta",
+      "sun": true,
+      "articulation": "A heavy dh: tongue tip between the teeth as for ذ, with the back of the tongue raised, so the sound is deep and full.",
+      "contrasts": [
+        "s.dhal",
+        "s.tta"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 2 writing, pp.51–52",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "s.ain",
+      "letter": "ع",
+      "name": {
+        "ar": "عَيْنٌ",
+        "en": "ʿayn",
+        "translit": "ʿayn"
+      },
+      "forms": {
+        "isolated": "ع",
+        "initial": "عـ",
+        "medial": "ـعـ",
+        "final": "ـع"
+      },
+      "connectsLeft": true,
+      "family": "ain",
+      "sun": false,
+      "articulation": "Made deep in the throat by squeezing it, voiced; English has no such sound. Tighten the throat, don't close it.",
+      "contrasts": [
+        "s.ghain",
+        "s.hha"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 3 writing, pp.79–80",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "s.ghain",
+      "letter": "غ",
+      "name": {
+        "ar": "غَيْنٌ",
+        "en": "ghayn",
+        "translit": "ghayn"
+      },
+      "forms": {
+        "isolated": "غ",
+        "initial": "غـ",
+        "medial": "ـغـ",
+        "final": "ـغ"
+      },
+      "connectsLeft": true,
+      "family": "ain",
+      "sun": false,
+      "articulation": "A voiced rasp at the back of the mouth, like a light gargle; close to the French r in “Paris”.",
+      "contrasts": [
+        "s.ain",
+        "s.kha"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 3 writing, pp.79–80",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "s.fa",
+      "letter": "ف",
+      "name": {
+        "ar": "فَاءٌ",
+        "en": "fā'",
+        "translit": "fā'"
+      },
+      "forms": {
+        "isolated": "ف",
+        "initial": "فـ",
+        "medial": "ـفـ",
+        "final": "ـف"
+      },
+      "connectsLeft": true,
+      "family": "fa",
+      "sun": false,
+      "articulation": "Upper teeth on the lower lip, like English f.",
+      "contrasts": [
+        "s.qaf",
+        "s.tha"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 5 writing, pp.133–134",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "s.qaf",
+      "letter": "ق",
+      "name": {
+        "ar": "قَافٌ",
+        "en": "qāf",
+        "translit": "qāf"
+      },
+      "forms": {
+        "isolated": "ق",
+        "initial": "قـ",
+        "medial": "ـقـ",
+        "final": "ـق"
+      },
+      "connectsLeft": true,
+      "family": "fa",
+      "sun": false,
+      "articulation": "The back of the tongue against the very back of the mouth, deeper than k, with no puff of air.",
+      "contrasts": [
+        "s.fa",
+        "s.ghain"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 5 writing, pp.133–134",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "s.kaf",
+      "letter": "ك",
+      "name": {
+        "ar": "كَافٌ",
+        "en": "kāf",
+        "translit": "kāf"
+      },
+      "forms": {
+        "isolated": "ك",
+        "initial": "كـ",
+        "medial": "ـكـ",
+        "final": "ـك"
+      },
+      "connectsLeft": true,
+      "family": "kaf",
+      "sun": false,
+      "articulation": "The back of the tongue against the soft palate, like English k.",
+      "contrasts": [
+        "s.qaf",
+        "s.lam"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 5 writing, pp.131–132",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "s.lam",
+      "letter": "ل",
+      "name": {
+        "ar": "لَامٌ",
+        "en": "lām",
+        "translit": "lām"
+      },
+      "forms": {
+        "isolated": "ل",
+        "initial": "لـ",
+        "medial": "ـلـ",
+        "final": "ـل"
+      },
+      "connectsLeft": true,
+      "family": "lam",
+      "sun": true,
+      "articulation": "Tongue tip on the ridge behind the upper teeth, like the light l in “leaf”.",
+      "contrasts": [
+        "s.alif",
+        "s.kaf"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 5 writing, pp.131–132",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "s.mim",
+      "letter": "م",
+      "name": {
+        "ar": "مِيمٌ",
+        "en": "mīm",
+        "translit": "mīm"
+      },
+      "forms": {
+        "isolated": "م",
+        "initial": "مـ",
+        "medial": "ـمـ",
+        "final": "ـم"
+      },
+      "connectsLeft": true,
+      "family": "mim",
+      "sun": false,
+      "articulation": "Both lips together, with the sound through the nose, like English m.",
+      "contrasts": [
+        "s.nun",
+        "s.ba"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 5 writing, pp.133–134",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "s.ha",
+      "letter": "ه",
+      "name": {
+        "ar": "هَاءٌ",
+        "en": "hā'",
+        "translit": "hā'"
+      },
+      "forms": {
+        "isolated": "ه",
+        "initial": "هـ",
+        "medial": "ـهـ",
+        "final": "ـه"
+      },
+      "connectsLeft": true,
+      "family": "ha",
+      "sun": false,
+      "articulation": "A light breath from the throat, like h in “hat”. Say it clearly, even at the end of a word.",
+      "contrasts": [
+        "s.hha"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 6 writing, pp.157–158",
+          "relation": "reorders"
+        }
+      ]
     }
   ]
 }

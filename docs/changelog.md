@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### M9 content, batch 2: Foundations F1.L05–L08 (drafts for the teacher; branch `m9-f1-batch2`, not deployed)
+- **F1.L05**, ج ح خ and س ش, told apart by their dots, with ḥā'/khā' listening: 5 Learn cards, 26 steps.
+- **F1.L06**, ص ض ط ظ, the heavy letters, each heard beside its light partner (س د ت ذ): 4 Learn cards, 27 steps.
+- **F1.L07**, ع غ ف ق at the start, middle and end of a word, and the shape لا: 4 Learn cards, 30 steps.
+- **F1.L08**, ك ل م ه, the alphabet order, and a mixed review of look-alike letters: 4 Learn cards, 31 steps. Requires F1.L01–L07 (curriculum 04).
+- **Banks:** the last 17 letters, so all 28 are in, each with forms, articulation and contrasts. 2 script points: lām-alif (لا) and the alphabet order, each with a full explanation, a table and *Watch out*. All drafts.
+- Reading words are short-vowel past-tense verbs using only letters already taught. Each lesson's note lists them with their glosses for the teacher; the lām-alif point's Arabic name is left blank for him to supply, and the L07 note offers to move لا after ل.
+- **Audio:** 285 new clips (95 texts × 3 voices); all 178 spoken texts have all 3 voices.
+- Checks (`npm run check`): 207 unit and 94 browser tests pass; every lesson plays end to end in both browsers. A lesson with a missing Learn card was planted and refused (`taught_before_tested`).
+
 ### M9 content, batch 1: Foundations F1.L02–L04 (drafts for the teacher; deployed 2026-11-11)
 - **F1.L02**, ن ي with kasra and ḍamma: 2 Learn cards, short-vowel explanation, 14 steps.
 - **F1.L03**, joining (start, middle and end forms of ب ت ث ن ي): read through real short-vowel words (نَبَتَ، ثَبَتَ، يَثِبُ), 12 steps.

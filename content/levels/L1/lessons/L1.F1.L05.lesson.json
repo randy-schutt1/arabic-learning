@@ -1,0 +1,1070 @@
+{
+  "kind": "lesson",
+  "id": "L1.F1.L05",
+  "schemaVersion": "0.2",
+  "contentVersion": 1,
+  "title": {
+    "ar": "",
+    "en": "ج ح خ and س ش: letters told apart by their dots"
+  },
+  "unit": "L1.F1",
+  "order": 5,
+  "track": "foundations",
+  "estimatedMinutes": 14,
+  "objectives": [
+    {
+      "id": "obj.L1.F1.L05.1",
+      "canDo": "I can tell ج ح خ apart, and س from ش, by their dots.",
+      "skill": "script"
+    },
+    {
+      "id": "obj.L1.F1.L05.2",
+      "canDo": "I can hear the difference between ح and خ.",
+      "skill": "pronunciation"
+    },
+    {
+      "id": "obj.L1.F1.L05.3",
+      "canDo": "I can read short words like خَرَجَ and سَجَدَ.",
+      "skill": "reading"
+    }
+  ],
+  "prerequisites": {
+    "hard": []
+  },
+  "introduces": {
+    "sounds": [
+      "s.jim",
+      "s.hha",
+      "s.kha",
+      "s.sin",
+      "s.shin"
+    ]
+  },
+  "recycles": [
+    "s.ba",
+    "s.tha",
+    "s.ra",
+    "s.dal",
+    "g.letter.forms",
+    "g.short.vowels"
+  ],
+  "steps": [
+    {
+      "id": "ex.L1.F1.L05.01",
+      "type": "explain",
+      "objective": "obj.L1.F1.L05.1",
+      "targets": [
+        "s.jim",
+        "s.hha",
+        "s.kha"
+      ],
+      "prompt": {
+        "ar": "جَ حَ خَ",
+        "en": "Three letters share one body. Only the dot changes: one dot below is jīm, no dot is ḥā', one dot above is khā'. Read from the right: ja, ḥa, kha.",
+        "translit": "ja · ḥa · kha"
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "جَ",
+            "en": "jīm with a fatḥa: ja",
+            "translit": "ja"
+          },
+          {
+            "ar": "حَ",
+            "en": "ḥā' with a fatḥa: ḥa",
+            "translit": "ḥa"
+          },
+          {
+            "ar": "خَ",
+            "en": "khā' with a fatḥa: kha",
+            "translit": "kha"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F1.L05.02",
+      "type": "learn",
+      "targets": [
+        "s.jim"
+      ]
+    },
+    {
+      "id": "ex.L1.F1.L05.03",
+      "type": "learn",
+      "targets": [
+        "s.hha"
+      ]
+    },
+    {
+      "id": "ex.L1.F1.L05.04",
+      "type": "learn",
+      "targets": [
+        "s.kha"
+      ]
+    },
+    {
+      "id": "ex.L1.F1.L05.05",
+      "type": "explain",
+      "objective": "obj.L1.F1.L05.1",
+      "targets": [
+        "s.sin",
+        "s.shin"
+      ],
+      "prompt": {
+        "ar": "سَ شَ",
+        "en": "Sīn has three small teeth and a bowl. Shīn has the same body with three dots above. Read from the right: sa, sha.",
+        "translit": "sa · sha"
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "س",
+            "en": "sīn: no dots",
+            "diacritics": "none"
+          },
+          {
+            "ar": "ش",
+            "en": "shīn: three dots above",
+            "diacritics": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F1.L05.06",
+      "type": "learn",
+      "targets": [
+        "s.sin"
+      ]
+    },
+    {
+      "id": "ex.L1.F1.L05.07",
+      "type": "learn",
+      "targets": [
+        "s.shin"
+      ]
+    },
+    {
+      "id": "ex.L1.F1.L05.08",
+      "type": "listen_choose",
+      "objective": "obj.L1.F1.L05.2",
+      "targets": [
+        "s.jim"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "جَ",
+          "en": "ja",
+          "translit": "ja"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "ج",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ح",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "jim_vs_hha"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "خ",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "jim_vs_kha"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L05.09",
+      "type": "listen_choose",
+      "objective": "obj.L1.F1.L05.2",
+      "targets": [
+        "s.hha"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "حِ",
+          "en": "ḥi",
+          "translit": "ḥi"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "خ",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "hha_vs_kha"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ح",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "ج",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "jim_vs_hha"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L05.10",
+      "type": "listen_choose",
+      "objective": "obj.L1.F1.L05.2",
+      "targets": [
+        "s.kha"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "خُ",
+          "en": "khu",
+          "translit": "khu"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "ح",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "hha_vs_kha"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ج",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "jim_vs_kha"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "خ",
+              "en": "",
+              "diacritics": "none"
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L05.11",
+      "type": "listen_choose",
+      "objective": "obj.L1.F1.L05.1",
+      "targets": [
+        "s.sin"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "سَ",
+          "en": "sa",
+          "translit": "sa"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "س",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ش",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "sin_vs_shin"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "ث",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "sin_vs_tha"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L05.12",
+      "type": "listen_choose",
+      "objective": "obj.L1.F1.L05.1",
+      "targets": [
+        "s.shin"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "شِ",
+          "en": "shi",
+          "translit": "shi"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "س",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "sin_vs_shin"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ش",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "ث",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "shin_vs_tha"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L05.13",
+      "type": "match",
+      "objective": "obj.L1.F1.L05.1",
+      "targets": [
+        "s.jim",
+        "s.hha",
+        "s.kha",
+        "s.sin",
+        "s.shin"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "",
+        "en": "Match each letter to its name."
+      },
+      "payload": {
+        "left": [
+          {
+            "id": "l1",
+            "text": {
+              "ar": "ج",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "l2",
+            "text": {
+              "ar": "ح",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "l3",
+            "text": {
+              "ar": "خ",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "l4",
+            "text": {
+              "ar": "س",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "l5",
+            "text": {
+              "ar": "ش",
+              "en": "",
+              "diacritics": "none"
+            }
+          }
+        ],
+        "right": [
+          {
+            "id": "r1",
+            "text": {
+              "ar": "خَاءٌ",
+              "en": "khā'",
+              "translit": "khā'"
+            }
+          },
+          {
+            "id": "r2",
+            "text": {
+              "ar": "سِينٌ",
+              "en": "sīn",
+              "translit": "sīn"
+            }
+          },
+          {
+            "id": "r3",
+            "text": {
+              "ar": "شِينٌ",
+              "en": "shīn",
+              "translit": "shīn"
+            }
+          },
+          {
+            "id": "r4",
+            "text": {
+              "ar": "جِيمٌ",
+              "en": "jīm",
+              "translit": "jīm"
+            }
+          },
+          {
+            "id": "r5",
+            "text": {
+              "ar": "حَاءٌ",
+              "en": "ḥā'",
+              "translit": "ḥā'"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "l1": "r4",
+        "l2": "r5",
+        "l3": "r1",
+        "l4": "r2",
+        "l5": "r3"
+      },
+      "grading": {
+        "mode": "set_match"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L05.14",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F1.L05.1",
+      "targets": [
+        "s.kha"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "",
+        "en": "Which of these has one dot above?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "ج",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "jim_vs_kha"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "خ",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "ح",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "hha_vs_kha"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L05.15",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F1.L05.1",
+      "targets": [
+        "s.shin"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "",
+        "en": "Which is shīn?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "س",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "sin_vs_shin"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ش",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "ث",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "shin_vs_tha"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L05.16",
+      "type": "listen_choose",
+      "objective": "obj.L1.F1.L05.2",
+      "targets": [
+        "s.kha",
+        "g.letter.forms"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "خَرَجَ",
+          "en": "kharaja (to go out)",
+          "translit": "kha-ra-ja"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "خَرَجَ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "حَرَجَ",
+              "en": ""
+            },
+            "errorTag": "hha_vs_kha"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "خَرَحَ",
+              "en": ""
+            },
+            "errorTag": "jim_vs_hha"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L05.17",
+      "type": "listen_choose",
+      "objective": "obj.L1.F1.L05.3",
+      "targets": [
+        "s.sin",
+        "s.jim"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "سَجَدَ",
+          "en": "sajada (to prostrate)",
+          "translit": "sa-ja-da"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "شَجَدَ",
+              "en": ""
+            },
+            "errorTag": "sin_vs_shin"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "سَجَدَ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "سَحَدَ",
+              "en": ""
+            },
+            "errorTag": "jim_vs_hha"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L05.18",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F1.L05.3",
+      "targets": [
+        "s.shin",
+        "g.letter.forms"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "شَرِبَ",
+        "en": "Which letter is first, on the right?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "ش",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "س",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "sin_vs_shin"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "ث",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "shin_vs_tha"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L05.19",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F1.L05.3",
+      "targets": [
+        "s.hha",
+        "g.letter.forms"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "بَحَثَ",
+        "en": "Which letter is in the middle?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "خ",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "hha_vs_kha"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ح",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "ج",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "jim_vs_hha"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L05.20",
+      "type": "trace_letter",
+      "objective": "obj.L1.F1.L05.1",
+      "targets": [
+        "s.jim"
+      ],
+      "facet": "spell",
+      "prompt": {
+        "ar": "",
+        "en": "Trace jīm: the small head at the top, then the deep bowl below the line. The dot goes inside the bowl."
+      },
+      "payload": {
+        "letter": "ج",
+        "form": "isolated"
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L05.21",
+      "type": "trace_letter",
+      "objective": "obj.L1.F1.L05.1",
+      "targets": [
+        "s.sin"
+      ],
+      "facet": "spell",
+      "prompt": {
+        "ar": "",
+        "en": "Trace sīn: three small teeth from the right, then the bowl below the line."
+      },
+      "payload": {
+        "letter": "س",
+        "form": "isolated"
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L05.22",
+      "type": "read_aloud",
+      "objective": "obj.L1.F1.L05.2",
+      "targets": [
+        "s.jim",
+        "s.hha",
+        "s.kha",
+        "s.sin",
+        "s.shin"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "جَ حَ خَ سَ شَ",
+        "en": "Read aloud, right to left.",
+        "translit": "ja · ḥa · kha · sa · sha"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L05.23",
+      "type": "read_aloud",
+      "objective": "obj.L1.F1.L05.3",
+      "targets": [
+        "s.kha",
+        "s.sin",
+        "s.shin",
+        "g.letter.forms"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "خَرَجَ سَجَدَ شَرِبَ",
+        "en": "Read aloud, right to left.",
+        "translit": "kha-ra-ja · sa-ja-da · sha-ri-ba"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L05.24",
+      "type": "listen_choose",
+      "objective": "obj.L1.F1.L05.2",
+      "targets": [
+        "s.kha"
+      ],
+      "facet": "listen",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "خِ",
+          "en": "khi",
+          "translit": "khi"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "حِ",
+              "en": ""
+            },
+            "errorTag": "hha_vs_kha"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "جِ",
+              "en": ""
+            },
+            "errorTag": "jim_vs_kha"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "خِ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L05.25",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F1.L05.1",
+      "targets": [
+        "s.sin"
+      ],
+      "facet": "recognize",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which is sīn?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "ش",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "sin_vs_shin"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ث",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "sin_vs_tha"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "س",
+              "en": "",
+              "diacritics": "none"
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L05.26",
+      "type": "listen_choose",
+      "objective": "obj.L1.F1.L05.2",
+      "targets": [
+        "s.hha"
+      ],
+      "facet": "listen",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "حَرَثَ",
+          "en": "ḥaratha (to plough)",
+          "translit": "ḥa-ra-tha"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "حَرَثَ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "خَرَثَ",
+              "en": ""
+            },
+            "errorTag": "hha_vs_kha"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "جَرَثَ",
+              "en": ""
+            },
+            "errorTag": "jim_vs_hha"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    }
+  ],
+  "mastery": {
+    "minAccuracy": 0.85,
+    "minFacets": 2,
+    "requireDelayedRecall": true
+  },
+  "sources": [
+    {
+      "book": "ABY1.1",
+      "locator": "Unit 3 writing, pp.77–78 (ج ح خ); Unit 4 writing, pp.103–104 (س ش)",
+      "relation": "reorders"
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "needsTeacherReview": true,
+    "flags": [
+      "diacritics",
+      "translation",
+      "pronunciation"
+    ],
+    "notes": "Draft note for the teacher: the reading words are common past-tense verbs: خَرَجَ (to go out), سَجَدَ (to prostrate), شَرِبَ (to drink), بَحَثَ (to search), حَرَثَ (to plough). Learners see a meaning only where a word is heard. Please check the harakat and these glosses. Wrong options such as حَرَجَ and شَجَدَ are made-up spellings for the listening checks, not words to learn."
+  }
+}
