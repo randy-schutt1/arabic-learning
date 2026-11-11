@@ -1,0 +1,877 @@
+{
+  "kind": "lesson",
+  "id": "L1.F1.L04",
+  "schemaVersion": "0.2",
+  "contentVersion": 1,
+  "title": {
+    "ar": "",
+    "en": "د ذ ر ز و: letters that never join forward"
+  },
+  "unit": "L1.F1",
+  "order": 4,
+  "track": "foundations",
+  "estimatedMinutes": 12,
+  "objectives": [
+    {
+      "id": "obj.L1.F1.L04.1",
+      "canDo": "I can name the six letters that never join to the next: ا د ذ ر ز و.",
+      "skill": "script"
+    },
+    {
+      "id": "obj.L1.F1.L04.2",
+      "canDo": "I can read and hear د ذ ر ز و with short vowels.",
+      "skill": "pronunciation"
+    }
+  ],
+  "prerequisites": {
+    "hard": []
+  },
+  "introduces": {
+    "sounds": [
+      "s.dal",
+      "s.dhal",
+      "s.ra",
+      "s.zay",
+      "s.waw"
+    ],
+    "grammar": [
+      "g.non.connectors"
+    ]
+  },
+  "recycles": [
+    "s.alif",
+    "s.ba",
+    "g.letter.forms",
+    "g.short.vowels"
+  ],
+  "steps": [
+    {
+      "id": "ex.L1.F1.L04.01",
+      "type": "explain",
+      "objective": "obj.L1.F1.L04.1",
+      "targets": [
+        "g.non.connectors"
+      ],
+      "prompt": {
+        "ar": "وَرَدَ",
+        "en": "Six letters never join to the letter after them: ا د ذ ر ز و. In wa-ra-da, no letter joins the next one, but it is still one word.",
+        "translit": "wa-ra-da"
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "وَرَدَ",
+            "en": "warada (to arrive)",
+            "translit": "wa-ra-da"
+          },
+          {
+            "ar": "بَذَرَ",
+            "en": "badhara (to sow seed)",
+            "translit": "ba-dha-ra"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F1.L04.18",
+      "type": "learn",
+      "targets": [
+        "s.dal"
+      ]
+    },
+    {
+      "id": "ex.L1.F1.L04.19",
+      "type": "learn",
+      "targets": [
+        "s.dhal"
+      ]
+    },
+    {
+      "id": "ex.L1.F1.L04.20",
+      "type": "learn",
+      "targets": [
+        "s.ra"
+      ]
+    },
+    {
+      "id": "ex.L1.F1.L04.21",
+      "type": "learn",
+      "targets": [
+        "s.zay"
+      ]
+    },
+    {
+      "id": "ex.L1.F1.L04.22",
+      "type": "learn",
+      "targets": [
+        "s.waw"
+      ]
+    },
+    {
+      "id": "ex.L1.F1.L04.02",
+      "type": "explain",
+      "objective": "obj.L1.F1.L04.2",
+      "targets": [
+        "s.dal",
+        "s.dhal",
+        "s.ra",
+        "s.zay"
+      ],
+      "prompt": {
+        "ar": "",
+        "en": "Two pairs where a dot makes the difference: dāl and dhāl sit on the line; rā' and zāy curve below it."
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "د",
+            "en": "dāl: no dot",
+            "diacritics": "none"
+          },
+          {
+            "ar": "ذ",
+            "en": "dhāl: one dot above",
+            "diacritics": "none"
+          },
+          {
+            "ar": "ر",
+            "en": "rā': no dot",
+            "diacritics": "none"
+          },
+          {
+            "ar": "ز",
+            "en": "zāy: one dot above",
+            "diacritics": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F1.L04.03",
+      "type": "listen_choose",
+      "objective": "obj.L1.F1.L04.2",
+      "targets": [
+        "s.dal"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "دَ",
+          "en": "da",
+          "translit": "da"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "د",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ذ",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "dal_vs_dhal"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "ر",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "dal_vs_ra"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L04.04",
+      "type": "listen_choose",
+      "objective": "obj.L1.F1.L04.2",
+      "targets": [
+        "s.dhal"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "ذَ",
+          "en": "dha",
+          "translit": "dha"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "د",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "dal_vs_dhal"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ز",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "dhal_vs_zay"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "ذ",
+              "en": "",
+              "diacritics": "none"
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L04.05",
+      "type": "listen_choose",
+      "objective": "obj.L1.F1.L04.2",
+      "targets": [
+        "s.ra"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "رُ",
+          "en": "ru",
+          "translit": "ru"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "ز",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "ra_vs_zay"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ر",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "و",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "ra_vs_waw"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L04.06",
+      "type": "listen_choose",
+      "objective": "obj.L1.F1.L04.2",
+      "targets": [
+        "s.zay"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "زِ",
+          "en": "zi",
+          "translit": "zi"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "ز",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ر",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "ra_vs_zay"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "ذ",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "dhal_vs_zay"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L04.07",
+      "type": "listen_choose",
+      "objective": "obj.L1.F1.L04.2",
+      "targets": [
+        "s.waw"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "وَ",
+          "en": "wa",
+          "translit": "wa"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "ر",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "ra_vs_waw"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "و",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "د",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "dal_vs_ra"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L04.08",
+      "type": "match",
+      "objective": "obj.L1.F1.L04.2",
+      "targets": [
+        "s.dal",
+        "s.dhal",
+        "s.ra",
+        "s.zay",
+        "s.waw"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "",
+        "en": "Match each letter to its name."
+      },
+      "payload": {
+        "left": [
+          {
+            "id": "l1",
+            "text": {
+              "ar": "د",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "l2",
+            "text": {
+              "ar": "ذ",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "l3",
+            "text": {
+              "ar": "ر",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "l4",
+            "text": {
+              "ar": "ز",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "l5",
+            "text": {
+              "ar": "و",
+              "en": "",
+              "diacritics": "none"
+            }
+          }
+        ],
+        "right": [
+          {
+            "id": "r1",
+            "text": {
+              "ar": "زَايٌ",
+              "en": "zāy",
+              "translit": "zāy"
+            }
+          },
+          {
+            "id": "r2",
+            "text": {
+              "ar": "دَالٌ",
+              "en": "dāl",
+              "translit": "dāl"
+            }
+          },
+          {
+            "id": "r3",
+            "text": {
+              "ar": "وَاوٌ",
+              "en": "wāw",
+              "translit": "wāw"
+            }
+          },
+          {
+            "id": "r4",
+            "text": {
+              "ar": "ذَالٌ",
+              "en": "dhāl",
+              "translit": "dhāl"
+            }
+          },
+          {
+            "id": "r5",
+            "text": {
+              "ar": "رَاءٌ",
+              "en": "rā'",
+              "translit": "rā'"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "l1": "r2",
+        "l2": "r4",
+        "l3": "r5",
+        "l4": "r1",
+        "l5": "r3"
+      },
+      "grading": {
+        "mode": "set_match"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L04.09",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F1.L04.1",
+      "targets": [
+        "g.non.connectors",
+        "s.dal",
+        "s.waw"
+      ],
+      "facet": "analyze",
+      "prompt": {
+        "ar": "",
+        "en": "Which of these letters joins to the letter after it?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "د",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "non_connector"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ب",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "و",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "non_connector"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L04.10",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F1.L04.1",
+      "targets": [
+        "g.non.connectors",
+        "s.dhal"
+      ],
+      "facet": "analyze",
+      "prompt": {
+        "ar": "بَذَرَ",
+        "en": "After which letter does this word break?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "ب",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "non_connector"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ذ",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "ر",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "form_position"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L04.11",
+      "type": "trace_letter",
+      "objective": "obj.L1.F1.L04.2",
+      "targets": [
+        "s.dal"
+      ],
+      "facet": "spell",
+      "prompt": {
+        "ar": "",
+        "en": "Trace dāl: a small corner that sits on the line."
+      },
+      "payload": {
+        "letter": "د",
+        "form": "isolated"
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L04.12",
+      "type": "trace_letter",
+      "objective": "obj.L1.F1.L04.2",
+      "targets": [
+        "s.ra"
+      ],
+      "facet": "spell",
+      "prompt": {
+        "ar": "",
+        "en": "Trace rā': a short curve that dips below the line."
+      },
+      "payload": {
+        "letter": "ر",
+        "form": "isolated"
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L04.13",
+      "type": "read_aloud",
+      "objective": "obj.L1.F1.L04.2",
+      "targets": [
+        "s.dal",
+        "s.dhal",
+        "s.ra",
+        "s.zay",
+        "s.waw"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "دَ ذَ رَ زَ وَ",
+        "en": "Read aloud, right to left.",
+        "translit": "da · dha · ra · za · wa"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L04.14",
+      "type": "read_aloud",
+      "objective": "obj.L1.F1.L04.1",
+      "targets": [
+        "g.non.connectors",
+        "s.waw"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "وَرَدَ بَذَرَ",
+        "en": "Read aloud, right to left.",
+        "translit": "wa-ra-da · ba-dha-ra"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L04.15",
+      "type": "listen_choose",
+      "objective": "obj.L1.F1.L04.2",
+      "targets": [
+        "s.dhal"
+      ],
+      "facet": "listen",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "ذِ",
+          "en": "dhi",
+          "translit": "dhi"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "ذِ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "زِ",
+              "en": ""
+            },
+            "errorTag": "dhal_vs_zay"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "دِ",
+              "en": ""
+            },
+            "errorTag": "dal_vs_dhal"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L04.16",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F1.L04.1",
+      "targets": [
+        "g.non.connectors",
+        "s.zay"
+      ],
+      "facet": "analyze",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which letter never joins to the letter after it?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "ن",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "non_connector"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ز",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "ت",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "non_connector"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L04.17",
+      "type": "listen_choose",
+      "objective": "obj.L1.F1.L04.2",
+      "targets": [
+        "s.dal",
+        "s.ra",
+        "g.non.connectors"
+      ],
+      "facet": "listen",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "دَبَرَ",
+          "en": "da-ba-ra (a word to read)",
+          "translit": "da-ba-ra"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "ذَبَرَ",
+              "en": ""
+            },
+            "errorTag": "dal_vs_dhal"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "دَبَرَ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "دَبَزَ",
+              "en": ""
+            },
+            "errorTag": "ra_vs_zay"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    }
+  ],
+  "mastery": {
+    "minAccuracy": 0.85,
+    "minFacets": 2,
+    "requireDelayedRecall": true
+  },
+  "sources": [
+    {
+      "book": "ABY1.1",
+      "locator": "Unit 1 writing, pp.24–25 (أ د ذ, ر ز و)",
+      "relation": "reorders"
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "needsTeacherReview": true,
+    "flags": [
+      "diacritics",
+      "pronunciation"
+    ],
+    "notes": "Draft note for the teacher: دَبَرَ is used only as a reading word (no meaning is taught in F1); its gloss was left out deliberately. Please check it, or suggest a better short-vowel word with د ب ر."
+  }
+}

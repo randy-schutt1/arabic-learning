@@ -367,6 +367,296 @@
           "locator": "Unit 1, Dialogue 2, pp.4–5"
         }
       ]
+    },
+    {
+      "id": "g.short.vowels",
+      "name": {
+        "ar": "الْحَرَكَاتُ",
+        "en": "Short vowels: fatḥa, kasra, ḍamma"
+      },
+      "level": "use",
+      "explanation": {
+        "short": "Three small marks give a letter its vowel. Fatḥa, a stroke above, says a. Kasra, a stroke below, says i. Ḍamma, a small wāw above, says u: ba, bi, bu.",
+        "full": "A letter on its own is a consonant. The small marks written above or below it, the ḥarakāt, tell you which short vowel follows it.\n\nFatḥa is a short slanting stroke above the letter and says a, as in ba. Kasra is the same stroke below the letter and says i, as in bi. Ḍamma is a small wāw above the letter and says u, as in bu.\n\nThe vowel always comes after the letter that carries it. Keep these vowels short: a long ā, ī or ū is written with a letter, which you will meet in Foundations F2.",
+        "table": {
+          "head": [
+            "Mark",
+            "Name",
+            "Says",
+            "Example"
+          ],
+          "rows": [
+            [
+              "ـَ",
+              "fatḥa",
+              "a",
+              {
+                "ar": "بَ",
+                "en": "ba",
+                "translit": "ba"
+              }
+            ],
+            [
+              "ـِ",
+              "kasra",
+              "i",
+              {
+                "ar": "بِ",
+                "en": "bi",
+                "translit": "bi"
+              }
+            ],
+            [
+              "ـُ",
+              "ḍamma",
+              "u",
+              {
+                "ar": "بُ",
+                "en": "bu",
+                "translit": "bu"
+              }
+            ]
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ar": "بَ",
+          "en": "ba",
+          "translit": "ba"
+        },
+        {
+          "ar": "بِ",
+          "en": "bi",
+          "translit": "bi"
+        },
+        {
+          "ar": "بُ",
+          "en": "bu",
+          "translit": "bu"
+        }
+      ],
+      "commonErrors": [
+        {
+          "tag": "vowel_kasra_damma",
+          "wrong": "bu for بِ",
+          "right": "bi",
+          "why": "Kasra sits below the letter and says i; ḍamma sits above and says u."
+        },
+        {
+          "tag": "vowel_fatha_kasra",
+          "wrong": "bi for بَ",
+          "right": "ba",
+          "why": "Fatḥa is above the letter (a); kasra is below it (i)."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "grammar_explanation",
+          "pronunciation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 2 writing, pp.49–51",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "g.letter.forms",
+      "name": {
+        "ar": "أَشْكَالُ الْحُرُوفِ",
+        "en": "Joining: the four forms of a letter"
+      },
+      "level": "use",
+      "explanation": {
+        "short": "Most letters join to the next one in a word and change shape to do it. A letter keeps its dots, so look for the dots to know it at the start, in the middle or at the end.",
+        "full": "Arabic is written joined up, like handwriting. Most letters link to the letter after them, so each has up to four shapes: alone, at the start of a word, in the middle, and at the end.\n\nIn the bā' family (ب ت ث ن ي) the change is easy to see. At the start and in the middle each letter shrinks to a short tooth; at the end it keeps its full bowl. The dots never move, so they tell you which letter the tooth is.\n\nRead a word letter by letter from the right: in nabata, the tooth with one dot above is nūn, the next with one dot below is bā', and the last is tā'.",
+        "table": {
+          "head": [
+            "Letter",
+            "Alone",
+            "At the start",
+            "In the middle",
+            "At the end"
+          ],
+          "rows": [
+            [
+              "bā'",
+              "ب",
+              "بـ",
+              "ـبـ",
+              "ـب"
+            ],
+            [
+              "tā'",
+              "ت",
+              "تـ",
+              "ـتـ",
+              "ـت"
+            ],
+            [
+              "thā'",
+              "ث",
+              "ثـ",
+              "ـثـ",
+              "ـث"
+            ],
+            [
+              "nūn",
+              "ن",
+              "نـ",
+              "ـنـ",
+              "ـن"
+            ],
+            [
+              "yā'",
+              "ي",
+              "يـ",
+              "ـيـ",
+              "ـي"
+            ]
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ar": "نَبَتَ",
+          "en": "nabata (to sprout)",
+          "translit": "na-ba-ta"
+        },
+        {
+          "ar": "ثَبَتَ",
+          "en": "thabata (to stand firm)",
+          "translit": "tha-ba-ta"
+        }
+      ],
+      "commonErrors": [
+        {
+          "tag": "form_position",
+          "wrong": "reading a word from the left",
+          "right": "start at the right",
+          "why": "The first letter of a word is the one on the right."
+        },
+        {
+          "tag": "dots_in_teeth",
+          "wrong": "guessing a tooth from its shape",
+          "right": "count its dots",
+          "why": "At the start and in the middle, ب ت ث ن ي look the same apart from their dots."
+        }
+      ],
+      "dependsOn": [
+        "g.short.vowels"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "grammar_explanation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 2 writing, pp.49–51",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "g.non.connectors",
+      "name": {
+        "ar": "الْحُرُوفُ الْمُنْفَصِلَةُ",
+        "en": "Letters that never join forward"
+      },
+      "level": "use",
+      "explanation": {
+        "short": "Six letters never join to the letter after them: ا د ذ ر ز و. They join to the letter before, then leave a gap, so a word can break into pieces and still be one word.",
+        "full": "Six letters never join to the letter that follows them: alif, dāl, dhāl, rā', zāy and wāw. They can join to the letter before them, but after them the writing always breaks.\n\nSo a word can look like two or three pieces. In warada (وَرَدَ) no letter joins at all: wāw, rā' and dāl each stand apart. In badhara, bā' joins dhāl, then the writing breaks before rā'.\n\nThe letter after one of these six starts again in its start-of-word form. That gap is part of the spelling, not a space between words.",
+        "table": {
+          "head": [
+            "Letter",
+            "Name",
+            "Joins the next letter?"
+          ],
+          "rows": [
+            [
+              "ا",
+              "alif",
+              "no"
+            ],
+            [
+              "د",
+              "dāl",
+              "no"
+            ],
+            [
+              "ذ",
+              "dhāl",
+              "no"
+            ],
+            [
+              "ر",
+              "rā'",
+              "no"
+            ],
+            [
+              "ز",
+              "zāy",
+              "no"
+            ],
+            [
+              "و",
+              "wāw",
+              "no"
+            ]
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ar": "وَرَدَ",
+          "en": "warada (to arrive)",
+          "translit": "wa-ra-da"
+        },
+        {
+          "ar": "بَذَرَ",
+          "en": "badhara (to sow seed)",
+          "translit": "ba-dha-ra"
+        }
+      ],
+      "commonErrors": [
+        {
+          "tag": "non_connector",
+          "wrong": "reading a gap after د as the end of a word",
+          "right": "the word carries on",
+          "why": "ا د ذ ر ز و always leave a gap after themselves, even in the middle of a word."
+        }
+      ],
+      "dependsOn": [
+        "g.letter.forms"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "grammar_explanation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1 writing, pp.24–25",
+          "relation": "reorders"
+        }
+      ]
     }
   ]
 }

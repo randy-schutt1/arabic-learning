@@ -1,0 +1,582 @@
+{
+  "kind": "lesson",
+  "id": "L1.F1.L03",
+  "schemaVersion": "0.2",
+  "contentVersion": 1,
+  "title": {
+    "ar": "",
+    "en": "Joining: letters at the start, middle and end"
+  },
+  "unit": "L1.F1",
+  "order": 3,
+  "track": "foundations",
+  "estimatedMinutes": 12,
+  "objectives": [
+    {
+      "id": "obj.L1.F1.L03.1",
+      "canDo": "I can find a letter at the start, in the middle or at the end of a word by its dots.",
+      "skill": "script"
+    },
+    {
+      "id": "obj.L1.F1.L03.2",
+      "canDo": "I can read short joined words like نَبَتَ.",
+      "skill": "reading"
+    }
+  ],
+  "prerequisites": {
+    "hard": []
+  },
+  "introduces": {
+    "grammar": [
+      "g.letter.forms"
+    ]
+  },
+  "recycles": [
+    "s.ba",
+    "s.ta",
+    "s.tha",
+    "s.nun",
+    "s.ya",
+    "g.short.vowels"
+  ],
+  "steps": [
+    {
+      "id": "ex.L1.F1.L03.01",
+      "type": "explain",
+      "objective": "obj.L1.F1.L03.1",
+      "targets": [
+        "g.letter.forms"
+      ],
+      "prompt": {
+        "ar": "نَبَتَ",
+        "en": "Most letters join to the next one and change shape to do it. At the start and in the middle, ب ت ث ن ي shrink to a tooth; at the end they keep their bowl. Read from the right: na-ba-ta.",
+        "translit": "na-ba-ta"
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "نَبَتَ",
+            "en": "nabata (to sprout)",
+            "translit": "na-ba-ta"
+          },
+          {
+            "ar": "ثَبَتَ",
+            "en": "thabata (to stand firm)",
+            "translit": "tha-ba-ta"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F1.L03.02",
+      "type": "explain",
+      "objective": "obj.L1.F1.L03.1",
+      "targets": [
+        "g.letter.forms",
+        "s.nun",
+        "s.ba",
+        "s.ta"
+      ],
+      "prompt": {
+        "ar": "",
+        "en": "The dots never move, so they tell the teeth apart. In na-ba-ta: one dot above is nūn, one dot below is bā', two dots above is tā'."
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "ن",
+            "en": "nūn: one dot above",
+            "diacritics": "none"
+          },
+          {
+            "ar": "ب",
+            "en": "bā': one dot below",
+            "diacritics": "none"
+          },
+          {
+            "ar": "ت",
+            "en": "tā': two dots above",
+            "diacritics": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F1.L03.03",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F1.L03.1",
+      "targets": [
+        "g.letter.forms",
+        "s.nun"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "نَبَتَ",
+        "en": "Which letter is first, on the right?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "ن",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ب",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "dots_in_teeth"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "ت",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "form_position"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L03.04",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F1.L03.1",
+      "targets": [
+        "g.letter.forms",
+        "s.ba"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "ثَبَتَ",
+        "en": "Which letter is in the middle?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "ث",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "form_position"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ب",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "ن",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "dots_in_teeth"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L03.05",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F1.L03.1",
+      "targets": [
+        "g.letter.forms",
+        "s.ta"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "ثَبَتَ",
+        "en": "Which letter is last, on the left?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "ت",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ث",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "form_position"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "ب",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "dots_in_teeth"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L03.06",
+      "type": "listen_choose",
+      "objective": "obj.L1.F1.L03.2",
+      "targets": [
+        "g.letter.forms"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "نَبَتَ",
+          "en": "nabata (to sprout)",
+          "translit": "na-ba-ta"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "ثَبَتَ",
+              "en": ""
+            },
+            "errorTag": "dots_in_teeth"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "نَبَتَ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "بَنَتَ",
+              "en": ""
+            },
+            "errorTag": "form_position"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L03.07",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F1.L03.1",
+      "targets": [
+        "g.letter.forms",
+        "s.ya"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "يَثِبُ",
+        "en": "Which letter is first, on the right?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "ب",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "dots_in_teeth"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ي",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "ث",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "form_position"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L03.08",
+      "type": "read_aloud",
+      "objective": "obj.L1.F1.L03.2",
+      "targets": [
+        "g.letter.forms",
+        "g.short.vowels"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "نَبَتَ ثَبَتَ",
+        "en": "Read aloud, right to left.",
+        "translit": "na-ba-ta · tha-ba-ta"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L03.09",
+      "type": "listen_choose",
+      "objective": "obj.L1.F1.L03.2",
+      "targets": [
+        "g.letter.forms",
+        "s.tha"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "ثَبَتَ",
+          "en": "thabata (to stand firm)",
+          "translit": "tha-ba-ta"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "نَبَتَ",
+              "en": ""
+            },
+            "errorTag": "dots_in_teeth"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "تَبَثَ",
+              "en": ""
+            },
+            "errorTag": "form_position"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "ثَبَتَ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L03.10",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F1.L03.1",
+      "targets": [
+        "g.letter.forms",
+        "s.tha"
+      ],
+      "facet": "recognize",
+      "role": "exit",
+      "prompt": {
+        "ar": "يَثِبُ",
+        "en": "Which letter is in the middle?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "ث",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ت",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "dots_in_teeth"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "ب",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "form_position"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L03.11",
+      "type": "listen_choose",
+      "objective": "obj.L1.F1.L03.2",
+      "targets": [
+        "g.letter.forms",
+        "g.short.vowels"
+      ],
+      "facet": "listen",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "يَثِبُ",
+          "en": "yathibu (he jumps)",
+          "translit": "ya-thi-bu"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "يَثِبُ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "يَثِبَ",
+              "en": ""
+            },
+            "errorTag": "vowel_kasra_damma"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "بَثِبُ",
+              "en": ""
+            },
+            "errorTag": "dots_in_teeth"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F1.L03.12",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F1.L03.1",
+      "targets": [
+        "g.letter.forms"
+      ],
+      "facet": "analyze",
+      "role": "exit",
+      "prompt": {
+        "ar": "نَبَتَ",
+        "en": "How many letters are in this word?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "two"
+            },
+            "errorTag": "form_position"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "three"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "four"
+            },
+            "errorTag": "dots_in_teeth"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    }
+  ],
+  "mastery": {
+    "minAccuracy": 0.85,
+    "minFacets": 2,
+    "requireDelayedRecall": true
+  },
+  "sources": [
+    {
+      "book": "ABY1.1",
+      "locator": "Unit 2 writing, pp.49–51 (ب ت ث ن ي)",
+      "relation": "reorders"
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "needsTeacherReview": true,
+    "flags": [
+      "diacritics",
+      "pronunciation"
+    ]
+  }
+}

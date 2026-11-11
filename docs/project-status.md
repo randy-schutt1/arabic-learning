@@ -117,7 +117,7 @@
 
 ## Open items
 - **Sync between devices** (each person's phone, and the Mac) is the next milestone. Until then progress lives on each device: save a backup now and then.
-- **Content is the limit:** learners can study only what the teacher approves. After F1.L01, the next lesson in order (F1.L02) is not written yet. Drafting the rest of Foundations in batches for Ustadh Yassin is the other next step.
+- **Content is the limit:** learners study only what the teacher approves. **Batch 1 (F1.L02–L04) is drafted** (branch `m9-f1-batch1`) for Ustadh Yassin. F1.L05–L08 come next.
 - **Review card layout fixed and deployed 2026-11-11** (the owner's screenshot): tables as learners see them, stacked Arabic rows, the right option marked. Live check: no card faults at phone or desktop width.
 - **Teaching layer approved (curriculum 05 § 9, T1–T6), being built as M7b on branch `m7b-teaching-layer`.** The pilots are updated *before* the teacher's code is made, so the teacher reviews each lesson once, in its final form.
 - **M7 needs, each at the owner's yes:**

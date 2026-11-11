@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### M9 content, batch 1: Foundations F1.L02–L04 (branch `m9-f1-batch1`; drafts for the teacher)
+- **F1.L02**, ن ي with kasra and ḍamma: 2 Learn cards, short-vowel explanation, 14 steps.
+- **F1.L03**, joining (start, middle and end forms of ب ت ث ن ي): read through real short-vowel words (نَبَتَ، ثَبَتَ، يَثِبُ), 12 steps.
+- **F1.L04**, د ذ ر ز و (the letters that never join forward): 5 Learn cards, 17 steps.
+- **Banks:** 7 letters (ن ي د ذ ر ز و) with forms, articulation and contrasts. 3 grammar points (short vowels, letter forms, non-connectors), each with a full explanation, a table and *Watch out*. All drafts.
+- **Audio:** 105 new clips (35 texts × 3 voices); every spoken text now has all 3.
+- Removed transliteration from 7 graded reading prompts, where it gave the answer away.
+- **Review** shows an item's notes. The first is a note on دَبَرَ (no gloss given; for the teacher to check).
+- Tests now follow the content: every lesson plays end to end in both browsers; the Review queue size is computed.
+
 ### M8: start studying (deployed 2026-11-11)
 - Pulled Ustadh Yassin's approval of L1.F1.L01, the first learner lesson (`npm run reviews:pull`: review records only).
 - **Profiles:** "Who's studying on this phone?" on first open (a name and minutes a day), or restore from a backup. The current profile is kept on the device; Settings switches profiles or adds one.

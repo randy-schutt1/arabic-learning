@@ -158,6 +158,12 @@ export function ItemView({ item, lessonTitle }: { item: ReviewItem; lessonTitle:
           </span>
         ))}
       </div>
+      {(d.review as { notes?: string } | undefined)?.notes ? (
+        <p className="mb-3 rounded-lg border border-draft p-3 text-[15px]" data-review-note>
+          <span className="font-semibold">Note: </span>
+          {(d.review as { notes: string }).notes}
+        </p>
+      ) : null}
       {d.letter ? (
         <p lang="ar" dir="rtl" className="ar mb-2 text-center text-[72px] leading-none">
           {d.letter}

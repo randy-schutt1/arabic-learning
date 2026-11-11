@@ -157,6 +157,271 @@
           "relation": "reorders"
         }
       ]
+    },
+    {
+      "id": "s.nun",
+      "letter": "ن",
+      "name": {
+        "ar": "نُونٌ",
+        "en": "nūn",
+        "translit": "nūn"
+      },
+      "forms": {
+        "isolated": "ن",
+        "initial": "نـ",
+        "medial": "ـنـ",
+        "final": "ـن"
+      },
+      "connectsLeft": true,
+      "family": "ba",
+      "sun": true,
+      "articulation": "Tongue tip on the ridge behind the upper teeth, with the sound through the nose, like English n.",
+      "contrasts": [
+        "s.ba",
+        "s.ta"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 2 writing, pp.49–51",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "s.ya",
+      "letter": "ي",
+      "name": {
+        "ar": "يَاءٌ",
+        "en": "yā'",
+        "translit": "yā'"
+      },
+      "forms": {
+        "isolated": "ي",
+        "initial": "يـ",
+        "medial": "ـيـ",
+        "final": "ـي"
+      },
+      "connectsLeft": true,
+      "family": "ba",
+      "sun": false,
+      "articulation": "As a consonant, like English y in “yes”.",
+      "contrasts": [
+        "s.ba",
+        "s.ta",
+        "s.nun"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 2 writing, pp.49–51",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "s.dal",
+      "letter": "د",
+      "name": {
+        "ar": "دَالٌ",
+        "en": "dāl",
+        "translit": "dāl"
+      },
+      "forms": {
+        "isolated": "د",
+        "initial": "د",
+        "medial": "ـد",
+        "final": "ـد"
+      },
+      "connectsLeft": false,
+      "family": "dal",
+      "sun": true,
+      "articulation": "Tongue tip just behind the upper teeth, voiced: a crisp English d.",
+      "contrasts": [
+        "s.dhal"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1 writing, pp.24–25",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "s.dhal",
+      "letter": "ذ",
+      "name": {
+        "ar": "ذَالٌ",
+        "en": "dhāl",
+        "translit": "dhāl"
+      },
+      "forms": {
+        "isolated": "ذ",
+        "initial": "ذ",
+        "medial": "ـذ",
+        "final": "ـذ"
+      },
+      "connectsLeft": false,
+      "family": "dal",
+      "sun": true,
+      "articulation": "Tongue tip lightly between the teeth, voiced, like th in “this”.",
+      "contrasts": [
+        "s.dal",
+        "s.zay"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1 writing, pp.24–25",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "s.ra",
+      "letter": "ر",
+      "name": {
+        "ar": "رَاءٌ",
+        "en": "rā'",
+        "translit": "rā'"
+      },
+      "forms": {
+        "isolated": "ر",
+        "initial": "ر",
+        "medial": "ـر",
+        "final": "ـر"
+      },
+      "connectsLeft": false,
+      "family": "ra",
+      "sun": true,
+      "articulation": "One quick tap of the tongue tip on the ridge behind the upper teeth, like the tt in American “butter”; not the English r.",
+      "contrasts": [
+        "s.zay",
+        "s.waw"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1 writing, pp.24–25",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "s.zay",
+      "letter": "ز",
+      "name": {
+        "ar": "زَايٌ",
+        "en": "zāy",
+        "translit": "zāy"
+      },
+      "forms": {
+        "isolated": "ز",
+        "initial": "ز",
+        "medial": "ـز",
+        "final": "ـز"
+      },
+      "connectsLeft": false,
+      "family": "ra",
+      "sun": true,
+      "articulation": "Like English z in “zoo”.",
+      "contrasts": [
+        "s.ra",
+        "s.dhal"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1 writing, pp.24–25",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "s.waw",
+      "letter": "و",
+      "name": {
+        "ar": "وَاوٌ",
+        "en": "wāw",
+        "translit": "wāw"
+      },
+      "forms": {
+        "isolated": "و",
+        "initial": "و",
+        "medial": "ـو",
+        "final": "ـو"
+      },
+      "connectsLeft": false,
+      "family": "waw",
+      "sun": false,
+      "articulation": "Rounded lips, like English w in “we”.",
+      "contrasts": [
+        "s.ra"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1 writing, pp.24–25",
+          "relation": "reorders"
+        }
+      ]
     }
   ]
 }

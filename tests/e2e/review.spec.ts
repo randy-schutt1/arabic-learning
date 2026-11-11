@@ -8,6 +8,7 @@ import { applyReviews } from '../../scripts/reviews/apply.mjs';
 import { CLOUD_URL, TEACHER_CODE, TEACHER_NAME } from './cloud';
 import { cardFaults, scrollsSideways, smallTargets } from './helpers';
 import { draft } from './lesson-driver';
+import { buildQueue } from '../../src/features/review/queue';
 
 // M7: the teacher reviews on their own device (FR-070–FR-073). The browser talks to a stand-in
 // API running the real migration (global-setup.ts); decisions then go through the real pull
@@ -45,13 +46,16 @@ test('the queue lists every draft item by lesson, items before their lesson, and
   await openReview(page);
   for (const l of draft.lessons.filter((x) => x.id !== 'L1.F1.L01')) await expect(page.getByRole('heading', { name: l.title.en })).toBeVisible();
   // F1.L01 was approved and pulled on 2026-11-11, so it no longer waits for review.
-  await expect(page.locator('[data-item]')).toHaveCount(15);
-  await expect(page.getByText('15 of 15 items to decide.')).toBeVisible();
+  const expected = buildQueue(draft).reduce((n, g) => n + g.items.length, 0);
+  await expect(page.locator('[data-item]')).toHaveCount(expected);
+  await expect(page.getByText(`${expected} of ${expected} items to decide.`)).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Right to left' })).toHaveCount(0);
   const order = await page.locator('section:has(h2:text("Reading")) [data-item]').evaluateAll((els) => els.map((e) => e.getAttribute('data-item')));
   expect(order).toEqual(['g.al.sunmoon', 'g.hamzat.wasl', 'g.pausal', 'L1.F2.L07']);
   await expect(card(page, 'v.misr')).toContainText('Where are you from?');
   await expect(card(page, 'v.misr').getByRole('button', { name: /Play voice [ABC]/ })).toHaveCount(3);
+  // An author's or reviewer's note on an item is shown on its card.
+  await expect(card(page, 'L1.F1.L04').locator('[data-review-note]')).toContainText('دَبَرَ');
   expect(await scrollsSideways(page)).toBe(false);
   expect(await smallTargets(page)).toEqual([]);
   // Nothing spills out of a card or overlaps, at phone width and at a desktop width.

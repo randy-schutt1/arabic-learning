@@ -24,8 +24,8 @@ export function rightResponse(step: Step): Response | null {
 }
 
 describe('pilot content is playable', () => {
-  it('there are three pilot lessons, each ending with its exit check', () => {
-    expect(pilots.map((l) => l.id).sort()).toEqual(['L1.F1.L01', 'L1.F2.L07', 'L1.U01.L05']);
+  it('every lesson (the three pilots and those written since) ends with its exit check', () => {
+    expect(pilots.map((l) => l.id)).toEqual(expect.arrayContaining(['L1.F1.L01', 'L1.F2.L07', 'L1.U01.L05']));
     for (const l of pilots) {
       const roles = l.steps.map((s) => s.role === 'exit');
       expect(roles.slice(roles.indexOf(true)).every(Boolean), l.id).toBe(true);
