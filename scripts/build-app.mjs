@@ -13,13 +13,34 @@
 // Adapted from apps/quran-class-mastery/scripts/build-app.mjs.
 
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'out');
 const build = process.env.BUILD_NAME || Date.now().toString(36);
+
+// Only one build at a time. Two builds writing .next/ and out/ together leave pages from
+// one build beside version.json from the other (seen 2026-11-10: a preview started while
+// `npm run check` was running). A lock left by a build that died is ignored.
+const LOCK = join(ROOT, '.build.lock');
+if (existsSync(LOCK)) {
+  const pid = Number(readFileSync(LOCK, 'utf8'));
+  let alive = false;
+  try {
+    process.kill(pid, 0);
+    alive = true;
+  } catch {
+    alive = false;
+  }
+  if (alive && pid !== process.pid) {
+    console.error(`Another build is running (process ${pid}). Wait for it to finish, then try again.`);
+    process.exit(1);
+  }
+}
+writeFileSync(LOCK, String(process.pid));
+process.on('exit', () => rmSync(LOCK, { force: true }));
 
 // Vercel's build sets NEXT_DEPLOYMENT_ID. With it, Next leaves its build id out
 // of the files the router prefetches and expects the server to vouch for them

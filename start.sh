@@ -15,8 +15,11 @@ case "${1:-run}" in
     exec npm run dev
     ;;
   preview)
+    # Serve a copy, so the browser tests (which serve and rewrite out/) and this preview
+    # never share files. build-app.mjs refuses to start while another build is running.
     npm run build
-    exec node scripts/serve.mjs --port "$PORT"
+    rm -rf .preview && cp -R out .preview
+    exec node scripts/serve.mjs --port "$PORT" --dir .preview
     ;;
   test)
     exec npm run check

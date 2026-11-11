@@ -4,7 +4,7 @@
 // long-lived caching on /_next/static. Used by `./start.sh preview` and the
 // browser tests.
 //
-//   node scripts/serve.mjs [--port 3037]
+//   node scripts/serve.mjs [--port 3037] [--dir out]
 
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -12,7 +12,8 @@ import { extname, join, normalize, sep } from 'node:path';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', 'out');
+const dirArg = process.argv.indexOf('--dir');
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', dirArg > -1 ? process.argv[dirArg + 1] : 'out');
 const portArg = process.argv.indexOf('--port');
 const PORT = Number(portArg > -1 ? process.argv[portArg + 1] : process.env.PORT ?? 3037);
 
@@ -31,7 +32,7 @@ const TYPES = {
 };
 
 if (!existsSync(ROOT)) {
-  console.error('No out/ folder. Run `npm run build` first.');
+  console.error(`No ${ROOT} folder. Run \`npm run build\` first.`);
   process.exit(1);
 }
 
