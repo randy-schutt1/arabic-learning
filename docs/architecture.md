@@ -85,9 +85,20 @@ The projections (item memory, mastery, lesson states) are **always rebuilt** fro
 
 ## 7. Audio
 
-- `audio.manifest.json` maps each audio id to `{file, source: tts|recorded|recitation, voice, verified, textHash}`.
-- `gen-audio.mjs` generates a clip only when the text's hash has changed, so cost stays at roughly a single run over the content. Filenames include the content hash, so a clip can never be stale.
-- **Playback order:** the manifest file first, then the device's Arabic voice (except for Qur'anic text), then "no audio available".
+Built in M6. The files are `scripts/gen-audio.mjs` and `scripts/audio/` (making clips), `scripts/content/audio-check.mjs` (checking them and attaching them to the bundles), and `src/features/audio/` (playing and recording).
+
+- **The manifest** is `content/audio/audio.manifest.json`, which is committed. It has a `clips` section and a `recitations` section. Each clip is filed under a hash of its text as spoken, and holds `{text, file, source: tts|recorded, voice, verified}`. Each recitation is filed under `"surah:ayah:from-to"`, and holds `{file, source: recitation, reciter, credit, verified}`. Content files name no audio: a clip belongs to its text.
+- **Files** are in `public/audio/` and are committed. Each is named after a hash of its own bytes, so a clip can't be stale or swapped unnoticed, and the build checks the hash.
+- **`gen-audio.mjs`** collects every spoken text from the draft bundle and makes a clip for each text that has none, or whose clip came from another voice. It never replaces a `recorded` clip. It saves the file and rewrites the manifest after every clip (Workspace Principle 6), so a stopped run carries on where it left off. The key is read from `.env.local` and sent in a request header, and is never printed.
+- **The content build** checks the manifest (codes `audio_manifest`, `audio_file_missing`, `audio_file_hash` and `quran_tts`). It then attaches each clip to the matching `ArabicText` in both bundles, as `clip: {file, source, voice, verified}`. The learner bundle gets clips only for approved text, so the draft scan works as before.
+- **Playback** (`playback.ts`, pure) goes in this order: the clip file, then the device's Arabic voice, then "No Arabic voice on this device". If a file fails to play, the next link is used. The label under each Play button names the source actually heard: "Generated voice · not yet reviewed", "Recorded · reviewed", "Device voice" or "Recitation · …".
+- **Graded steps hold the prompt's audio until after Check**, so hearing it can't give away a reading question.
+- **Qur'anic text never reaches a generated voice or a device voice.** Four layers enforce this, each tested on its own:
+  1. The collector never visits a `quran_spot` step.
+  2. A guard refuses any text that is a Tanzil ayah or fragment, or that contains four consecutive words of one, or that holds Qur'anic text shown in a lesson. It compares letter skeletons (`foldForQuranMatch`), so Uthmani and standard spelling match. `gen-audio` runs it both when planning and just before each request.
+  3. The build fails on a non-recitation clip of Qur'anic text.
+  4. The player plays Qur'anic text only from a verified recitation, and otherwise shows "No recitation audio yet".
+- **Speaking steps** (`SpeakPractice.tsx`, `recorder.ts`, adapted from 99 Names) show the model, Record and Stop, then Play mine and "Model, then mine", and then the step's self-rating. The microphone is asked for only when Record is pressed, and closed when recording stops or the step is left. The recording is a blob address in the page, released when it is replaced or the step is left. It is never saved or sent. ASR ("heard: …") is deferred (backlog).
 
 ## 8. Hosting and environments
 

@@ -12,7 +12,7 @@ export function loadContentDir(dir) {
     for (const name of readdirSync(d).sort()) {
       const full = join(d, name);
       if (statSync(full).isDirectory()) {
-        if (name === 'schema' || name === 'quran') continue;
+        if (name === 'schema' || name === 'quran' || name === 'audio') continue;
         walk(full);
       } else if (name.endsWith('.json')) {
         const path = relative(dir, full).split(sep).join('/');

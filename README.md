@@ -25,7 +25,9 @@ content/           Lesson content (JSON) + schema + Tanzil Qur'an text; see cont
 src/app/           Routes: Today, Path, Progress, Settings (static export)
 src/components/    App shell and tab navigation; the keep-current hook
 src/lib/           arabic.mjs (the one Arabic module), keep-current.ts, update-hold.ts
-scripts/           build-app.mjs (content → app → scan → version.json), serve.mjs, content/ (validate, bundle, scan)
+scripts/           build-app.mjs (content → app → scan → version.json), serve.mjs, content/ (validate, bundle, scan),
+                   gen-audio.mjs + audio/ (generated clips, voice comparison, the Qur'an guard)
+public/audio/      Clips, named by the hash of their bytes (listed in content/audio/audio.manifest.json)
 tests/             unit/ (Vitest), e2e/ (Playwright: layout, accessibility, Principle 7 updates)
 start.sh           Local launcher (also used by the Forge Portal card)
 ```
@@ -41,6 +43,15 @@ start.sh           Local launcher (also used by the Forge Portal card)
 - `./start.sh test` runs everything: typecheck, lint, unit tests, the build, and the browser tests in WebKit and Chromium at phone and desktop sizes.
 
 Node 22 or later is required. The browser tests need Playwright's WebKit and Chromium (`npx playwright install webkit chromium`).
+
+### Audio
+Clips are made locally with Google Cloud Text-to-Speech and committed; the app never calls a voice service. It needs `TTS_PROVIDER=google` and `TTS_API_KEY` in `.env.local`.
+
+- `node scripts/gen-audio.mjs --dry-run`: what is missing (no key needed)
+- `node scripts/gen-audio.mjs --samples`: the same 10 words in 3 voices, in `audio-samples/index.html`, for choosing by ear
+- `node scripts/gen-audio.mjs --use-voice <name>`, then `node scripts/gen-audio.mjs`: make the clips
+
+Qur'anic text is never sent to the voice service; it plays only from a verified recitation.
 
 ## Required setup (planned)
 - Node 22 or later

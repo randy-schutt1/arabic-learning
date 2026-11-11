@@ -1,7 +1,7 @@
-// Device-voice playback for Arabic (interim until M6 adds generated and recorded audio files).
+// The device's Arabic voice: the second link of the playback chain (features/audio/playback.ts).
 // Rules from the 99 Names app: Arabic is never spoken by a voice of another language; with
 // no Arabic voice there is no playback, and the UI says so. Qur'anic text is never spoken
-// by a device voice (FR-051); the player never passes it here.
+// by a device voice (FR-051); playbackPlan never chooses it for Qur'anic text.
 
 let cached: SpeechSynthesisVoice | null | undefined;
 
@@ -26,13 +26,4 @@ export function arabicVoice(): Promise<SpeechSynthesisVoice | null> {
     window.speechSynthesis.addEventListener('voiceschanged', done, { once: true });
     setTimeout(done, 1200);
   });
-}
-
-export function speakArabic(text: string, voice: SpeechSynthesisVoice, rate = 1): void {
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.voice = voice;
-  u.lang = voice.lang;
-  u.rate = 0.9 * rate;
-  window.speechSynthesis.speak(u);
 }

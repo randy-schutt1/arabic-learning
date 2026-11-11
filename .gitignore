@@ -21,3 +21,6 @@ public/content/draft.json
 # Local preview copy and the one-build-at-a-time lock
 .preview/
 .build.lock
+
+# Voice comparison clips (scripts/gen-audio.mjs --samples): local, for choosing by ear
+audio-samples/

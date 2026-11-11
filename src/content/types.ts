@@ -4,8 +4,19 @@
 
 import type { ContentBundle, ContentLesson, ContentStep, Facet, Skill } from '@/domain/types';
 
+/** A clip from the audio manifest, attached by the content build (scripts/content/audio-check.mjs). */
+export interface Clip {
+  file: string;
+  source: 'tts' | 'recorded' | 'recitation';
+  voice?: string;
+  verified: boolean;
+  reciter?: string;
+  credit?: string;
+}
+
 export interface ArabicText {
   ar: string;
+  clip?: Clip;
   en: string;
   translit?: string;
   literal?: string;
@@ -38,6 +49,7 @@ export interface Step extends Omit<ContentStep, 'payload'> {
     allowSelfReport?: boolean;
     text?: string;
     credit?: string;
+    recitation?: Clip;
   };
   review?: { status: string };
 }

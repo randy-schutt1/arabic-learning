@@ -9,12 +9,16 @@
 //   public/content/draft.json             everything, for draft preview and teacher review only;
 //                                         fetched at runtime, never imported into the app's code
 
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadContentDir, loadQuran } from './load.mjs';
 import { compileSchema, validateContent } from './validate.mjs';
 import { bundleContent } from './bundle.mjs';
+import { attachAudio, audioCoverage, checkAudio } from './audio-check.mjs';
+import { loadManifest } from '../audio/manifest.mjs';
+import { collectSpoken } from '../audio/collect.mjs';
+import { buildQuranGuard, quranTextsIn } from '../audio/quran-guard.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const CONTENT = join(ROOT, 'content');
@@ -31,12 +35,27 @@ if (errors.length) {
   process.exit(1);
 }
 
-const { approved, draft, report } = bundleContent(files, quran);
+const bundles = bundleContent(files, quran);
+
+// Audio (M6): the manifest is checked like content, then each spoken text gets its clip.
+const manifest = loadManifest(join(CONTENT, 'audio', 'audio.manifest.json'));
+const readPublic = (rel) => (existsSync(join(ROOT, 'public', rel)) ? readFileSync(join(ROOT, 'public', rel)) : null);
+const audioErrors = checkAudio(manifest, { readFile: readPublic, quranicReason: buildQuranGuard(quran, quranTextsIn(bundles.draft)) });
+if (audioErrors.length) {
+  console.error(`Audio check failed: ${audioErrors.length} problem${audioErrors.length === 1 ? '' : 's'}`);
+  for (const e of audioErrors) console.error(`  ${e.file}  [${e.code}]  ${e.message}`);
+  process.exit(1);
+}
+const approved = attachAudio(bundles.approved, manifest);
+const draft = attachAudio(bundles.draft, manifest);
+const { report } = bundles;
+const cover = audioCoverage(collectSpoken(bundles.draft), manifest);
 const awaiting = Object.keys(report.awaitingReview).length;
 console.log(
   `Content OK: ${files.length} files, ${report.lessons} lessons (${report.playable} playable, ${awaiting} awaiting teacher review), ` +
     `${report.bankItems} bank items (${report.approvedBankItems} approved)`,
 );
+console.log(`Audio OK: ${cover.withClip} of ${cover.spoken} spoken texts have a clip; the rest use the device's Arabic voice`);
 if (checkOnly) process.exit(0);
 
 mkdirSync(join(ROOT, 'src', 'content'), { recursive: true });

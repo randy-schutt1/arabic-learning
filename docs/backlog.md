@@ -8,6 +8,10 @@ The full list is in [requirements § 2.1](requirements.md#21-mvp-v01-build-now).
 - Validator rule: each item a lesson introduces appears in ≥ 3 graded steps of that lesson (needed for Familiar in one sitting; see the decision log)
 - Core Units 2–6 and the midterm, added through the same pipeline, one unit at a time
 - Recorded audio replacing TTS, item by item
+- Audio speed (0.75× / 1×) in Settings (FR-170): `playText` already takes a rate; it needs the Settings screen (M10)
+- Browser ASR shown as "heard: …" on speaking steps (FR-053), deferred in M6: optional, never grading
+- Two generated voices for dialogues (a man's and a woman's line), once the voice is chosen
+- A teacher "verified" mark on generated clips, set from the M7 Review screen
 - Stroke-similarity scoring for `trace_letter` (needs teacher-approved stroke data)
 - A speaking review queue (recordings in a private bucket, reviewed by a person, needed for level exams)
 - Placement test

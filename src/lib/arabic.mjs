@@ -146,3 +146,51 @@ export function arabicEqual(a, b, mode = 'exact') {
 export function quranWords(ayahText) {
   return ayahText.split(' ').filter((t) => /[ء-يٱ]/u.test(t));
 }
+
+// ---------------------------------------------------------------- audio (M6)
+
+const BLANK = /_{2,}|…/;
+/** Symbols used between examples in prompts (←, /, —). A voice would read them out or stumble, so they become a pause. */
+const SEPARATORS = /\s*(?:←|→|\/|—|–)\s*/g;
+
+/**
+ * The text a voice is given for a piece of vowelled Arabic: the same letters and harakat, with
+ * the separators between examples turned into the Arabic comma (a pause). Nothing else changes.
+ */
+export function spokenText(ar) {
+  return ar.normalize('NFC').replace(SEPARATORS, '، ').replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * Whether a piece of Arabic should have audio: it has Arabic letters, it is vowelled (a bare
+ * letter or unvowelled word has no single right pronunciation), and it is not a sentence with a
+ * gap in it (the gap is the question).
+ */
+export function isSpeakable(text) {
+  if (!text || typeof text.ar !== 'string') return false;
+  if ((text.diacritics ?? 'full') === 'none') return false;
+  if (BLANK.test(text.ar)) return false;
+  return arabicWords(text.ar).some((w) => [...w].some(isLetter));
+}
+
+/**
+ * A rough letter skeleton for one purpose only: telling whether a string is Qur'anic text before
+ * it could reach a generated voice. Harakat, Qur'anic annotation marks and tatweel go; the hamza
+ * seats, alif maqṣūra and tā' marbūṭa are folded; and every alif is dropped, because the Uthmani
+ * text often writes a long ā as a dagger alif where standard spelling writes ا. Both sides of a
+ * comparison must be folded with this. Never use it for grading or display.
+ */
+export function foldForQuranMatch(text) {
+  return text
+    .normalize('NFC')
+    .replace(/[ً-ٰٟۖ-ۭـ]/g, '')
+    .replace(/[ٱأإآ]/g, 'ا')
+    .replace(/ؤ/g, 'و')
+    .replace(/ئ/g, 'ي')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .replace(/ا/g, '')
+    .replace(/[^ء-ي\s]/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean);
+}

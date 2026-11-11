@@ -8,20 +8,23 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { GradeResult, Response } from '@/domain';
 import { isGraded } from '@/domain/content-index';
-import type { Lesson, Step } from '@/content/types';
+import type { ArabicText, Lesson, Step } from '@/content/types';
+import { isSpeakable } from '@/lib/arabic.mjs';
 import { StorageError } from '@/storage/db';
-import { Ar } from '@/features/steps/Ar';
+import { Ar, AudioButton } from '@/features/steps/Ar';
 import { SELF_SUBMITTING, STEP_COMPONENTS } from '@/features/steps/Steps';
 import { advance, progress, startQueue, type Queue } from './queue';
 import type { LessonSink } from './sink';
 
 type Phase = 'loading' | 'answer' | 'feedback' | 'done';
 
-function correctAnswerText(step: Step): string | undefined {
+/** The right answer to show after Check: the option's own text (with its clip) where there is one. */
+function correctAnswerText(step: Step): ArabicText | string | undefined {
   const a = step.answer;
   if (step.payload?.options) {
     const o = step.payload.options.find((x) => x.id === String(a));
-    return o?.text?.ar || o?.text?.en;
+    if (o?.text?.ar) return o.text;
+    return o?.text?.en;
   }
   if (Array.isArray(a)) return String(a[0]);
   if (typeof a === 'string' && /[ء-ي]/u.test(a)) return a;
@@ -182,7 +185,12 @@ export function LessonPlayer({ lesson, sink, exitHref, showTranslit }: { lesson:
               </span>
               <div>
                 <p className="font-semibold">{selfSubmits ? 'Noted.' : feedbackMessage(step, result)}</p>
-                {answerText ? <Ar text={answerText} size="medium" /> : null}
+                {answerText ? (
+                  <div className="flex items-center gap-3">
+                    <Ar text={answerText} size="medium" />
+                    {typeof answerText !== 'string' && isSpeakable(answerText) ? <AudioButton text={answerText} compact /> : null}
+                  </div>
+                ) : null}
               </div>
             </div>
           ) : null}

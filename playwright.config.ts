@@ -30,7 +30,11 @@ export default defineConfig({
       },
   projects: [
     { name: 'phone-webkit', use: { ...devices['iPhone 14'] } },
-    { name: 'phone-chromium', use: { ...devices['Pixel 7'] } },
+    {
+      name: 'phone-chromium',
+      // A fake microphone, allowed, so speaking practice can record (tests/e2e/audio.spec.ts).
+      use: { ...devices['Pixel 7'], permissions: ['microphone'], launchOptions: { args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] } },
+    },
     { name: 'desktop-chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } }, testMatch: /layout\.spec\.ts/ },
   ],
 });

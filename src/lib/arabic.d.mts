@@ -27,3 +27,6 @@ export function tashkilProblems(word: string): string[];
 export function grammarLintProblems(word: string): string[];
 export function arabicEqual(a: string, b: string, mode?: CompareMode): boolean;
 export function quranWords(ayahText: string): string[];
+export function spokenText(ar: string): string;
+export function isSpeakable(text: { ar?: string; diacritics?: string } | null | undefined): boolean;
+export function foldForQuranMatch(text: string): string[];

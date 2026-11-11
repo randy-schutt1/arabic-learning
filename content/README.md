@@ -8,6 +8,7 @@ levels/L1/units/  one file per unit: order, prerequisites, ordered lesson ids, a
 levels/L1/lessons/   one file per lesson (L1.U01.L03.lesson.json), from milestone M5
 levels/L1/assessments/
 quran/            Tanzil Uthmani text + its checksum record. Never edit: see quran/README.md
+audio/            audio.manifest.json (which clip plays for which text) and samples.json (the voice comparison words)
 schema/           the JSON Schema
 ```
 
@@ -35,6 +36,15 @@ schema/           the JSON Schema
 | `diptote_tanwin` | Tanwīn on a word that a vocabulary item marks as a diptote (`declension: "diptote"`, or `pluralDeclension: "diptote"` for its plural), with or without a one-letter proclitic (وَ فَ بِ لِ كَ). Error-tagged options and distractors are exempt |
 | `quran_ref`, `quran_text_mismatch`, `quran_flag_missing`, `quran_text_changed` | An ayah or word range doesn't exist; `text` differs from Tanzil by even one character; a Qur'anic item isn't flagged `quranic_citation` for teacher approval; the Tanzil file was changed |
 
+The audio manifest has four checks of its own (`scripts/content/audio-check.mjs`, M6), for 22 codes in all:
+
+| Code | Meaning |
+|---|---|
+| `audio_manifest` | A clip or recitation entry is malformed: an unknown source, no text, `verified` not true/false, or filed under a key that isn't the hash of its text |
+| `audio_file_missing` | An entry names a file that isn't in `public/audio/` |
+| `audio_file_hash` | A file's name isn't the hash of its bytes: it was changed or swapped |
+| `quran_tts` | A clip that isn't a verified recitation holds Qur'anic text (requirements FR-051) |
+
 **Writing Qur'anic text:** don't type it. Give `payload.ref` and `payload.words` and the build fills in the exact Tanzil text. A hand-typed copy of 2:2 failed this check because it lacked one invisible tatweel.
 
 ## Authoring conventions (from the M5 pilots)
@@ -43,6 +53,13 @@ schema/           the JSON Schema
 - **Every item a lesson introduces gets at least 3 graded steps**, so the lesson can reach Familiar in one sitting (decision log, M3).
 - **Exit-check steps** (`"role": "exit"`) come last.
 - **Wrong options** carry an `errorTag`. **Tile distractors** map to tags in `payload.distractorTags`.
+
+## Audio (M6)
+- **Nothing to write in lesson files.** A clip belongs to the text, not to a step: every vowelled `ArabicText` the app can play (prompts, `payload.say`, examples, dialogue lines, right answers, bank forms) gets the clip whose key is the hash of its text. The content build attaches it as `clip`. Change the text and it has no clip until `gen-audio` makes a new one; until then the device's Arabic voice plays it, labelled "Device voice".
+- **Not spoken:** bare letters (`"diacritics": "none"`), sentences with a gap (`___` or `…`), error-tagged options and distractors, and all Qur'anic text.
+- **Qur'anic text plays only from a verified recitation**, listed under `recitations` in the manifest by `"surah:ayah:from-to"`, with `reciter` and `credit`. Never TTS, never a device voice.
+- **A recording replaces a generated clip** by setting the entry's `source` to `"recorded"` and its `file` to the new file (named by its hash). `gen-audio` never overwrites a recorded clip.
+- **Commands:** `node scripts/gen-audio.mjs --dry-run` shows what would be made; without a flag it makes what is missing (needs the key in `.env.local`). See the header of `scripts/gen-audio.mjs`.
 
 ## What reaches learners
 A lesson is playable only when the lesson, each of its steps, and every bank item it introduces, recycles or targets are `approved`. Otherwise its unit lists it as `awaiting_review`. The learner bundle leaves out source citations and reviewer notes. After `next build`, `scripts/content/scan-bundle.mjs` fails the build if any draft-only id or Arabic text, textbook material, or the full Qur'an file appears in the learner files. Only `out/content/draft.json` may hold draft content.

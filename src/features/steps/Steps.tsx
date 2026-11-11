@@ -7,7 +7,9 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { GradeResult, Response } from '@/domain';
 import type { ArabicText, Option, Step } from '@/content/types';
+import { isSpeakable } from '@/lib/arabic.mjs';
 import { Ar, AudioButton, useArabicVoice } from './Ar';
+import { SpeakPractice } from '@/features/audio/SpeakPractice';
 
 export interface StepProps {
   step: Step;
@@ -20,8 +22,12 @@ export interface StepProps {
 
 const hasArabic = (t?: ArabicText) => !!t && t.ar.trim() !== '';
 
-/** The instruction (English) and, when there is one, the Arabic on the copybook line. */
-export function Prompt({ step, showTranslit, hero = 'large' }: { step: Step; showTranslit: boolean; hero?: 'hero' | 'large' | 'medium' }) {
+/**
+ * The instruction (English) and, when there is one, the Arabic on the copybook line.
+ * `audio`: whether its Play button shows. Graded steps pass `!!result`, so hearing the prompt
+ * can't give the answer away (e.g. "Is the l of al- pronounced here?"); it plays after Check.
+ */
+export function Prompt({ step, showTranslit, hero = 'large', audio = true }: { step: Step; showTranslit: boolean; hero?: 'hero' | 'large' | 'medium'; audio?: boolean }) {
   const p = step.prompt;
   return (
     <div className="mb-6">
@@ -29,7 +35,7 @@ export function Prompt({ step, showTranslit, hero = 'large' }: { step: Step; sho
       {hasArabic(p) ? (
         <div className="mt-5 flex flex-col items-center gap-3">
           <Ar text={p!} size={hero} rule translit={showTranslit} />
-          {p!.diacritics !== 'none' ? <AudioButton text={p!.ar} /> : null}
+          {audio ? <AudioButton text={p} /> : null}
         </div>
       ) : null}
     </div>
@@ -41,8 +47,8 @@ function Listen({ say, showTranslit }: { say: ArabicText; showTranslit: boolean 
   const voice = useArabicVoice();
   return (
     <div className="mb-6 flex flex-col items-center gap-3">
-      <AudioButton text={say.ar} label="Play" big />
-      {voice === null ? (
+      <AudioButton text={say} label="Play" big />
+      {voice === null && !say.clip ? (
         <>
           <p className="text-sm text-muted">Read it instead:</p>
           <Ar text={say} size="large" rule translit={showTranslit} />
@@ -74,7 +80,7 @@ export function ChoiceStep({ step, showTranslit, result, onResponse }: StepProps
   const answer = String(step.answer);
   return (
     <>
-      <Prompt step={step} showTranslit={showTranslit} />
+      <Prompt step={step} showTranslit={showTranslit} audio={!!result} />
       {step.payload?.say ? <Listen say={step.payload.say} showTranslit={showTranslit} /> : null}
       <div role="radiogroup" aria-label="Answers" className={arabicOptions ? 'grid grid-cols-3 gap-3' : 'flex flex-col gap-3'}>
         {options.map((o) => {
@@ -162,7 +168,7 @@ export function MatchStep({ step, showTranslit, result, onResponse }: StepProps)
   };
   return (
     <>
-      <Prompt step={step} showTranslit={showTranslit} />
+      <Prompt step={step} showTranslit={showTranslit} audio={!!result} />
       <p className="mb-3 text-sm text-muted">Tap a letter or word, then its partner. Tap again to undo.</p>
       <div className="grid grid-cols-2 gap-3" dir="rtl">
         <div className="flex flex-col gap-3">{left.map((l) => cell('l', l.id, l.text))}</div>
@@ -192,7 +198,7 @@ export function TilesStep({ step, showTranslit, result, onResponse }: StepProps)
   const tone = result ? (result.correct ? 'border-correct bg-correct-wash' : 'border-wrong bg-wrong-wash') : 'border-line';
   return (
     <>
-      <Prompt step={step} showTranslit={showTranslit} />
+      <Prompt step={step} showTranslit={showTranslit} audio={!!result} />
       <div dir="rtl" aria-label="Your answer" className={`mb-5 flex min-h-20 flex-wrap items-center gap-2 rounded-xl border-b-2 border-dashed px-2 py-3 ${tone}`}>
         {placed.map((i) => (
           <button key={i} type="button" data-tile={tiles[i]} disabled={!!result} onClick={() => update(placed.filter((x) => x !== i))} className="min-h-12 min-w-14 rounded-lg border border-accent bg-surface px-3">
@@ -222,7 +228,7 @@ export function FillStep({ step, showTranslit, result, onResponse }: StepProps) 
   const tone = result ? (result.correct ? 'text-correct' : 'text-wrong') : 'text-accent';
   return (
     <>
-      <Prompt step={step} showTranslit={showTranslit} />
+      <Prompt step={step} showTranslit={showTranslit} audio={!!result} />
       <p dir="rtl" lang="ar" className="ar mb-6 text-center text-[32px]">
         {before}
         <span className={`mx-2 inline-block min-w-24 border-b-2 border-rule ${tone}`}>{chosen ?? ' '}</span>
@@ -263,13 +269,21 @@ function SelfRate({ submit, good, again }: { submit: StepProps['submit']; good: 
   );
 }
 
-/** read_aloud, shadow, speak_respond, flashcard: say it, compare with the model, rate yourself. Never graded by machine (§ 7). */
+/**
+ * read_aloud, shadow, speak_respond: say it, record it if you like, play it beside the model,
+ * then rate yourself. Never graded by machine (curriculum 05 § 7). flashcard: recall, then rate.
+ */
 export function SpeakStep({ step, showTranslit, submit }: StepProps) {
   const respond = step.type === 'speak_respond';
+  const speaking = step.type !== 'flashcard';
   return (
     <>
-      <Prompt step={step} showTranslit={showTranslit} hero="large" />
-      <p className="text-sm text-muted">{respond ? 'Say your answer out loud, then be honest with yourself.' : 'Say it out loud, play the model to compare, then rate yourself.'}</p>
+      <Prompt step={step} showTranslit={showTranslit} hero="large" audio={!speaking} />
+      {speaking ? (
+        <SpeakPractice model={hasArabic(step.prompt) ? step.prompt : undefined} respond={respond} />
+      ) : (
+        <p className="text-sm text-muted">Say it to yourself, then be honest.</p>
+      )}
       <SelfRate submit={submit} good={respond ? 'I answered well' : 'I said it well'} again="Not yet" />
     </>
   );
@@ -362,9 +376,12 @@ export function ExplainStep({ step, showTranslit }: StepProps) {
       {examples.length ? (
         <ul className="space-y-4">
           {examples.map((e, i) => (
-            <li key={i} className="flex items-center justify-between gap-4 border-b border-line pb-3">
+            <li key={i} className="flex items-center justify-between gap-3 border-b border-line pb-3">
               <span className="text-[15px] text-muted">{e.en}</span>
-              <Ar text={e} size={e.diacritics === 'none' ? 'large' : 'medium'} translit={showTranslit} />
+              <span className="flex items-center gap-3">
+                <Ar text={e} size={e.diacritics === 'none' ? 'large' : 'medium'} translit={showTranslit} />
+                {isSpeakable(e) ? <AudioButton text={e} compact /> : null}
+              </span>
             </li>
           ))}
         </ul>
@@ -392,7 +409,7 @@ export function DialogueStep({ step, showTranslit }: StepProps) {
               <Ar text={l.text} size="small" translit={showTranslit} />
             </button>
             {shown.includes(i) ? <span className="text-[15px] text-muted">{l.text.en}</span> : null}
-            <AudioButton text={l.text.ar} />
+            <AudioButton text={l.text} />
           </li>
         ))}
       </ol>
