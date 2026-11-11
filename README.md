@@ -49,7 +49,9 @@ Clips are made locally with Google Cloud Text-to-Speech and committed; the app n
 
 - `node scripts/gen-audio.mjs --dry-run`: what is missing (no key needed)
 - `node scripts/gen-audio.mjs --samples`: the same 10 words in 3 voices, in `audio-samples/index.html`, for choosing by ear
-- `node scripts/gen-audio.mjs --use-voice <name>`, then `node scripts/gen-audio.mjs`: make the clips
+- `node scripts/gen-audio.mjs --offer-voices`, then `node scripts/gen-audio.mjs`: offer those 3 voices to learners and make every text's clip in each
+
+Each learner chooses their voice in Settings (or on the draft preview page), by ear.
 
 Qur'anic text is never sent to the voice service; it plays only from a verified recitation.
 

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import type { ArabicText, Clip } from '@/content/types';
 import { noAudioMessage, playbackPlan, shortLabel } from '@/features/audio/playback';
 import { playText, stopAll } from '@/features/audio/player';
+import { useVoiceChoice } from '@/features/audio/voice-choice';
 import { arabicVoice } from './speech';
 
 const SIZES = {
@@ -47,7 +48,8 @@ export function AudioButton({ text, quranic = false, recitation, label = 'Play',
   const voice = useArabicVoice();
   const [failed, setFailed] = useState(false);
   const [playing, setPlaying] = useState(false);
-  const plan = playbackPlan({ text, quranic, recitation, deviceVoice: !!voice, fileFailed: failed });
+  const chosenVoice = useVoiceChoice();
+  const plan = playbackPlan({ text, voice: chosenVoice, quranic, recitation, deviceVoice: !!voice, fileFailed: failed });
   useEffect(() => () => stopAll(), []);
   // Still finding out whether the device has an Arabic voice, and nothing else can play.
   if (plan.kind !== 'file' && voice === undefined && !quranic) return <span className={`inline-block ${big ? 'h-14 w-40' : 'h-11 w-24'}`} aria-hidden />;
@@ -57,7 +59,7 @@ export function AudioButton({ text, quranic = false, recitation, label = 'Play',
   }
   const play = async () => {
     setPlaying(true);
-    await playText({ text, quranic, recitation, deviceVoice: !!voice, fileFailed: failed }, 1, (used) => {
+    await playText({ text, voice: chosenVoice, quranic, recitation, deviceVoice: !!voice, fileFailed: failed }, 1, (used) => {
       if (plan.kind === 'file' && used.kind !== 'file') setFailed(true);
     });
     setPlaying(false);

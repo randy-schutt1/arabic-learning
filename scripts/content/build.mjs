@@ -55,7 +55,7 @@ console.log(
   `Content OK: ${files.length} files, ${report.lessons} lessons (${report.playable} playable, ${awaiting} awaiting teacher review), ` +
     `${report.bankItems} bank items (${report.approvedBankItems} approved)`,
 );
-console.log(`Audio OK: ${cover.withClip} of ${cover.spoken} spoken texts have a clip; the rest use the device's Arabic voice`);
+console.log(`Audio OK: ${cover.withClip} of ${cover.spoken} spoken texts have a clip in all ${cover.voices} voices (or a recording); the rest use the device's Arabic voice`);
 if (checkOnly) process.exit(0);
 
 mkdirSync(join(ROOT, 'src', 'content'), { recursive: true });

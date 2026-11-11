@@ -48,7 +48,7 @@ function Listen({ say, showTranslit }: { say: ArabicText; showTranslit: boolean 
   return (
     <div className="mb-6 flex flex-col items-center gap-3">
       <AudioButton text={say} label="Play" big />
-      {voice === null && !say.clip ? (
+      {voice === null && !say.clips ? (
         <>
           <p className="text-sm text-muted">Read it instead:</p>
           <Ar text={say} size="large" rule translit={showTranslit} />

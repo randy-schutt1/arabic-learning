@@ -2,6 +2,24 @@
 
 ## Unreleased
 
+### M6 (branch `m6-audio`)
+- `scripts/gen-audio.mjs` with a Google Cloud Text-to-Speech adapter:
+  - `--voices` lists the voices.
+  - `--samples` builds a blind comparison of 10 words in 3 voices (`audio-samples/`, not committed).
+  - `--offer-voices` offers the 3 sample voices to learners, in the blind order A, B, C.
+  - `--dry-run` shows what a run would make.
+  - With no flag it makes every missing clip in every voice; `--prune` removes unused files.
+  - The manifest is saved after every clip.
+- `content/audio/audio.manifest.json` (schema 2) and `public/audio/` hold 141 pilot clips: 47 texts in each of 3 voices (1.4 MB). A schema-1 manifest is read as schema 2.
+- **Each learner chooses their voice** in Settings and on the draft preview page, with a sample of each voice. Voice A plays until they choose.
+- Build checks `audio_manifest`, `audio_file_missing`, `audio_file_hash` and `quran_tts` (22 codes in all). Clips are attached to the bundles by text hash, one per voice, along with the list of voices.
+- Qur'an guard (`scripts/audio/quran-guard.mjs`) and `foldForQuranMatch` in `arabic.mjs`.
+- Playback chain (`src/features/audio/playback.ts`) and a source label under every Play button.
+- Play buttons on explain examples and on the right answer in feedback.
+- On graded steps, the prompt's audio now plays only after Check.
+- Speaking practice (`SpeakPractice.tsx`, `recorder.ts`): record, play mine, model then mine, then self-rate. Nothing is uploaded.
+- Tests: 33 unit tests (14 rules mutation-checked), 161 in all; `tests/e2e/audio.spec.ts` (46 browser tests in all); Chromium runs with a fake microphone.
+
 ### M5 (branch `m5-lesson-player`)
 - Three draft pilot lessons (F1.L01, F2.L07, U01.L05) and their letter, grammar and vocabulary items.
 - The lesson player (`src/features/lesson/`) and step components (`src/features/steps/`), with the copybook baseline under Arabic.

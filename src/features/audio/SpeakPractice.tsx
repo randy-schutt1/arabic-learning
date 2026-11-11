@@ -8,6 +8,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { ArabicText } from '@/content/types';
 import { AudioButton, useArabicVoice } from '@/features/steps/Ar';
 import { playText, playUrl, stopAll } from './player';
+import { readVoiceChoice } from './voice-choice';
 import { browserRecordPlatform, captureMessage, Recorder, type CaptureFailure } from './recorder';
 
 /** A recording stops by itself after this long: a speaking step is a word or a sentence. */
@@ -79,7 +80,7 @@ export function SpeakPractice({ model, respond = false }: { model?: ArabicText; 
   const both = async () => {
     if (!url) return;
     if (model) {
-      const o = await playText({ text: model, deviceVoice: !!voice });
+      const o = await playText({ text: model, voice: readVoiceChoice(), deviceVoice: !!voice });
       if (o === 'stopped') return;
     }
     await playUrl(url);

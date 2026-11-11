@@ -7,10 +7,10 @@ import { bundleContent } from '../../scripts/content/bundle.mjs';
 import { attachAudio, checkAudio } from '../../scripts/content/audio-check.mjs';
 import { collectSpoken } from '../../scripts/audio/collect.mjs';
 import { buildQuranGuard, quranTextsIn } from '../../scripts/audio/quran-guard.mjs';
-import { emptyManifest, fileNameFor, loadManifest, textKey } from '../../scripts/audio/manifest.mjs';
+import { emptyManifest, fileNameFor, loadManifest, textKey, upgradeManifest } from '../../scripts/audio/manifest.mjs';
 import { generateClips, planClips, unusedFiles } from '../../scripts/audio/generate.mjs';
 import { pickSampleVoices } from '../../scripts/audio/google.mjs';
-import { clipLabel, playbackPlan } from '../../src/features/audio/playback';
+import { chooseClip, clipLabel, playbackPlan } from '../../src/features/audio/playback';
 import { Recorder, type RecordPlatform } from '../../src/features/audio/recorder';
 
 // M6 "done when": pilot audio generated; Qur'an never goes to TTS (tested). Qur'anic text is
@@ -28,7 +28,9 @@ const real = bundleContent(loadContentDir('content').files, quran);
 
 /** Al-Fātiḥah 1:2 in standard (non-Uthmani) spelling. */
 const FATIHA_2_STANDARD = 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ';
-const fakeVoice = { provider: 'fake', name: 'ar-test-1', languageCode: 'ar-XA', speakingRate: 0.9 };
+const voiceNamed = (name: string, label = name) => ({ id: `fake/${name}`, provider: 'fake', name, languageCode: 'ar-XA', speakingRate: 0.9, label });
+const fakeVoice = voiceNamed('ar-test-1', 'Voice A · woman');
+const offering = (...voices: Any[]) => ({ ...emptyManifest(), voices }) as Any;
 
 function fakeProvider(failAt?: number) {
   const calls: string[] = [];
@@ -141,62 +143,83 @@ describe('gen-audio: making clips', () => {
 
   it('never sends Qur’anic text to the voice service, whatever list it is given', async () => {
     const p = fakeProvider();
-    const d = disk();
-    const manifest: Any = { ...emptyManifest(), voice: fakeVoice };
-    const out = await generateClips({ spoken: spokenOf(['بَيْتٌ', FATIHA_2_STANDARD, quran.ayahs.get('1:3')!]), manifest, voice: fakeVoice, provider: p, guard, ...d });
+    const manifest = offering(fakeVoice);
+    const out = await generateClips({ spoken: spokenOf(['بَيْتٌ', FATIHA_2_STANDARD, quran.ayahs.get('1:3')!]), manifest, provider: p, guard, ...disk() });
     expect(p.calls).toEqual(['بَيْتٌ']);
     expect(out.refused.map((r: Any) => r.text)).toEqual(expect.arrayContaining([FATIHA_2_STANDARD]));
     expect(out.refused).toHaveLength(2);
     expect(Object.values(manifest.clips).map((c: Any) => c.text)).toEqual(['بَيْتٌ']);
   });
 
+  it('makes a clip of every text in every voice offered, so each learner can choose', async () => {
+    const p = fakeProvider();
+    const a = voiceNamed('ar-a', 'Voice A · woman');
+    const b = voiceNamed('ar-b', 'Voice B · man');
+    const manifest = offering(a, b);
+    await generateClips({ spoken: spokenOf(['بَيْتٌ', 'كِتَابٌ']), manifest, provider: p, guard, ...disk() });
+    expect(p.calls).toHaveLength(4);
+    expect(Object.keys(manifest.clips[textKey('بَيْتٌ')].tts).sort()).toEqual(['fake/ar-a', 'fake/ar-b']);
+  });
+
   it('saves the manifest after every clip, so a run that stops loses nothing and the next carries on', async () => {
     const texts = ['بَيْتٌ', 'كِتَابٌ', 'الْقَمَرُ', 'الشَّمْسُ'];
     const d = disk();
-    const manifest: Any = { ...emptyManifest(), voice: fakeVoice };
-    await expect(generateClips({ spoken: spokenOf(texts), manifest, voice: fakeVoice, provider: fakeProvider(2), guard, ...d })).rejects.toThrow('voice service down');
+    const manifest = offering(fakeVoice);
+    await expect(generateClips({ spoken: spokenOf(texts), manifest, provider: fakeProvider(2), guard, ...d })).rejects.toThrow('voice service down');
     expect(d.saves).toEqual([1, 2]);
     expect(Object.keys(manifest.clips)).toHaveLength(2);
     const again = fakeProvider();
-    const out = await generateClips({ spoken: spokenOf(texts), manifest, voice: fakeVoice, provider: again, guard, ...d });
+    const out = await generateClips({ spoken: spokenOf(texts), manifest, provider: again, guard, ...d });
     expect(again.calls).toHaveLength(2);
     expect(out).toMatchObject({ made: 2, kept: 2 });
   });
 
-  it('names each file after the hash of its bytes, and labels the clip tts, unverified', async () => {
+  it('names each file after the hash of its bytes, and marks the clip not yet verified', async () => {
     const d = disk();
-    const manifest: Any = { ...emptyManifest(), voice: fakeVoice };
-    await generateClips({ spoken: spokenOf(['بَيْتٌ']), manifest, voice: fakeVoice, provider: fakeProvider(), guard, ...d });
-    const clip = manifest.clips[textKey('بَيْتٌ')] as Any;
+    const manifest = offering(fakeVoice);
+    await generateClips({ spoken: spokenOf(['بَيْتٌ']), manifest, provider: fakeProvider(), guard, ...d });
+    const clip = manifest.clips[textKey('بَيْتٌ')].tts[fakeVoice.id];
     const bytes = d.files.get(clip.file)!;
     expect(clip.file).toBe(`audio/${createHash('sha256').update(bytes).digest('hex').slice(0, 16)}.mp3`);
-    expect(clip).toMatchObject({ source: 'tts', verified: false, voice: 'fake/ar-test-1', text: 'بَيْتٌ' });
+    expect(clip).toEqual({ file: clip.file, verified: false });
   });
 
-  it('a new voice remakes generated clips, but never replaces a recorded one', async () => {
+  it('a text with a recording gets no generated clips, and the recording is never replaced', async () => {
     const d = disk();
-    const manifest: Any = { ...emptyManifest(), voice: fakeVoice };
-    await generateClips({ spoken: spokenOf(['بَيْتٌ', 'كِتَابٌ']), manifest, voice: fakeVoice, provider: fakeProvider(), guard, ...d });
+    const manifest = offering(fakeVoice, voiceNamed('ar-test-2'));
     const recordedFile = fileNameFor(Buffer.from('teacher'));
     d.files.set(recordedFile, Buffer.from('teacher'));
-    manifest.clips[textKey('كِتَابٌ')] = { text: 'كِتَابٌ', file: recordedFile, source: 'recorded', voice: 'teacher', verified: true };
-    const v2 = { ...fakeVoice, name: 'ar-test-2' };
+    manifest.clips[textKey('كِتَابٌ')] = { text: 'كِتَابٌ', tts: {}, recorded: { file: recordedFile, speaker: 'teacher', verified: true } };
     const p = fakeProvider();
-    await generateClips({ spoken: spokenOf(['بَيْتٌ', 'كِتَابٌ']), manifest, voice: v2, provider: p, guard, ...d });
-    expect(p.calls).toEqual(['بَيْتٌ']);
-    expect(manifest.clips[textKey('كِتَابٌ')].source).toBe('recorded');
-    expect(manifest.clips[textKey('بَيْتٌ')].voice).toBe('fake/ar-test-2');
+    await generateClips({ spoken: spokenOf(['بَيْتٌ', 'كِتَابٌ']), manifest, provider: p, guard, ...d });
+    expect(p.calls).toEqual(['بَيْتٌ', 'بَيْتٌ']);
+    expect(manifest.clips[textKey('كِتَابٌ')]).toEqual({ text: 'كِتَابٌ', tts: {}, recorded: { file: recordedFile, speaker: 'teacher', verified: true } });
   });
 
-  it('refuses to run before a voice is chosen; a dry run needs none', async () => {
-    await expect(generateClips({ spoken: spokenOf(['بَيْتٌ']), manifest: emptyManifest(), voice: null, provider: fakeProvider(), guard, ...disk() })).rejects.toThrow(/No voice is chosen/);
-    const plan = planClips({ spoken: spokenOf(['بَيْتٌ', FATIHA_2_STANDARD]), manifest: emptyManifest(), voice: null, guard, fileExists: () => false });
-    expect(plan.make.map((m: Any) => m.text)).toEqual(['بَيْتٌ']);
+  it('refuses to run before voices are offered; a dry run plans per voice', async () => {
+    await expect(generateClips({ spoken: spokenOf(['بَيْتٌ']), manifest: emptyManifest(), provider: fakeProvider(), guard, ...disk() })).rejects.toThrow(/No voices are offered/);
+    const plan = planClips({ spoken: spokenOf(['بَيْتٌ', FATIHA_2_STANDARD]), manifest: offering(fakeVoice, voiceNamed('x')), guard, fileExists: () => false });
+    expect(plan.make.map((m: Any) => `${m.voice.name} ${m.text}`)).toEqual(['ar-test-1 بَيْتٌ', 'x بَيْتٌ']);
     expect(plan.refused).toHaveLength(1);
   });
 
+  it('reads a schema-1 manifest (one voice) as schema 2 without losing a clip', () => {
+    const v1 = {
+      schemaVersion: 1,
+      voice: { provider: 'google', name: 'ar-XA-Chirp3-HD-Achird', languageCode: 'ar-XA', speakingRate: 0.9 },
+      clips: {
+        k1: { text: 'بَيْتٌ', file: 'audio/aaaaaaaaaaaaaaaa.mp3', source: 'tts', voice: 'google/ar-XA-Chirp3-HD-Achird', verified: false },
+        k2: { text: 'كِتَابٌ', file: 'audio/bbbbbbbbbbbbbbbb.mp3', source: 'recorded', voice: 'teacher', verified: true },
+      },
+    };
+    const m = upgradeManifest(v1);
+    expect(m.voices.map((v: Any) => v.id)).toEqual(['google/ar-XA-Chirp3-HD-Achird']);
+    expect(m.clips.k1.tts['google/ar-XA-Chirp3-HD-Achird']).toEqual({ file: 'audio/aaaaaaaaaaaaaaaa.mp3', verified: false });
+    expect(m.clips.k2.recorded).toEqual({ file: 'audio/bbbbbbbbbbbbbbbb.mp3', speaker: 'teacher', verified: true });
+  });
+
   it('prune finds only files nothing uses', () => {
-    const manifest: Any = { ...emptyManifest(), clips: { k: { file: 'audio/aaaaaaaaaaaaaaaa.mp3' } } };
+    const manifest: Any = { ...emptyManifest(), clips: { k: { text: 'x', tts: { v: { file: 'audio/aaaaaaaaaaaaaaaa.mp3' } } } } };
     expect(unusedFiles(manifest, ['audio/aaaaaaaaaaaaaaaa.mp3', 'audio/bbbbbbbbbbbbbbbb.mp3'])).toEqual(['audio/bbbbbbbbbbbbbbbb.mp3']);
   });
 
@@ -212,60 +235,72 @@ describe('3. the build checks the audio manifest', () => {
   const bytes = Buffer.from('mp3:bayt');
   const file = fileNameFor(bytes);
   const disk = (files: Record<string, Buffer>) => (rel: string) => files[rel] ?? null;
-  const manifestWith = (clips: Record<string, Any>, recitations: Record<string, Any> = {}) => ({ ...emptyManifest(), clips, recitations });
+  const voice = { id: 'google/x', provider: 'google', name: 'x', label: 'Voice A · woman' };
+  const manifestWith = (clips: Record<string, Any>) => ({ ...emptyManifest(), voices: [voice], clips });
   const codesOf = (m: Any, files: Record<string, Buffer> = { [file]: bytes }) => [...new Set(checkAudio(m, { readFile: disk(files), quranicReason: guard }).map((e: Any) => e.code))].sort();
-  const ok = { text: 'بَيْتٌ', file, source: 'tts', voice: 'google/x', verified: false };
+  const ok = (text = 'بَيْتٌ') => ({ text, tts: { 'google/x': { file, verified: false } } });
 
   it('a good manifest passes, and so does the real one', () => {
-    expect(codesOf(manifestWith({ [textKey('بَيْتٌ')]: ok }))).toEqual([]);
+    expect(codesOf(manifestWith({ [textKey('بَيْتٌ')]: ok() }))).toEqual([]);
     const realManifest = loadManifest('content/audio/audio.manifest.json');
     const readPublic = (rel: string) => (existsSync(`public/${rel}`) ? readFileSync(`public/${rel}`) : null);
     expect(checkAudio(realManifest, { readFile: readPublic, quranicReason: buildQuranGuard(quran, quranTextsIn(real.draft)) })).toEqual([]);
   });
 
-  it('audio_manifest: a clip filed under the wrong key, or with an unknown source', () => {
-    expect(codesOf(manifestWith({ [textKey('كِتَابٌ')]: ok }))).toEqual(['audio_manifest']);
-    expect(codesOf(manifestWith({ [textKey('بَيْتٌ')]: { ...ok, source: 'device' } }))).toEqual(['audio_manifest']);
+  it('audio_manifest: a clip filed under the wrong key, in a voice not offered, or a voice with no label', () => {
+    expect(codesOf(manifestWith({ [textKey('كِتَابٌ')]: ok() }))).toEqual(['audio_manifest']);
+    expect(codesOf(manifestWith({ [textKey('بَيْتٌ')]: { text: 'بَيْتٌ', tts: { 'google/other': { file, verified: false } } } }))).toEqual(['audio_manifest']);
+    expect(codesOf({ ...manifestWith({}), voices: [{ ...voice, label: '' }] })).toEqual(['audio_manifest']);
   });
 
   it('audio_file_missing: the file is not in public/', () => {
-    expect(codesOf(manifestWith({ [textKey('بَيْتٌ')]: ok }), {})).toEqual(['audio_file_missing']);
+    expect(codesOf(manifestWith({ [textKey('بَيْتٌ')]: ok() }), {})).toEqual(['audio_file_missing']);
   });
 
   it('audio_file_hash: the file was changed or swapped', () => {
-    expect(codesOf(manifestWith({ [textKey('بَيْتٌ')]: ok }), { [file]: Buffer.from('something else') })).toEqual(['audio_file_hash']);
+    expect(codesOf(manifestWith({ [textKey('بَيْتٌ')]: ok() }), { [file]: Buffer.from('something else') })).toEqual(['audio_file_hash']);
   });
 
   it('quran_tts: a generated (or any non-recitation) clip of Qur’anic text', () => {
-    const t = FATIHA_2_STANDARD;
-    expect(codesOf(manifestWith({ [textKey(t)]: { ...ok, text: t } }))).toEqual(['quran_tts']);
+    expect(codesOf(manifestWith({ [textKey(FATIHA_2_STANDARD)]: ok(FATIHA_2_STANDARD) }))).toEqual(['quran_tts']);
     const shown = 'ذَٰلِكَ ٱلْكِتَـٰبُ';
-    expect(codesOf(manifestWith({ [textKey(shown)]: { ...ok, text: shown, source: 'recorded' } }))).toEqual(['quran_tts']);
+    expect(codesOf(manifestWith({ [textKey(shown)]: { text: shown, tts: {}, recorded: { file, speaker: 'x', verified: true } } }))).toEqual(['quran_tts']);
   });
 });
 
 describe('clips in the bundles', () => {
   const bayt = fileNameFor(Buffer.from('bayt'));
+  const baytB = fileNameFor(Buffer.from('bayt-b'));
   const qalam = fileNameFor(Buffer.from('qalam'));
+  const voices = [
+    { id: 'g/a', provider: 'g', name: 'a', label: 'Voice A · woman' },
+    { id: 'g/b', provider: 'g', name: 'b', label: 'Voice B · man' },
+  ];
 
-  it('each spoken text gets its clip; the learner bundle carries no clip of draft-only text', () => {
+  it('each spoken text gets its clip in every voice, in the order offered; the learner bundle carries no clip of draft-only text', () => {
     const { approved, draft } = fixtureBundles();
     const spoken = [...collectSpoken(draft).values()];
     const draftOnly = spoken.find((s) => s.ar.includes('قَلَمٌ'))!;
     const approvedText = spoken.find((s) => JSON.stringify(approved).includes(s.ar))!;
     const manifest: Any = {
       ...emptyManifest(),
+      voices,
       clips: {
-        [textKey(approvedText.ar)]: { text: approvedText.ar, file: bayt, source: 'tts', voice: 'g/x', verified: false },
-        [textKey(draftOnly.ar)]: { text: draftOnly.ar, file: qalam, source: 'tts', voice: 'g/x', verified: false },
+        [textKey(approvedText.ar)]: { text: approvedText.ar, tts: { 'g/b': { file: baytB, verified: false }, 'g/a': { file: bayt, verified: false } } },
+        [textKey(draftOnly.ar)]: { text: draftOnly.ar, tts: { 'g/a': { file: qalam, verified: false } } },
       },
     };
-    const a = JSON.stringify(attachAudio(approved, manifest));
-    const dr = JSON.stringify(attachAudio(draft, manifest));
-    expect(a).toContain(bayt);
-    expect(a).not.toContain(qalam);
-    expect(dr).toContain(qalam);
-    expect(a).toContain('"source":"tts"');
+    const a = attachAudio(approved, manifest);
+    const aText = JSON.stringify(a);
+    expect(aText).toContain(bayt);
+    expect(aText).not.toContain(qalam);
+    expect(JSON.stringify(attachAudio(draft, manifest))).toContain(qalam);
+    const find = (v: Any): Any => (Array.isArray(v) ? v.map(find).find(Boolean) : v && typeof v === 'object' ? (v.ar === approvedText.ar && v.clips ? v : Object.values(v).map(find).find(Boolean)) : undefined);
+    expect(find(a.lessons).clips.tts.map((c: Any) => c.voice)).toEqual(['g/a', 'g/b']);
+    expect(a.voices).toEqual([
+      { id: 'g/a', label: 'Voice A · woman', sample: bayt },
+      { id: 'g/b', label: 'Voice B · man', sample: baytB },
+    ]);
   });
 
   it('a Qur’anic step gets a recitation only when it is verified, and never a clip', () => {
@@ -274,7 +309,8 @@ describe('clips in the bundles', () => {
     const shown = draft.lessons.find((l: Any) => l.id === 'L1.T2.L01').steps[0].payload.text;
     const manifest: Any = {
       ...emptyManifest(),
-      clips: { [textKey(shown)]: { text: shown, file: bayt, source: 'tts', verified: false } },
+      voices,
+      clips: { [textKey(shown)]: { text: shown, tts: { 'g/a': { file: bayt, verified: false } } } },
       recitations: { '2:2:1-2': { file: qalam, source: 'recitation', reciter: 'R', credit: 'C', verified: false } },
     };
     expect(step().payload.recitation).toBeUndefined();
@@ -285,11 +321,21 @@ describe('clips in the bundles', () => {
 });
 
 describe('4. the playback chain (FR-050–FR-052)', () => {
-  const tts = { file: 'audio/0123456789abcdef.mp3', source: 'tts' as const, voice: 'google/x', verified: false };
-  const text = { ar: 'بَيْتٌ', clip: tts };
+  const ttsA = { file: 'audio/0123456789abcdef.mp3', source: 'tts' as const, voice: 'g/a', verified: false };
+  const ttsB = { file: 'audio/1111111111111111.mp3', source: 'tts' as const, voice: 'g/b', verified: false };
+  const recorded = { file: 'audio/2222222222222222.mp3', source: 'recorded' as const, voice: 'teacher', verified: true };
+  const text = { ar: 'بَيْتٌ', clips: { tts: [ttsA, ttsB] } };
 
   it('plays the clip first, labelled with its source', () => {
     expect(playbackPlan({ text, deviceVoice: true })).toEqual({ kind: 'file', url: '/audio/0123456789abcdef.mp3', label: 'Generated voice · not yet reviewed', source: 'tts' });
+  });
+
+  it('plays the learner’s chosen voice; the first voice offered until they choose; a recording over any voice', () => {
+    expect(chooseClip(text.clips, 'g/b')).toBe(ttsB);
+    expect(chooseClip(text.clips, null)).toBe(ttsA);
+    expect(chooseClip(text.clips, 'g/gone')).toBe(ttsA);
+    expect(chooseClip({ recorded, tts: [ttsA, ttsB] }, 'g/b')).toBe(recorded);
+    expect(playbackPlan({ text, voice: 'g/b', deviceVoice: true })).toMatchObject({ kind: 'file', url: '/audio/1111111111111111.mp3' });
   });
 
   it('then the device’s Arabic voice; then nothing, said plainly', () => {
@@ -299,9 +345,9 @@ describe('4. the playback chain (FR-050–FR-052)', () => {
     expect(playbackPlan({ text: { ar: 'ب', diacritics: 'none' }, deviceVoice: true })).toEqual({ kind: 'none', reason: 'not_speakable' });
   });
 
-  it('Qur’anic text never plays from a generated clip or the device’s voice', () => {
+  it('Qur’anic text never plays from a generated clip or the device’s voice, whatever voice is chosen', () => {
     const none = { kind: 'none', reason: 'quran_no_recitation' };
-    expect(playbackPlan({ text, quranic: true, deviceVoice: true })).toEqual(none);
+    expect(playbackPlan({ text, voice: 'g/b', quranic: true, deviceVoice: true })).toEqual(none);
     expect(playbackPlan({ text: { ar: FATIHA_2_STANDARD }, quranic: true, deviceVoice: true })).toEqual(none);
     const recitation = { file: 'audio/fedcba9876543210.mp3', source: 'recitation' as const, reciter: 'Reciter', verified: false };
     expect(playbackPlan({ quranic: true, recitation, deviceVoice: true })).toEqual(none);
@@ -312,9 +358,9 @@ describe('4. the playback chain (FR-050–FR-052)', () => {
   });
 
   it('labels every source', () => {
-    expect(clipLabel({ ...tts, verified: true })).toBe('Generated voice · reviewed');
-    expect(clipLabel({ ...tts, source: 'recorded', verified: true })).toBe('Recorded · reviewed');
-    expect(clipLabel({ ...tts, source: 'recorded' })).toBe('Recorded · not yet reviewed');
+    expect(clipLabel({ ...ttsA, verified: true })).toBe('Generated voice · reviewed');
+    expect(clipLabel(recorded)).toBe('Recorded · reviewed');
+    expect(clipLabel({ ...recorded, verified: false })).toBe('Recorded · not yet reviewed');
   });
 });
 

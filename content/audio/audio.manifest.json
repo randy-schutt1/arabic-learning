@@ -1,0 +1,831 @@
+{
+  "schemaVersion": 2,
+  "voices": [
+    {
+      "id": "google/ar-XA-Chirp3-HD-Achernar",
+      "provider": "google",
+      "name": "ar-XA-Chirp3-HD-Achernar",
+      "languageCode": "ar-XA",
+      "speakingRate": 0.9,
+      "label": "Voice A · woman"
+    },
+    {
+      "id": "google/ar-XA-Chirp3-HD-Achird",
+      "provider": "google",
+      "name": "ar-XA-Chirp3-HD-Achird",
+      "languageCode": "ar-XA",
+      "speakingRate": 0.9,
+      "label": "Voice B · man"
+    },
+    {
+      "id": "google/ar-XA-Wavenet-B",
+      "provider": "google",
+      "name": "ar-XA-Wavenet-B",
+      "languageCode": "ar-XA",
+      "speakingRate": 0.9,
+      "label": "Voice C · man"
+    }
+  ],
+  "clips": {
+    "01a0999849fa1069": {
+      "text": "الْقَمَرُ، الشَّمْسُ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/334f1418c074268a.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/050a2501859dcfcb.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/5002c53beb07f487.mp3",
+          "verified": false
+        }
+      }
+    },
+    "0a3a86c2be20d289": {
+      "text": "هَمْزَةُ الْوَصْلِ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/06a9dfc0bb0c155a.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/7c78ddae1c6f47b8.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/f2b6a2f7b0719183.mp3",
+          "verified": false
+        }
+      }
+    },
+    "1396df0b16af5c23": {
+      "text": "بَاكِسْتَانِيَّةٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/855367641b4a9615.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/27a4499d8cf1bdb7.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/ee984f2932da596e.mp3",
+          "verified": false
+        }
+      }
+    },
+    "2079089210e0a3f0": {
+      "text": "تَاءٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/9029bbe4107a5c30.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/731d73efbb023700.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/9b8cc895c4e15713.mp3",
+          "verified": false
+        }
+      }
+    },
+    "20cbaf690ce311af": {
+      "text": "النِّسْبَةُ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/49caeb1bbca94677.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/9ecbb4f33f1df042.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/985175928d69179d.mp3",
+          "verified": false
+        }
+      }
+    },
+    "22e69dfc0ae7e2ce": {
+      "text": "أَمْرِيكَا",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/edbb4716b2fbc071.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/dab25481d5d550fe.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/90481a1497cb029f.mp3",
+          "verified": false
+        }
+      }
+    },
+    "28c5afed64ea2b00": {
+      "text": "مِصْرِيَّةٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/7d4f107949b77679.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/57ffbdc6163ef56d.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/e444ef12474b26b7.mp3",
+          "verified": false
+        }
+      }
+    },
+    "295fb9806c5ff63a": {
+      "text": "أَنَا مِصْرِيَّةٌ.",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/b16dad5607927755.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/d4814ff4b030ebd4.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/683e95b445fdfb55.mp3",
+          "verified": false
+        }
+      }
+    },
+    "2d6a557df5ca357e": {
+      "text": "تَ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/89af5315290ce6aa.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/10d8e890ea131b93.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/5b6eff9dc6635589.mp3",
+          "verified": false
+        }
+      }
+    },
+    "2eb09eb9b19f8806": {
+      "text": "مِصْرِيٌّ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/568e2fbc61c2ca15.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/051309ac1783f8a3.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/f73c505bc35c1e80.mp3",
+          "verified": false
+        }
+      }
+    },
+    "2ef041f387aa70fc": {
+      "text": "بَاكِسْتَانِيٌّ، بَاكِسْتَانِيَّةٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/acdbbfe6b3e98e1b.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/0ed2ad0493ec99bc.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/8e06b589b178104c.mp3",
+          "verified": false
+        }
+      }
+    },
+    "30828856ca627dde": {
+      "text": "الْقَمَرُ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/ff0d57991ee3a006.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/09eef23a20332359.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/fcce52a5205205af.mp3",
+          "verified": false
+        }
+      }
+    },
+    "398cb795f459ff1f": {
+      "text": "أَنَا مِنْ أَمْرِيكَا.",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/a57ed742a9fee34f.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/aa34ded8f24bf416.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/ed6baf835ff96b3a.mp3",
+          "verified": false
+        }
+      }
+    },
+    "3d4f76d32dd6af02": {
+      "text": "سُورِيٌّ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/2b1e62737a0ef97b.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/c468639d8f8ef1e9.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/5d1b58b3513094fe.mp3",
+          "verified": false
+        }
+      }
+    },
+    "449d26934b8ac6eb": {
+      "text": "مِنْ أَيْنَ أَنْتِ؟",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/0a40cd5e6b346e0d.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/27c822e291ae12d7.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/d41f0107e70d92c2.mp3",
+          "verified": false
+        }
+      }
+    },
+    "466e6ba2e893957e": {
+      "text": "وَالْقَمَرُ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/93749bdff036ad5d.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/fe953e9899634f58.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/bd1211325bd3046f.mp3",
+          "verified": false
+        }
+      }
+    },
+    "52b957c9b1e1c4af": {
+      "text": "مِصْرُ، مِصْرِيٌّ، مِصْرِيَّةٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/e6732d6f2a7fd8a6.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/89b0ddead6e7071a.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/0cc6194ff9126d23.mp3",
+          "verified": false
+        }
+      }
+    },
+    "55a307d5d85f0e28": {
+      "text": "أَنَا مِنْ سُورِيَا.",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/b8b35b9d37c8bfd8.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/ef4c061c64165e27.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/acde075b678f9df0.mp3",
+          "verified": false
+        }
+      }
+    },
+    "59ee1824561aeee8": {
+      "text": "بَيْتٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/e73dc6611fb8df69.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/5b3b94ab94b479ab.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/6ed76ad1977c25ce.mp3",
+          "verified": false
+        }
+      }
+    },
+    "624e9793c8e382f5": {
+      "text": "كِتَابٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/cda497e3c0d2f805.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/eddd67ee8a9eca27.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/954267fff3486d52.mp3",
+          "verified": false
+        }
+      }
+    },
+    "63d38a78fe5edb04": {
+      "text": "مِصْرُ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/9149429f200e089a.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/48f71e220da503f4.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/83e1edf7732958bd.mp3",
+          "verified": false
+        }
+      }
+    },
+    "6c1e55d7b15e9314": {
+      "text": "الشَّمْسُ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/b88ad098e37fd3c1.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/bb7854110b8d11a6.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/288738df60b1a8ec.mp3",
+          "verified": false
+        }
+      }
+    },
+    "72e7c2662c0067c0": {
+      "text": "أَنَا مِنْ مِصْرَ. أَنَا مِصْرِيٌّ.",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/55d8cc8309b8c83e.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/9c21d41c82efc398.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/d05133dc84ec1df0.mp3",
+          "verified": false
+        }
+      }
+    },
+    "77dd80b3bedd95cf": {
+      "text": "ثَاءٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/f87073259b1b05af.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/8a078741ad10c5ae.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/d44507ebfc9a2970.mp3",
+          "verified": false
+        }
+      }
+    },
+    "79a5e4461bac4446": {
+      "text": "ثَ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/657e8e7e81e32e37.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/07010febead43553.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/59a112efa0de0b91.mp3",
+          "verified": false
+        }
+      }
+    },
+    "7a81037d8a98a06b": {
+      "text": "أَنَا مِنْ بَاكِسْتَانَ.",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/b97378acde21755a.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/81261843a6e0e16c.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/2f2749334f4d165d.mp3",
+          "verified": false
+        }
+      }
+    },
+    "93d5f84af7cd7d3f": {
+      "text": "أَلِفٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/f4ac9f1323e6e73f.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/8a4cb0ce7fd3240d.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/03d0dfa873c59407.mp3",
+          "verified": false
+        }
+      }
+    },
+    "9560fdb56251c28c": {
+      "text": "النُّورُ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/1d6ac57aeeb6ac04.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/2d6f1b74c81d90ed.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/55b2aa0bc8c27a20.mp3",
+          "verified": false
+        }
+      }
+    },
+    "9a80f6969feb6bf0": {
+      "text": "سُورِيٌّ، سُورِيَّةٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/3d935da8c6c94536.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/73be9d25af563025.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/7603d720d7661d50.mp3",
+          "verified": false
+        }
+      }
+    },
+    "9cc440f5c36146a9": {
+      "text": "الْبَيْتُ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/5f7a73af8dd2e8de.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/37487f07a3a20657.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/ec43f24837db3c4d.mp3",
+          "verified": false
+        }
+      }
+    },
+    "9d747e32d965cf40": {
+      "text": "بَ تَ ثَ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/83311969dc56135f.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/bde3ba6c0e15962b.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/b5d61e3e6296f84b.mp3",
+          "verified": false
+        }
+      }
+    },
+    "a053efd7c759d818": {
+      "text": "وَالْبَيْتُ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/69d02b46d054c5c2.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/151b057ece0013b1.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/f3efe69db731c751.mp3",
+          "verified": false
+        }
+      }
+    },
+    "a33d9c63f5926eb3": {
+      "text": "أَنَا مِنْ أَمْرِيكَا. أَنَا أَمْرِيكِيَّةٌ. وَأَنْتَ؟",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/e22040e6c639861f.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/ff141867e56063be.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/6c4ff2aecf9ffc9d.mp3",
+          "verified": false
+        }
+      }
+    },
+    "aa95a849bae27dbd": {
+      "text": "الْوَقْفُ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/4a106f0b1f9ec8e2.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/c999ec8fbe1ce77d.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/c333ec33737ff3df.mp3",
+          "verified": false
+        }
+      }
+    },
+    "bfc6fc0a3c93e63e": {
+      "text": "سُورِيَا",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/35d0ca0c3be016b5.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/88af2e1182c9715d.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/55199b7b87f20f6c.mp3",
+          "verified": false
+        }
+      }
+    },
+    "c0f58c3b01fd295d": {
+      "text": "وَالشَّمْسُ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/555be4231a98a7e8.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/22fbe19a57302c38.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/79ef4ec13f50ca35.mp3",
+          "verified": false
+        }
+      }
+    },
+    "c5aaa44502144240": {
+      "text": "بَاكِسْتَانَ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/238fecd65fc040ae.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/1f7ef7ffbe72a928.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/c5e25b7e381ab796.mp3",
+          "verified": false
+        }
+      }
+    },
+    "cf9d806aad28b7d3": {
+      "text": "سُورِيَّةٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/f1314057da9a6b40.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/0b0333b208037c5e.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/3489cb1c60bb479f.mp3",
+          "verified": false
+        }
+      }
+    },
+    "d579db4fd0f14ffd": {
+      "text": "بَيْتْ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/5c81582d8dab14b5.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/f7e8a1f6066bbfe6.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/3ec9a9b55dc6bc94.mp3",
+          "verified": false
+        }
+      }
+    },
+    "d733667083c0e01a": {
+      "text": "أَمْرِيكِيَّةٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/728043906ab401bb.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/f526ad69a8159645.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/bb10e7e920b9aeff.mp3",
+          "verified": false
+        }
+      }
+    },
+    "d8f7e5339609a1a7": {
+      "text": "الْحُرُوفُ الشَّمْسِيَّةُ وَالْقَمَرِيَّةُ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/3eab55b8d80a9f77.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/ad26737ca2f6b245.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/8974638938eb7fc4.mp3",
+          "verified": false
+        }
+      }
+    },
+    "dcc0da4b298d7587": {
+      "text": "مِنْ أَيْنَ أَنْتَ؟",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/972f743867b2dd79.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/e9c908dea500de93.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/2dd0e514877f22ed.mp3",
+          "verified": false
+        }
+      }
+    },
+    "ddd5a217df8fa686": {
+      "text": "بَاءٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/d7f3f51d62eca8ac.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/25e300ac940e7816.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/7391011308017af8.mp3",
+          "verified": false
+        }
+      }
+    },
+    "e006f0b8074fa19c": {
+      "text": "بَ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/2c9eaed1439836c4.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/c712325b798de32e.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/4b46140c2e72f8ff.mp3",
+          "verified": false
+        }
+      }
+    },
+    "e1ad5297977af15f": {
+      "text": "بَاكِسْتَانُ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/fc07affbd80dc493.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/7e89fcdf878ad7f5.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/c64592f159933dc3.mp3",
+          "verified": false
+        }
+      }
+    },
+    "ef476e1e380fed6d": {
+      "text": "بَاكِسْتَانِيٌّ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/2a1f83d9f3dff40e.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/2171b170550bf6db.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/c02b466fcfadd821.mp3",
+          "verified": false
+        }
+      }
+    },
+    "f72f4ba41be8ce68": {
+      "text": "أَمْرِيكِيٌّ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/1b5837d9ec87153c.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/200b44e3e7cfceb8.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/f560be7e26096da0.mp3",
+          "verified": false
+        }
+      }
+    }
+  },
+  "recitations": {}
+}

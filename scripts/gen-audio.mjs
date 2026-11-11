@@ -3,9 +3,9 @@
 //
 //   node scripts/gen-audio.mjs --voices            list the provider's Arabic voices
 //   node scripts/gen-audio.mjs --samples           the same 10 words in 3 voices → audio-samples/index.html
-//   node scripts/gen-audio.mjs --use-voice NAME    choose the voice clips are made with (saved in the manifest)
+//   node scripts/gen-audio.mjs --offer-voices      offer the 3 sample voices to learners (A, B, C, as on the sample page)
 //   node scripts/gen-audio.mjs --dry-run           what a run would make, and how many characters (no key needed)
-//   node scripts/gen-audio.mjs                     make the clips that are missing or out of date
+//   node scripts/gen-audio.mjs                     make the clips that are missing, in every voice offered
 //   node scripts/gen-audio.mjs --prune             delete files in public/audio/ that nothing uses
 //
 // Needs TTS_PROVIDER=google and TTS_API_KEY in .env.local. The key is sent in a request header
@@ -20,7 +20,7 @@ import { loadContentDir, loadQuran } from './content/load.mjs';
 import { bundleContent } from './content/bundle.mjs';
 import { collectSpoken } from './audio/collect.mjs';
 import { buildQuranGuard, quranTextsIn } from './audio/quran-guard.mjs';
-import { loadManifest, saveManifest } from './audio/manifest.mjs';
+import { loadManifest, saveManifest, voiceId } from './audio/manifest.mjs';
 import { generateClips, planClips, unusedFiles } from './audio/generate.mjs';
 import { googleProvider, pickSampleVoices } from './audio/google.mjs';
 import { blindOrder, LETTERS, sampleFile, samplePage } from './audio/samples.mjs';
@@ -33,7 +33,6 @@ const SAMPLES = join(ROOT, 'content', 'audio', 'samples.json');
 const SAMPLE_DIR = join(ROOT, 'audio-samples');
 const args = process.argv.slice(2);
 const flag = (f) => args.includes(f);
-const value = (f) => (args.indexOf(f) > -1 ? args[args.indexOf(f) + 1] : undefined);
 
 function env() {
   const path = join(ROOT, '.env.local');
@@ -110,13 +109,13 @@ async function main() {
 
   const manifest = loadManifest(MANIFEST);
 
-  if (value('--use-voice')) {
-    const name = value('--use-voice');
-    const voice = (await provider().listVoices()).find((v) => v.name === name);
-    if (!voice) throw new Error(`No Arabic voice called ${name}. See --voices.`);
-    manifest.voice = { provider: voice.provider, name: voice.name, languageCode: voice.languageCode, speakingRate: Number(value('--rate') ?? 0.9) };
+  if (flag('--offer-voices')) {
+    // The same voices, in the same blind order, as the sample page: Voice A there is Voice A in the app.
+    const voices = blindOrder(pickSampleVoices(await provider().listVoices()));
+    const word = (g) => (g === 'FEMALE' ? 'woman' : g === 'MALE' ? 'man' : 'voice');
+    manifest.voices = voices.map((v, i) => ({ id: voiceId(v), provider: v.provider, name: v.name, languageCode: v.languageCode, speakingRate: 0.9, label: `Voice ${LETTERS[i]} · ${word(v.gender)}` }));
     saveManifest(MANIFEST, manifest);
-    console.log(`Clips will be made with ${voice.name}. Run gen-audio again to make them.`);
+    console.log(`Learners can choose from: ${manifest.voices.map((v) => `${v.label} (${v.name})`).join(', ')}. Run gen-audio again to make their clips.`);
     return;
   }
 
@@ -136,9 +135,9 @@ async function main() {
   };
 
   if (flag('--dry-run')) {
-    const plan = planClips({ spoken, manifest, voice: manifest.voice, guard, fileExists });
-    console.log(`${spoken.size} spoken texts: ${plan.keep.length} have clips, ${plan.make.length} to make (${plan.chars} characters), ${plan.refused.length} refused.`);
-    for (const m of plan.make) console.log(`  make  ${m.text}`);
+    const plan = planClips({ spoken, manifest, guard, fileExists });
+    console.log(`${spoken.size} spoken texts × ${manifest.voices.length} voices: ${plan.keep} clips in place, ${plan.make.length} to make (${plan.chars} characters), ${plan.refused.length} refused.`);
+    for (const m of plan.make) console.log(`  make  ${m.voice.label}  ${m.text}`);
     report(plan.refused);
     process.exit(plan.refused.length ? 1 : 0);
   }
@@ -146,7 +145,6 @@ async function main() {
   const result = await generateClips({
     spoken,
     manifest,
-    voice: manifest.voice,
     provider: provider(),
     guard,
     fileExists,

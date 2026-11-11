@@ -1,6 +1,6 @@
 # Project Status — Arabic Learning
 
-**Current phase:** M5 done and merged to `main` (2026-11-10); next is M6 (audio)
+**Current phase:** M6 (audio) built on branch `m6-audio`, awaiting the owner's yes to merge
 **Overall status:** plan approved 2026-11-10; building
 **Last updated:** 2026-11-10
 
@@ -71,7 +71,18 @@
     - 6 browser tests: each pilot is played end to end at phone size with layout and accessibility checks, plus a wrong-answer repeat, feedback, and the leave dialog.
   - **Findings fixed along the way:** a dependency between two rules that the validator correctly refused; three items with too little practice; word tiles narrower than 44 px.
 
+- M6 (branch `m6-audio`):
+  - **Voice comparison:** 10 words from the draft pilots, each read by 3 Google voices (Chirp 3 HD man and woman, WaveNet man). They are on a blind page in `audio-samples/index.html` (local, not committed), with the names behind "Show which voice is which".
+  - **Each learner picks their voice** (owner's decision): Settings and the draft preview page list Voice A · woman, Voice B · man and Voice C · man, each with a sample. The choice applies to every clip, and Voice A plays until a learner chooses.
+  - **Pilot audio:** all 47 spoken texts in the three pilots have a clip in each of the 3 voices (141 clips, about 2,000 characters, 1.4 MB). Every clip is labelled "Generated voice · not yet reviewed".
+  - **`scripts/gen-audio.mjs`:** a manifest of content-hashed files, saved after every clip; it never replaces a recording, and never prints the key.
+  - **Qur'an never goes to TTS.** Four layers enforce it, each tested and mutation-checked: the collector, a Tanzil guard, the `quran_tts` build check, and the player, which plays Qur'anic text only from a verified recitation.
+  - **Playback chain:** the clip, then the device's Arabic voice, then "no audio". Source labels on every Play button. Prompt audio is held until Check on graded steps, a fix for a give-away found in M5.
+  - **Speaking practice:** record, play mine, model then mine, then self-rate. The microphone opens only on Record; nothing is saved or uploaded.
+  - **Tests:** `npm run check` passes: 161 unit tests and 46 Playwright tests (WebKit and Chromium). 14 audio rules mutation-checked.
+
 ## Open items
+- The teacher hasn't heard the generated audio yet. The pilots' review in M7 includes listening to it.
 - The Qur'an translation is still open. It isn't needed until U01.QB.
 - Forge Portal's `codex/forge-resource-os` branch (with this commit) is not on GitHub. Push it when that branch's own work is ready.
 
@@ -97,4 +108,5 @@ Each milestone ends with a commit on a feature branch, plus checks. Merging to `
 - None.
 
 ## Next action
-- M6: audio (TTS voice comparison, `gen-audio.mjs`, the manifest, source labels, recording for speaking steps).
+- Owner: say yes to merging `m6-audio`.
+- Then M7: teacher review (the Review screen, the teacher code, `content_reviews`, `reviews-pull.mjs`).

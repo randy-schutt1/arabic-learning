@@ -14,9 +14,22 @@ export interface Clip {
   credit?: string;
 }
 
+/** All the clips of one text: a recording (played whatever the voice), and one generated clip per voice offered. */
+export interface Clips {
+  recorded?: Clip;
+  tts: Clip[];
+}
+
+/** A generated voice a learner can choose (Settings), with a sample clip when one exists. */
+export interface VoiceOption {
+  id: string;
+  label: string;
+  sample?: string;
+}
+
 export interface ArabicText {
   ar: string;
-  clip?: Clip;
+  clips?: Clips;
   en: string;
   translit?: string;
   literal?: string;
@@ -80,6 +93,7 @@ export interface Bundle {
   grammar: BankItem[];
   sounds: BankItem[];
   assessments: ContentBundle['assessments'];
+  voices?: VoiceOption[];
 }
 
 export type { Facet };

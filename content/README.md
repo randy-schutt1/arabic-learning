@@ -55,7 +55,7 @@ The audio manifest has four checks of its own (`scripts/content/audio-check.mjs`
 - **Wrong options** carry an `errorTag`. **Tile distractors** map to tags in `payload.distractorTags`.
 
 ## Audio (M6)
-- **Nothing to write in lesson files.** A clip belongs to the text, not to a step: every vowelled `ArabicText` the app can play (prompts, `payload.say`, examples, dialogue lines, right answers, bank forms) gets the clip whose key is the hash of its text. The content build attaches it as `clip`. Change the text and it has no clip until `gen-audio` makes a new one; until then the device's Arabic voice plays it, labelled "Device voice".
+- **Nothing to write in lesson files.** A clip belongs to the text, not to a step: every vowelled `ArabicText` the app can play (prompts, `payload.say`, examples, dialogue lines, right answers, bank forms) gets the clips filed under the hash of its text: one per voice offered, plus a recording if there is one. The content build attaches them as `clips`, and the app plays the learner's chosen voice. Change the text and it has no clip until `gen-audio` makes a new one; until then the device's Arabic voice plays it, labelled "Device voice".
 - **Not spoken:** bare letters (`"diacritics": "none"`), sentences with a gap (`___` or `…`), error-tagged options and distractors, and all Qur'anic text.
 - **Qur'anic text plays only from a verified recitation**, listed under `recitations` in the manifest by `"surah:ayah:from-to"`, with `reciter` and `credit`. Never TTS, never a device voice.
 - **A recording replaces a generated clip** by setting the entry's `source` to `"recorded"` and its `file` to the new file (named by its hash). `gen-audio` never overwrites a recorded clip.

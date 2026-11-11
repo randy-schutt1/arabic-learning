@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { fetchDraftBundle } from '@/content/source';
 import type { Bundle } from '@/content/types';
 import { Card, PageTitle } from '@/components/ui';
+import { VoicePicker } from '@/features/audio/VoicePicker';
 
 /** Draft preview (FR-062): try lessons before the teacher approves them. Nothing here is saved. */
 export default function PreviewPage() {
@@ -18,6 +19,13 @@ export default function PreviewPage() {
       <PageTitle lead="These lessons are drafts that your teacher has not approved yet. Try them to check how they feel; answers here are not saved and never count as progress.">Draft preview</PageTitle>
       {error ? <p role="alert">{error}</p> : null}
       {!bundle && !error ? <p className="text-muted">Loading drafts…</p> : null}
+      {bundle?.voices?.length ? (
+        <Card className="mb-4">
+          <h2 className="font-serif text-xl font-semibold">Voice</h2>
+          <p className="mt-2 text-muted">Hear each voice and choose the one you like. The lessons use it, and so does the app once lessons are approved.</p>
+          <VoicePicker voices={bundle.voices} />
+        </Card>
+      ) : null}
       {bundle ? (
         <ol className="space-y-3">
           {bundle.units

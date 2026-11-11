@@ -228,6 +228,6 @@ See [security.md](security.md). In short:
 |---|---|---|
 | 1 | Folder and repo name | **Rename to `apps/arabic-learning`; repo `randy-schutt1/arabic-learning`.** Done at M0. |
 | 2 | Sync in v0.1 | **Yes.** It uses a new `arabic_learning` schema in the existing Supabase project. Each migration still needs the owner's yes when it is applied. |
-| 3 | TTS provider | **Compare 2–3 cloud Arabic voices on the same 10 sample words.** The owner and teacher choose by ear at M6. This needs one key in `.env.local`. |
+| 3 | TTS provider | **Compare 2–3 cloud Arabic voices on the same 10 sample words.** Decided at M6: Google Cloud, with all 3 voices offered, and **each learner chooses their own voice** in Settings. This needs one key in `.env.local`. |
 | 4 | Qur'an translation | **Still open.** It is not needed until U01.QB. Choose it with the teacher. |
 | 5 | Teacher access | **Assumed:** the teacher uses their own code on the hosted app. Confirm this with the teacher at M7. A printable packet is the fallback. |
