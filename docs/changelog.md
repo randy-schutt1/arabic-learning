@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-### M9 content, batch 1: Foundations F1.L02–L04 (branch `m9-f1-batch1`; drafts for the teacher)
+### M9 content, batch 1: Foundations F1.L02–L04 (drafts for the teacher; deployed 2026-11-11)
 - **F1.L02**, ن ي with kasra and ḍamma: 2 Learn cards, short-vowel explanation, 14 steps.
 - **F1.L03**, joining (start, middle and end forms of ب ت ث ن ي): read through real short-vowel words (نَبَتَ، ثَبَتَ، يَثِبُ), 12 steps.
 - **F1.L04**, د ذ ر ز و (the letters that never join forward): 5 Learn cards, 17 steps.
@@ -11,6 +11,7 @@
 - Removed transliteration from 7 graded reading prompts, where it gave the answer away.
 - **Review** shows an item's notes. The first is a note on دَبَرَ (no gloss given; for the teacher to check).
 - Tests now follow the content: every lesson plays end to end in both browsers; the Review queue size is computed.
+- `npm run updates:live` waits until the live build has been steady for 5 reads before testing, and prints the build each copy shows. One run had raced Vercel's alias switch-over.
 
 ### M8: start studying (deployed 2026-11-11)
 - Pulled Ustadh Yassin's approval of L1.F1.L01, the first learner lesson (`npm run reviews:pull`: review records only).

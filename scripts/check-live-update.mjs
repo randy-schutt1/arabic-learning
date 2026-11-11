@@ -88,8 +88,16 @@ try {
   const code = await deploy();
   check(code === 0, 'the second build deployed');
   const arrived = await until(async () => (await liveBuild()) !== before, 300_000, 3_000);
-  const after = await liveBuild();
-  check(arrived, `the live site now publishes a new build (${after})`);
+  // The alias switches over within seconds, and for a moment one request can see the new build while
+  // the next still gets the old page. Wait until 5 reads in a row, 2 s apart, agree.
+  let after = await liveBuild();
+  for (let same = 0; same < 5; ) {
+    await sleep(2_000);
+    const now = await liveBuild();
+    same = now === after ? same + 1 : 0;
+    after = now;
+  }
+  check(arrived, `the live site now publishes a new build (${after}), steadily`);
 
   // The copy inside a lesson waits.
   await bringToFront(lesson);
@@ -102,7 +110,8 @@ try {
   await today.getByRole('heading', { level: 1, name: 'Today' }).waitFor();
   await sleep(3_000);
   check(t.loads === 1, 'and loads it only once');
-  check((await buildShownInSettings(today)) === after, 'the copy that was on Today now runs the new build');
+  const shownToday = await buildShownInSettings(today);
+  check(shownToday === after, `the copy that was on Today now runs the new build (shows ${shownToday})`);
 
   // The lesson ends: that copy takes it then, once.
   await lesson.getByRole('button', { name: 'Leave lesson' }).click();
@@ -111,7 +120,8 @@ try {
   check(await until(() => l.loads === 1, 20_000), 'after leaving the lesson, that copy loads the new build');
   await sleep(3_000);
   check(l.loads === 1, 'and loads it only once');
-  check((await buildShownInSettings(lesson)) === after, 'the copy that was in a lesson now runs the new build');
+  const shownLesson = await buildShownInSettings(lesson);
+  check(shownLesson === after, `the copy that was in a lesson now runs the new build (shows ${shownLesson})`);
 
   check(!t.blank && !l.blank, 'neither copy ever showed a blank page');
   const workers = await today.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length + (await caches.keys()).length);
