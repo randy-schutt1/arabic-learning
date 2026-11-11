@@ -1,6 +1,6 @@
 # Project Status — Arabic Learning
 
-**Current phase:** M5 done on branch `m5-lesson-player` (2026-11-10); next is M6 (audio)
+**Current phase:** M5 done and merged to `main` (2026-11-10); next is M6 (audio)
 **Overall status:** plan approved 2026-11-10; building
 **Last updated:** 2026-11-10
 
@@ -97,4 +97,4 @@ Each milestone ends with a commit on a feature branch, plus checks. Merging to `
 - None.
 
 ## Next action
-- The owner decides whether to merge `m5-lesson-player`. Then M6: audio (TTS voice comparison, `gen-audio.mjs`, the manifest, source labels, recording for speaking steps).
+- M6: audio (TTS voice comparison, `gen-audio.mjs`, the manifest, source labels, recording for speaking steps).
