@@ -125,7 +125,7 @@
   1. ~~Apply the migration, and expose `arabic_learning`~~ (both done 2026-11-11; the real API answers as tested).
   2. ~~Put the two public Supabase values in `.env.local` and Vercel~~ (done 2026-11-11).
   3. ~~Deploy~~: **live since 2026-11-11 at https://arabic-learning-three.vercel.app** (details below).
-  4. ~~Make the teacher's code~~ ("Ustadh Yassin", 2026-11-11, a placeholder). **No teacher is available; the owner reviews with his own code** (`.teacher-codes/randy-…`, registered 2026-11-11).
+  4. ~~Make the teacher's code~~ ("Ustadh Yassin", 2026-11-11, a placeholder). **No teacher is available; the owner reviews with his own code** (`.teacher-codes/randy-…`, registered 2026-11-11). The placeholder code was retired the same day (`active = false`); its link is refused on the live site.
 
   M7's done-when (the teacher approves the 3 pilots on their own device, then the pull, commit and build show them approved) needs all four, and then the teacher.
 - The teacher hasn't heard the generated audio yet. The pilots' review in M7 includes listening to it.
