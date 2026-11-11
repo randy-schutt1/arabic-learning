@@ -1,6 +1,6 @@
 # Project Status — Arabic Learning
 
-**Current phase:** M6 (audio) built on branch `m6-audio`, awaiting the owner's yes to merge
+**Current phase:** M6 done and merged to `main` (2026-11-10); next is M7 (teacher review)
 **Overall status:** plan approved 2026-11-10; building
 **Last updated:** 2026-11-10
 
@@ -108,5 +108,4 @@ Each milestone ends with a commit on a feature branch, plus checks. Merging to `
 - None.
 
 ## Next action
-- Owner: say yes to merging `m6-audio`.
-- Then M7: teacher review (the Review screen, the teacher code, `content_reviews`, `reviews-pull.mjs`).
+- M7: teacher review (the Review screen, the teacher code, `content_reviews`, `reviews-pull.mjs`).
