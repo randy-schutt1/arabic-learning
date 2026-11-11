@@ -1,6 +1,6 @@
 # Project Status — Arabic Learning
 
-**Current phase:** live at https://arabic-learning-three.vercel.app with M7 and M7b. **Waiting for Ustadh Yassin to review the 3 pilot lessons** (his code was registered 2026-11-11). Then `npm run reviews:pull`, commit, and deploy, which completes M7
+**Current phase:** live at https://arabic-learning-three.vercel.app with M7 and M7b. **Ustadh Yassin is reviewing** (code registered 2026-11-11). He approved all of L1.F1.L01 (5 decisions) on 2026-11-11, and they would apply cleanly (dry-run pull). L1.F2.L07 and L1.U01.L05 are still waiting for his review. Then `npm run reviews:pull`, commit, and deploy, which completes M7
 **Overall status:** plan approved 2026-11-10; building
 **Last updated:** 2026-11-10
 
@@ -105,6 +105,7 @@
   - **Deployed 2026-11-11** at the owner's "Yes, merge and deploy". Hosted browser tests, now including teaching: 54 pass, with 2 local-only tests skipped. The Principle 7 live update check in WebKit passed all 12 checks.
 
 ## Open items
+- **Review card layout fixed and deployed 2026-11-11** (the owner's screenshot): tables as learners see them, stacked Arabic rows, the right option marked. Live check: no card faults at phone or desktop width.
 - **Teaching layer approved (curriculum 05 § 9, T1–T6), being built as M7b on branch `m7b-teaching-layer`.** The pilots are updated *before* the teacher's code is made, so the teacher reviews each lesson once, in its final form.
 - **M7 needs, each at the owner's yes:**
   1. ~~Apply the migration, and expose `arabic_learning`~~ (both done 2026-11-11; the real API answers as tested).

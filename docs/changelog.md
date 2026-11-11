@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-### Fix: the Review card layout (2026-11-11, owner's screenshot)
+### Fix: the Review card layout (2026-11-11, owner's screenshot; deployed the same day)
 - A grammar point's table was drawn field by field: a stray "rows" label, letter groups run together, Play buttons spilling out of the card, and English and Arabic overlapping. Review now shows the table and the full explanation exactly as learners see them under "More".
 - Each Arabic line in Review stacks: the Arabic, then its meaning and the voices, wrapping as needed. Long tags break.
 - An English note that names an Arabic letter ("ش is a sun letter…") is shown as English, not right to left.
