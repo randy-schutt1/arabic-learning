@@ -27,3 +27,6 @@ audio-samples/
 
 # Teacher review links (scripts/teacher-code.mjs): passwords, never committed
 .teacher-codes/
+
+# Supabase CLI link (local; holds connection details)
+supabase/.temp/

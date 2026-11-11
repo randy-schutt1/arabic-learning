@@ -6,10 +6,24 @@ Holds the teacher's review decisions (M7). Profiles and sync arrive in M8, in th
 
 | Piece | State |
 |---|---|
-| `migrations/20261110230000_arabic_learning_reviews.sql` | **Written and tested. Not applied.** It is applied only when the owner says yes at the time |
-| `arabic_learning` in the API's exposed schemas | Not yet |
+| `migrations/20261110230000_arabic_learning_reviews.sql` | **Applied on 2026-11-11 at the owner's "Yes, apply it"**, in one transaction, and recorded in the migration history as `20261110230000` (57 versions before, 58 after) |
+| `arabic_learning` in the API's exposed schemas | **Not yet**: a separate step, also at the owner's yes. Until then the API answers nothing for this schema |
 | A teacher code | None yet (`npm run teacher:code`) |
 | The app's database address | Not yet in `.env.local` or Vercel (the two public values, names in `.env.example`) |
+
+## What was seen when it was applied (2026-11-11)
+
+- **Before:** no `arabic_learning` schema. The exposed list in force (on the `authenticator` role) was `public, graphql_public, amanah_ledger, quran_ht, amanah, brightwave, tcthh, hifdh, quran_mastery, names99`.
+- **Read back after:**
+  - two tables, `content_reviews` and `teacher_codes`, each with row level security on and forced;
+  - five functions, none a security definer, executable only by `anon` (and the owner);
+  - the API role's table rights are SELECT on both, plus INSERT on the listed columns of `content_reviews` (not `seq` or `decided_at`);
+  - both tables empty.
+- **Access, as the API's `anon` role, in one transaction that rolled itself back:**
+  - a stranger's code: `whoami` gave `{"teacher": null}`; it saw 0 code rows; `my_reviews` gave `[]`; `submit_reviews` was refused (42501);
+  - a temporary teacher registered inside that transaction: `whoami` named it; one decision was stored, and sending it again stored 0; `my_reviews` showed it under the code's name; update and delete were both refused (42501).
+- **After the rollback:** 0 codes and 0 decisions, and the exposed-schema list exactly as before. No other schema was touched.
+- **Not yet seen on the real service:** the API itself answering for `arabic_learning`, which needs the schema exposed first.
 
 ## How access works
 

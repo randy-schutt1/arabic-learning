@@ -1,6 +1,6 @@
 # Project Status — Arabic Learning
 
-**Current phase:** M7 (teacher review) built and tested on branch `m7-teacher-review`; the owner's yes is needed to apply the migration, deploy and make the teacher's code
+**Current phase:** M7 (teacher review) built on branch `m7-teacher-review`, and its migration is applied (2026-11-11); exposing the schema, the deploy and the teacher's code each need the owner's yes
 **Overall status:** plan approved 2026-11-10; building
 **Last updated:** 2026-11-10
 
@@ -82,7 +82,7 @@
   - **Tests:** `npm run check` passes: 161 unit tests and 46 Playwright tests (WebKit and Chromium). 14 audio rules mutation-checked.
 
 - M7 (branch `m7-teacher-review`), built and tested; **not yet live**:
-  - **Migration** for schema `arabic_learning` (`teacher_codes`, `content_reviews`, `whoami`, `submit_reviews`, `my_reviews`): written and tested on in-process Postgres. **Not applied.** The steps are in `supabase/README.md`.
+  - **Migration** for schema `arabic_learning` (`teacher_codes`, `content_reviews`, `whoami`, `submit_reviews`, `my_reviews`): tested on in-process Postgres, then **applied to Personal Projects on 2026-11-11** at the owner's yes, read back, and access-checked on the real database with nothing left behind. See `supabase/README.md`.
   - **Review screen** at `/review/`: the teacher's link opens it, and a fifth tab appears on that device. It shows the 20 pilot items (3 lessons with all their steps, and 17 bank items) and offers Approve, Approve with edit and Return.
   - **`npm run teacher:code`** makes the teacher's link without printing it.
   - **`npm run reviews:pull`** brings decisions into `content/` with your CLI login and shows the diff; nothing is committed.
@@ -90,7 +90,7 @@
 
 ## Open items
 - **M7 needs, each at the owner's yes:**
-  1. Apply the migration and expose `arabic_learning` (appending to the list).
+  1. ~~Apply the migration~~ (done 2026-11-11). Expose `arabic_learning` by appending it to the list.
   2. Put the two public Supabase values in `.env.local` and Vercel.
   3. Deploy, for the first time (a new Vercel project).
   4. Make the teacher's code and send the link.
