@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Fix: the Review card layout (2026-11-11, owner's screenshot)
+- A grammar point's table was drawn field by field: a stray "rows" label, letter groups run together, Play buttons spilling out of the card, and English and Arabic overlapping. Review now shows the table and the full explanation exactly as learners see them under "More".
+- Each Arabic line in Review stacks: the Arabic, then its meaning and the voices, wrapping as needed. Long tags break.
+- An English note that names an Arabic letter ("ش is a sun letter…") is shown as English, not right to left.
+- Arabic-letter table cells use the Arabic font, right to left, spaced out (for learners too).
+- **Steps in Review mark the right option** ("✓ This is the right answer"), and the answer is shown as that option's text, not its hidden id.
+- New check in the Review browser test, at phone and desktop width: nothing may stick out of an item's card, and no Arabic may overlap other text. It fails on the old card.
+
 ### M7b: the teaching layer (curriculum 05 § 9, T1–T6, approved 2026-11-11; deployed 2026-11-11)
 - **Learn cards** (`learn` step): a new word, phrase or letter is met before its first exercise, drawn from its bank item. Letters show their four forms, how the sound is made, and the letters they're confused with. Words show gender and the feminine form. Each card has audio in the learner's voice.
 - **"More"** under explain cards: the full explanation, a table with audio, and *Watch out*. `GrammarMore` with `reteachTag` opens straight to the matching *Watch out* for re-teaching (T6; wired into remediation screens in M10).

@@ -130,7 +130,17 @@ export function LearnCard({ targets, showTranslit }: { targets?: string[]; showT
 }
 
 function Cell({ c }: { c: string | ArabicText }) {
-  if (typeof c === 'string') return <>{c}</>;
+  if (typeof c === 'string') {
+    // A cell of Arabic letters (e.g. the sun letters) in the Arabic font, right to left, spaced out.
+    if (/[؀-ۿ]/.test(c) && !/[A-Za-z]/.test(c)) {
+      return (
+        <span lang="ar" dir="rtl" className="ar text-[24px] [word-spacing:0.35em]">
+          {c}
+        </span>
+      );
+    }
+    return <>{c}</>;
+  }
   return (
     <span className="inline-flex flex-col items-center gap-1">
       <Ar text={c} size="small" />

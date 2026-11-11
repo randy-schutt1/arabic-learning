@@ -5,7 +5,9 @@
 // Generic over item kinds, so nothing an item holds is hidden from the teacher.
 
 import type { ReactNode } from 'react';
-import type { ArabicText } from '@/content/types';
+import type { ArabicText, GrammarTable } from '@/content/types';
+import { Table } from '@/features/teaching/Teach';
+import { paragraphs } from '@/features/teaching/teaching';
 import { Ar, AudioButton } from '@/features/steps/Ar';
 import type { ReviewItem } from './queue';
 
@@ -27,23 +29,30 @@ const FLAG_LABEL: Record<string, string> = {
 const isArabicText = (v: unknown): v is ArabicText => !!v && typeof v === 'object' && typeof (v as ArabicText).ar === 'string' && typeof (v as ArabicText).en === 'string';
 const humanize = (k: string) => k.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/_/g, ' ').toLowerCase();
 
+/** One piece of Arabic: the Arabic on its own line, then its meaning and the voices, wrapping as needed. */
 function ArabicRow({ t }: { t: ArabicText }) {
   return (
-    <div className="flex flex-wrap items-center justify-end gap-3">
-      <div className="flex min-w-0 flex-1 flex-col">
-        <span className="text-[15px]">{t.en || <span className="text-muted">(no English)</span>}</span>
-        {t.translit ? <span className="text-[14px] italic text-muted">{t.translit}</span> : null}
-      </div>
-      {t.ar ? <Ar text={t} size={t.diacritics === 'none' ? 'large' : 'medium'} /> : null}
-      {t.clips?.tts.length ? (
-        <span className="flex gap-1">
-          {t.clips.tts.map((c, i) => (
-            <AudioVoice key={c.voice} t={t} voice={c.voice!} n={i} />
-          ))}
-        </span>
-      ) : t.ar && t.diacritics !== 'none' ? (
-        <AudioButton text={t} compact />
+    <div className="flex min-w-0 flex-col gap-2">
+      {t.ar ? (
+        <div className="flex min-w-0 justify-end">
+          <Ar text={t} size={t.diacritics === 'none' ? 'large' : 'medium'} className="max-w-full" />
+        </div>
       ) : null}
+      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+        <div className="flex min-w-0 flex-1 basis-40 flex-col">
+          <span className="text-[15px]">{t.en || <span className="text-muted">(no English)</span>}</span>
+          {t.translit ? <span className="text-[14px] italic text-muted">{t.translit}</span> : null}
+        </div>
+        {t.clips?.tts.length ? (
+          <span className="flex flex-wrap justify-end gap-1">
+            {t.clips.tts.map((c, i) => (
+              <AudioVoice key={c.voice} t={t} voice={c.voice!} n={i} />
+            ))}
+          </span>
+        ) : t.ar && t.diacritics !== 'none' ? (
+          <AudioButton text={t} compact />
+        ) : null}
+      </div>
     </div>
   );
 }
@@ -54,10 +63,33 @@ function AudioVoice({ t, voice, n }: { t: ArabicText; voice: string; n: number }
   return <AudioButton text={only} compact label={`Play voice ${String.fromCharCode(65 + n)}`} />;
 }
 
-function Value({ v }: { v: unknown }): ReactNode {
+const isTable = (v: unknown): v is GrammarTable => !!v && typeof v === 'object' && Array.isArray((v as GrammarTable).head) && Array.isArray((v as GrammarTable).rows);
+
+function Value({ k, v }: { k?: string; v: unknown }): ReactNode {
   if (isArabicText(v)) return <ArabicRow t={v} />;
+  // As learners see them under "More" (curriculum 05 § 9, T2).
+  if (k === 'table' && isTable(v)) return <Table table={v} />;
+  if (k === 'full' && typeof v === 'string') {
+    return (
+      <div className="space-y-2">
+        {paragraphs(v).map((p, i) => (
+          <p key={i}>{p}</p>
+        ))}
+      </div>
+    );
+  }
   if (Array.isArray(v)) {
-    if (v.every((x) => typeof x !== 'object')) return <span>{v.join(', ')}</span>;
+    if (v.every((x) => typeof x !== 'object')) {
+      return (
+        <ul className="flex flex-wrap gap-2">
+          {v.map((x, i) => (
+            <li key={i} className="rounded-md border border-line px-2 py-0.5">
+              <Value v={x} />
+            </li>
+          ))}
+        </ul>
+      );
+    }
     return (
       <ol className="space-y-2">
         {v.map((x, i) => (
@@ -69,7 +101,8 @@ function Value({ v }: { v: unknown }): ReactNode {
     );
   }
   if (v && typeof v === 'object') return <Fields obj={v as Record<string, unknown>} />;
-  if (typeof v === 'string' && /[؀-ۿ]/.test(v)) return <span lang="ar" dir="rtl" className="ar text-[24px]">{v}</span>;
+  // Arabic only when the text is Arabic: an English note naming an Arabic letter stays English.
+  if (typeof v === 'string' && /[؀-ۿ]/.test(v) && !/[A-Za-z]/.test(v)) return <span lang="ar" dir="rtl" className="ar text-[24px]">{v}</span>;
   return <span>{String(v)}</span>;
 }
 
@@ -80,13 +113,26 @@ export function Fields({ obj }: { obj: Record<string, unknown> }) {
       {entries.map(([k, v]) => (
         <div key={k} className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-3">
           <dt className="text-[13px] font-medium text-muted">{humanize(k)}</dt>
-          <dd className="min-w-0 text-[15px]">
-            <Value v={v} />
+          <dd className="min-w-0 text-[15px] [overflow-wrap:anywhere]">
+            <Value k={k} v={v} />
           </dd>
         </div>
       ))}
     </dl>
   );
+}
+
+/**
+ * A step as the teacher reads it: the right option marked on the option itself, and the answer
+ * given as that option's text rather than its id (which is hidden).
+ */
+function forReading(step: Record<string, unknown>): Record<string, unknown> {
+  const payload = step.payload as { options?: { id: string; text?: ArabicText }[] } | undefined;
+  if (!payload?.options?.length) return step;
+  const right = new Set((Array.isArray(step.answer) ? step.answer : [step.answer]).map(String));
+  const options = payload.options.map((o) => (right.has(o.id) ? { rightAnswer: '✓ This is the right answer', ...o } : o));
+  const shown = payload.options.filter((o) => right.has(o.id)).map((o) => o.text?.ar || o.text?.en || o.id);
+  return { ...step, answer: shown.join(' / '), payload: { ...payload, options } };
 }
 
 function headline(item: ReviewItem): ArabicText | null {
@@ -135,7 +181,7 @@ export function ItemView({ item, lessonTitle }: { item: ReviewItem; lessonTitle:
                     {isArabicText(s.prompt) && s.prompt.en ? <span className="truncate text-muted">· {s.prompt.en}</span> : null}
                   </summary>
                   <div className="border-t border-line p-3">
-                    <Fields obj={s} />
+                    <Fields obj={forReading(s)} />
                   </div>
                 </details>
               </li>

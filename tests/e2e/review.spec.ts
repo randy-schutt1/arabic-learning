@@ -6,7 +6,7 @@ import { compileSchema, validateContent } from '../../scripts/content/validate.m
 import { bundleContent } from '../../scripts/content/bundle.mjs';
 import { applyReviews } from '../../scripts/reviews/apply.mjs';
 import { CLOUD_URL, TEACHER_CODE, TEACHER_NAME } from './cloud';
-import { scrollsSideways, smallTargets } from './helpers';
+import { cardFaults, scrollsSideways, smallTargets } from './helpers';
 import { draft } from './lesson-driver';
 
 // M7: the teacher reviews on their own device (FR-070–FR-073). The browser talks to a stand-in
@@ -52,6 +52,12 @@ test('the queue lists every draft item by lesson, items before their lesson, and
   await expect(card(page, 'v.misr').getByRole('button', { name: /Play voice [ABC]/ })).toHaveCount(3);
   expect(await scrollsSideways(page)).toBe(false);
   expect(await smallTargets(page)).toEqual([]);
+  // Nothing spills out of a card or overlaps, at phone width and at a desktop width.
+  for (const d of await page.locator('[data-item] details').all()) await d.locator('summary').click();
+  expect(await cardFaults(page, '[data-item]')).toEqual([]);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  expect(await cardFaults(page, '[data-item]')).toEqual([]);
+  await page.setViewportSize({ width: 390, height: 844 });
   const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
   expect(axe.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
 });
