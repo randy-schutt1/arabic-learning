@@ -1,6 +1,6 @@
 # Project Status — Arabic Learning
 
-**Current phase:** M7b (the teaching layer) merged to `main` (2026-11-11) and being deployed; the teacher's code is next. Live at https://arabic-learning-three.vercel.app
+**Current phase:** M7b (the teaching layer) merged and **live** (2026-11-11) at https://arabic-learning-three.vercel.app; the teacher's code is next, then the teacher reviews the pilots
 **Overall status:** plan approved 2026-11-10; building
 **Last updated:** 2026-11-10
 
@@ -102,6 +102,7 @@
   - **Lessons** end with a summary.
   - **A Notes tab** rereads letters, grammar, words and lessons. Learners see approved content only; the drafts are under the preview.
   - **The build** refuses anything tested before it is taught.
+  - **Deployed 2026-11-11** at the owner's "Yes, merge and deploy". Hosted browser tests, now including teaching: 54 pass, with 2 local-only tests skipped. The Principle 7 live update check in WebKit passed all 12 checks.
 
 ## Open items
 - **Teaching layer approved (curriculum 05 § 9, T1–T6), being built as M7b on branch `m7b-teaching-layer`.** The pilots are updated *before* the teacher's code is made, so the teacher reviews each lesson once, in its final form.

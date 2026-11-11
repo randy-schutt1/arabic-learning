@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-### M7b: the teaching layer (branch `m7b-teaching-layer`; curriculum 05 § 9, T1–T6, approved 2026-11-11)
+### M7b: the teaching layer (curriculum 05 § 9, T1–T6, approved 2026-11-11; deployed 2026-11-11)
 - **Learn cards** (`learn` step): a new word, phrase or letter is met before its first exercise, drawn from its bank item. Letters show their four forms, how the sound is made, and the letters they're confused with. Words show gender and the feminine form. Each card has audio in the learner's voice.
 - **"More"** under explain cards: the full explanation, a table with audio, and *Watch out*. `GrammarMore` with `reteachTag` opens straight to the matching *Watch out* for re-teaching (T6; wired into remediation screens in M10).
 - **Lesson summary** on the end screen: "You can now…" and the lesson's new items.
