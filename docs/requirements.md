@@ -104,7 +104,7 @@
 
 ### 4.3 Lesson player
 - **FR-020** The player runs a lesson's `steps` in order. It supports these step types in v0.1:
-  - explanation and input: `explain`, `dialogue`;
+  - explanation and input: `learn` (a new word, phrase or letter), `explain` (with **More**), `dialogue` (curriculum 05 § 9);
   - listening: `listen_choose`, `listen_transcribe`, `minimal_pair`;
   - speaking: `read_aloud`, `shadow`, `speak_respond`;
   - recognition and practice: `flashcard`, `match`, `multiple_choice`, `fill_blank`;

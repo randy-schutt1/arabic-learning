@@ -61,13 +61,13 @@ describe('content validation: each planted fault is caught', () => {
 
   it('duplicate id', () => {
     const f = fixture();
-    lesson(f, 'L1.T1.L02').steps[1].id = 'ex.L1.T1.L02.01';
+    lesson(f, 'L1.T1.L02').steps[3].id = 'ex.L1.T1.L02.01';
     expect(codes(f)).toEqual(['duplicate_id']);
   });
 
   it('a reference to something that does not exist', () => {
     const f = fixture();
-    lesson(f, 'L1.T1.L01').steps[0].targets = ['v.nothing'];
+    lesson(f, 'L1.T1.L01').steps[5].targets = ['v.nothing'];
     expect(codes(f)).toContain('missing_ref');
   });
 
@@ -79,7 +79,7 @@ describe('content validation: each planted fault is caught', () => {
 
   it('a word used in a step payload before it is taught', () => {
     const f = fixture();
-    lesson(f, 'L1.T1.L01').steps[0].payload.hintIds = ['v.qalam'];
+    lesson(f, 'L1.T1.L01').steps[5].payload.hintIds = ['v.qalam'];
     expect(codes(f)).toEqual(['used_before_taught']);
   });
 
@@ -123,7 +123,7 @@ describe('content validation: each planted fault is caught', () => {
 
   it('ال together with tanwīn outside an error-tagged option', () => {
     const f = fixture();
-    lesson(f, 'L1.T1.L02').steps[0].payload.right[0].text.ar = 'الْبَابٌ';
+    lesson(f, 'L1.T1.L02').steps[2].payload.right[0].text.ar = 'الْبَابٌ';
     expect(codes(f)).toEqual(['grammar_lint']);
   });
 
@@ -135,8 +135,8 @@ describe('content validation: each planted fault is caught', () => {
 
   it('an error-tagged option and a listed distractor may be wrong on purpose', () => {
     const f = fixture();
-    expect(lesson(f, 'L1.T1.L02').steps[1].payload.options[0].text.ar).toBe('الْبَابٌ');
-    expect(lesson(f, 'L1.T1.L02').steps[2].payload.distractors).toEqual(['الْكِتَابٌ']);
+    expect(lesson(f, 'L1.T1.L02').steps[3].payload.options[0].text.ar).toBe('الْبَابٌ');
+    expect(lesson(f, 'L1.T1.L02').steps[4].payload.distractors).toEqual(['الْكِتَابٌ']);
     expect(codes(f)).toEqual([]);
   });
 
@@ -161,7 +161,7 @@ describe('content validation: each planted fault is caught', () => {
     examples(name)[1].ar = 'وَزَيْنَبٌ';
     expect(codes(name)).toEqual(['diptote_tanwin']);
     const onPurpose = withDiptotes();
-    lesson(onPurpose, 'L1.T1.L02').steps[1].payload.options[0].text.ar = 'مَسَاجِدٌ';
+    lesson(onPurpose, 'L1.T1.L02').steps[3].payload.options[0].text.ar = 'مَسَاجِدٌ';
     expect(codes(onPurpose)).toEqual([]);
   });
 
@@ -173,16 +173,16 @@ describe('content validation: each planted fault is caught', () => {
 
   it('Qur’anic text typed by hand that differs from Tanzil (even by an invisible tatweel)', () => {
     const f = fixture();
-    lesson(f, 'L1.T2.L01').steps[0].payload.text = 'ذَٰلِكَ ٱلْكِتَٰبُ';
+    lesson(f, 'L1.T2.L01').steps[1].payload.text = 'ذَٰلِكَ ٱلْكِتَٰبُ';
     expect(codes(f)).toEqual(['quran_text_mismatch']);
   });
 
   it('an ayah that does not exist, or words outside the ayah', () => {
     const f = fixture();
-    lesson(f, 'L1.T2.L01').steps[0].payload.ref = '2:999';
+    lesson(f, 'L1.T2.L01').steps[1].payload.ref = '2:999';
     expect(codes(f)).toEqual(['quran_ref']);
     const g = fixture();
-    lesson(g, 'L1.T2.L01').steps[0].payload.words = [1, 40];
+    lesson(g, 'L1.T2.L01').steps[1].payload.words = [1, 40];
     expect(codes(g)).toEqual(['quran_ref']);
     const h = fixture();
     vocab(h, 'v.kitab').quran.exampleRefs = ['115:1'];
@@ -191,7 +191,7 @@ describe('content validation: each planted fault is caught', () => {
 
   it('Qur’anic content without the quranic_citation review flag', () => {
     const f = fixture();
-    lesson(f, 'L1.T2.L01').steps[0].review.flags = [];
+    lesson(f, 'L1.T2.L01').steps[1].review.flags = [];
     expect(codes(f)).toEqual(['quran_flag_missing']);
   });
 
@@ -238,7 +238,7 @@ describe('bundles', () => {
 
   it('a step returned by the teacher blocks its lesson', () => {
     const f = fixture();
-    lesson(f, 'L1.T1.L02').steps[0].review = { status: 'draft', notes: 'returned' };
+    lesson(f, 'L1.T1.L02').steps[2].review = { status: 'draft', notes: 'returned' };
     const b = bundleContent(f, quran);
     expect(b.report.awaitingReview['L1.T1.L02']).toEqual(['ex.L1.T1.L02.01']);
   });
@@ -253,7 +253,7 @@ describe('bundles', () => {
   });
 
   it('Qur’anic text in bundles comes from Tanzil, with credit', () => {
-    const step = draft.lessons.find((l: any) => l.id === 'L1.T2.L01').steps[0];
+    const step = draft.lessons.find((l: any) => l.id === 'L1.T2.L01').steps[1];
     expect(step.payload.text).toBe('ذَٰلِكَ ٱلْكِتَـٰبُ');
     expect(step.payload.credit).toContain('tanzil.net');
   });

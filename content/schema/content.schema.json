@@ -333,6 +333,7 @@
         },
         "type": {
           "enum": [
+            "learn",
             "explain",
             "dialogue",
             "listen_choose",
@@ -766,14 +767,38 @@
             },
             "full": {
               "type": "string",
-              "description": "Markdown, shown on 'Learn more'."
+              "description": "≤ 150 words, shown under 'More' (curriculum 05 § 9, T2). Plain text; a blank line starts a new paragraph."
             },
             "table": {
-              "type": "array",
-              "items": {
-                "type": "array",
-                "items": {
-                  "type": "string"
+              "type": "object",
+              "description": "Shown under 'More'. Cells are text, or ArabicText (checked like any Arabic, and given audio).",
+              "required": [
+                "head",
+                "rows"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "head": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rows": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "$ref": "#/$defs/ArabicText"
+                        }
+                      ]
+                    }
+                  }
                 }
               }
             }

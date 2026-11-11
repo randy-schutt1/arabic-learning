@@ -101,6 +101,14 @@ Built in M6. The files are `scripts/gen-audio.mjs` and `scripts/audio/` (making 
   4. The player plays Qur'anic text only from a verified recitation, and otherwise shows "No recitation audio yet".
 - **Speaking steps** (`SpeakPractice.tsx`, `recorder.ts`, adapted from 99 Names) show the model, Record and Stop, then Play mine and "Model, then mine", and then the step's self-rating. The microphone is asked for only when Record is pressed, and closed when recording stops or the step is left. The recording is a blob address in the page, released when it is replaced or the step is left. It is never saved or sent. ASR ("heard: …") is deferred (backlog).
 
+## 7b. Teaching (curriculum 05 § 9)
+
+- **Teaching steps** are one set in the engine (`TEACHING_STEPS` in `src/domain/content-index.ts`: `explain`, `dialogue`, `learn`). They're never graded and never in an exit check. The player records them as exposures.
+- **A `learn` step holds no content of its own.** Its one target is a bank item, and `LearnCard` draws the card from it (`src/features/teaching/`). The bundle's bank reaches the player through `BankProvider`. So a teacher's correction to a word fixes its card, its exercises, its audio and Notes at once.
+- **"More"** (`GrammarMore`) shows the grammar point's `explanation.full`, its `table` and its `commonErrors`. With `reteachTag` it opens already, with that mistake's note first (T6).
+- **Notes** (`/notes/`) is built from the bundle on screen: approved for learners, draft with `?mode=preview`. So nothing unapproved reaches a learner there either, and the draft scan still holds.
+- **`taught_before_tested`** in the validator enforces the order. Every new word, phrase or letter needs a `learn` card, and every new grammar point an `explain` card, before its first graded step.
+
 ## 8. Hosting and environments
 
 | Environment | Where | Data |

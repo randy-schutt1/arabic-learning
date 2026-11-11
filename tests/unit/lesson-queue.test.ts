@@ -15,7 +15,7 @@ const pilots = draft.lessons;
 /** The response a learner who knows the answer would give. */
 export function rightResponse(step: Step): Response | null {
   const a = step.answer;
-  if (['explain', 'dialogue'].includes(step.type)) return null;
+  if (['explain', 'dialogue', 'learn'].includes(step.type)) return null;
   if (['read_aloud', 'shadow', 'speak_respond', 'flashcard', 'trace_letter'].includes(step.type)) return { selfRating: 'good' };
   if (step.payload?.options) return { choice: String(a) };
   if (step.type === 'match') return { pairs: a as Record<string, string> };
@@ -57,8 +57,8 @@ describe('lesson queue (FR-022)', () => {
 
   it('a wrong answer comes back once, before the exit check; a second miss does not add it again', () => {
     let q = startQueue(lesson);
-    q = advance(q, lesson, undefined); // explain
-    q = advance(q, lesson, undefined); // explain
+    const teaching = new Set(['explain', 'dialogue', 'learn']);
+    while (teaching.has(lesson.steps.find((s) => s.id === q.pending[0])!.type)) q = advance(q, lesson, undefined);
     const missed = q.pending[0];
     q = advance(q, lesson, false);
     expect(q.pending.filter((id) => id === missed)).toHaveLength(1);
@@ -96,11 +96,14 @@ describe('sinks', () => {
     const p = await store.createProfile('Randy');
     const sink = new StoreSink(store, p.id, lesson.id);
     expect(await sink.start()).toEqual({ resumeAt: 0 });
-    await sink.expose(lesson.steps[0]);
-    await sink.expose(lesson.steps[1]);
-    await sink.answer(lesson.steps[2], rightResponse(lesson.steps[2])!, { latencyMs: 2000 });
+    // Two teaching steps (exposures), then the first graded step (an answer).
+    const [first, second] = lesson.steps.filter((s) => ['explain', 'dialogue', 'learn'].includes(s.type));
+    const graded = lesson.steps.find((s) => !['explain', 'dialogue', 'learn'].includes(s.type))!;
+    await sink.expose(first);
+    await sink.expose(second);
+    await sink.answer(graded, rightResponse(graded)!, { latencyMs: 2000 });
     expect(await db.events.count()).toBe(3);
     const again = new StoreSink(new ProgressStore({ db, index, contentVersion: 'test' }), p.id, lesson.id);
-    expect(await again.start()).toEqual({ resumeAt: 3 });
+    expect(await again.start()).toEqual({ resumeAt: lesson.steps.indexOf(graded) + 1 });
   });
 });

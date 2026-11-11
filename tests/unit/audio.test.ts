@@ -85,7 +85,7 @@ describe('Arabic helpers for audio (arabic.mjs)', () => {
 describe('1. the collector lists what is spoken, and never Qur’anic text', () => {
   it('skips a quran_spot step entirely, even its prompt', () => {
     const { draft } = fixtureBundles();
-    const step = draft.lessons.find((l: Any) => l.id === 'L1.T2.L01').steps[0];
+    const step = draft.lessons.find((l: Any) => l.id === 'L1.T2.L01').steps[1];
     step.prompt = { ar: 'ذَٰلِكَ الْكِتَابُ', en: 'planted' };
     const spoken = [...collectSpoken(draft).keys()];
     expect(spoken.length).toBeGreaterThan(0);
@@ -305,8 +305,8 @@ describe('clips in the bundles', () => {
 
   it('a Qur’anic step gets a recitation only when it is verified, and never a clip', () => {
     const { draft } = fixtureBundles();
-    const step = () => attachAudio(draft, manifest).lessons.find((l: Any) => l.id === 'L1.T2.L01').steps[0];
-    const shown = draft.lessons.find((l: Any) => l.id === 'L1.T2.L01').steps[0].payload.text;
+    const step = () => attachAudio(draft, manifest).lessons.find((l: Any) => l.id === 'L1.T2.L01').steps[1];
+    const shown = draft.lessons.find((l: Any) => l.id === 'L1.T2.L01').steps[1].payload.text;
     const manifest: Any = {
       ...emptyManifest(),
       voices,

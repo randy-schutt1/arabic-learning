@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { scrollsSideways, smallTargets } from './helpers';
-import { answer, currentStep, draft, footerButton } from './lesson-driver';
+import { answer, currentStep, draft, footerButton, goToStep } from './lesson-driver';
 
 // M5 "done when": each pilot lesson plays end to end at phone size (draft preview).
 // Answers come from the built draft bundle, so the test follows the content as written.
@@ -36,7 +36,7 @@ for (const lesson of draft.lessons) {
     page.on('pageerror', (e) => errors.push(e.message));
     const views = await play(page, lesson.id, { checkLayout: true });
     expect(views).toEqual(lesson.steps.map((s) => s.id));
-    const graded = lesson.steps.filter((s) => !['explain', 'dialogue'].includes(s.type)).length;
+    const graded = lesson.steps.filter((s) => !['explain', 'dialogue', 'learn'].includes(s.type)).length;
     await expect(page.getByText(`${graded} of ${graded} right the first time.`)).toBeVisible();
     await expect(page.getByText('nothing was saved')).toBeVisible();
     expect(errors).toEqual([]);
@@ -52,14 +52,12 @@ test('a wrong answer shows the right one and comes back once before the exit che
     expect(views.filter((v) => v === id)).toHaveLength(2);
     expect(views.lastIndexOf(id)).toBeLessThan(firstExit);
   }
-  const graded = lesson.steps.filter((s) => !['explain', 'dialogue'].includes(s.type)).length;
+  const graded = lesson.steps.filter((s) => !['explain', 'dialogue', 'learn'].includes(s.type)).length;
   await expect(page.getByText(`${graded - 2} of ${graded} right the first time.`)).toBeVisible();
 });
 
 test('the feedback names the right answer, and the player passes accessibility checks', async ({ page }) => {
-  await page.goto(`/lesson/?id=L1.F1.L01&mode=preview`);
-  await footerButton(page, 'Continue').click();
-  await footerButton(page, 'Continue').click();
+  await goToStep(page, 'L1.F1.L01', 'ex.L1.F1.L01.03');
   await expect(page.locator('main[data-step-type="listen_choose"]')).toBeVisible();
   const axeBefore = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
   expect(axeBefore.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);

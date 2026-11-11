@@ -6,7 +6,8 @@
 //   json_parse, quran_text_changed, schema, duplicate_id, missing_ref, unit_mismatch,
 //   introduced_twice, introduced_in_mismatch, used_before_taught, grammar_cycle,
 //   grammar_dependency_later, tashkil, grammar_lint, ar_bare_mismatch,
-//   quran_ref, quran_text_mismatch, quran_flag_missing, diptote_tanwin
+//   quran_ref, quran_text_mismatch, quran_flag_missing, diptote_tanwin, taught_before_tested
+// (The audio manifest has four more: scripts/content/audio-check.mjs.)
 
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
@@ -171,6 +172,31 @@ export function validateContent(files, quran, validateSchema) {
   for (const { data: a, path } of assessments) {
     (a.scope ?? []).forEach((id) => need(path, id, ['lesson', 'unit'], 'assessment scope'));
     for (const row of a.blueprint ?? []) (row.targets ?? []).forEach((id) => need(path, id, BANK, 'assessment blueprint targets'));
+  }
+
+  // 4b. Nothing is tested before it is taught (curriculum 05 § 1 rule 1 and § 9, T5). Every item a
+  // lesson introduces is presented in that lesson before its first graded step: a word, phrase
+  // or letter by a `learn` card, a grammar point by an `explain` card. A `learn` card presents
+  // exactly one word, phrase or letter.
+  const TEACHING = new Set(['learn', 'explain', 'dialogue']);
+  for (const { data: l, path } of lessons) {
+    const steps = l.steps ?? [];
+    for (const s of steps) {
+      if (s.type !== 'learn') continue;
+      const t = s.targets ?? [];
+      if (t.length !== 1 || !['vocab', 'phrase', 'sound'].includes(byId.get(t[0])?.kind)) {
+        err(path, 'taught_before_tested', `step ${s.id}: a learn card presents exactly one word, phrase or letter (it has ${t.length ? t.join(', ') : 'none'})`);
+      }
+    }
+    for (const id of Object.values(l.introduces ?? {}).flat()) {
+      const kind = byId.get(id)?.kind;
+      if (!kind) continue;
+      const card = kind === 'grammar' ? 'explain' : 'learn';
+      const taught = steps.findIndex((s) => s.type === card && (s.targets ?? []).includes(id));
+      const tested = steps.findIndex((s) => !TEACHING.has(s.type) && (s.targets ?? []).includes(id));
+      if (taught < 0) err(path, 'taught_before_tested', `${l.id} introduces ${id} but has no ${card} card for it`);
+      else if (tested >= 0 && tested < taught) err(path, 'taught_before_tested', `${l.id} tests ${id} in step ${steps[tested].id} before its ${card} card (${steps[taught].id})`);
+    }
   }
 
   // 5. Each bank item is introduced by exactly one lesson, matching introducedIn.

@@ -1,6 +1,6 @@
 # 05 — Exercise and Assessment Framework
 
-**Status:** shape approved 2026-11-10 · content pending teacher review · **Applies to:** Level 1 (Foundations + Core Units 1–12) · **§ 9 (the teaching layer, T1–T6) proposed 2026-11-11, awaiting the owner's approval**
+**Status:** shape approved 2026-11-10 · content pending teacher review · **Applies to:** Level 1 (Foundations + Core Units 1–12) · **§ 9, the teaching layer (T1–T6), approved by the owner 2026-11-11**
 
 This file sets out how learners practise, how the app decides that something is learned, and what happens when it isn't. Each exercise type listed here is a `Step.type` in [`schema/lesson.schema.json`](schema/lesson.schema.json).
 
@@ -8,7 +8,7 @@ This file sets out how learners practise, how the app decides that something is 
 
 ## 1. Design rules
 
-1. **Hear it before reading it, and read it before writing it.** New words and sentences always come with audio first. Learners don't have to read a word unaided until Foundations is mastered.
+1. **Hear it before reading it, and read it before writing it.** New words and sentences always come with audio first. Learners don't have to read a word unaided until Foundations is mastered. **Nothing is tested before it has been taught**, in the same lesson or an earlier one: each new word, phrase or letter has a `learn` card, and each new structure an `explain` card, before its first graded step (§ 9, T1 and T5; a build check enforces it).
 2. **One new thing per step.** A step introduces either new vocabulary or a new structure, never both. Sentence-building steps use only vocabulary the learner already knows.
 3. **Every answer counts as evidence.** Each step names its `targets` and `facet`, so each answer updates the learner model. Nothing is "completed" just because it was seen.
 4. **Mistakes get a diagnosis.** Every wrong-answer option and every common typed error has an error tag (`byError`). The tag decides which remediation the learner gets.
@@ -21,7 +21,8 @@ This file sets out how learners practise, how the app decides that something is 
 
 | Step type | Skill | Facet | What the learner does | Grading | Typical lesson position |
 |---|---|---|---|---|---|
-| `explain` | grammar / script | — | Reads a short (≤ 40-word) explanation with 2+ examples and taps through | none | Start of new structure |
+| `learn` | vocabulary / script | — | Meets a new word, phrase or letter: the Arabic with audio, meaning, transliteration (rule 6). Letters also show their four forms, articulation, and the letter they're confused with. Drawn from the bank item (§ 9, T1) | none (an exposure) | Before the item's first exercise |
+| `explain` | grammar / script | — | Reads a short (≤ 40-word) explanation with 2+ examples and taps through. **More** opens the full explanation, a table, and *Watch out* (§ 9, T2) | none | Start of new structure |
 | `dialogue` | listening / reading | listen | Listens to an original 4–8 line dialogue line by line, with tap-to-translate | none, followed by comprehension items | Lesson opener |
 | `listen_choose` | listening | listen | Hears audio and picks the meaning, picture, or written form | exact | Throughout |
 | `listen_transcribe` | listening / writing | spell | Hears a word and types or assembles it from letter tiles | ignore_harakat (F) / exact (later) | Foundations, review |
@@ -52,15 +53,19 @@ This file sets out how learners practise, how the app decides that something is 
 
 ## 3. Lesson anatomy (default template)
 
-A core lesson takes about 10–15 minutes. Steps run in this order, and lesson files may drop any phase:
+Steps run in this order, and lesson files may drop any phase except Meet (which T5 requires for every new item):
 
 1. **Warm-up review (2–3 min):** 4–6 SRS items that are due, weighted toward this lesson's prerequisites.
 2. **Input (3 min):** an original `dialogue` or picture set with audio, then 2–3 `listen_choose` comprehension checks.
-3. **Notice (1–2 min):** an `explain` card for the single new structure, with a contrast example.
+2a. **Meet (1–2 min):** a `learn` card for each new word, phrase or letter (§ 9, T1).
+3. **Notice (2–3 min):** an `explain` card for the single new structure, with a contrast example, and **More** for the full explanation (§ 9, T2).
 4. **Controlled practice (4–5 min):** `match` → `fill_blank` / `vocalize` / `transform` → `sentence_build`.
 5. **Pronunciation moment (1 min):** a `minimal_pair` or `read_aloud` on the unit's target sound.
 6. **Produce (2 min):** `speak_respond` plus one `translate_en_ar`.
 7. **Exit check (1 min):** 3 unseen items on today's targets. These feed the mastery rule.
+8. **Summary:** the end screen shows "You can now…" and the lesson's new items with audio. It stays in **Notes** (§ 9, T3 and T4).
+
+A core lesson takes about 12–17 minutes with the Meet phase.
 
 ---
 
@@ -115,7 +120,7 @@ Test items are **drawn from pools by blueprint** each time, so a retake is never
 ## 6. Personalised remediation
 
 1. **Error tags** come from the wrong answer the learner picked or from typed-answer diffing. Examples: `gender_agreement`, `demonstrative_gender`, `al_with_idafa`, `sun_letter_assimilation`, `ha_vs_kha`, `long_vs_short_vowel`, `taa_marbuta_vs_haa`, `missing_tanwin`.
-2. **Trigger rule:** the same error tag 3 times in 7 days, or a failed checkpoint skill, creates a **remediation pack**. A pack is a 5-minute micro-lesson with one `explain` re-teach (worded differently from the original), 6–10 targeted items, and 1 exit item.
+2. **Trigger rule:** the same error tag 3 times in 7 days, or a failed checkpoint skill, creates a **remediation pack**. A pack is a 5-minute micro-lesson with one `explain` re-teach, 6–10 targeted items, and 1 exit item. The re-teach opens straight to the full explanation and the *Watch out* note for that error (§ 9, T6), not the short card the learner already saw.
 3. **Weakness surfacing:** the dashboard shows the three weakest objectives and recommends one next action (review, remediation, or new lesson) using this order: overdue review debt → active remediation → next lesson.
 4. **Sound remediation** loops `minimal_pair` → `shadow` → `read_aloud` on the confused pair, and adds an articulation note (for example, "ع: tighten the throat, don't close it") from the sound bank.
 
@@ -141,9 +146,9 @@ Test items are **drawn from pools by blueprint** each time, so a retake is never
 
 ---
 
-## 9. Proposed: the teaching layer (T1–T6, **not yet approved**)
+## 9. The teaching layer (T1–T6)
 
-**Status:** proposed 2026-11-11 for the owner's approval. Nothing here is built, and the approved template in § 3 still applies until the owner approves an item.
+**Status:** proposed 2026-11-11 and **approved by the owner the same day ("Approve all six")**. Folded into rule 1, § 2, § 3 and § 6 above. Built in milestone M7b.
 
 ### 9.1 Why
 
@@ -156,7 +161,7 @@ The owner asked whether the course has lessons to learn from, not just exercises
 
 Adults learning grammar for Qur'anic reading need explicit teaching and a place to reread it, not only practice.
 
-### 9.2 Proposed changes
+### 9.2 The changes
 
 | # | Change | What it adds | Cost | Recommendation |
 |---|---|---|---|---|

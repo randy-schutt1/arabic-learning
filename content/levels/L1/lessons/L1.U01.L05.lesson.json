@@ -88,6 +88,41 @@
       }
     },
     {
+      "id": "ex.L1.U01.L05.16",
+      "type": "learn",
+      "targets": [
+        "p.min.ayna"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L05.17",
+      "type": "learn",
+      "targets": [
+        "v.misr"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L05.18",
+      "type": "learn",
+      "targets": [
+        "v.suriya"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L05.19",
+      "type": "learn",
+      "targets": [
+        "v.pakistan"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L05.20",
+      "type": "learn",
+      "targets": [
+        "v.amrika"
+      ]
+    },
+    {
       "id": "ex.L1.U01.L05.02",
       "type": "explain",
       "objective": "obj.L1.U01.L05.2",
@@ -110,6 +145,34 @@
           }
         ]
       }
+    },
+    {
+      "id": "ex.L1.U01.L05.21",
+      "type": "learn",
+      "targets": [
+        "v.misri"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L05.22",
+      "type": "learn",
+      "targets": [
+        "v.suri"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L05.23",
+      "type": "learn",
+      "targets": [
+        "v.pakistani"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L05.24",
+      "type": "learn",
+      "targets": [
+        "v.amriki"
+      ]
     },
     {
       "id": "ex.L1.U01.L05.03",

@@ -35,8 +35,9 @@ schema/           the JSON Schema
 | `ar_bare_mismatch` | `arBare` isn't the vowelled text with its harakat removed |
 | `diptote_tanwin` | Tanwīn on a word that a vocabulary item marks as a diptote (`declension: "diptote"`, or `pluralDeclension: "diptote"` for its plural), with or without a one-letter proclitic (وَ فَ بِ لِ كَ). Error-tagged options and distractors are exempt |
 | `quran_ref`, `quran_text_mismatch`, `quran_flag_missing`, `quran_text_changed` | An ayah or word range doesn't exist; `text` differs from Tanzil by even one character; a Qur'anic item isn't flagged `quranic_citation` for teacher approval; the Tanzil file was changed |
+| `taught_before_tested` | A lesson tests an item it introduces before teaching it, or never teaches it: a word, phrase or letter needs a `learn` card, a grammar point an `explain` card, before its first graded step. A `learn` card presents exactly one word, phrase or letter (curriculum 05 § 9, T5) |
 
-The audio manifest has four checks of its own (`scripts/content/audio-check.mjs`, M6), for 22 codes in all:
+The audio manifest has four checks of its own (`scripts/content/audio-check.mjs`, M6), for 23 codes in all with `taught_before_tested`:
 
 | Code | Meaning |
 |---|---|
@@ -46,6 +47,11 @@ The audio manifest has four checks of its own (`scripts/content/audio-check.mjs`
 | `quran_tts` | A clip that isn't a verified recitation holds Qur'anic text (requirements FR-051) |
 
 **Writing Qur'anic text:** don't type it. Give `payload.ref` and `payload.words` and the build fills in the exact Tanzil text. A hand-typed copy of 2:2 failed this check because it lacked one invisible tatweel.
+
+## Teaching (curriculum 05 § 9, approved 2026-11-11)
+- **Every new word, phrase or letter gets a Learn card** before its first exercise: `{ "id": "ex.…", "type": "learn", "targets": ["v.misr"] }`. The card is drawn from the bank item (lemma, feminine and plural, gender; for a letter, its forms, articulation and contrasts), so there is nothing else to write. Fill in those bank fields well: they *are* the lesson.
+- **Every new grammar point gets an `explain` card** (≤ 40 words) before its first exercise. Its bank entry also needs `explanation.full` (≤ 150 words; a blank line starts a paragraph), a `table` where one helps (`{ "head": [...], "rows": [[text or ArabicText]] }`), and `commonErrors`, whose tags match the lesson's error tags. These open under **More**, appear in **Notes**, and the right *Watch out* opens first in a re-teach.
+- Prefer table Arabic that the lessons already use; any new Arabic is a draft for the teacher, like everything else.
 
 ## Authoring conventions (from the M5 pilots)
 - **Listening steps** put what is spoken in `payload.say` (an `ArabicText`), so it is checked like any other Arabic. The prompt carries only the English instruction.

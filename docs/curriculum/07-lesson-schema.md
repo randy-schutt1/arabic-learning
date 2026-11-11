@@ -39,10 +39,16 @@ content/
 | `Step` | `id`, `type`, `objective`, `targets[]`, `facet`, `difficulty 1–5`, `scaffold`, `prompt`, `payload`, `answer`, `grading`, `feedback.byError` | `payload` shape depends on `type` (§ 4). |
 | `MasteryRule` | `minAccuracy` (0.85), `minFacets` (2), `requireDelayedRecall`, `requireSpeaking`, `checkpoint?` | Defaults match the mastery states in 05 § 4.2. |
 | `VocabItem` | `lemma`, `pos`, `gloss[]`, `root`, `pattern`, `gender`, `plural`, `pluralType`, `verb{past,present,imperative,masdar,form}`, `register`, `quran{rootFrequencyBand, exampleRefs}`, `confusables`, `introducedIn` | `root` and `pattern` power the Qur'an Bridge and root-family review. |
-| `GrammarPoint` | `name{en,ar}`, `level` (notice/use/explain), `explanation{short,full,table}`, `pattern`, `examples≥2`, `commonErrors[]`, `dependsOn[]`, `quranBridge` | `dependsOn` forms the grammar prerequisite graph. |
+| `GrammarPoint` | `name{en,ar}`, `level` (notice/use/explain), `explanation{short,full,table}`, `pattern`, `examples≥2`, `commonErrors[]`, `dependsOn[]`, `quranBridge` | `dependsOn` forms the grammar prerequisite graph. `short` ≤ 40 words is the card; `full` ≤ 150 words and `table` (`{head: [text], rows: [[text or ArabicText]]}`) open under **More**; `commonErrors` become *Watch out* (05 § 9, T2). |
 | `Assessment` | `type`, `scope[]`, `blueprint[]`, `passRule{overall, perSkillFloor, retakeAfterHours, onFail}` | Items are drawn per blueprint row, so a retake is never the same test. |
 
 ## 4. `payload` shapes by step type
+
+```jsonc
+// learn (05 § 9, T1): no payload. Its one target is the bank item it presents; the card is drawn from that item.
+{ "type": "learn", "targets": ["v.misr"] }
+```
+
 
 ```jsonc
 // dialogue

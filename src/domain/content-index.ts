@@ -3,7 +3,8 @@
 import { DEFAULT_EXIT_STEPS } from './params';
 import type { ContentAssessment, ContentBundle, ContentLesson, ContentStep, ContentUnit, Facet, Skill } from './types';
 
-const UNGRADED = new Set(['explain', 'dialogue']);
+/** Steps that teach rather than test (curriculum 05 § 2, § 9): never graded, never an exit check. */
+export const TEACHING_STEPS: ReadonlySet<string> = new Set(['explain', 'dialogue', 'learn']);
 
 export interface ContentIndex {
   bundle: ContentBundle;
@@ -23,7 +24,7 @@ export interface ContentIndex {
   confusables: Map<string, string[]>;
 }
 
-export const isGraded = (s: ContentStep) => !UNGRADED.has(s.type);
+export const isGraded = (s: ContentStep) => !TEACHING_STEPS.has(s.type);
 
 export function introducedItems(l: ContentLesson): string[] {
   return Object.values(l.introduces ?? {}).flat();

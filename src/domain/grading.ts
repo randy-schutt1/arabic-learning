@@ -2,6 +2,7 @@
 // Pure: Arabic comparison goes through src/lib/arabic.mjs, the only module that compares Arabic.
 
 import { arabicEqual, type CompareMode } from '@/lib/arabic.mjs';
+import { TEACHING_STEPS } from './content-index';
 import { FAST_ANSWER_MS } from './params';
 import type { ContentStep, SelfRating } from './types';
 
@@ -14,13 +15,12 @@ export type Response =
   | { selfRating: SelfRating };
 
 export interface GradeResult {
-  /** False for steps that are not graded (explain, dialogue). */
+  /** False for steps that teach rather than test (explain, dialogue, learn). */
   graded: boolean;
   correct: boolean;
   errorTag?: string;
 }
 
-const UNGRADED = new Set(['explain', 'dialogue']);
 const CHOICE = new Set(['listen_choose', 'multiple_choice', 'image_choose', 'minimal_pair', 'quran_spot', 'translate_ar_en', 'write_letter_form', 'error_spot']);
 const TILES = new Set(['sentence_build', 'word_order']);
 const TYPED = new Set(['fill_blank', 'dictation', 'listen_transcribe', 'transform', 'translate_en_ar']);
@@ -40,7 +40,7 @@ function tileErrorTag(step: ContentStep, tiles: string[]): string | undefined {
 }
 
 export function gradeStep(step: ContentStep, response: Response): GradeResult {
-  if (UNGRADED.has(step.type)) return { graded: false, correct: false };
+  if (TEACHING_STEPS.has(step.type)) return { graded: false, correct: false };
 
   if (SELF.has(step.type) && 'selfRating' in response) {
     return { graded: true, correct: response.selfRating !== 'again' };

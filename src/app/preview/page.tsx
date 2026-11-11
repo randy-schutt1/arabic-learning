@@ -19,6 +19,14 @@ export default function PreviewPage() {
       <PageTitle lead="These lessons are drafts that your teacher has not approved yet. Try them to check how they feel; answers here are not saved and never count as progress.">Draft preview</PageTitle>
       {error ? <p role="alert">{error}</p> : null}
       {!bundle && !error ? <p className="text-muted">Loading drafts…</p> : null}
+      {bundle ? (
+        <p className="mb-4">
+          <Link href="/notes/?mode=preview" className="inline-flex min-h-11 items-center rounded-xl border border-accent px-4 font-medium text-accent">
+            Draft notes
+          </Link>{' '}
+          <span className="text-muted">Letters, grammar, words and lesson summaries as written so far.</span>
+        </p>
+      ) : null}
       {bundle?.voices?.length ? (
         <Card className="mb-4">
           <h2 className="font-serif text-xl font-semibold">Voice</h2>

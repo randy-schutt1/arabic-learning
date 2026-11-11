@@ -2,7 +2,8 @@
 //
 // Spoken: every vowelled ArabicText that the app offers a Play button for (prompts, what a
 // listening step says, explain examples, dialogue lines, the right answers shown in feedback),
-// plus the bank items' own forms (for review sessions). Not spoken:
+// plus the bank items' own forms (Learn cards, Notes, review sessions), and grammar points'
+// examples and table cells ("More", Notes). Not spoken:
 //   - Qur'anic text. A quran_spot step is never visited, and no Qur'anic text is an ArabicText
 //     (it is a reference filled from Tanzil). It is played only from a verified recitation.
 //   - Wrong-on-purpose text: options with an errorTag, and listed distractors.
@@ -40,6 +41,9 @@ export function collectSpoken(bundle) {
   for (const kind of ['vocab', 'grammar', 'sounds']) {
     for (const item of bundle[kind] ?? []) {
       for (const field of ['lemma', 'feminine', 'plural', 'name']) add(item[field], `${item.id} ${field}`);
+      // Grammar points show their examples and their table under "More" and in Notes (curriculum 05 § 9).
+      (item.examples ?? []).forEach((e, i) => add(e, `${item.id} example ${i + 1}`));
+      (item.explanation?.table?.rows ?? []).forEach((row, r) => row.forEach((cell, c) => typeof cell === 'object' && add(cell, `${item.id} table ${r + 1}.${c + 1}`)));
     }
   }
   return out;

@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### M7b: the teaching layer (branch `m7b-teaching-layer`; curriculum 05 § 9, T1–T6, approved 2026-11-11)
+- **Learn cards** (`learn` step): a new word, phrase or letter is met before its first exercise, drawn from its bank item. Letters show their four forms, how the sound is made, and the letters they're confused with. Words show gender and the feminine form. Each card has audio in the learner's voice.
+- **"More"** under explain cards: the full explanation, a table with audio, and *Watch out*. `GrammarMore` with `reteachTag` opens straight to the matching *Watch out* for re-teaching (T6; wired into remediation screens in M10).
+- **Lesson summary** on the end screen: "You can now…" and the lesson's new items.
+- **Notes** (`/notes/`, a new tab): letters, grammar, words and lesson summaries. Learners see approved content only; `?mode=preview` shows the drafts, linked from the draft preview page.
+- **Build check `taught_before_tested`** (23 codes in all).
+- **The engine:** teaching steps are one shared set (explain, dialogue, learn), never graded and never in an exit check.
+- **Pilots:** F1.L01 gains 4 Learn cards and U01.L05 gains 9, which fixes Syria and Pakistan, previously tested before they were taught. The 4 grammar points gain full explanations (about 100 words each), tables made of Arabic the lessons already use, and *Watch out* notes, all drafts for the teacher. One new clip, the pausal كِتَابْ, in 3 voices.
+- **Schema:** `learn` step type; `explanation.table` is now `{head, rows}` with text or ArabicText cells.
+- **Tests:** 11 teaching unit tests (8 rules mutation-checked); `npm run check`: 201 unit tests, 70 browser tests. 5 new browser tests (Learn cards, More, summary, Notes), with layout and accessibility checks. Found and fixed: the draft Notes page scrolled sideways on a phone.
+
 ### Hosting (2026-11-11)
 - First deploy: https://arabic-learning-three.vercel.app (Vercel project `arabic-learning`, deployed from the CLI).
 - `.vercelignore` (never upload textbooks, secrets or local files); `npm run deploy`, `npm run e2e:hosted`, and `npm run updates:live` (the Principle 7 check with a real second deploy, in WebKit).

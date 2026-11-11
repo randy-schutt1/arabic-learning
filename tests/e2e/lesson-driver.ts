@@ -16,6 +16,7 @@ export async function answer(page: Page, step: Step, right: boolean) {
   switch (step.type) {
     case 'explain':
     case 'dialogue':
+    case 'learn':
       await footerButton(page, 'Continue').click();
       return;
     case 'read_aloud':

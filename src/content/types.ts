@@ -76,14 +76,35 @@ export interface Lesson extends Omit<ContentLesson, 'steps'> {
   review?: { status: string };
 }
 
+/** A table under a grammar point's "More" (curriculum 05 § 9, T2). Cells are text or Arabic. */
+export interface GrammarTable {
+  head: string[];
+  rows: (string | ArabicText)[][];
+}
+
 export interface BankItem {
   id: string;
   lemma?: ArabicText;
   name?: ArabicText;
   letter?: string;
   feminine?: ArabicText;
+  plural?: ArabicText;
   confusables?: string[];
   contrasts?: string[];
+  // Words and phrases
+  pos?: string;
+  gender?: 'm' | 'f';
+  gloss?: string[];
+  introducedIn?: string;
+  // Letters
+  forms?: { isolated?: string; initial?: string; medial?: string; final?: string };
+  articulation?: string;
+  sun?: boolean;
+  // Grammar points
+  explanation?: { short?: string; full?: string; table?: GrammarTable };
+  examples?: ArabicText[];
+  commonErrors?: { tag: string; wrong: string; right: string; why: string }[];
+  review?: { status: string; flags?: string[] };
 }
 
 export interface Bundle {

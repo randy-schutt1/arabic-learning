@@ -95,7 +95,7 @@ describe('applying the teacher’s decisions', () => {
   it('a lesson’s approval covers its steps: changing any step makes it stale', () => {
     const files = fresh();
     const d = decide(files, 'L1.F1.L01');
-    item(files, 'L1.F1.L01').steps[3].prompt.en = 'Changed after review';
+    item(files, 'L1.F1.L01').steps.find((s: Any) => s.id === 'ex.L1.F1.L01.04').prompt.en = 'Changed after review';
     expect(applyReviews(files, [d], { validate }).applied).toEqual([]);
   });
 

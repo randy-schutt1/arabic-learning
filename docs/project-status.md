@@ -1,6 +1,6 @@
 # Project Status — Arabic Learning
 
-**Current phase:** M7 merged and **live** at https://arabic-learning-three.vercel.app (2026-11-11); the teacher's code is next, then the teacher reviews the pilots
+**Current phase:** M7b (the teaching layer, curriculum 05 § 9) built on branch `m7b-teaching-layer`; then merge, deploy and the teacher's code (each at the owner's yes). M7 is live at https://arabic-learning-three.vercel.app
 **Overall status:** plan approved 2026-11-10; building
 **Last updated:** 2026-11-10
 
@@ -96,8 +96,15 @@
   - **Principle 7 on the live site** (`npm run updates:live`, WebKit): a second build was published to production while two copies were open. The copy on Today took it with exactly one reload. The copy inside a lesson waited, then took it once the lesson was left. Neither copy went blank, and there was no service worker or cache. All 12 checks passed.
   - **Review on the live site:** a made-up code reached the real database and was refused. Nothing was written.
 
+- M7b (branch `m7b-teaching-layer`): the teaching layer approved as curriculum 05 § 9 (T1–T6).
+  - **Learn cards:** before its first exercise, every new word, phrase and letter now has a card, drawn from its bank entry: F1.L01 has 4 cards, U01.L05 has 9. Syria and Pakistan were previously tested before they were taught; they no longer are.
+  - **"More"** under explain cards opens the full explanation, a table and *Watch out*. The 4 grammar points have these as drafts for the teacher.
+  - **Lessons** end with a summary.
+  - **A Notes tab** rereads letters, grammar, words and lessons. Learners see approved content only; the drafts are under the preview.
+  - **The build** refuses anything tested before it is taught.
+
 ## Open items
-- **Teaching layer proposed (curriculum 05 § 9, T1–T6), awaiting the owner's approval.** If approved, build it and update the pilots *before* making the teacher's code, so the teacher reviews the lessons in their final form.
+- **Teaching layer approved (curriculum 05 § 9, T1–T6), being built as M7b on branch `m7b-teaching-layer`.** The pilots are updated *before* the teacher's code is made, so the teacher reviews each lesson once, in its final form.
 - **M7 needs, each at the owner's yes:**
   1. ~~Apply the migration, and expose `arabic_learning`~~ (both done 2026-11-11; the real API answers as tested).
   2. ~~Put the two public Supabase values in `.env.local` and Vercel~~ (done 2026-11-11).

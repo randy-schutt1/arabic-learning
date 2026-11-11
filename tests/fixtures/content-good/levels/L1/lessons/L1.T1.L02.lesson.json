@@ -34,6 +34,24 @@
   ],
   "steps": [
     {
+      "id": "ex.L1.T1.L02.E1",
+      "type": "explain",
+      "targets": [
+        "g.al.definite"
+      ],
+      "prompt": {
+        "ar": "",
+        "en": "ال makes a word definite: the book."
+      }
+    },
+    {
+      "id": "ex.L1.T1.L02.L1",
+      "type": "learn",
+      "targets": [
+        "v.kitab"
+      ]
+    },
+    {
       "id": "ex.L1.T1.L02.01",
       "type": "match",
       "objective": "obj.L1.T1.L02.1",

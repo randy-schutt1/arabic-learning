@@ -12,6 +12,7 @@ import type { ArabicText, Lesson, Step } from '@/content/types';
 import { isSpeakable } from '@/lib/arabic.mjs';
 import { StorageError } from '@/storage/db';
 import { Ar, AudioButton } from '@/features/steps/Ar';
+import { LessonSummary } from '@/features/teaching/Teach';
 import { SELF_SUBMITTING, STEP_COMPONENTS } from '@/features/steps/Steps';
 import { advance, progress, startQueue, type Queue } from './queue';
 import type { LessonSink } from './sink';
@@ -130,13 +131,10 @@ export function LessonPlayer({ lesson, sink, exitHref, showTranslit }: { lesson:
             ? 'This was a draft preview: nothing was saved, and none of it counts as progress.'
             : 'Your answers are saved. These words come back for review in a couple of days; that is when they can become mastered.'}
         </p>
-        <ul className="mt-6 space-y-2">
-          {lesson.objectives.map((o) => (
-            <li key={o.id} className="border-b border-line pb-2">
-              {o.canDo}
-            </li>
-          ))}
-        </ul>
+        <div className="mt-6 rounded-xl border border-line bg-surface p-4">
+          <LessonSummary lesson={lesson} />
+          <p className="mt-4 text-[14px] text-muted">This summary stays in Notes.</p>
+        </div>
         <Link href={exitHref} className="mt-8 inline-flex min-h-12 items-center justify-center rounded-xl bg-accent px-6 font-medium text-accent-ink">
           Done
         </Link>

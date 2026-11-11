@@ -30,6 +30,13 @@
   ],
   "steps": [
     {
+      "id": "ex.L1.T2.L01.L1",
+      "type": "learn",
+      "targets": [
+        "v.qalam"
+      ]
+    },
+    {
       "id": "ex.L1.T2.L01.01",
       "type": "quran_spot",
       "objective": "obj.L1.T2.L01.1",

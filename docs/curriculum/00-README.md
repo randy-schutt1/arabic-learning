@@ -21,7 +21,7 @@ The textbook PDFs are in the project root.
 | 2 | Curriculum coverage matrix | [02-coverage-matrix.md](02-coverage-matrix.md) |
 | 3 | Unified Level 1 syllabus, with unit specifications (Phase 3) | [03-level1-syllabus.md](03-level1-syllabus.md) |
 | 4 | Lesson-by-lesson learning objectives (119 lessons and assessments) | [04-lesson-objectives.md](04-lesson-objectives.md) |
-| 5 | Exercise and assessment framework (spaced repetition, mastery, remediation). **§ 9 proposes a teaching layer (T1–T6), awaiting approval** | [05-exercise-assessment-framework.md](05-exercise-assessment-framework.md) |
+| 5 | Exercise and assessment framework (spaced repetition, mastery, remediation). **§ 9: the teaching layer (T1–T6), approved 2026-11-11** | [05-exercise-assessment-framework.md](05-exercise-assessment-framework.md) |
 | 6 | Vocabulary and grammar progression maps | [06-progression-maps.md](06-progression-maps.md) |
 | 7 | Proposed JSON lesson schema | [07-lesson-schema.md](07-lesson-schema.md), [schema/lesson.schema.json](schema/lesson.schema.json), [examples/](examples/) |
 | 8 | Curriculum quality assurance report | [08-qa-report.md](08-qa-report.md) |

@@ -33,6 +33,45 @@
   },
   "steps": [
     {
+      "id": "ex.L1.T1.L01.L1",
+      "type": "learn",
+      "targets": [
+        "s.ba"
+      ]
+    },
+    {
+      "id": "ex.L1.T1.L01.L2",
+      "type": "learn",
+      "targets": [
+        "s.ta"
+      ]
+    },
+    {
+      "id": "ex.L1.T1.L01.L3",
+      "type": "learn",
+      "targets": [
+        "v.bab"
+      ]
+    },
+    {
+      "id": "ex.L1.T1.L01.L4",
+      "type": "learn",
+      "targets": [
+        "v.bayt"
+      ]
+    },
+    {
+      "id": "ex.L1.T1.L01.E1",
+      "type": "explain",
+      "targets": [
+        "g.tanwin.indef"
+      ],
+      "prompt": {
+        "ar": "",
+        "en": "Tanwīn marks a word as indefinite: a house."
+      }
+    },
+    {
       "id": "ex.L1.T1.L01.01",
       "type": "listen_choose",
       "objective": "obj.L1.T1.L01.1",

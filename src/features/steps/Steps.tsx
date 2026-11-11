@@ -10,6 +10,9 @@ import type { ArabicText, Option, Step } from '@/content/types';
 import { isSpeakable } from '@/lib/arabic.mjs';
 import { Ar, AudioButton, useArabicVoice } from './Ar';
 import { SpeakPractice } from '@/features/audio/SpeakPractice';
+import { useBank } from '@/features/teaching/bank';
+import { GrammarMore, LearnCard } from '@/features/teaching/Teach';
+import { morePoints } from '@/features/teaching/teaching';
 
 export interface StepProps {
   step: Step;
@@ -367,9 +370,16 @@ export function TraceStep({ step, showTranslit, submit }: StepProps) {
   );
 }
 
-/** explain: a short rule with examples on the copybook line. Not graded. */
+/** learn (curriculum 05 § 9, T1): meet a new word, phrase or letter, drawn from its bank item. Not graded. */
+export function LearnStep({ step, showTranslit }: StepProps) {
+  return <LearnCard targets={step.targets} showTranslit={showTranslit} />;
+}
+
+/** explain: a short rule with examples on the copybook line, and "More" for the full explanation (T2). Not graded. */
 export function ExplainStep({ step, showTranslit }: StepProps) {
   const examples = step.payload?.examples ?? [];
+  const bank = useBank();
+  const more = morePoints(step.targets, bank);
   return (
     <>
       <Prompt step={step} showTranslit={showTranslit} hero="large" />
@@ -386,6 +396,7 @@ export function ExplainStep({ step, showTranslit }: StepProps) {
           ))}
         </ul>
       ) : null}
+      <GrammarMore points={more} />
     </>
   );
 }
@@ -418,6 +429,7 @@ export function DialogueStep({ step, showTranslit }: StepProps) {
 }
 
 export const STEP_COMPONENTS: Record<string, (p: StepProps) => ReactNode> = {
+  learn: LearnStep,
   explain: ExplainStep,
   dialogue: DialogueStep,
   listen_choose: ChoiceStep,

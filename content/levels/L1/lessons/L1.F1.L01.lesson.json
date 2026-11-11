@@ -75,6 +75,34 @@
       }
     },
     {
+      "id": "ex.L1.F1.L01.13",
+      "type": "learn",
+      "targets": [
+        "s.ba"
+      ]
+    },
+    {
+      "id": "ex.L1.F1.L01.14",
+      "type": "learn",
+      "targets": [
+        "s.ta"
+      ]
+    },
+    {
+      "id": "ex.L1.F1.L01.15",
+      "type": "learn",
+      "targets": [
+        "s.tha"
+      ]
+    },
+    {
+      "id": "ex.L1.F1.L01.16",
+      "type": "learn",
+      "targets": [
+        "s.alif"
+      ]
+    },
+    {
       "id": "ex.L1.F1.L01.02",
       "type": "explain",
       "objective": "obj.L1.F1.L01.2",

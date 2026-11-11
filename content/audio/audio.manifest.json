@@ -27,6 +27,23 @@
     }
   ],
   "clips": {
+    "017d95f9bc525203": {
+      "text": "كِتَابْ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/a7f9c4bac6776cff.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/e34f714e3fc80bcf.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/8eb70f762bea432f.mp3",
+          "verified": false
+        }
+      }
+    },
     "01a0999849fa1069": {
       "text": "الْقَمَرُ، الشَّمْسُ",
       "tts": {

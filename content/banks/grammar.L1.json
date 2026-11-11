@@ -9,7 +9,36 @@
       },
       "level": "use",
       "explanation": {
-        "short": "Before a moon letter you hear the l of al-. Before a sun letter the l is silent and the next letter is doubled (it carries a shadda)."
+        "short": "Before a moon letter you hear the l of al-. Before a sun letter the l is silent and the next letter is doubled (it carries a shadda).",
+        "full": "Arabic letters fall into two groups of fourteen, each named after a word that begins with one of them: ash-shamsu (the sun) and al-qamaru (the moon).\n\nBefore a moon letter, the l of al- is heard, and it carries a sukūn: al-qamaru. Before a sun letter, the l is written but not said. The letter after it is doubled instead, and carries a shadda: ash-shamsu, an-nūru.\n\nA rule of thumb: most sun letters are made with the tip of the tongue (t, th, d, dh, r, z, s, sh, ṣ, ḍ, ṭ, ẓ, l, n). The spelling never changes, only the sound.",
+        "table": {
+          "head": [
+            "Sun letters: the l is silent",
+            "Moon letters: the l is heard"
+          ],
+          "rows": [
+            [
+              "ت ث د ذ ر ز س",
+              "ا ب ج ح خ ع غ"
+            ],
+            [
+              "ش ص ض ط ظ ل ن",
+              "ف ق ك م ه و ي"
+            ],
+            [
+              {
+                "ar": "الشَّمْسُ",
+                "en": "the sun",
+                "translit": "ash-shamsu"
+              },
+              {
+                "ar": "الْقَمَرُ",
+                "en": "the moon",
+                "translit": "al-qamaru"
+              }
+            ]
+          ]
+        }
       },
       "examples": [
         {
@@ -63,7 +92,52 @@
       },
       "level": "use",
       "explanation": {
-        "short": "The a of al- is said only at the start. After another word, such as وَ (and), skip it: wal-qamaru, not wa-al-qamaru."
+        "short": "The a of al- is said only at the start. After another word, such as وَ (and), skip it: wal-qamaru, not wa-al-qamaru.",
+        "full": "The alif at the start of al- is a linking alif (hamzat al-waṣl). It is there only so that the word can be started.\n\nAt the very start of what you say, you pronounce it: al-qamaru. When a word comes before it, such as wa- (and), the two run together and the a of al- disappears: wal-qamaru, not wa-al-qamaru. The same happens before a sun letter: wash-shamsu.\n\nThe alif is still written; it simply isn't read. In fully vowelled text it has no vowel mark of its own. In the Qur'an it is written with a small sign on top (ٱ).",
+        "table": {
+          "head": [
+            "At the start",
+            "After wa- (and)"
+          ],
+          "rows": [
+            [
+              {
+                "ar": "الْقَمَرُ",
+                "en": "the moon",
+                "translit": "al-qamaru"
+              },
+              {
+                "ar": "وَالْقَمَرُ",
+                "en": "and the moon",
+                "translit": "wal-qamaru"
+              }
+            ],
+            [
+              {
+                "ar": "الشَّمْسُ",
+                "en": "the sun",
+                "translit": "ash-shamsu"
+              },
+              {
+                "ar": "وَالشَّمْسُ",
+                "en": "and the sun",
+                "translit": "wash-shamsu"
+              }
+            ],
+            [
+              {
+                "ar": "الْبَيْتُ",
+                "en": "the house",
+                "translit": "al-baytu"
+              },
+              {
+                "ar": "وَالْبَيْتُ",
+                "en": "and the house",
+                "translit": "wal-baytu"
+              }
+            ]
+          ]
+        }
       },
       "examples": [
         {
@@ -90,6 +164,14 @@
           "book": "MAR1",
           "locator": "Lesson 3, p.24; Lesson 5, p.42"
         }
+      ],
+      "commonErrors": [
+        {
+          "tag": "wasl_pronounced",
+          "wrong": "wa-al-qamaru",
+          "right": "wal-qamaru",
+          "why": "After another word, the a of al- is not said: the two words join."
+        }
       ]
     },
     {
@@ -100,7 +182,40 @@
       },
       "level": "use",
       "explanation": {
-        "short": "When you stop at the end of a sentence, drop the final short vowel and any tanwīn: baytun becomes bayt."
+        "short": "When you stop at the end of a sentence, drop the final short vowel and any tanwīn: baytun becomes bayt.",
+        "full": "Arabic words end in a short vowel or tanwīn that shows their role in the sentence; later units teach these endings. When you stop at the end of a sentence, or pause for breath, you drop the last short vowel, and tanwīn -un or -in, and end on a quiet consonant: baytun becomes bayt, kitābun becomes kitāb.\n\nTwo endings change rather than disappear: tanwīn -an becomes a long ā (kitāban becomes kitābā), and tā' marbūṭa is said as a soft h (madrasatun becomes madrasah).\n\nThis is a reading convention of Arabic, not Tajweed. In the middle of a sentence, keep every ending.",
+        "table": {
+          "head": [
+            "Full form",
+            "At a pause"
+          ],
+          "rows": [
+            [
+              {
+                "ar": "بَيْتٌ",
+                "en": "a house",
+                "translit": "baytun"
+              },
+              {
+                "ar": "بَيْتْ",
+                "en": "a house",
+                "translit": "bayt"
+              }
+            ],
+            [
+              {
+                "ar": "كِتَابٌ",
+                "en": "a book",
+                "translit": "kitābun"
+              },
+              {
+                "ar": "كِتَابْ",
+                "en": "a book",
+                "translit": "kitāb"
+              }
+            ]
+          ]
+        }
       },
       "examples": [
         {
@@ -123,7 +238,15 @@
           "grammar_explanation",
           "pronunciation"
         ]
-      }
+      },
+      "commonErrors": [
+        {
+          "tag": "pausal_form",
+          "wrong": "bayt (in the middle of a sentence)",
+          "right": "baytun",
+          "why": "Drop the ending only where you stop. Inside a sentence, every ending is said."
+        }
+      ]
     },
     {
       "id": "g.nisba",
@@ -133,7 +256,73 @@
       },
       "level": "use",
       "explanation": {
-        "short": "Add ـِيٌّ to a country for a man and ـِيَّةٌ for a woman. A country ending in ā drops it: أَمْرِيكَا becomes أَمْرِيكِيٌّ."
+        "short": "Add ـِيٌّ to a country for a man and ـِيَّةٌ for a woman. A country ending in ā drops it: أَمْرِيكَا becomes أَمْرِيكِيٌّ.",
+        "full": "A nisba adjective says where someone or something is from. Take the country's name and add -iyyun for a man or -iyyatun for a woman.\n\nIf the name ends in a long ā, drop it first: amrīkā becomes amrīkiyyun. A name that begins with al- drops the al- as well. The ending is spelled with a doubled yā' (with a shadda), and the feminine adds tā' marbūṭa.\n\nUse the nationality word to say what you are (anā miṣriyyun, I am Egyptian), and min with the country to say where you are from (anā min miṣra, I am from Egypt).",
+        "table": {
+          "head": [
+            "Country",
+            "A man",
+            "A woman"
+          ],
+          "rows": [
+            [
+              {
+                "ar": "مِصْرُ",
+                "en": "Egypt"
+              },
+              {
+                "ar": "مِصْرِيٌّ",
+                "en": "Egyptian (man)"
+              },
+              {
+                "ar": "مِصْرِيَّةٌ",
+                "en": "Egyptian (woman)"
+              }
+            ],
+            [
+              {
+                "ar": "سُورِيَا",
+                "en": "Syria"
+              },
+              {
+                "ar": "سُورِيٌّ",
+                "en": "Syrian (man)"
+              },
+              {
+                "ar": "سُورِيَّةٌ",
+                "en": "Syrian (woman)"
+              }
+            ],
+            [
+              {
+                "ar": "بَاكِسْتَانُ",
+                "en": "Pakistan"
+              },
+              {
+                "ar": "بَاكِسْتَانِيٌّ",
+                "en": "Pakistani (man)"
+              },
+              {
+                "ar": "بَاكِسْتَانِيَّةٌ",
+                "en": "Pakistani (woman)"
+              }
+            ],
+            [
+              {
+                "ar": "أَمْرِيكَا",
+                "en": "America"
+              },
+              {
+                "ar": "أَمْرِيكِيٌّ",
+                "en": "American (man)"
+              },
+              {
+                "ar": "أَمْرِيكِيَّةٌ",
+                "en": "American (woman)"
+              }
+            ]
+          ]
+        }
       },
       "pattern": "COUNTRY (without a final -ā) + ـِيٌّ (m) / ـِيَّةٌ (f)",
       "examples": [

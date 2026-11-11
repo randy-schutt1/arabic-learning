@@ -7,6 +7,7 @@ import { approvedBundle, fetchDraftBundle } from '@/content/source';
 import type { Bundle } from '@/content/types';
 import { LessonPlayer } from '@/features/lesson/LessonPlayer';
 import { PreviewSink } from '@/features/lesson/sink';
+import { BankProvider } from '@/features/teaching/bank';
 
 /** /lesson/?id=…&mode=preview. Study mode (saving progress) is wired with profiles in M10. */
 export function LessonRoute() {
@@ -30,7 +31,11 @@ export function LessonRoute() {
   if (!preview) {
     return <Notice text="Saving progress arrives with profiles. For now, lessons can be tried in draft preview." href="/preview/" />;
   }
-  return <LessonPlayer lesson={lesson} sink={sink} exitHref={exitHref} showTranslit={lesson.track === 'foundations'} />;
+  return (
+    <BankProvider bundle={bundle}>
+      <LessonPlayer lesson={lesson} sink={sink} exitHref={exitHref} showTranslit={lesson.track === 'foundations'} />
+    </BankProvider>
+  );
 }
 
 function Notice({ text, href }: { text: string; href: string }) {
