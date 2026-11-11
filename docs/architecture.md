@@ -77,7 +77,7 @@ The projections (item memory, mastery, lesson states) are **always rebuilt** fro
 - **Model:** append-only events plus last-writer-wins settings documents. This is the model QCM proved.
 - **Identity:** the learner chooses a passphrase. It goes through PBKDF2 with a fixed salt and fixed rounds to make a profile key. The database stores only `sha256(key)`. RLS and a security-definer RPC check the key hash on every read and write. The salt and the number of rounds are fixed forever (a QCM lesson: changing either would orphan every profile).
 - **Schedule:** sync runs on open, on returning to the front, after each lesson, and every 5 minutes while the app is open. It runs offline-tolerantly: a failure queues the work and does not block studying.
-- **Teacher decisions** live in `arabic_learning.content_reviews`. They are written with a teacher code (hashed) and read only by the `reviews-pull` script.
+- **Teacher decisions** (M7) live in `arabic_learning.content_reviews`. The Review screen writes them with the teacher's code, via `submit_reviews`; the database keeps only the code's hash. The `reviews-pull` script reads them with the owner's CLI login. It applies a decision only to an item unchanged since the teacher saw it (`reviewHash`), never lets 'approve the rest' cover Qur'anic, religious or Tajweed items, and checks the content after each decision. It writes `content/` and never commits; the owner's commit is what reaches learners. The rules shared by the build, the pull and the Review screen are in `src/lib/review-rules.mjs`. See `supabase/README.md`.
 
 ## 6. Staying current (Principle 7)
 

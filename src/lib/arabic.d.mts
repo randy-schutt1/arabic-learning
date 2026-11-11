@@ -30,3 +30,5 @@ export function quranWords(ayahText: string): string[];
 export function spokenText(ar: string): string;
 export function isSpeakable(text: { ar?: string; diacritics?: string } | null | undefined): boolean;
 export function foldForQuranMatch(text: string): string[];
+export function normalizeArabicInput(text: string): string;
+export function arBareOf(ar: string): string;

@@ -2,6 +2,28 @@
 
 ## Unreleased
 
+### M7 (branch `m7-teacher-review`)
+- Migration `supabase/migrations/20261110230000_arabic_learning_reviews.sql` (written and tested, **not applied**): schema `arabic_learning`, `teacher_codes` (hash only), and `content_reviews`, which is append-only. The functions are `whoami`, `submit_reviews` and `my_reviews`. Row level security is forced, and no function runs as definer. `supabase/README.md` has the apply steps.
+- **Review screen** (`/review/`, plus a fifth tab on a device holding a teacher code):
+  - items grouped by lesson, with large Arabic, the English, transliteration, the 3 voices, flags, sources and where each item is used;
+  - every step of a lesson;
+  - Approve, Approve with edit, or Return (a note is required); 'approve the rest of this lesson' leaves flagged items out;
+  - a decision shows as saved only after the database answers.
+- **Teacher link** `/review/#teacher=<code>`: the code is kept on that device and removed from the address bar.
+- `npm run teacher:code` writes the link to `.teacher-codes/` (gitignored) and prints only the SQL that registers the code's hash.
+- `npm run reviews:pull` reads decisions with the owner's CLI login and applies them:
+  - the newest decision per item counts;
+  - only to items unchanged since review (`reviewHash`);
+  - bulk approvals never cover flagged items;
+  - the content is checked after each decision;
+  - it is idempotent through `review.decisionId`.
+
+  It shows the diff and never commits.
+- `src/lib/review-rules.mjs`: the blocker and editable-field rules, shared by the bundler, the pull and the app.
+- The draft bundle carries a `reviewHash` per lesson, step and bank item. A lesson's hash covers its steps.
+- `vercel.json`: `connect-src` allows the Supabase project.
+- Tests: 12 schema tests on PGlite; 13 pull tests; 4 queue tests; 7 Review browser tests in WebKit and Chromium, against a stand-in API running the real migration, including the full loop from browser to pull to learner build. 19 guarantees mutation-checked.
+
 ### M6 (branch `m6-audio`)
 - `scripts/gen-audio.mjs` with a Google Cloud Text-to-Speech adapter:
   - `--voices` lists the voices.

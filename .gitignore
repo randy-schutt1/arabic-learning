@@ -24,3 +24,6 @@ public/content/draft.json
 
 # Voice comparison clips (scripts/gen-audio.mjs --samples): local, for choosing by ear
 audio-samples/
+
+# Teacher review links (scripts/teacher-code.mjs): passwords, never committed
+.teacher-codes/

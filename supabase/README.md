@@ -1,0 +1,71 @@
+# The review database: schema `arabic_learning`
+
+Holds the teacher's review decisions (M7). Profiles and sync arrive in M8, in the same schema. It lives in the owner's shared Supabase project, "Personal Projects" (`brriajiqqbzyqjkxtotq`), which Quran Class Mastery and the owner's other apps also use. Nothing here touches another schema.
+
+## State
+
+| Piece | State |
+|---|---|
+| `migrations/20261110230000_arabic_learning_reviews.sql` | **Written and tested. Not applied.** It is applied only when the owner says yes at the time |
+| `arabic_learning` in the API's exposed schemas | Not yet |
+| A teacher code | None yet (`npm run teacher:code`) |
+| The app's database address | Not yet in `.env.local` or Vercel (the two public values, names in `.env.example`) |
+
+## How access works
+
+- The teacher holds a long random code (43 characters). The app sends it in the `x-al-teacher` header. The database stores only its SHA-256, with the reviewer's name, in `teacher_codes`. A code is added or retired only by the project owner, in SQL.
+- `whoami()` names the teacher for a valid code. `submit_reviews(decisions)` adds decisions under that name. `my_reviews()` gives back the teacher's own decisions.
+- **The reviewer's name comes from the code and can't be written as anyone else.** The time is the database's own: `decided_at` can't be written through the API.
+- **Decisions are append-only.** There is no update or delete through the API. A later decision on an item replaces an earlier one when they are pulled.
+- Without a valid code, a caller sees nothing and can add nothing. A caller sees a code's row only when it holds that code.
+- No function runs with more rights than its caller. Row level security is on and forced for both tables.
+- `npm run reviews:pull` reads the decisions with the project owner's own login (`supabase db query --linked`). No service-role key is kept on disk. It writes nothing to the database.
+
+## How it was checked (before applying)
+
+- `tests/unit/cloud-schema.test.ts` (12 tests) runs the migration unchanged on an in-process Postgres 17 (PGlite 0.5.8) with Supabase's roles stubbed, the harness from Quran Class Mastery. It covers RLS, grants, no definer functions, the teacher check, retired codes, name spoofing, the database's time, append-only, and well-formed decisions.
+- I weakened the migration 8 ways (each policy opened up, retired codes accepted, update allowed, time writable, a return without a note, a function running as definer); each made the suite fail. Accepting retired codes is checked in two places, the function and the row policy, so only removing both makes it fail.
+- `tests/e2e/review.spec.ts` (7 tests, WebKit and Chromium) runs the browser against a stand-in API on that same database (`tests/e2e/global-setup.ts`). The stand-in's translation from HTTP to SQL is this project's approximation of Supabase's API.
+
+## Applying it (each step needs the owner's yes at the time)
+
+```bash
+npm test                                                   # the schema tests must pass
+
+# 1. Link this folder to the project (local setting only), then apply the migration in one transaction, and record it.
+supabase link --project-ref brriajiqqbzyqjkxtotq
+{ echo 'begin;'; cat supabase/migrations/20261110230000_arabic_learning_reviews.sql; echo 'commit;'; } > /tmp/apply.sql
+supabase db query --linked -f /tmp/apply.sql
+supabase migration repair --status applied 20261110230000 --linked
+
+# 2. Read back: two tables with RLS forced, five functions, none a definer, both tables empty.
+supabase db query --linked "select c.relname, c.relrowsecurity, c.relforcerowsecurity from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'arabic_learning' and c.relkind = 'r' order by 1"
+supabase db query --linked "select count(*) filter (where p.prosecdef) as definers, count(*) as functions from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'arabic_learning'"
+
+# 3. Expose the schema by APPENDING to the list in force (never replacing it). Read it first:
+supabase db query --linked "select rolconfig from pg_roles where rolname = 'authenticator'"
+#    then set pgrst.db_schemas to that same list plus ", arabic_learning", and append it in the dashboard
+#    (Data API → exposed schemas) too, as Quran Class Mastery's supabase/README.md describes. Then:
+supabase db query --linked "notify pgrst, 'reload config'"
+
+# 4. A teacher code: writes the link to .teacher-codes/ (never printed) and prints one insert to run.
+npm run teacher:code -- --name "<teacher's name>" --site https://<the hosted app>
+```
+
+Then put the two public values in `.env.local` and in the Vercel project, deploy (owner's yes), and send the teacher the link from `.teacher-codes/`.
+
+`supabase db push` is never used: the project is shared, and its migration history holds other apps' versions.
+
+## Bringing decisions into the course
+
+```bash
+npm run reviews:pull -- --dry-run      # what would change
+npm run reviews:pull                   # writes content/ and shows git diff --stat
+git diff content/                      # read every change
+npm run check                          # then commit; only the commit changes what learners see
+```
+
+## Resetting
+
+- **Retire a code** (the end of a review cycle, or if it leaked): `update arabic_learning.teacher_codes set active = false where reviewer_name = '…';`. The code stops at once, and the decisions made with it stay.
+- **Remove everything this app added:** `drop schema arabic_learning cascade;`, delete its version from the migration history, and remove `arabic_learning` from both exposed-schema lists. No other app refers to it.

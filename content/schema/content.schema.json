@@ -71,11 +71,16 @@
           "type": "string"
         },
         "reviewedBy": {
-          "type": "string"
+          "type": "string",
+          "description": "The teacher who decided (from their code, never typed)."
         },
         "reviewedAt": {
           "type": "string",
           "format": "date"
+        },
+        "decisionId": {
+          "type": "string",
+          "description": "The id of the teacher's decision that set this status (written by scripts/reviews-pull.mjs). A pull never applies a decision twice."
         }
       }
     },

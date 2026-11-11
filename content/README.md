@@ -61,5 +61,10 @@ The audio manifest has four checks of its own (`scripts/content/audio-check.mjs`
 - **A recording replaces a generated clip** by setting the entry's `source` to `"recorded"` and its `file` to the new file (named by its hash). `gen-audio` never overwrites a recorded clip.
 - **Commands:** `node scripts/gen-audio.mjs --dry-run` shows what would be made; without a flag it makes what is missing (needs the key in `.env.local`). See the header of `scripts/gen-audio.mjs`.
 
+## Teacher review (M7)
+- The teacher decides in the app's **Review** screen; decisions are stored in Supabase. `npm run reviews:pull` writes them into these files: `review.status`, `reviewedBy`, `reviewedAt`, `decisionId`, any corrected text, and a returned item's note in `review.notes`. Read the diff, run the check, and commit.
+- **A lesson's approval covers its steps**, unless a step has a review record of its own. Changing any step after the teacher approved the lesson makes that approval stale: the pull won't apply it, and Review shows the lesson again.
+- Flag an item `quranic_citation`, `religious_content` or `tajweed` when it needs the teacher's own decision. 'Approve the rest of this lesson' never covers it.
+
 ## What reaches learners
 A lesson is playable only when the lesson, each of its steps, and every bank item it introduces, recycles or targets are `approved`. Otherwise its unit lists it as `awaiting_review`. The learner bundle leaves out source citations and reviewer notes. After `next build`, `scripts/content/scan-bundle.mjs` fails the build if any draft-only id or Arabic text, textbook material, or the full Qur'an file appears in the learner files. Only `out/content/draft.json` may hold draft content.

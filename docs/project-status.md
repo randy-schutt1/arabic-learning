@@ -1,6 +1,6 @@
 # Project Status — Arabic Learning
 
-**Current phase:** M6 done and merged to `main` (2026-11-10); next is M7 (teacher review)
+**Current phase:** M7 (teacher review) built and tested on branch `m7-teacher-review`; the owner's yes is needed to apply the migration, deploy and make the teacher's code
 **Overall status:** plan approved 2026-11-10; building
 **Last updated:** 2026-11-10
 
@@ -81,7 +81,21 @@
   - **Speaking practice:** record, play mine, model then mine, then self-rate. The microphone opens only on Record; nothing is saved or uploaded.
   - **Tests:** `npm run check` passes: 161 unit tests and 46 Playwright tests (WebKit and Chromium). 14 audio rules mutation-checked.
 
+- M7 (branch `m7-teacher-review`), built and tested; **not yet live**:
+  - **Migration** for schema `arabic_learning` (`teacher_codes`, `content_reviews`, `whoami`, `submit_reviews`, `my_reviews`): written and tested on in-process Postgres. **Not applied.** The steps are in `supabase/README.md`.
+  - **Review screen** at `/review/`: the teacher's link opens it, and a fifth tab appears on that device. It shows the 20 pilot items (3 lessons with all their steps, and 17 bank items) and offers Approve, Approve with edit and Return.
+  - **`npm run teacher:code`** makes the teacher's link without printing it.
+  - **`npm run reviews:pull`** brings decisions into `content/` with your CLI login and shows the diff; nothing is committed.
+  - **Tests:** `npm run check` passes: 190 unit tests and 60 Playwright tests (WebKit and Chromium). One browser test goes from the teacher approving F1.L01, through the pull, to the learner build including it. 19 guarantees mutation-checked.
+
 ## Open items
+- **M7 needs, each at the owner's yes:**
+  1. Apply the migration and expose `arabic_learning` (appending to the list).
+  2. Put the two public Supabase values in `.env.local` and Vercel.
+  3. Deploy, for the first time (a new Vercel project).
+  4. Make the teacher's code and send the link.
+
+  M7's done-when (the teacher approves the 3 pilots on their own device, then the pull, commit and build show them approved) needs all four, and then the teacher.
 - The teacher hasn't heard the generated audio yet. The pilots' review in M7 includes listening to it.
 - The Qur'an translation is still open. It isn't needed until U01.QB.
 - Forge Portal's `codex/forge-resource-os` branch (with this commit) is not on GitHub. Push it when that branch's own work is ready.
@@ -108,4 +122,4 @@ Each milestone ends with a commit on a feature branch, plus checks. Merging to `
 - None.
 
 ## Next action
-- M7: teacher review (the Review screen, the teacher code, `content_reviews`, `reviews-pull.mjs`).
+- M7: the owner's yes for the four steps under Open items, then the teacher reviews the pilots.

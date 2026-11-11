@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { useLatestBuild } from './use-latest-build';
+import { useTeacherCode } from '@/features/review/teacher-code';
 
 type Tab = { href: string; label: string; icon: ReactNode };
 
@@ -16,6 +17,9 @@ const TABS: Tab[] = [
   { href: '/settings/', label: 'Settings', icon: <svg {...iconProps}><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" /></svg> },
 ];
 
+/** The fifth destination, shown only on a device that holds a teacher code (FR-011, FR-070). */
+const REVIEW_TAB: Tab = { href: '/review/', label: 'Review', icon: <svg {...iconProps}><path d="M9 11l3 3 8-8" /><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9" /></svg> };
+
 function isActive(pathname: string, href: string): boolean {
   if (href === '/') return pathname === '/';
   return pathname === href || pathname === href.replace(/\/$/, '');
@@ -25,10 +29,11 @@ function isActive(pathname: string, href: string): boolean {
 export function AppShell({ children }: { children: ReactNode }) {
   useLatestBuild();
   const pathname = usePathname() ?? '/';
+  const teacher = useTeacherCode();
   // Lessons run in focus mode: no tab bar (design brief § 4).
   if (pathname.startsWith('/lesson')) return <>{children}</>;
 
-  const tabs = TABS.map((tab) => {
+  const tabs = [...TABS, ...(teacher || pathname.startsWith('/review') ? [REVIEW_TAB] : [])].map((tab) => {
     const active = isActive(pathname, tab.href);
     return (
       <Link

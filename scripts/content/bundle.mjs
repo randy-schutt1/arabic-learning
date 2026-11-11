@@ -9,17 +9,8 @@
 // never ships the whole text and never shows hand-typed ayahs.
 
 import { quranWords } from '../../src/lib/arabic.mjs';
-
-const BANK_ID = /^(v|g|s|p)\.[A-Za-z0-9.-]+$/;
-const isApproved = (o) => o?.review?.status === 'approved';
-
-function bankIdsIn(value, out = new Set()) {
-  if (typeof value === 'string') {
-    if (BANK_ID.test(value)) out.add(value);
-  } else if (Array.isArray(value)) value.forEach((v) => bankIdsIn(v, out));
-  else if (value && typeof value === 'object') Object.values(value).forEach((v) => bankIdsIn(v, out));
-  return out;
-}
+import { bankItemsUsedBy, isApproved, lessonBlockers } from '../../src/lib/review-rules.mjs';
+import { reviewHash } from './review-hash.mjs';
 
 /** Learner-facing copy: drops planning fields (source citations, reviewer notes). */
 function forLearners(obj) {
@@ -64,17 +55,9 @@ export function bundleContent(files, quran) {
   const playable = new Map();
   const awaiting = new Map();
   for (const l of lessons) {
-    const blockers = [];
-    if (!isApproved(l)) blockers.push(l.id);
-    for (const s of l.steps ?? []) if (s.review && !isApproved(s)) blockers.push(s.id);
-    const used = new Set([...Object.values(l.introduces ?? {}).flat(), ...(l.recycles ?? [])]);
-    for (const s of l.steps ?? []) {
-      (s.targets ?? []).forEach((t) => used.add(t));
-      bankIdsIn([s.payload, s.answer]).forEach((t) => used.add(t));
-    }
-    for (const id of used) if (!isApproved(bank.get(id))) blockers.push(id);
-    if (blockers.length) awaiting.set(l.id, [...new Set(blockers)]);
-    else playable.set(l.id, { lesson: l, used });
+    const blockers = lessonBlockers(l, bank);
+    if (blockers.length) awaiting.set(l.id, blockers);
+    else playable.set(l.id, { lesson: l, used: bankItemsUsedBy(l) });
   }
 
   const approvedBank = new Set();
@@ -110,12 +93,20 @@ export function bundleContent(files, quran) {
     assessments: assessments.filter(isApproved),
   });
 
+  // The draft bundle is what the teacher reviews (M7): each item carries the hash of its source
+  // form, taken before anything is added here, so a decision can be matched to what was seen.
+  const hashedLesson = (l) => ({
+    ...withQuranText(l, quran),
+    reviewHash: reviewHash(l),
+    steps: withQuranText(l, quran).steps.map((s, i) => ({ ...s, reviewHash: reviewHash(l.steps[i]) })),
+  });
+  const hashedBank = (kind) => bankList(kind, new Set(bank.keys())).map((it) => ({ ...it, reviewHash: reviewHash(it) }));
   const draft = {
     units: unitIndex,
-    lessons: lessons.map((l) => withQuranText(l, quran)),
-    vocab: bankList('vocab_bank', new Set(bank.keys())),
-    grammar: bankList('grammar_bank', new Set(bank.keys())),
-    sounds: bankList('sound_bank', new Set(bank.keys())),
+    lessons: lessons.map(hashedLesson),
+    vocab: hashedBank('vocab_bank'),
+    grammar: hashedBank('grammar_bank'),
+    sounds: hashedBank('sound_bank'),
     assessments,
   };
 

@@ -194,3 +194,15 @@ export function foldForQuranMatch(text) {
     .split(/\s+/)
     .filter(Boolean);
 }
+
+// ---------------------------------------------------------------- teacher edits (M7)
+
+/** Arabic typed by the teacher in Review: NFC, single spaces, no tatweel, trimmed. */
+export function normalizeArabicInput(text) {
+  return text.normalize('NFC').replace(/ـ/g, '').replace(/\s+/g, ' ').trim();
+}
+
+/** The `arBare` that goes with a vowelled string. */
+export function arBareOf(ar) {
+  return stripHarakat(ar);
+}

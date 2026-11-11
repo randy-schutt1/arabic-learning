@@ -7,6 +7,8 @@ const HOSTED = process.env.E2E_BASE_URL;
 
 export default defineConfig({
   testDir: 'tests/e2e',
+  // A stand-in for the Supabase API on port 3048, running the real migration (tests/e2e/global-setup.ts).
+  globalSetup: HOSTED ? undefined : './tests/e2e/global-setup.ts',
   fullyParallel: false,
   workers: 1,
   retries: 0,

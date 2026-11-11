@@ -7,10 +7,10 @@
 | Secret | Where it lives | Reaches the client? |
 |---|---|---|
 | Supabase URL + **publishable** key | `.env.local`, Vercel env vars | Yes. Public by design; access is enforced by RLS and RPC |
-| Supabase service-role key | `.env.local` only, used by `reviews-pull.mjs` on the owner's Mac | **Never** |
+| Supabase service-role key | **Not used.** `reviews-pull.mjs` reads with the owner's own Supabase CLI login (`supabase db query --linked`), so no such key is kept on disk (M7) | — |
 | TTS provider key | `.env.local` only, used by `gen-audio.mjs` | **Never** |
 | Learner passphrase | The learner's head | Never stored or sent. Only a PBKDF2-derived key is held on the device, and only `sha256(key)` is in the database |
-| Teacher code | Given to the teacher | Only its hash is in `teacher_codes` |
+| Teacher code | Given to the teacher as a link (`/review/#teacher=…`; the part after `#` is never sent to a server). Made by `npm run teacher:code`, which writes it only to `.teacher-codes/` (gitignored) and never prints it | Only its SHA-256 is in `teacher_codes`. The teacher's device keeps the code in local storage until 'Sign out of Review' |
 
 - `.env*` is gitignored. `.env.example` lists the variable names with placeholders only.
 - Commands print counts and error codes, never replies that could echo a key. Headers are passed as separate arguments. This is the QCM incident rule of 2026-10-11.

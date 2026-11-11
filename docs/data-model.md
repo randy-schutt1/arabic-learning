@@ -90,7 +90,7 @@ Only non-critical conveniences go here: `al.activeProfileId`, `al.lastBuildId`. 
 | `profiles` | `key_hash` (pk), `name`, `created_at` | RPC with the key only |
 | `answer_events` | the AnswerEvent columns + `key_hash`, unique `id` | insert or select through RPC, scoped by `key_hash`; **no update or delete** |
 | `settings_docs` | `key_hash`, `doc` jsonb, `updated_at` | upsert through RPC, last-writer-wins |
-| `content_reviews` | `id`, `item_id`, `item_kind`, `content_version`, `decision` (approve, approve_edit, return), `edit` jsonb, `note`, `reviewer`, `decided_at`, `pulled_at` | insert with the teacher code hash; read by the pull script (service role, local only) |
+| `content_reviews` | `seq`, `id` (made by the app), `item_id`, `item_kind` (lesson, step, vocab, grammar, sound), `item_hash` (the item as the teacher saw it), `content_version`, `decision` (approve, approve_edit, return), `edit` jsonb, `note`, `bulk`, `reviewer` (from the code), `decided_at` (the database's time) | insert through `submit_reviews` with the teacher code; append-only; read by `reviews-pull` with the owner's CLI login. No `pulled_at`: the pull writes nothing back, and a decision's id is recorded in the content (`review.decisionId`) instead |
 | `teacher_codes` | `code_hash`, `reviewer_name`, `active` | managed by hand through SQL |
 
 The schema is added to the API's exposed-schemas list by **appending only**. That list is shared with the owner's other apps (a QCM lesson).
