@@ -1,6 +1,6 @@
 # 05 — Exercise and Assessment Framework
 
-**Status:** shape approved 2026-11-10 · content pending teacher review · **Applies to:** Level 1 (Foundations + Core Units 1–12)
+**Status:** shape approved 2026-11-10 · content pending teacher review · **Applies to:** Level 1 (Foundations + Core Units 1–12) · **§ 9 (the teaching layer, T1–T6) proposed 2026-11-11, awaiting the owner's approval**
 
 This file sets out how learners practise, how the app decides that something is learned, and what happens when it isn't. Each exercise type listed here is a `Step.type` in [`schema/lesson.schema.json`](schema/lesson.schema.json).
 
@@ -138,3 +138,58 @@ Test items are **drawn from pools by blueprint** each time, so a retake is never
 * Vocabulary counts by state (Learning / Familiar / Mastered / Retained). Here "known words" means state ≥ 4.
 * A **Qur'an Bridge meter**: how many of the Level 1 high-frequency Qur'anic words and roots the learner has mastered (§ 06 progression maps).
 * Parent view: every family profile's state, review debt, and the recordings waiting for review.
+
+---
+
+## 9. Proposed: the teaching layer (T1–T6, **not yet approved**)
+
+**Status:** proposed 2026-11-11 for the owner's approval. Nothing here is built, and the approved template in § 3 still applies until the owner approves an item.
+
+### 9.1 Why
+
+The owner asked whether the course has lessons to learn from, not just exercises. Checking the plan and the three pilot lessons:
+
+- **The template teaches lightly by design.** § 3 has an Input phase (a dialogue) and a Notice phase (one `explain` card of at most 40 words). The pilots have 2–3 teaching steps each, out of 12–15 steps: 43, 39 and 19 words of explanation in all.
+- **New words can be tested before they are taught.** In L1.U01.L05, سُورِيَا (Syria) and بَاكِسْتَانُ (Pakistan) first appear inside graded listening steps (3 and 4). No card or dialogue line presents them first, and no build check catches this. That breaks design rule 1 in spirit.
+- **Teaching material in the content is never shown.** Letters hold their four forms (ب بـ ـبـ ـب) and an articulation note, but F1.L01 doesn't show them. Grammar points have `explanation.full` and `table` in the schema (07), but none is written and the app has nowhere to show them.
+- **There is nothing to go back to.** After a lesson, a learner can't reread what was taught, or look up a letter or a rule.
+
+Adults learning grammar for Qur'anic reading need explicit teaching and a place to reread it, not only practice.
+
+### 9.2 Proposed changes
+
+| # | Change | What it adds | Cost | Recommendation |
+|---|---|---|---|---|
+| T1 | **A "Learn" card (`learn` step) for every new word, phrase or letter, before its first exercise** | The Arabic large on the copybook line; audio in the learner's chosen voice (tapped, never autoplayed); meaning; transliteration (following design rule 6). For letters: the four forms, the articulation note, and the letter it is most often confused with. For words: gender, the feminine or plural where the bank has it, and the lesson's example. Not graded: it records an exposure (M4 `recordExposure`), not an answer | **No new Arabic to write.** The card is drawn from the bank item, which the teacher already reviews. The lesson file only lists `{ "type": "learn", "targets": ["v.misr"] }`. About 20 seconds per new item | **Adopt** |
+| T2 | **Fuller grammar teaching behind "More"** | The `explain` card keeps its short text (≤ 40 words) and examples. "More" opens `explanation.full` (≤ 150 words), an optional `table` (for example, sun and moon letters in two columns), and "Watch out", drawn from the point's `commonErrors` | Each grammar point needs a full explanation and sometimes a table: **new content, written as drafts, for the teacher to review.** The Notice phase grows from 1–2 to 2–3 minutes | **Adopt** |
+| T3 | **A Notes screen to reread what has been taught** | Four parts, all approved content only, nothing graded: **Letters** (forms, sound, audio), **Grammar** (short and full explanations, tables, examples), **Words** (by unit, with audio), and **Lessons** (each lesson's summary, T4) | App work only; no new content | **Adopt** |
+| T4 | **A lesson summary at the end** | "You can now…" (the lesson's `canDo` objectives) and the new items with audio. Shown on the end screen and kept in Notes | Drawn from existing fields; no new Arabic | **Adopt** |
+| T5 | **A build check: nothing is tested before it is taught** (`taught_before_tested`) | Every item a lesson introduces must appear in a `learn`, `explain` or `dialogue` step before its first graded step. It would stop the build on Syria and Pakistan today | Validator code 23 (after 18 content codes and 4 audio codes), with a planted-fault test | **Adopt** |
+| T6 | **The remediation re-teach (§ 6) uses the fuller text** | When a learner keeps making the same mistake, the re-teach shows T2's full explanation and the matching "Watch out", not the same short card again | None beyond T2 | **Adopt** |
+
+### 9.3 What it changes
+
+- **Design rule 1** would also say: *nothing is tested before it has been taught in the same lesson or an earlier one* (T5 enforces this).
+- **The lesson template (§ 3)** gains a phase between Input and Notice, and the Notice phase grows:
+  - 2a. **Meet (1–2 min):** a `learn` card for each new word, phrase or letter.
+  - 3. **Notice (2–3 min):** the `explain` card, with "More".
+  - The end screen shows the summary (T4).
+
+  A core lesson grows from about 10–15 to about 12–17 minutes. No new lessons are added; 07's lesson counts are unchanged.
+- **Schema (07):**
+  - a new step type, `learn` (targets only, no payload);
+  - the shape of `GrammarPoint.explanation.table` to define, as `{ "head": [...], "rows": [[ArabicText | text]] }`.
+
+  Lesson summaries need no new field.
+- **The pilots, before the teacher reviews them:**
+  - F1.L01 gains 4 Learn cards (ا ب ت ث, with their forms);
+  - U01.L05 gains Learn cards for its 10 new items, which fixes Syria and Pakistan;
+  - the 4 grammar points get full explanations, drafted for the teacher.
+
+  Teacher approvals of a lesson go stale when its steps change (M7), so this should come before the teacher's code is made.
+
+### 9.4 Not proposed
+
+- Long reading passages or video lectures.
+- Textbook explanations, which are never copied (CLAUDE.md content rules).
+- Any change to grading, mastery or gating: teaching steps are never graded.

@@ -97,6 +97,7 @@
   - **Review on the live site:** a made-up code reached the real database and was refused. Nothing was written.
 
 ## Open items
+- **Teaching layer proposed (curriculum 05 § 9, T1–T6), awaiting the owner's approval.** If approved, build it and update the pilots *before* making the teacher's code, so the teacher reviews the lessons in their final form.
 - **M7 needs, each at the owner's yes:**
   1. ~~Apply the migration, and expose `arabic_learning`~~ (both done 2026-11-11; the real API answers as tested).
   2. ~~Put the two public Supabase values in `.env.local` and Vercel~~ (done 2026-11-11).
