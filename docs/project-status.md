@@ -1,6 +1,6 @@
 # Project Status — Arabic Learning
 
-**Current phase:** M7b (the teaching layer) merged and **live** (2026-11-11) at https://arabic-learning-three.vercel.app; the teacher's code is next, then the teacher reviews the pilots
+**Current phase:** live at https://arabic-learning-three.vercel.app with M7 and M7b. **Waiting for Ustadh Yassin to review the 3 pilot lessons** (his code was registered 2026-11-11). Then `npm run reviews:pull`, commit, and deploy, which completes M7
 **Overall status:** plan approved 2026-11-10; building
 **Last updated:** 2026-11-10
 
@@ -110,7 +110,7 @@
   1. ~~Apply the migration, and expose `arabic_learning`~~ (both done 2026-11-11; the real API answers as tested).
   2. ~~Put the two public Supabase values in `.env.local` and Vercel~~ (done 2026-11-11).
   3. ~~Deploy~~: **live since 2026-11-11 at https://arabic-learning-three.vercel.app** (details below).
-  4. Make the teacher's code and send the link.
+  4. ~~Make the teacher's code~~ (Ustadh Yassin, registered 2026-11-11). **The owner sends him the link** from `.teacher-codes/`.
 
   M7's done-when (the teacher approves the 3 pilots on their own device, then the pull, commit and build show them approved) needs all four, and then the teacher.
 - The teacher hasn't heard the generated audio yet. The pilots' review in M7 includes listening to it.

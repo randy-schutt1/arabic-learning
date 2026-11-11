@@ -8,7 +8,7 @@ Holds the teacher's review decisions (M7). Profiles and sync arrive in M8, in th
 |---|---|
 | `migrations/20261110230000_arabic_learning_reviews.sql` | **Applied on 2026-11-11 at the owner's "Yes, apply it"**, in one transaction, and recorded in the migration history as `20261110230000` (57 versions before, 58 after) |
 | `arabic_learning` in the API's exposed schemas | **Appended on 2026-11-11 at the owner's "Yes, expose it"**, to the list in force on the `authenticator` role. The list read just before was unchanged since the morning; nothing was removed. **The dashboard's project setting (Data API) was not changed**: see "How this project lists exposed schemas" |
-| A teacher code | None yet (`npm run teacher:code`) |
+| A teacher code | **Ustadh Yassin**, registered 2026-11-11 at the owner's yes (hash starting `1f4a7d`, active). His link is in `.teacher-codes/ustadh-yassin-1f4a7d.txt` on the owner's Mac only. Checked through the live API (`whoami` names him; `my_reviews` is empty), and his link opened Review on the live site with 20 items, writing nothing |
 | The app's database address | **Set on 2026-11-11**: the two public values are in `.env.local` and in the Vercel project's production variables (copied from Quran Class Mastery's, the same project) |
 | The hosted app | **Live since 2026-11-11** at https://arabic-learning-three.vercel.app. A made-up teacher code opened there reached `whoami` and was refused, with nothing blocked by the security policy |
 
