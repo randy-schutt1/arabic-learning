@@ -33,6 +33,9 @@ start.sh           Local launcher (also used by the Forge Portal card)
 ```
 `supabase/` arrives at milestone M8. See [docs/architecture.md](docs/architecture.md).
 
+## Live
+https://arabic-learning-three.vercel.app (private use; not indexed). Deploy with `npm run deploy`, only when the owner asks.
+
 ## How to run locally
 1. `./start.sh`
 2. Open http://localhost:3037

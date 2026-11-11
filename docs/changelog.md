@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Hosting (2026-11-11)
+- First deploy: https://arabic-learning-three.vercel.app (Vercel project `arabic-learning`, deployed from the CLI).
+- `.vercelignore` (never upload textbooks, secrets or local files); `npm run deploy`, `npm run e2e:hosted`, and `npm run updates:live` (the Principle 7 check with a real second deploy, in WebKit).
+- The `arabic_learning` migration is applied and exposed on Personal Projects.
+- The audio tests accept 206 (Vercel serves media in byte ranges).
+
 ### M7 (branch `m7-teacher-review`)
 - Migration `supabase/migrations/20261110230000_arabic_learning_reviews.sql` (written and tested, **not applied**): schema `arabic_learning`, `teacher_codes` (hash only), and `content_reviews`, which is append-only. The functions are `whoami`, `submit_reviews` and `my_reviews`. Row level security is forced, and no function runs as definer. `supabase/README.md` has the apply steps.
 - **Review screen** (`/review/`, plus a fifth tab on a device holding a teacher code):

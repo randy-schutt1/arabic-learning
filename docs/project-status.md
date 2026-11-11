@@ -1,6 +1,6 @@
 # Project Status — Arabic Learning
 
-**Current phase:** M7 (teacher review) merged to `main` (2026-11-11); its schema is applied and exposed (2026-11-11). The public values, the deploy and the teacher's code each need the owner's yes
+**Current phase:** M7 merged and **live** at https://arabic-learning-three.vercel.app (2026-11-11); the teacher's code is next, then the teacher reviews the pilots
 **Overall status:** plan approved 2026-11-10; building
 **Last updated:** 2026-11-10
 
@@ -88,11 +88,19 @@
   - **`npm run reviews:pull`** brings decisions into `content/` with your CLI login and shows the diff; nothing is committed.
   - **Tests:** `npm run check` passes: 190 unit tests and 60 Playwright tests (WebKit and Chromium). One browser test goes from the teacher approving F1.L01, through the pull, to the learner build including it. 19 guarantees mutation-checked.
 
+- **First deploy (2026-11-11), at the owner's "Yes, merge and deploy":**
+  - **Setup:** `main` (with M7) is deployed to a new Vercel project, `arabic-learning`, in the same team as Quran Class Mastery. Deploys are made from the CLI (`npm run deploy`); the project isn't connected to GitHub.
+  - **Upload:** `.vercelignore` keeps the textbook PDFs, source notes, `.env*`, teacher links and local files out. The upload was 2.3 MB.
+  - **Live site:** every route answers. `/version.json` is `no-store`. The security headers are present. Clips are served as `audio/mpeg` (206, in byte ranges). The PDFs, `.env.local`, `.teacher-codes/` and any `sw.js` all return 404.
+  - **Hosted browser tests** (`npm run e2e:hosted`: layout, lessons, audio, updates): 46 pass, with 2 local-only update tests skipped by design. The Review tests are not run against the live database, because it is append-only.
+  - **Principle 7 on the live site** (`npm run updates:live`, WebKit): a second build was published to production while two copies were open. The copy on Today took it with exactly one reload. The copy inside a lesson waited, then took it once the lesson was left. Neither copy went blank, and there was no service worker or cache. All 12 checks passed.
+  - **Review on the live site:** a made-up code reached the real database and was refused. Nothing was written.
+
 ## Open items
 - **M7 needs, each at the owner's yes:**
   1. ~~Apply the migration, and expose `arabic_learning`~~ (both done 2026-11-11; the real API answers as tested).
-  2. Put the two public Supabase values in `.env.local` and Vercel.
-  3. Deploy, for the first time (a new Vercel project).
+  2. ~~Put the two public Supabase values in `.env.local` and Vercel~~ (done 2026-11-11).
+  3. ~~Deploy~~: **live since 2026-11-11 at https://arabic-learning-three.vercel.app** (details below).
   4. Make the teacher's code and send the link.
 
   M7's done-when (the teacher approves the 3 pilots on their own device, then the pull, commit and build show them approved) needs all four, and then the teacher.
