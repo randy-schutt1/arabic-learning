@@ -5,6 +5,8 @@ import { draft, footerButton, goToStep, stepById } from './lesson-driver';
 // Unit tests (tests/unit/audio.test.ts) hold the rules; these show the app keeps them.
 
 const step = (id: string) => stepById.get(id)!;
+/** A clip was served: whole (200, the local server) or in byte ranges (206, as Vercel serves media). */
+const served = (status: number) => expect([200, 206]).toContain(status);
 
 test('a listening step plays its generated clip in the first voice until one is chosen, labelled as generated', async ({ page }) => {
   const s = await goToStep(page, 'L1.F1.L01', 'ex.L1.F1.L01.03');
@@ -14,7 +16,7 @@ test('a listening step plays its generated clip in the first voice until one is 
   const response = page.waitForResponse((r) => r.url().endsWith(`/${clip!.file}`));
   await page.locator('main').getByRole('button', { name: 'Play', exact: true }).click();
   const r = await response;
-  expect(r.status()).toBe(200);
+  served(r.status());
   expect(r.headers()['content-type']).toBe('audio/mpeg');
 });
 
@@ -40,7 +42,7 @@ test('a learner chooses a voice by ear, and lessons then play that voice, also a
   await expect(group.getByRole('radio', { name: voices[0].label })).toHaveAttribute('aria-checked', 'true');
   const sample = page.waitForResponse((r) => r.url().endsWith(`/${pick.sample}`));
   await page.getByRole('button', { name: `Hear ${pick.label}` }).click();
-  expect((await sample).status()).toBe(200);
+  served((await sample).status());
   await group.getByRole('radio', { name: pick.label }).click();
   await expect(group.getByRole('radio', { name: pick.label })).toHaveAttribute('aria-checked', 'true');
   await page.reload();
@@ -50,7 +52,7 @@ test('a learner chooses a voice by ear, and lessons then play that voice, also a
   const clip = s.payload!.say!.clips!.tts.find((c) => c.voice === pick.id)!;
   const played = page.waitForResponse((r) => r.url().endsWith(`/${clip.file}`));
   await page.locator('main').getByRole('button', { name: 'Play', exact: true }).click();
-  expect((await played).status()).toBe(200);
+  served((await played).status());
 });
 
 test('Settings offers the same voices', async ({ page }) => {

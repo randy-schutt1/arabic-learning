@@ -30,3 +30,4 @@ audio-samples/
 
 # Supabase CLI link (local; holds connection details)
 supabase/.temp/
+.vercel
