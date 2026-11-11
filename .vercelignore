@@ -1,0 +1,23 @@
+# Never upload these, even from a CLI deploy (adapted from Quran Class Mastery).
+# Source textbooks: copyrighted, kept locally only
+*.pdf
+*.docx
+docs/curriculum/source-notes
+# Secrets and private links
+.env
+.env.*
+!.env.example
+.teacher-codes
+supabase/.temp
+.claude
+# Local working files and evidence
+audio-samples
+test-results
+playwright-report
+.preview
+.build.lock
+# Built on the host
+out
+.next
+node_modules
+*.tsbuildinfo
