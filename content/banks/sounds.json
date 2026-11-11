@@ -17,12 +17,15 @@
       "family": "alif",
       "articulation": "Alif carries a long ā after a fatḥa; on its own it has no consonant sound.",
       "review": {
-        "status": "draft",
-        "needsTeacherReview": true,
+        "status": "approved",
+        "needsTeacherReview": false,
         "flags": [
           "diacritics",
           "pronunciation"
-        ]
+        ],
+        "reviewedBy": "Ustadh Yassin",
+        "reviewedAt": "2026-11-11",
+        "decisionId": "7fff2460-08c4-4529-b26c-38407a4800ec"
       },
       "sources": [
         {
@@ -55,12 +58,15 @@
         "s.tha"
       ],
       "review": {
-        "status": "draft",
-        "needsTeacherReview": true,
+        "status": "approved",
+        "needsTeacherReview": false,
         "flags": [
           "diacritics",
           "pronunciation"
-        ]
+        ],
+        "reviewedBy": "Ustadh Yassin",
+        "reviewedAt": "2026-11-11",
+        "decisionId": "0ebc2aef-eb7b-457a-937f-f681886d9848"
       },
       "sources": [
         {
@@ -93,12 +99,15 @@
         "s.tha"
       ],
       "review": {
-        "status": "draft",
-        "needsTeacherReview": true,
+        "status": "approved",
+        "needsTeacherReview": false,
         "flags": [
           "diacritics",
           "pronunciation"
-        ]
+        ],
+        "reviewedBy": "Ustadh Yassin",
+        "reviewedAt": "2026-11-11",
+        "decisionId": "9e29fcff-a4ed-4450-a243-5cd8ba594966"
       },
       "sources": [
         {
@@ -131,12 +140,15 @@
         "s.ba"
       ],
       "review": {
-        "status": "draft",
-        "needsTeacherReview": true,
+        "status": "approved",
+        "needsTeacherReview": false,
         "flags": [
           "diacritics",
           "pronunciation"
-        ]
+        ],
+        "reviewedBy": "Ustadh Yassin",
+        "reviewedAt": "2026-11-11",
+        "decisionId": "81799190-30ec-4e98-aac9-66a0d09034f6"
       },
       "sources": [
         {

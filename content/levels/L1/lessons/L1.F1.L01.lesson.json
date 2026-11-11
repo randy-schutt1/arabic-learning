@@ -640,13 +640,15 @@
     }
   ],
   "review": {
-    "status": "draft",
-    "needsTeacherReview": true,
+    "status": "approved",
+    "needsTeacherReview": false,
     "flags": [
       "diacritics",
       "translation",
       "pronunciation"
     ],
-    "notes": "Pilot lesson (M5). Original content; letter shapes and syllables only. Needs teacher sign-off on the articulation notes and transliteration."
+    "reviewedBy": "Ustadh Yassin",
+    "reviewedAt": "2026-11-11",
+    "decisionId": "709f3767-4b7e-4fd3-a82a-f3b0c6e57356"
   }
 }
