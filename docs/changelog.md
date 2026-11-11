@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-### M9 content, batch 2: Foundations F1.L05–L08 (drafts for the teacher; branch `m9-f1-batch2`, not deployed)
+### M9 content, batch 2: Foundations F1.L05–L08 (drafts for the teacher; deployed 2026-11-11)
 - **F1.L05**, ج ح خ and س ش, told apart by their dots, with ḥā'/khā' listening: 5 Learn cards, 26 steps.
 - **F1.L06**, ص ض ط ظ, the heavy letters, each heard beside its light partner (س د ت ذ): 4 Learn cards, 27 steps.
 - **F1.L07**, ع غ ف ق at the start, middle and end of a word, and the shape لا: 4 Learn cards, 30 steps.
@@ -11,6 +11,7 @@
 - Reading words are short-vowel past-tense verbs using only letters already taught. Each lesson's note lists them with their glosses for the teacher; the lām-alif point's Arabic name is left blank for him to supply, and the L07 note offers to move لا after ل.
 - **Audio:** 285 new clips (95 texts × 3 voices); all 178 spoken texts have all 3 voices.
 - Checks (`npm run check`): 207 unit and 94 browser tests pass; every lesson plays end to end in both browsers. A lesson with a missing Learn card was planted and refused (`taught_before_tested`).
+- **Deployed 2026-11-11** at the owner's "Yes, merge and deploy": hosted browser tests 78 pass (2 local-only skipped); the live Principle 7 update check passed all 12 checks; Review on the live site (read-only, WebKit) shows 51 of 51 items to decide, with no card faults at phone or desktop width and no decision sent.
 
 ### M9 content, batch 1: Foundations F1.L02–L04 (drafts for the teacher; deployed 2026-11-11)
 - **F1.L02**, ن ي with kasra and ḍamma: 2 Learn cards, short-vowel explanation, 14 steps.
