@@ -9,8 +9,10 @@
     "serve": "node scripts/serve.mjs",
     "content": "node scripts/content/build.mjs",
     "content:check": "node scripts/content/build.mjs --check",
+    "pretypecheck": "node scripts/content/build.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint",
+    "pretest": "node scripts/content/build.mjs",
     "test": "vitest run",
     "e2e": "playwright test",
     "check": "npm run typecheck && npm run lint && npm run test && npm run build && npm run e2e"
