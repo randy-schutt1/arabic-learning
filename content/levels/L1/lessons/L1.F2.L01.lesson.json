@@ -1,0 +1,704 @@
+{
+  "kind": "lesson",
+  "id": "L1.F2.L01",
+  "schemaVersion": "0.2",
+  "contentVersion": 1,
+  "title": {
+    "ar": "",
+    "en": "Sukūn: closed syllables"
+  },
+  "unit": "L1.F2",
+  "order": 1,
+  "track": "foundations",
+  "estimatedMinutes": 10,
+  "objectives": [
+    {
+      "id": "obj.L1.F2.L01.1",
+      "canDo": "I can read a letter with sukūn, which has no vowel.",
+      "skill": "reading"
+    },
+    {
+      "id": "obj.L1.F2.L01.2",
+      "canDo": "I can read the glides ay and aw, as in بَيْنَ and فَوْقَ.",
+      "skill": "reading"
+    },
+    {
+      "id": "obj.L1.F2.L01.3",
+      "canDo": "I can hear a closed syllable like مِنْ.",
+      "skill": "listening"
+    }
+  ],
+  "prerequisites": {
+    "hard": []
+  },
+  "introduces": {
+    "grammar": [
+      "g.sukun"
+    ]
+  },
+  "recycles": [
+    "g.short.vowels",
+    "g.letter.forms"
+  ],
+  "steps": [
+    {
+      "id": "ex.L1.F2.L01.01",
+      "type": "explain",
+      "objective": "obj.L1.F2.L01.1",
+      "targets": [
+        "g.sukun"
+      ],
+      "prompt": {
+        "ar": "مِنْ",
+        "en": "A small circle above a letter (ـْ) is sukūn: the letter has no vowel and closes the syllable. Min is mi, then n. Yā' or wāw with sukūn after fatḥa give ay and aw: bayna, fawqa.",
+        "translit": "min"
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "مِنْ",
+            "en": "min (from)",
+            "translit": "min"
+          },
+          {
+            "ar": "عَنْ",
+            "en": "ʿan (about)",
+            "translit": "ʿan"
+          },
+          {
+            "ar": "هَلْ",
+            "en": "hal (asks a yes/no question)",
+            "translit": "hal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F2.L01.02",
+      "type": "explain",
+      "objective": "obj.L1.F2.L01.2",
+      "targets": [
+        "g.sukun"
+      ],
+      "prompt": {
+        "ar": "",
+        "en": "Yā' or wāw with sukūn after a fatḥa glide: ay as in “eye”, aw as in “now”, but shorter."
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "بَيْنَ",
+            "en": "bayna (between)",
+            "translit": "bay-na"
+          },
+          {
+            "ar": "فَوْقَ",
+            "en": "fawqa (above)",
+            "translit": "faw-qa"
+          },
+          {
+            "ar": "كَيْفَ",
+            "en": "kayfa (how)",
+            "translit": "kay-fa"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F2.L01.03",
+      "type": "listen_choose",
+      "objective": "obj.L1.F2.L01.3",
+      "targets": [
+        "g.sukun"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "مِنْ",
+          "en": "min (from)",
+          "translit": "min"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "مِنْ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "مِنَ",
+              "en": ""
+            },
+            "errorTag": "sukun_missed"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "مَنْ",
+              "en": ""
+            },
+            "errorTag": "vowel_fatha_kasra"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L01.04",
+      "type": "listen_choose",
+      "objective": "obj.L1.F2.L01.3",
+      "targets": [
+        "g.sukun"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "قَدْ",
+          "en": "qad (already)",
+          "translit": "qad"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "قَدَ",
+              "en": ""
+            },
+            "errorTag": "sukun_missed"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "قَدْ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "قُدْ",
+              "en": ""
+            },
+            "errorTag": "vowel_fatha_damma"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L01.05",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F2.L01.1",
+      "targets": [
+        "g.sukun"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "كَتَبْتُ",
+        "en": "Which letter has a sukūn?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "ك",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "sukun_position"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ب",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "ت",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "sukun_position"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L01.06",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F2.L01.1",
+      "targets": [
+        "g.sukun"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "لَمْ",
+        "en": "How is this read?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "lama"
+            },
+            "errorTag": "sukun_missed"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "lam"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "lim"
+            },
+            "errorTag": "vowel_fatha_kasra"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L01.07",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F2.L01.1",
+      "targets": [
+        "g.sukun"
+      ],
+      "facet": "spell",
+      "prompt": {
+        "ar": "",
+        "en": "Which spelling says min (from)?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "مِنِ",
+              "en": ""
+            },
+            "errorTag": "sukun_missed"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "مَنْ",
+              "en": ""
+            },
+            "errorTag": "vowel_fatha_kasra"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "مِنْ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L01.08",
+      "type": "listen_choose",
+      "objective": "obj.L1.F2.L01.2",
+      "targets": [
+        "g.sukun"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "بَيْنَ",
+          "en": "bayna (between)",
+          "translit": "bay-na"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "بَيْنَ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "بَيَنَ",
+              "en": ""
+            },
+            "errorTag": "sukun_missed"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "بَيْتَ",
+              "en": ""
+            },
+            "errorTag": "dots_in_teeth"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L01.09",
+      "type": "listen_choose",
+      "objective": "obj.L1.F2.L01.2",
+      "targets": [
+        "g.sukun"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "فَوْقَ",
+          "en": "fawqa (above)",
+          "translit": "faw-qa"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "فَوَقَ",
+              "en": ""
+            },
+            "errorTag": "sukun_missed"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "فَوْكَ",
+              "en": ""
+            },
+            "errorTag": "kaf_vs_qaf"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "فَوْقَ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L01.10",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F2.L01.1",
+      "targets": [
+        "g.sukun"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "تَحْتَ",
+        "en": "Which letter has a sukūn?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "ح",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ت",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "sukun_position"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L01.11",
+      "type": "read_aloud",
+      "objective": "obj.L1.F2.L01.1",
+      "targets": [
+        "g.sukun"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "مِنْ عَنْ هَلْ كَمْ",
+        "en": "Read aloud, right to left.",
+        "translit": "min · ʿan · hal · kam"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L01.12",
+      "type": "read_aloud",
+      "objective": "obj.L1.F2.L01.2",
+      "targets": [
+        "g.sukun"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "بَيْنَ فَوْقَ تَحْتَ كَيْفَ",
+        "en": "Read aloud, right to left.",
+        "translit": "bay-na · faw-qa · taḥ-ta · kay-fa"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L01.13",
+      "type": "read_aloud",
+      "objective": "obj.L1.F2.L01.1",
+      "targets": [
+        "g.sukun"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "يَكْتُبُ يَذْهَبُ يَشْرَبُ",
+        "en": "Read aloud, right to left.",
+        "translit": "yak-tu-bu · yadh-ha-bu · yash-ra-bu"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L01.14",
+      "type": "listen_choose",
+      "objective": "obj.L1.F2.L01.3",
+      "targets": [
+        "g.sukun"
+      ],
+      "facet": "listen",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "كَمْ",
+          "en": "kam (how many)",
+          "translit": "kam"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "كَمَ",
+              "en": ""
+            },
+            "errorTag": "sukun_missed"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "كَمْ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "كُمْ",
+              "en": ""
+            },
+            "errorTag": "vowel_fatha_damma"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L01.15",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F2.L01.1",
+      "targets": [
+        "g.sukun"
+      ],
+      "facet": "recognize",
+      "role": "exit",
+      "prompt": {
+        "ar": "قَبْلَ",
+        "en": "How is this read?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "qab-la"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "qa-ba-la"
+            },
+            "errorTag": "sukun_missed"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "qib-la"
+            },
+            "errorTag": "vowel_fatha_kasra"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L01.16",
+      "type": "listen_choose",
+      "objective": "obj.L1.F2.L01.3",
+      "targets": [
+        "g.sukun"
+      ],
+      "facet": "listen",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "يَلْعَبُ",
+          "en": "yalʿabu (he plays)",
+          "translit": "yal-ʿa-bu"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "يَلْعَبُ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "يَلَعَبُ",
+              "en": ""
+            },
+            "errorTag": "sukun_missed"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "يَلْعِبُ",
+              "en": ""
+            },
+            "errorTag": "vowel_fatha_kasra"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    }
+  ],
+  "mastery": {
+    "minAccuracy": 0.85,
+    "minFacets": 2,
+    "requireDelayedRecall": true
+  },
+  "sources": [
+    {
+      "book": "ABY1.1",
+      "locator": "Unit 7 writing, p.187 (short vowels and sukūn)",
+      "relation": "reorders"
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "needsTeacherReview": true,
+    "flags": [
+      "diacritics",
+      "translation",
+      "pronunciation"
+    ],
+    "notes": "Draft note for the teacher: the words are common particles and verbs: مِنْ (from), عَنْ (about), هَلْ (asks a yes/no question), قَدْ (already), لَمْ (did not), كَمْ (how many), بَيْنَ (between), فَوْقَ (above), تَحْتَ (under), كَيْفَ (how), قَبْلَ (before), كَتَبْتُ (I wrote), يَكْتُبُ (he writes), يَذْهَبُ (he goes), يَشْرَبُ (he drinks), يَلْعَبُ (he plays). Please check harakat and glosses. Wrong options such as قَدَ and يَلَعَبُ are made-up spellings for the listening checks."
+  }
+}

@@ -1,0 +1,804 @@
+{
+  "kind": "lesson",
+  "id": "L1.F2.L06",
+  "schemaVersion": "0.2",
+  "contentVersion": 1,
+  "title": {
+    "ar": "",
+    "en": "Hamza and its seats; آ"
+  },
+  "unit": "L1.F2",
+  "order": 6,
+  "track": "foundations",
+  "estimatedMinutes": 13,
+  "objectives": [
+    {
+      "id": "obj.L1.F2.L06.1",
+      "canDo": "I can read hamza on alif: أ and إ.",
+      "skill": "reading"
+    },
+    {
+      "id": "obj.L1.F2.L06.2",
+      "canDo": "I can read hamza on wāw, on a dotless yā', and on the line: ؤ ئ ء.",
+      "skill": "reading"
+    },
+    {
+      "id": "obj.L1.F2.L06.3",
+      "canDo": "I can read آ as hamza with a long ā.",
+      "skill": "reading"
+    }
+  ],
+  "prerequisites": {
+    "hard": []
+  },
+  "introduces": {
+    "sounds": [
+      "s.hamza"
+    ],
+    "grammar": [
+      "g.hamza.seats"
+    ]
+  },
+  "recycles": [
+    "s.ain",
+    "s.alif",
+    "g.long.vowels",
+    "g.tanwin",
+    "g.ta.marbuta",
+    "g.sukun"
+  ],
+  "steps": [
+    {
+      "id": "ex.L1.F2.L06.01",
+      "type": "explain",
+      "objective": "obj.L1.F2.L06.1",
+      "targets": [
+        "g.hamza.seats"
+      ],
+      "prompt": {
+        "ar": "أَنَا",
+        "en": "Hamza (ء) is a catch in the throat. It often sits on a seat: alif (أ إ), wāw (ؤ) or a dotless yā' (ئ). The seat is silent; read the catch and its vowel. آ is hamza plus long ā.",
+        "translit": "a-nā"
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "أَنَا",
+            "en": "anā (I)",
+            "translit": "a-nā"
+          },
+          {
+            "ar": "سُؤَالٌ",
+            "en": "suʾālun (a question)",
+            "translit": "su-ʾā-lun"
+          },
+          {
+            "ar": "مَاءٌ",
+            "en": "māʾun (water)",
+            "translit": "mā-ʾun"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F2.L06.02",
+      "type": "learn",
+      "targets": [
+        "s.hamza"
+      ]
+    },
+    {
+      "id": "ex.L1.F2.L06.03",
+      "type": "explain",
+      "objective": "obj.L1.F2.L06.1",
+      "targets": [
+        "g.hamza.seats"
+      ],
+      "prompt": {
+        "ar": "",
+        "en": "On alif, hamza sits above for a and u, and below for i. Each is read the same way: a catch, then the vowel."
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "أَنَا",
+            "en": "anā (I)",
+            "translit": "a-nā"
+          },
+          {
+            "ar": "أُخْتٌ",
+            "en": "ukhtun (a sister)",
+            "translit": "ukh-tun"
+          },
+          {
+            "ar": "إِلَى",
+            "en": "ilā (to)",
+            "translit": "i-lā"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F2.L06.04",
+      "type": "explain",
+      "objective": "obj.L1.F2.L06.2",
+      "targets": [
+        "g.hamza.seats"
+      ],
+      "prompt": {
+        "ar": "",
+        "en": "Hamza can also sit on wāw, on a yā' with no dots, or on the line. The seat is silent."
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "سُؤَالٌ",
+            "en": "suʾālun (a question)",
+            "translit": "su-ʾā-lun"
+          },
+          {
+            "ar": "بِئْرٌ",
+            "en": "biʾrun (a well)",
+            "translit": "biʾ-run"
+          },
+          {
+            "ar": "مَاءٌ",
+            "en": "māʾun (water)",
+            "translit": "mā-ʾun"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F2.L06.05",
+      "type": "explain",
+      "objective": "obj.L1.F2.L06.3",
+      "targets": [
+        "g.hamza.seats"
+      ],
+      "prompt": {
+        "ar": "",
+        "en": "Alif madda (آ) is hamza followed by a long ā, written as one sign."
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "آكُلُ",
+            "en": "ākulu (I eat)",
+            "translit": "ʾā-ku-lu"
+          },
+          {
+            "ar": "مِرْآةٌ",
+            "en": "mirʾātun (a mirror)",
+            "translit": "mir-ʾā-tun"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F2.L06.06",
+      "type": "listen_choose",
+      "objective": "obj.L1.F2.L06.1",
+      "targets": [
+        "s.hamza"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "سَأَلَ",
+          "en": "saʾala (to ask)",
+          "translit": "sa-ʾa-la"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "سَأَلَ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "سَالَ",
+              "en": ""
+            },
+            "errorTag": "hamza_missed"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "سَعَلَ",
+              "en": ""
+            },
+            "errorTag": "hamza_vs_ain"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L06.07",
+      "type": "listen_choose",
+      "objective": "obj.L1.F2.L06.1",
+      "targets": [
+        "s.hamza"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "أَكَلَ",
+          "en": "akala (to eat)",
+          "translit": "a-ka-la"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "عَكَلَ",
+              "en": ""
+            },
+            "errorTag": "hamza_vs_ain"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "أَكَلَ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "أُكِلَ",
+              "en": ""
+            },
+            "errorTag": "vowel_fatha_damma"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L06.08",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F2.L06.1",
+      "targets": [
+        "g.hamza.seats"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "إِلَى",
+        "en": "How does this word start?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "ʾi: a catch, then i"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "ʾa: a catch, then a"
+            },
+            "errorTag": "hamza_seat_vowel"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "ʿi: ʿayn, then i"
+            },
+            "errorTag": "hamza_vs_ain"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L06.09",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F2.L06.1",
+      "targets": [
+        "g.hamza.seats"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "",
+        "en": "Which has its hamza below the alif?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "أ",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "hamza_seat_vowel"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "إ",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "آ",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "madda_vs_hamza"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L06.10",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F2.L06.2",
+      "targets": [
+        "g.hamza.seats"
+      ],
+      "facet": "analyze",
+      "prompt": {
+        "ar": "سُؤَالٌ",
+        "en": "What sits on the wāw?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "a hamza"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "a ḍamma"
+            },
+            "errorTag": "hamza_seat"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "nothing: it is a long ū"
+            },
+            "errorTag": "hamza_missed"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L06.11",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F2.L06.2",
+      "targets": [
+        "g.hamza.seats"
+      ],
+      "facet": "analyze",
+      "prompt": {
+        "ar": "بِئْرٌ",
+        "en": "What is the letter after bā'?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "yā'"
+            },
+            "errorTag": "hamza_seat_ya"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "a hamza on a seat"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "nūn"
+            },
+            "errorTag": "dots_in_teeth"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L06.12",
+      "type": "listen_choose",
+      "objective": "obj.L1.F2.L06.2",
+      "targets": [
+        "s.hamza"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "مَاءٌ",
+          "en": "māʾun (water)",
+          "translit": "mā-ʾun"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "مَاعٌ",
+              "en": ""
+            },
+            "errorTag": "hamza_vs_ain"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "مَا",
+              "en": ""
+            },
+            "errorTag": "hamza_missed"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "مَاءٌ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L06.13",
+      "type": "listen_choose",
+      "objective": "obj.L1.F2.L06.3",
+      "targets": [
+        "g.hamza.seats"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "آكُلُ",
+          "en": "ākulu (I eat)",
+          "translit": "ʾā-ku-lu"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "آكُلُ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "أَكُلُ",
+              "en": ""
+            },
+            "errorTag": "madda_vs_hamza"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "أَكَلَ",
+              "en": ""
+            },
+            "errorTag": "long_vs_short_vowel"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L06.14",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F2.L06.2",
+      "targets": [
+        "g.hamza.seats",
+        "s.hamza"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "رَأْسٌ",
+        "en": "How is this read?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "rāsun"
+            },
+            "errorTag": "hamza_missed"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "raʾsun"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "raʿsun"
+            },
+            "errorTag": "hamza_vs_ain"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L06.15",
+      "type": "read_aloud",
+      "objective": "obj.L1.F2.L06.1",
+      "targets": [
+        "s.hamza",
+        "g.hamza.seats"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "أَ إِ أُ آ",
+        "en": "Read aloud, right to left.",
+        "translit": "ʾa · ʾi · ʾu · ʾā"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L06.16",
+      "type": "read_aloud",
+      "objective": "obj.L1.F2.L06.2",
+      "targets": [
+        "s.hamza",
+        "g.hamza.seats"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "أَنَا سُؤَالٌ بِئْرٌ مَاءٌ",
+        "en": "Read aloud, right to left.",
+        "translit": "a-nā · su-ʾā-lun · biʾ-run · mā-ʾun"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L06.17",
+      "type": "listen_choose",
+      "objective": "obj.L1.F2.L06.1",
+      "targets": [
+        "s.hamza"
+      ],
+      "facet": "listen",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "قَرَأَ",
+          "en": "qaraʾa (to read)",
+          "translit": "qa-ra-ʾa"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "قَرَعَ",
+              "en": ""
+            },
+            "errorTag": "hamza_vs_ain"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "قَرَأَ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "قَرَا",
+              "en": ""
+            },
+            "errorTag": "hamza_missed"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L06.18",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F2.L06.3",
+      "targets": [
+        "g.hamza.seats"
+      ],
+      "facet": "recognize",
+      "role": "exit",
+      "prompt": {
+        "ar": "مِرْآةٌ",
+        "en": "How is this read?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "mirātun"
+            },
+            "errorTag": "madda_vs_hamza"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "mirʿātun"
+            },
+            "errorTag": "hamza_vs_ain"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "mirʾātun"
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L06.19",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F2.L06.2",
+      "targets": [
+        "g.hamza.seats",
+        "s.hamza"
+      ],
+      "facet": "analyze",
+      "role": "exit",
+      "prompt": {
+        "ar": "شَيْءٌ",
+        "en": "Where is the hamza?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "at the end, on the line"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "on the yā'"
+            },
+            "errorTag": "hamza_seat_ya"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "there is none"
+            },
+            "errorTag": "hamza_missed"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    }
+  ],
+  "mastery": {
+    "minAccuracy": 0.85,
+    "minFacets": 2,
+    "requireDelayedRecall": true
+  },
+  "sources": [
+    {
+      "book": "ABY1.1",
+      "locator": "Unit 1 writing, p.24 (أ); Unit 7 writing, p.185 (لأ)",
+      "relation": "reorders"
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "needsTeacherReview": true,
+    "flags": [
+      "diacritics",
+      "translation",
+      "pronunciation"
+    ],
+    "notes": "Draft note for the teacher: the words are أَنَا (I), أُخْتٌ (a sister), إِلَى (to), سُؤَالٌ (a question), بِئْرٌ (a well), مَاءٌ (water), شَيْءٌ (a thing), رَأْسٌ (a head), سَأَلَ (he asked), أَكَلَ (he ate), قَرَأَ (he read), آكُلُ (I eat), مِرْآةٌ (a mirror). Learners only read hamza here; the spelling rules for its seat come later. Please check harakat and glosses. Wrong options such as سَعَلَ and قَرَعَ are other words or made-up spellings for the listening checks."
+  }
+}

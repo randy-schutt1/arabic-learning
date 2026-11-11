@@ -110,8 +110,8 @@ export function WordCard({ item, showTranslit }: { item: BankItem; showTranslit:
       ) : null}
       {item.plural ? (
         <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-line bg-surface p-4">
-          <span className="text-[15px] text-muted">Plural</span>
-          <span className="flex items-center gap-3">
+          <span className="min-w-0 text-[15px] text-muted">Plural</span>
+          <span className="flex shrink-0 items-center gap-3">
             <Ar text={item.plural} size="medium" translit={showTranslit} />
             {isSpeakable(item.plural) ? <AudioButton text={item.plural} compact /> : null}
           </span>

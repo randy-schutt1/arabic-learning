@@ -43,6 +43,9 @@ test('without a teacher code there is no Review tab; the review link opens Revie
 });
 
 test('the queue lists every draft item by lesson, items before their lesson, and passes layout and accessibility checks', async ({ page }) => {
+  // The queue grows with every content batch (66 items, ~270 sections, in batch 3), and axe and
+  // the card check scan all of it: allow time in proportion.
+  test.setTimeout(60_000 + 2_000 * buildQueue(draft).reduce((n, g) => n + g.items.length, 0));
   await openReview(page);
   for (const l of draft.lessons.filter((x) => x.id !== 'L1.F1.L01')) await expect(page.getByRole('heading', { name: l.title.en })).toBeVisible();
   // F1.L01 was approved and pulled on 2026-11-11, so it no longer waits for review.
@@ -59,7 +62,7 @@ test('the queue lists every draft item by lesson, items before their lesson, and
   expect(await scrollsSideways(page)).toBe(false);
   expect(await smallTargets(page)).toEqual([]);
   // Nothing spills out of a card or overlaps, at phone width and at a desktop width.
-  for (const d of await page.locator('[data-item] details').all()) await d.locator('summary').click();
+  await page.locator('[data-item] details').evaluateAll((ds) => ds.forEach((d) => ((d as HTMLDetailsElement).open = true)));
   expect(await cardFaults(page, '[data-item]')).toEqual([]);
   await page.setViewportSize({ width: 1440, height: 900 });
   expect(await cardFaults(page, '[data-item]')).toEqual([]);

@@ -82,6 +82,9 @@
           "book": "DUR1",
           "locator": "Lesson 3, printed pp.14–20"
         }
+      ],
+      "dependsOn": [
+        "g.shadda"
       ]
     },
     {
@@ -246,6 +249,10 @@
           "right": "baytun",
           "why": "Drop the ending only where you stop. Inside a sentence, every ending is said."
         }
+      ],
+      "dependsOn": [
+        "g.tanwin",
+        "g.ta.marbuta"
       ]
     },
     {
@@ -939,6 +946,678 @@
         {
           "book": "ABY1.1",
           "locator": "Unit 2 writing, p.52 (all letters to date); Unit 7 writing, p.185",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "g.sukun",
+      "name": {
+        "ar": "السُّكُونُ",
+        "en": "Sukūn: a letter with no vowel"
+      },
+      "level": "use",
+      "explanation": {
+        "short": "A small circle above a letter (ـْ) is sukūn: the letter has no vowel and closes the syllable. Min is mi, then n. Yā' or wāw with sukūn after fatḥa give ay and aw: bayna, fawqa.",
+        "full": "Every letter you have met so far had a vowel. A letter with sukūn, a small circle above it, has none: say the consonant and move straight on.\n\nSukūn closes a syllable. Min (مِنْ) is one syllable: mi, then n. Yaktubu (يَكْتُبُ) is yak-tu-bu: the kāf ends the first syllable.\n\nWith yā' and wāw, sukūn after a fatḥa makes a glide: bayna (بَيْنَ), fawqa (فَوْقَ). Say ay as in “eye” and aw as in “now”, but shorter.\n\nA word never starts with a sukūn: its first letter always has a vowel.",
+        "table": {
+          "head": [
+            "Word",
+            "Syllables",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              {
+                "ar": "مِنْ",
+                "en": "min",
+                "translit": "min"
+              },
+              "min",
+              "from"
+            ],
+            [
+              {
+                "ar": "هَلْ",
+                "en": "hal",
+                "translit": "hal"
+              },
+              "hal",
+              "(asks a yes/no question)"
+            ],
+            [
+              {
+                "ar": "بَيْنَ",
+                "en": "bayna",
+                "translit": "bay-na"
+              },
+              "bay-na",
+              "between"
+            ],
+            [
+              {
+                "ar": "يَكْتُبُ",
+                "en": "yaktubu",
+                "translit": "yak-tu-bu"
+              },
+              "yak-tu-bu",
+              "he writes"
+            ]
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ar": "مِنْ",
+          "en": "min (from)",
+          "translit": "min"
+        },
+        {
+          "ar": "بَيْنَ",
+          "en": "bayna (between)",
+          "translit": "bay-na"
+        },
+        {
+          "ar": "يَكْتُبُ",
+          "en": "yaktubu (he writes)",
+          "translit": "yak-tu-bu"
+        }
+      ],
+      "commonErrors": [
+        {
+          "tag": "sukun_missed",
+          "wrong": "mina for مِنْ",
+          "right": "min",
+          "why": "Sukūn means no vowel at all: the syllable stops on the consonant."
+        },
+        {
+          "tag": "sukun_position",
+          "wrong": "putting the stop on the wrong letter",
+          "right": "the letter under the small circle",
+          "why": "Only the letter that carries the circle has no vowel."
+        }
+      ],
+      "dependsOn": [
+        "g.short.vowels"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "grammar_explanation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 7 writing, p.187 (short vowels and sukūn)",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "g.long.vowels",
+      "name": {
+        "ar": "حُرُوفُ الْمَدِّ",
+        "en": "Long vowels: ā ī ū"
+      },
+      "level": "use",
+      "explanation": {
+        "short": "A long vowel is a short vowel held about twice as long, written with a letter: fatḥa then alif is ā, kasra then yā' is ī, ḍamma then wāw is ū. The long letter has no mark of its own.",
+        "full": "Arabic has three short vowels and three long ones. A long vowel is the same sound held about twice as long, and it is written with a letter after the short vowel's mark: alif after fatḥa (ā), yā' after kasra (ī), wāw after ḍamma (ū).\n\nLength changes meaning: kataba (كَتَبَ) means he wrote; kātaba (كَاتَبَ) means he wrote to someone. So hold a long vowel, and keep a short one short.\n\nIn this course the long letter carries no mark of its own. When wāw or yā' carry a vowel or a sukūn, they are consonants: wa, ya, aw, ay.",
+        "table": {
+          "head": [
+            "Short",
+            "Long",
+            "Written with"
+          ],
+          "rows": [
+            [
+              {
+                "ar": "بَ",
+                "en": "ba",
+                "translit": "ba"
+              },
+              {
+                "ar": "بَا",
+                "en": "bā",
+                "translit": "bā"
+              },
+              "alif"
+            ],
+            [
+              {
+                "ar": "بِ",
+                "en": "bi",
+                "translit": "bi"
+              },
+              {
+                "ar": "بِي",
+                "en": "bī",
+                "translit": "bī"
+              },
+              "yā'"
+            ],
+            [
+              {
+                "ar": "بُ",
+                "en": "bu",
+                "translit": "bu"
+              },
+              {
+                "ar": "بُو",
+                "en": "bū",
+                "translit": "bū"
+              },
+              "wāw"
+            ]
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ar": "قَالَ",
+          "en": "qāla (he said)",
+          "translit": "qā-la"
+        },
+        {
+          "ar": "يَقُولُ",
+          "en": "yaqūlu (he says)",
+          "translit": "ya-qū-lu"
+        },
+        {
+          "ar": "فِي",
+          "en": "fī (in)",
+          "translit": "fī"
+        }
+      ],
+      "commonErrors": [
+        {
+          "tag": "long_vs_short_vowel",
+          "wrong": "qala for قَالَ",
+          "right": "qāla",
+          "why": "The alif after the fatḥa makes the a long: hold it."
+        },
+        {
+          "tag": "long_vowel_letter",
+          "wrong": "reading بِي as bū",
+          "right": "bī",
+          "why": "Each long vowel has its own letter: alif for ā, yā' for ī, wāw for ū."
+        },
+        {
+          "tag": "madd_vs_consonant",
+          "wrong": "reading the wāw of يَقُولُ as w",
+          "right": "yaqūlu",
+          "why": "A wāw with no mark after a ḍamma is a long ū, not a consonant."
+        }
+      ],
+      "dependsOn": [
+        "g.short.vowels"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "grammar_explanation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 7 writing, p.186 (wāw of madd); Unit 6 writing, p.160 (ي ى ا)",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "g.shadda",
+      "name": {
+        "ar": "الشَّدَّةُ",
+        "en": "Shadda: a doubled letter"
+      },
+      "level": "use",
+      "explanation": {
+        "short": "Shadda (ـّ) doubles a letter: say it twice, once closing the syllable before it and once with its own vowel. ʿallama is ʿal-la-ma. Darasa (he studied) and darrasa (he taught) differ only by a shadda.",
+        "full": "Shadda, a small w-shape above a letter, means the letter is doubled. It is written once but said twice: first with no vowel, closing the syllable before it, then with its own vowel.\n\nSo عَلَّمَ is ʿal-la-ma, and ثُمَّ is thum-ma. Hold the doubled sound a moment longer, as in English “book-case” or “un-known”.\n\nShadda changes meaning. دَرَسَ (darasa) means he studied; دَرَّسَ (darrasa) means he taught. كَسَرَ is he broke; كَسَّرَ is he smashed.\n\nA shadda always comes with a vowel of its own.",
+        "table": {
+          "head": [
+            "Without shadda",
+            "With shadda"
+          ],
+          "rows": [
+            [
+              {
+                "ar": "دَرَسَ",
+                "en": "darasa (to study)",
+                "translit": "da-ra-sa"
+              },
+              {
+                "ar": "دَرَّسَ",
+                "en": "darrasa (to teach)",
+                "translit": "dar-ra-sa"
+              }
+            ],
+            [
+              {
+                "ar": "كَسَرَ",
+                "en": "kasara (to break)",
+                "translit": "ka-sa-ra"
+              },
+              {
+                "ar": "كَسَّرَ",
+                "en": "kassara (to smash)",
+                "translit": "kas-sa-ra"
+              }
+            ]
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ar": "عَلَّمَ",
+          "en": "ʿallama (to teach)",
+          "translit": "ʿal-la-ma"
+        },
+        {
+          "ar": "ثُمَّ",
+          "en": "thumma (then)",
+          "translit": "thum-ma"
+        }
+      ],
+      "commonErrors": [
+        {
+          "tag": "shadda_missed",
+          "wrong": "darasa for دَرَّسَ",
+          "right": "darrasa",
+          "why": "Shadda doubles the letter: say it twice."
+        },
+        {
+          "tag": "shadda_vs_long",
+          "wrong": "dārasa for دَرَّسَ",
+          "right": "darrasa",
+          "why": "Shadda doubles the consonant; it does not lengthen the vowel."
+        },
+        {
+          "tag": "shadda_position",
+          "wrong": "doubling the wrong letter",
+          "right": "double the letter that carries the shadda",
+          "why": "Only the letter under the shadda is said twice."
+        },
+        {
+          "tag": "shadda_added",
+          "wrong": "kassara for كَسَرَ",
+          "right": "kasara",
+          "why": "With no shadda, say the letter once."
+        }
+      ],
+      "dependsOn": [
+        "g.sukun"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "grammar_explanation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Units 1–7 writing (shadda among the mechanical-writing topics; no single page)",
+          "relation": "fills_gap"
+        }
+      ]
+    },
+    {
+      "id": "g.tanwin",
+      "name": {
+        "ar": "التَّنْوِينُ",
+        "en": "Tanwīn: -un, -an, -in"
+      },
+      "level": "use",
+      "explanation": {
+        "short": "Tanwīn is a doubled vowel mark at the end of a word that adds n: ـٌ -un, ـً -an, ـٍ -in. The n is never written as nūn. -an usually takes an extra alif that is not read: kitāban.",
+        "full": "At the end of many words the vowel mark is doubled. This is tanwīn, and it adds an n sound: baytun, baytan, baytin. The n belongs to the ending; it is never written with the letter nūn.\n\nThe three forms are two ḍammas (-un), two fatḥas (-an) and two kasras (-in). Which one a word takes depends on its place in the sentence, which the grammar units teach. For now, read them.\n\nTanwīn -an is usually followed by an extra alif: كِتَابًا, kitāban. That alif only carries the ending: do not read a long ā.\n\nTanwīn usually marks a word as indefinite: baytun is “a house”.",
+        "table": {
+          "head": [
+            "Mark",
+            "Says",
+            "Example"
+          ],
+          "rows": [
+            [
+              "ـٌ",
+              "-un",
+              {
+                "ar": "بَيْتٌ",
+                "en": "baytun",
+                "translit": "bay-tun"
+              }
+            ],
+            [
+              "ـً",
+              "-an",
+              {
+                "ar": "بَيْتًا",
+                "en": "baytan",
+                "translit": "bay-tan"
+              }
+            ],
+            [
+              "ـٍ",
+              "-in",
+              {
+                "ar": "بَيْتٍ",
+                "en": "baytin",
+                "translit": "bay-tin"
+              }
+            ]
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ar": "بَيْتٌ",
+          "en": "baytun (a house)",
+          "translit": "bay-tun"
+        },
+        {
+          "ar": "كِتَابًا",
+          "en": "kitāban (a book)",
+          "translit": "ki-tā-ban"
+        },
+        {
+          "ar": "وَلَدٍ",
+          "en": "waladin (a boy)",
+          "translit": "wa-la-din"
+        }
+      ],
+      "commonErrors": [
+        {
+          "tag": "missing_tanwin",
+          "wrong": "kitābu for كِتَابٌ",
+          "right": "kitābun",
+          "why": "Two marks mean the vowel plus n."
+        },
+        {
+          "tag": "tanwin_type",
+          "wrong": "reading ـٍ as -un",
+          "right": "-in",
+          "why": "Two kasras below say -in, two fatḥas -an, two ḍammas -un."
+        },
+        {
+          "tag": "tanwin_alif_read",
+          "wrong": "kitābā for كِتَابًا",
+          "right": "kitāban",
+          "why": "The alif after -an only carries the ending."
+        },
+        {
+          "tag": "tanwin_as_nun",
+          "wrong": "writing the n as a letter: بَيْتُنْ",
+          "right": "بَيْتٌ",
+          "why": "Tanwīn's n is shown by the doubled mark, never by nūn."
+        }
+      ],
+      "dependsOn": [
+        "g.short.vowels"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "grammar_explanation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 7 writing, p.188 (tanwīn)",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "g.ta.marbuta",
+      "name": {
+        "ar": "التَّاءُ الْمَرْبُوطَةُ",
+        "en": "Tā' marbūṭa: -at, or -ah at a stop"
+      },
+      "level": "use",
+      "explanation": {
+        "short": "Tā' marbūṭa (ة) comes only at the end of a word. Read it t while you keep going: madrasatun. When you stop on it, say a light h: madrasah.",
+        "full": "Tā' marbūṭa (ة, the “tied tā'”) is a tā' written in the shape of a final hā' with two dots on top. It comes only at the end of a word, and many feminine words end in it: madrasatun (a school), sayyāratun (a car).\n\nRead it t while the word goes on with its vowel: madrasatun, madrasatan, madrasatin. With -an it takes no extra alif: مَدْرَسَةً. When you stop on it at the end of a sentence, drop the vowel and say a light h: madrasah.\n\nDon't mix it up with hā' (ه), which has no dots and is always h: kitābuhu, his book. An ordinary tā' (ت) stays t even at a stop.",
+        "table": {
+          "head": [
+            "Word",
+            "Going on",
+            "Stopping"
+          ],
+          "rows": [
+            [
+              {
+                "ar": "مَدْرَسَةٌ",
+                "en": "a school",
+                "translit": "mad-ra-sa-tun"
+              },
+              "madrasatun",
+              "madrasah"
+            ],
+            [
+              {
+                "ar": "غُرْفَةٌ",
+                "en": "a room",
+                "translit": "ghur-fa-tun"
+              },
+              "ghurfatun",
+              "ghurfah"
+            ],
+            [
+              {
+                "ar": "سَيَّارَةٌ",
+                "en": "a car",
+                "translit": "say-yā-ra-tun"
+              },
+              "sayyāratun",
+              "sayyārah"
+            ]
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ar": "مَدْرَسَةٌ",
+          "en": "madrasatun (a school): stop as madrasah",
+          "translit": "mad-ra-sa-tun"
+        },
+        {
+          "ar": "غُرْفَةٌ",
+          "en": "ghurfatun (a room): stop as ghurfah",
+          "translit": "ghur-fa-tun"
+        }
+      ],
+      "commonErrors": [
+        {
+          "tag": "taa_marbuta_vs_haa",
+          "wrong": "reading ة as h in the middle of speech",
+          "right": "-at",
+          "why": "ة is a tā': it says t until you stop."
+        },
+        {
+          "tag": "ta_marbuta_pausal",
+          "wrong": "stopping on madrasat",
+          "right": "madrasah",
+          "why": "At a stop, ة becomes a light h."
+        },
+        {
+          "tag": "ta_marbuta_vs_ta",
+          "wrong": "treating a final ت like ة",
+          "right": "bayt stays bayt",
+          "why": "An ordinary tā' stays t, even at a stop."
+        }
+      ],
+      "dependsOn": [
+        "g.tanwin"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "grammar_explanation",
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 6 writing, pp.157–158 (هـ ة)",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "g.hamza.seats",
+      "name": {
+        "ar": "الْهَمْزَةُ",
+        "en": "Hamza and its seats; آ"
+      },
+      "level": "use",
+      "explanation": {
+        "short": "Hamza (ء) is a catch in the throat. It often sits on a seat: alif (أ إ), wāw (ؤ) or a dotless yā' (ئ). The seat is silent; read the catch and its vowel. آ is hamza plus long ā.",
+        "full": "Hamza is a consonant: a short catch in the throat, the break you hear in “uh-oh”. It is written as a small ء, and it often sits on a seat.\n\nOn alif, hamza goes above for a and u (أَ أُ) and below for i (إِ). It can also sit on wāw (ؤ), on a yā' with no dots (ئ), or on the line (ء). The seat is not read: each is the same catch, followed by its vowel.\n\nAlif madda (آ) is hamza followed by a long ā, written as one sign: ākulu (I eat).\n\nWhich seat a hamza takes follows spelling rules for later. For reading, look for the small ء and make the catch.",
+        "table": {
+          "head": [
+            "Seat",
+            "Example",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "أ",
+              {
+                "ar": "أَنَا",
+                "en": "anā",
+                "translit": "a-nā"
+              },
+              "I"
+            ],
+            [
+              "إ",
+              {
+                "ar": "إِلَى",
+                "en": "ilā",
+                "translit": "i-lā"
+              },
+              "to"
+            ],
+            [
+              "ؤ",
+              {
+                "ar": "سُؤَالٌ",
+                "en": "suʾālun",
+                "translit": "su-ʾā-lun"
+              },
+              "a question"
+            ],
+            [
+              "ئ",
+              {
+                "ar": "بِئْرٌ",
+                "en": "biʾrun",
+                "translit": "biʾ-run"
+              },
+              "a well"
+            ],
+            [
+              "ء",
+              {
+                "ar": "مَاءٌ",
+                "en": "māʾun",
+                "translit": "mā-ʾun"
+              },
+              "water"
+            ],
+            [
+              "آ",
+              {
+                "ar": "آكُلُ",
+                "en": "ākulu",
+                "translit": "ʾā-ku-lu"
+              },
+              "I eat"
+            ]
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ar": "أَنَا",
+          "en": "anā (I)",
+          "translit": "a-nā"
+        },
+        {
+          "ar": "سُؤَالٌ",
+          "en": "suʾālun (a question)",
+          "translit": "su-ʾā-lun"
+        },
+        {
+          "ar": "مَاءٌ",
+          "en": "māʾun (water)",
+          "translit": "mā-ʾun"
+        }
+      ],
+      "commonErrors": [
+        {
+          "tag": "hamza_missed",
+          "wrong": "rāsun for رَأْسٌ",
+          "right": "raʾsun",
+          "why": "Hamza is a consonant: make the catch."
+        },
+        {
+          "tag": "hamza_vs_ain",
+          "wrong": "saʿala for سَأَلَ",
+          "right": "saʾala",
+          "why": "Hamza is a light catch; ʿayn is a squeeze deep in the throat."
+        },
+        {
+          "tag": "hamza_seat_ya",
+          "wrong": "reading ئ as yā'",
+          "right": "a hamza on a seat",
+          "why": "A dotless tooth carrying ء is a seat for hamza, not yā'."
+        },
+        {
+          "tag": "hamza_seat_vowel",
+          "wrong": "reading إ as a",
+          "right": "i",
+          "why": "Hamza below the alif goes with kasra: i."
+        },
+        {
+          "tag": "madda_vs_hamza",
+          "wrong": "reading آ as a short a",
+          "right": "ʾā",
+          "why": "The madda means hamza plus a long ā."
+        }
+      ],
+      "dependsOn": [
+        "g.long.vowels"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "grammar_explanation",
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1 writing, p.24 (أ); Unit 7 writing, p.185 (لأ)",
           "relation": "reorders"
         }
       ]

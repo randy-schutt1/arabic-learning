@@ -387,8 +387,9 @@ export function ExplainStep({ step, showTranslit }: StepProps) {
         <ul className="space-y-4">
           {examples.map((e, i) => (
             <li key={i} className="flex items-center justify-between gap-3 border-b border-line pb-3">
-              <span className="text-[15px] text-muted">{e.en}</span>
-              <span className="flex items-center gap-3">
+              {/* The Arabic and its audio never shrink; the English wraps (WebKit otherwise squeezes the audio label off-screen). */}
+              <span className="min-w-0 text-[15px] text-muted">{e.en}</span>
+              <span className="flex shrink-0 items-center gap-3">
                 <Ar text={e} size={e.diacritics === 'none' ? 'large' : 'medium'} translit={showTranslit} />
                 {isSpeakable(e) ? <AudioButton text={e} compact /> : null}
               </span>

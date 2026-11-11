@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+### M9 content, batch 3: Foundations F2.L01–L06 (drafts for review; branch `m9-f2-batch3`, not deployed)
+- **F2.L01**, sukūn and closed syllables, with the glides ay and aw (مِنْ، بَيْنَ، فَوْقَ): 16 steps.
+- **F2.L02**, long vowels ā ī ū, short against long by ear, and wāw/yā' as vowel or consonant: 19 steps.
+- **F2.L03**, shadda, through pairs that differ only by it (دَرَسَ / دَرَّسَ، كَسَرَ / كَسَّرَ): 16 steps.
+- **F2.L04**, tanwīn -un -an -in, and the extra alif of -an: 15 steps.
+- **F2.L05**, ة ى and final ه: reading ة as -at, and -ah at a stop; 2 Learn cards, 19 steps.
+- **F2.L06**, hamza on its seats (أ إ ؤ ئ ء) and آ, read only (seat spelling comes later): 1 Learn card, 19 steps.
+- **Banks:** 6 points (sukūn, long vowels, shadda, tanwīn, tā' marbūṭa, hamza), each with a full explanation, a table and *Watch out*; 3 letters (ة ى ء). All drafts. F2.L07's sun-letter point now builds on shadda, and its pausal point on tanwīn and ة. F2.L07's `order` corrected to 7.
+- Words come with no new vocabulary targets; each lesson's note lists them with glosses for review.
+- **Audio:** 300 new clips (100 texts × 3 voices); all 278 spoken texts have all 3 voices.
+- **Fix (found by the check):** in WebKit at phone width, an explain example with a long word (سَيَّارَةٌ) pushed its audio label 12 px off-screen. The Arabic and its audio no longer shrink; the English beside them wraps instead (explain examples, and a word's plural on its Learn card). The lesson test failed before the fix.
+- **Review test:** it opens every item's sections at once instead of clicking ~270 one by one, and allows time in proportion to the queue (66 items now). It had timed out at 60 s.
+- Checks (`npm run check`): 207 unit and 106 browser tests pass; all 16 lessons play end to end in both browsers.
+
 ### M9 content, batch 2: Foundations F1.L05–L08 (drafts for the teacher; deployed 2026-11-11)
 - **F1.L05**, ج ح خ and س ش, told apart by their dots, with ḥā'/khā' listening: 5 Learn cards, 26 steps.
 - **F1.L06**, ص ض ط ظ, the heavy letters, each heard beside its light partner (س د ت ذ): 4 Learn cards, 27 steps.

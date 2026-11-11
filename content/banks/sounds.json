@@ -1067,6 +1067,110 @@
           "relation": "reorders"
         }
       ]
+    },
+    {
+      "id": "s.ta.marbuta",
+      "letter": "ة",
+      "name": {
+        "ar": "تَاءٌ مَرْبُوطَةٌ",
+        "en": "tā' marbūṭa",
+        "translit": "tā' marbūṭa"
+      },
+      "forms": {
+        "isolated": "ة",
+        "final": "ـة"
+      },
+      "connectsLeft": false,
+      "family": "ha",
+      "articulation": "Only at the end of a word. Read t while the word goes on (-at); at a stop, a light h (-ah).",
+      "contrasts": [
+        "s.ha",
+        "s.ta"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 6 writing, pp.157–158",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "s.alif.maqsura",
+      "letter": "ى",
+      "name": {
+        "ar": "أَلِفٌ مَقْصُورَةٌ",
+        "en": "alif maqṣūra",
+        "translit": "alif maqṣūra"
+      },
+      "forms": {
+        "isolated": "ى",
+        "final": "ـى"
+      },
+      "connectsLeft": false,
+      "family": "ya",
+      "articulation": "Only at the end of a word, after a fatḥa. Read it as a long ā, like alif. It has no dots.",
+      "contrasts": [
+        "s.ya",
+        "s.alif"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 6 writing, pp.159–160",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "s.hamza",
+      "letter": "ء",
+      "name": {
+        "ar": "هَمْزَةٌ",
+        "en": "hamza",
+        "translit": "hamza"
+      },
+      "forms": {
+        "isolated": "ء"
+      },
+      "connectsLeft": false,
+      "family": "hamza",
+      "articulation": "A short catch in the throat, like the break in “uh-oh”: the throat closes for a moment, then opens on the vowel.",
+      "contrasts": [
+        "s.ain",
+        "s.alif"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "diacritics",
+          "pronunciation"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1 writing, p.24 (أ)",
+          "relation": "reorders"
+        }
+      ]
     }
   ]
 }

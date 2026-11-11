@@ -1,0 +1,678 @@
+{
+  "kind": "lesson",
+  "id": "L1.F2.L04",
+  "schemaVersion": "0.2",
+  "contentVersion": 1,
+  "title": {
+    "ar": "",
+    "en": "Tanwīn: -un, -an, -in"
+  },
+  "unit": "L1.F2",
+  "order": 4,
+  "track": "foundations",
+  "estimatedMinutes": 11,
+  "objectives": [
+    {
+      "id": "obj.L1.F2.L04.1",
+      "canDo": "I can read the three tanwīn endings: -un, -an, -in.",
+      "skill": "reading"
+    },
+    {
+      "id": "obj.L1.F2.L04.2",
+      "canDo": "I can read -an with its extra alif, as in كِتَابًا.",
+      "skill": "reading"
+    },
+    {
+      "id": "obj.L1.F2.L04.3",
+      "canDo": "I can pick the right spelling of a tanwīn ending.",
+      "skill": "writing"
+    }
+  ],
+  "prerequisites": {
+    "hard": []
+  },
+  "introduces": {
+    "grammar": [
+      "g.tanwin"
+    ]
+  },
+  "recycles": [
+    "g.sukun",
+    "g.long.vowels",
+    "g.short.vowels"
+  ],
+  "steps": [
+    {
+      "id": "ex.L1.F2.L04.01",
+      "type": "explain",
+      "objective": "obj.L1.F2.L04.1",
+      "targets": [
+        "g.tanwin"
+      ],
+      "prompt": {
+        "ar": "بَيْتٌ بَيْتًا بَيْتٍ",
+        "en": "Tanwīn is a doubled vowel mark at the end of a word that adds n: ـٌ -un, ـً -an, ـٍ -in. The n is never written as nūn. -an usually takes an extra alif that is not read: kitāban.",
+        "translit": "bay-tun · bay-tan · bay-tin"
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "بَيْتٌ",
+            "en": "baytun (a house)",
+            "translit": "bay-tun"
+          },
+          {
+            "ar": "بَيْتًا",
+            "en": "baytan",
+            "translit": "bay-tan"
+          },
+          {
+            "ar": "بَيْتٍ",
+            "en": "baytin",
+            "translit": "bay-tin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F2.L04.02",
+      "type": "explain",
+      "objective": "obj.L1.F2.L04.2",
+      "targets": [
+        "g.tanwin"
+      ],
+      "prompt": {
+        "ar": "",
+        "en": "Tanwīn -an usually brings an extra alif. It only carries the ending: say -an, not a long ā."
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "كِتَابًا",
+            "en": "kitāban (a book)",
+            "translit": "ki-tā-ban"
+          },
+          {
+            "ar": "بَابًا",
+            "en": "bāban (a door)",
+            "translit": "bā-ban"
+          },
+          {
+            "ar": "وَلَدًا",
+            "en": "waladan (a boy)",
+            "translit": "wa-la-dan"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F2.L04.03",
+      "type": "listen_choose",
+      "objective": "obj.L1.F2.L04.1",
+      "targets": [
+        "g.tanwin"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "بَابٌ",
+          "en": "bābun (a door)",
+          "translit": "bā-bun"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "بَابٌ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "بَابُ",
+              "en": ""
+            },
+            "errorTag": "missing_tanwin"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "بَابًا",
+              "en": ""
+            },
+            "errorTag": "tanwin_type"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L04.04",
+      "type": "listen_choose",
+      "objective": "obj.L1.F2.L04.2",
+      "targets": [
+        "g.tanwin"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "قَلَمًا",
+          "en": "qalaman (a pen)",
+          "translit": "qa-la-man"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "قَلَمٍ",
+              "en": ""
+            },
+            "errorTag": "tanwin_type"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "قَلَمًا",
+              "en": ""
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "قَلَمَا",
+              "en": ""
+            },
+            "errorTag": "tanwin_alif_read"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L04.05",
+      "type": "listen_choose",
+      "objective": "obj.L1.F2.L04.1",
+      "targets": [
+        "g.tanwin"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "وَلَدٍ",
+          "en": "waladin (a boy)",
+          "translit": "wa-la-din"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "وَلَدِ",
+              "en": ""
+            },
+            "errorTag": "missing_tanwin"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "وَلَدٌ",
+              "en": ""
+            },
+            "errorTag": "tanwin_type"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "وَلَدٍ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L04.06",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F2.L04.1",
+      "targets": [
+        "g.tanwin"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "كِتَابٌ",
+        "en": "How is this read?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "kitābun"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "kitābu"
+            },
+            "errorTag": "missing_tanwin"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "kitāban"
+            },
+            "errorTag": "tanwin_type"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L04.07",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F2.L04.2",
+      "targets": [
+        "g.tanwin"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "بِنْتًا",
+        "en": "How is this read?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "bintā"
+            },
+            "errorTag": "tanwin_alif_read"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "bintan"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "binta"
+            },
+            "errorTag": "missing_tanwin"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L04.08",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F2.L04.1",
+      "targets": [
+        "g.tanwin"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "رَجُلٍ",
+        "en": "How is this read?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "rajulin"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "rajulun"
+            },
+            "errorTag": "tanwin_type"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "rajuli"
+            },
+            "errorTag": "missing_tanwin"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L04.09",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F2.L04.3",
+      "targets": [
+        "g.tanwin"
+      ],
+      "facet": "spell",
+      "prompt": {
+        "ar": "",
+        "en": "Which spelling says baytan?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "بَيْتٌ",
+              "en": ""
+            },
+            "errorTag": "tanwin_type"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "بَيْتًا",
+              "en": ""
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "بَيْتَنْ",
+              "en": ""
+            },
+            "errorTag": "tanwin_as_nun"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L04.10",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F2.L04.3",
+      "targets": [
+        "g.tanwin"
+      ],
+      "facet": "spell",
+      "prompt": {
+        "ar": "",
+        "en": "Which spelling says qalamun (a pen)?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "قَلَمُنْ",
+              "en": ""
+            },
+            "errorTag": "tanwin_as_nun"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "قَلَمُ",
+              "en": ""
+            },
+            "errorTag": "missing_tanwin"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "قَلَمٌ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L04.11",
+      "type": "read_aloud",
+      "objective": "obj.L1.F2.L04.1",
+      "targets": [
+        "g.tanwin"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "بَيْتٌ بَيْتًا بَيْتٍ",
+        "en": "Read aloud, right to left.",
+        "translit": "bay-tun · bay-tan · bay-tin"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L04.12",
+      "type": "read_aloud",
+      "objective": "obj.L1.F2.L04.1",
+      "targets": [
+        "g.tanwin"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "بَابٌ قَلَمٌ كِتَابٌ وَلَدٌ",
+        "en": "Read aloud, right to left.",
+        "translit": "bā-bun · qa-la-mun · ki-tā-bun · wa-la-dun"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L04.13",
+      "type": "listen_choose",
+      "objective": "obj.L1.F2.L04.2",
+      "targets": [
+        "g.tanwin"
+      ],
+      "facet": "listen",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "كِتَابًا",
+          "en": "kitāban (a book)",
+          "translit": "ki-tā-ban"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "كِتَابًا",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "كِتَابٌ",
+              "en": ""
+            },
+            "errorTag": "tanwin_type"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "كِتَابَا",
+              "en": ""
+            },
+            "errorTag": "tanwin_alif_read"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L04.14",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F2.L04.1",
+      "targets": [
+        "g.tanwin"
+      ],
+      "facet": "recognize",
+      "role": "exit",
+      "prompt": {
+        "ar": "وَلَدٌ",
+        "en": "How is this read?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "waladu"
+            },
+            "errorTag": "missing_tanwin"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "waladun"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "waladin"
+            },
+            "errorTag": "tanwin_type"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L04.15",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F2.L04.3",
+      "targets": [
+        "g.tanwin"
+      ],
+      "facet": "spell",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which spelling says bābin?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "بَابِنْ",
+              "en": ""
+            },
+            "errorTag": "tanwin_as_nun"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "بَابًا",
+              "en": ""
+            },
+            "errorTag": "tanwin_type"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "بَابٍ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    }
+  ],
+  "mastery": {
+    "minAccuracy": 0.85,
+    "minFacets": 2,
+    "requireDelayedRecall": true
+  },
+  "sources": [
+    {
+      "book": "ABY1.1",
+      "locator": "Unit 7 writing, p.188 (tanwīn)",
+      "relation": "reorders"
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "needsTeacherReview": true,
+    "flags": [
+      "diacritics",
+      "translation",
+      "pronunciation"
+    ],
+    "notes": "Draft note for the teacher: the words are بَيْتٌ (a house), بَابٌ (a door), قَلَمٌ (a pen), كِتَابٌ (a book), وَلَدٌ (a boy), بِنْتٌ (a girl), رَجُلٌ (a man), shown with each tanwīn. Fatḥatān is written on the letter before the alif (كِتَابًا); say if you prefer it on the alif. Wrong options such as بَيْتَنْ and كِتَابَا are deliberate misspellings."
+  }
+}

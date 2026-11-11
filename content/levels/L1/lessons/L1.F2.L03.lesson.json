@@ -1,0 +1,733 @@
+{
+  "kind": "lesson",
+  "id": "L1.F2.L03",
+  "schemaVersion": "0.2",
+  "contentVersion": 1,
+  "title": {
+    "ar": "",
+    "en": "Shadda: doubled letters"
+  },
+  "unit": "L1.F2",
+  "order": 3,
+  "track": "foundations",
+  "estimatedMinutes": 11,
+  "objectives": [
+    {
+      "id": "obj.L1.F2.L03.1",
+      "canDo": "I can read a letter with shadda as a doubled sound.",
+      "skill": "reading"
+    },
+    {
+      "id": "obj.L1.F2.L03.2",
+      "canDo": "I can hear the difference between a single and a doubled letter.",
+      "skill": "listening"
+    },
+    {
+      "id": "obj.L1.F2.L03.3",
+      "canDo": "I can say doubled letters clearly.",
+      "skill": "pronunciation"
+    }
+  ],
+  "prerequisites": {
+    "hard": []
+  },
+  "introduces": {
+    "grammar": [
+      "g.shadda"
+    ]
+  },
+  "recycles": [
+    "g.sukun",
+    "g.long.vowels",
+    "g.short.vowels"
+  ],
+  "steps": [
+    {
+      "id": "ex.L1.F2.L03.01",
+      "type": "explain",
+      "objective": "obj.L1.F2.L03.1",
+      "targets": [
+        "g.shadda"
+      ],
+      "prompt": {
+        "ar": "عَلَّمَ",
+        "en": "Shadda (ـّ) doubles a letter: say it twice, once closing the syllable before it and once with its own vowel. ʿallama is ʿal-la-ma. Darasa (he studied) and darrasa (he taught) differ only by a shadda.",
+        "translit": "ʿal-la-ma"
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "عَلَّمَ",
+            "en": "ʿallama (to teach)",
+            "translit": "ʿal-la-ma"
+          },
+          {
+            "ar": "ثُمَّ",
+            "en": "thumma (then)",
+            "translit": "thum-ma"
+          },
+          {
+            "ar": "مَدَّ",
+            "en": "madda (to stretch)",
+            "translit": "mad-da"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F2.L03.02",
+      "type": "explain",
+      "objective": "obj.L1.F2.L03.2",
+      "targets": [
+        "g.shadda"
+      ],
+      "prompt": {
+        "ar": "",
+        "en": "Compare a single letter with a doubled one. The shadda changes the meaning."
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "دَرَسَ",
+            "en": "darasa (to study)",
+            "translit": "da-ra-sa"
+          },
+          {
+            "ar": "دَرَّسَ",
+            "en": "darrasa (to teach)",
+            "translit": "dar-ra-sa"
+          },
+          {
+            "ar": "كَسَرَ",
+            "en": "kasara (to break)",
+            "translit": "ka-sa-ra"
+          },
+          {
+            "ar": "كَسَّرَ",
+            "en": "kassara (to smash)",
+            "translit": "kas-sa-ra"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F2.L03.03",
+      "type": "listen_choose",
+      "objective": "obj.L1.F2.L03.2",
+      "targets": [
+        "g.shadda"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "دَرَّسَ",
+          "en": "darrasa (to teach)",
+          "translit": "dar-ra-sa"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "دَرَسَ",
+              "en": ""
+            },
+            "errorTag": "shadda_missed"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "دَرَّسَ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "دَارَسَ",
+              "en": ""
+            },
+            "errorTag": "shadda_vs_long"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L03.04",
+      "type": "listen_choose",
+      "objective": "obj.L1.F2.L03.2",
+      "targets": [
+        "g.shadda"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "ثُمَّ",
+          "en": "thumma (then)",
+          "translit": "thum-ma"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "ثُمَّ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ثُمَ",
+              "en": ""
+            },
+            "errorTag": "shadda_missed"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "تُمَّ",
+              "en": ""
+            },
+            "errorTag": "ta_vs_tha"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L03.05",
+      "type": "listen_choose",
+      "objective": "obj.L1.F2.L03.2",
+      "targets": [
+        "g.shadda"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "كَسَرَ",
+          "en": "kasara (to break)",
+          "translit": "ka-sa-ra"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "كَسَّرَ",
+              "en": ""
+            },
+            "errorTag": "shadda_added"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "قَسَرَ",
+              "en": ""
+            },
+            "errorTag": "kaf_vs_qaf"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "كَسَرَ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L03.06",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F2.L03.1",
+      "targets": [
+        "g.shadda"
+      ],
+      "facet": "analyze",
+      "prompt": {
+        "ar": "عَلَّمَ",
+        "en": "Which letter is doubled?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "ع",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "shadda_position"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ل",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "م",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "shadda_position"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L03.07",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F2.L03.1",
+      "targets": [
+        "g.shadda"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "مَدَّ",
+        "en": "How is this read?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "mad-da"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "ma-da"
+            },
+            "errorTag": "shadda_missed"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "mā-da"
+            },
+            "errorTag": "shadda_vs_long"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L03.08",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F2.L03.1",
+      "targets": [
+        "g.shadda"
+      ],
+      "facet": "spell",
+      "prompt": {
+        "ar": "",
+        "en": "Which spelling says ʿallama (he taught)?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "عَلَمَ",
+              "en": ""
+            },
+            "errorTag": "shadda_missed"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "عَالَمَ",
+              "en": ""
+            },
+            "errorTag": "shadda_vs_long"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "عَلَّمَ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L03.09",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F2.L03.1",
+      "targets": [
+        "g.shadda"
+      ],
+      "facet": "analyze",
+      "prompt": {
+        "ar": "يُعَلِّمُ",
+        "en": "How many times do you say the l?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "once"
+            },
+            "errorTag": "shadda_missed"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "twice"
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L03.10",
+      "type": "listen_choose",
+      "objective": "obj.L1.F2.L03.2",
+      "targets": [
+        "g.shadda"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "عَدَّ",
+          "en": "ʿadda (to count)",
+          "translit": "ʿad-da"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "عَدَّ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "عَدَ",
+              "en": ""
+            },
+            "errorTag": "shadda_missed"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "عَادَ",
+              "en": ""
+            },
+            "errorTag": "shadda_vs_long"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L03.11",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F2.L03.1",
+      "targets": [
+        "g.shadda"
+      ],
+      "facet": "analyze",
+      "prompt": {
+        "ar": "كَسَّرَ",
+        "en": "Which letter is doubled?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "ك",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "shadda_position"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "س",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "ر",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "shadda_position"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L03.12",
+      "type": "read_aloud",
+      "objective": "obj.L1.F2.L03.3",
+      "targets": [
+        "g.shadda"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "دَرَسَ دَرَّسَ كَسَرَ كَسَّرَ",
+        "en": "Read aloud, right to left.",
+        "translit": "da-ra-sa · dar-ra-sa · ka-sa-ra · kas-sa-ra"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L03.13",
+      "type": "read_aloud",
+      "objective": "obj.L1.F2.L03.3",
+      "targets": [
+        "g.shadda"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "عَلَّمَ يُعَلِّمُ ثُمَّ",
+        "en": "Read aloud, right to left.",
+        "translit": "ʿal-la-ma · yu-ʿal-li-mu · thum-ma"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L03.14",
+      "type": "listen_choose",
+      "objective": "obj.L1.F2.L03.2",
+      "targets": [
+        "g.shadda"
+      ],
+      "facet": "listen",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "قَدَّمَ",
+          "en": "qaddama (to present)",
+          "translit": "qad-da-ma"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "قَدَمَ",
+              "en": ""
+            },
+            "errorTag": "shadda_missed"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "قَدَّمَ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "قَادَمَ",
+              "en": ""
+            },
+            "errorTag": "shadda_vs_long"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L03.15",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F2.L03.1",
+      "targets": [
+        "g.shadda"
+      ],
+      "facet": "analyze",
+      "role": "exit",
+      "prompt": {
+        "ar": "يُدَرِّسُ",
+        "en": "Which letter is doubled?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "د",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "shadda_position"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "س",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "shadda_position"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "ر",
+              "en": "",
+              "diacritics": "none"
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L03.16",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F2.L03.1",
+      "targets": [
+        "g.shadda"
+      ],
+      "facet": "spell",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which spelling says shadda (to pull tight)?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "شَدَّ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "شَدَ",
+              "en": ""
+            },
+            "errorTag": "shadda_missed"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "شَادَ",
+              "en": ""
+            },
+            "errorTag": "shadda_vs_long"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    }
+  ],
+  "mastery": {
+    "minAccuracy": 0.85,
+    "minFacets": 2,
+    "requireDelayedRecall": true
+  },
+  "sources": [
+    {
+      "book": "ABY1.1",
+      "locator": "Units 1–7 writing (shadda among the mechanical-writing topics; no single page)",
+      "relation": "fills_gap"
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "needsTeacherReview": true,
+    "flags": [
+      "diacritics",
+      "translation",
+      "pronunciation"
+    ],
+    "notes": "Draft note for the teacher: the words are عَلَّمَ (he taught), يُعَلِّمُ (he teaches), دَرَسَ / دَرَّسَ (he studied / he taught), يُدَرِّسُ (he teaches), كَسَرَ / كَسَّرَ (he broke / he smashed), ثُمَّ (then), مَدَّ (he stretched), عَدَّ (he counted), قَدَّمَ (he presented), شَدَّ (he pulled tight). Please check harakat and glosses. Wrong options such as دَارَسَ and قَادَمَ are made-up or unrelated spellings for the listening checks."
+  }
+}

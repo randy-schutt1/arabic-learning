@@ -1,0 +1,852 @@
+{
+  "kind": "lesson",
+  "id": "L1.F2.L02",
+  "schemaVersion": "0.2",
+  "contentVersion": 1,
+  "title": {
+    "ar": "",
+    "en": "Long vowels: ā ī ū"
+  },
+  "unit": "L1.F2",
+  "order": 2,
+  "track": "foundations",
+  "estimatedMinutes": 12,
+  "objectives": [
+    {
+      "id": "obj.L1.F2.L02.1",
+      "canDo": "I can hear the difference between a short and a long vowel.",
+      "skill": "listening"
+    },
+    {
+      "id": "obj.L1.F2.L02.2",
+      "canDo": "I can read long vowels in words like قَالَ and يَقُولُ.",
+      "skill": "reading"
+    },
+    {
+      "id": "obj.L1.F2.L02.3",
+      "canDo": "I can pick the right letter for a long vowel.",
+      "skill": "writing"
+    }
+  ],
+  "prerequisites": {
+    "hard": []
+  },
+  "introduces": {
+    "grammar": [
+      "g.long.vowels"
+    ]
+  },
+  "recycles": [
+    "g.short.vowels",
+    "g.sukun"
+  ],
+  "steps": [
+    {
+      "id": "ex.L1.F2.L02.01",
+      "type": "explain",
+      "objective": "obj.L1.F2.L02.1",
+      "targets": [
+        "g.long.vowels"
+      ],
+      "prompt": {
+        "ar": "بَا بِي بُو",
+        "en": "A long vowel is a short vowel held about twice as long, written with a letter: fatḥa then alif is ā, kasra then yā' is ī, ḍamma then wāw is ū. The long letter has no mark of its own.",
+        "translit": "bā · bī · bū"
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "بَا",
+            "en": "fatḥa, then alif: bā",
+            "translit": "bā"
+          },
+          {
+            "ar": "بِي",
+            "en": "kasra, then yā': bī",
+            "translit": "bī"
+          },
+          {
+            "ar": "بُو",
+            "en": "ḍamma, then wāw: bū",
+            "translit": "bū"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F2.L02.02",
+      "type": "explain",
+      "objective": "obj.L1.F2.L02.1",
+      "targets": [
+        "g.long.vowels"
+      ],
+      "prompt": {
+        "ar": "",
+        "en": "Length changes the word. Listen: each pair is short, then long."
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "بَ بَا",
+            "en": "ba, then bā",
+            "translit": "ba · bā"
+          },
+          {
+            "ar": "بِ بِي",
+            "en": "bi, then bī",
+            "translit": "bi · bī"
+          },
+          {
+            "ar": "بُ بُو",
+            "en": "bu, then bū",
+            "translit": "bu · bū"
+          },
+          {
+            "ar": "كَتَبَ كَاتَبَ",
+            "en": "kataba (he wrote), then kātaba (he wrote to someone)",
+            "translit": "ka-ta-ba · kā-ta-ba"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F2.L02.03",
+      "type": "listen_choose",
+      "objective": "obj.L1.F2.L02.1",
+      "targets": [
+        "g.long.vowels"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "بَا",
+          "en": "bā",
+          "translit": "bā"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "بَ",
+              "en": ""
+            },
+            "errorTag": "long_vs_short_vowel"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "بَا",
+              "en": ""
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "بِي",
+              "en": ""
+            },
+            "errorTag": "long_vowel_letter"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L02.04",
+      "type": "listen_choose",
+      "objective": "obj.L1.F2.L02.1",
+      "targets": [
+        "g.long.vowels"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "بِي",
+          "en": "bī",
+          "translit": "bī"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "بِ",
+              "en": ""
+            },
+            "errorTag": "long_vs_short_vowel"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "بُو",
+              "en": ""
+            },
+            "errorTag": "long_vowel_letter"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "بِي",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L02.05",
+      "type": "listen_choose",
+      "objective": "obj.L1.F2.L02.1",
+      "targets": [
+        "g.long.vowels"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "بُو",
+          "en": "bū",
+          "translit": "bū"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "بُو",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "بُ",
+              "en": ""
+            },
+            "errorTag": "long_vs_short_vowel"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "بَا",
+              "en": ""
+            },
+            "errorTag": "long_vowel_letter"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L02.06",
+      "type": "listen_choose",
+      "objective": "obj.L1.F2.L02.2",
+      "targets": [
+        "g.long.vowels"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "قَالَ",
+          "en": "qāla (he said)",
+          "translit": "qā-la"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "قَلَ",
+              "en": ""
+            },
+            "errorTag": "long_vs_short_vowel"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "قَالَ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "قِيلَ",
+              "en": ""
+            },
+            "errorTag": "long_vowel_letter"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L02.07",
+      "type": "listen_choose",
+      "objective": "obj.L1.F2.L02.2",
+      "targets": [
+        "g.long.vowels"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "يَقُولُ",
+          "en": "yaqūlu (he says)",
+          "translit": "ya-qū-lu"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "يَقُولُ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "يَقُلُ",
+              "en": ""
+            },
+            "errorTag": "long_vs_short_vowel"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "يَقِيلُ",
+              "en": ""
+            },
+            "errorTag": "long_vowel_letter"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L02.08",
+      "type": "listen_choose",
+      "objective": "obj.L1.F2.L02.1",
+      "targets": [
+        "g.long.vowels"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "كَاتَبَ",
+          "en": "kātaba (to write to someone)",
+          "translit": "kā-ta-ba"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "كَتَبَ",
+              "en": ""
+            },
+            "errorTag": "long_vs_short_vowel"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "كُوتِبَ",
+              "en": ""
+            },
+            "errorTag": "long_vowel_letter"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "كَاتَبَ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L02.09",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F2.L02.3",
+      "targets": [
+        "g.long.vowels"
+      ],
+      "facet": "spell",
+      "prompt": {
+        "ar": "",
+        "en": "Which spelling says fī (in)?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "فِي",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "فِ",
+              "en": ""
+            },
+            "errorTag": "long_vs_short_vowel"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "فَا",
+              "en": ""
+            },
+            "errorTag": "long_vowel_letter"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L02.10",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F2.L02.3",
+      "targets": [
+        "g.long.vowels"
+      ],
+      "facet": "spell",
+      "prompt": {
+        "ar": "",
+        "en": "Which spelling says nāma (he slept)?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "نَمَ",
+              "en": ""
+            },
+            "errorTag": "long_vs_short_vowel"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "نَامَ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "نُومَ",
+              "en": ""
+            },
+            "errorTag": "long_vowel_letter"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L02.11",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F2.L02.3",
+      "targets": [
+        "g.long.vowels"
+      ],
+      "facet": "spell",
+      "prompt": {
+        "ar": "",
+        "en": "Which spelling says yazūru (he visits)?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "يَزِيرُ",
+              "en": ""
+            },
+            "errorTag": "long_vowel_letter"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "يَزُرُ",
+              "en": ""
+            },
+            "errorTag": "long_vs_short_vowel"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "يَزُورُ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L02.12",
+      "type": "explain",
+      "objective": "obj.L1.F2.L02.2",
+      "targets": [
+        "g.long.vowels"
+      ],
+      "prompt": {
+        "ar": "",
+        "en": "Wāw and yā' are long vowels only when they have no mark and follow ḍamma or kasra. With a vowel or sukūn on them, they are consonants: wa, ya, aw, ay."
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "يَقُولُ",
+            "en": "yaqūlu: wāw is a long ū",
+            "translit": "ya-qū-lu"
+          },
+          {
+            "ar": "وَلَدٌ",
+            "en": "waladun: wāw is the consonant w",
+            "translit": "wa-la-dun"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F2.L02.13",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F2.L02.2",
+      "targets": [
+        "g.long.vowels"
+      ],
+      "facet": "analyze",
+      "prompt": {
+        "ar": "يَقُولُ",
+        "en": "Is the wāw here a long ū, or the consonant w?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "a long ū"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "the consonant w"
+            },
+            "errorTag": "madd_vs_consonant"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L02.14",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F2.L02.2",
+      "targets": [
+        "g.long.vowels"
+      ],
+      "facet": "analyze",
+      "prompt": {
+        "ar": "يَطِيرُ",
+        "en": "Which vowel is long in this word?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "the a at the start"
+            },
+            "errorTag": "long_vs_short_vowel"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "the ī, held by yā'"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "the u at the end"
+            },
+            "errorTag": "long_vs_short_vowel"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L02.15",
+      "type": "read_aloud",
+      "objective": "obj.L1.F2.L02.1",
+      "targets": [
+        "g.long.vowels"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "بَ بَا بِ بِي بُ بُو",
+        "en": "Read aloud, right to left.",
+        "translit": "ba · bā · bi · bī · bu · bū"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L02.16",
+      "type": "read_aloud",
+      "objective": "obj.L1.F2.L02.2",
+      "targets": [
+        "g.long.vowels"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "قَالَ يَقُولُ نَامَ يَنَامُ",
+        "en": "Read aloud, right to left.",
+        "translit": "qā-la · ya-qū-lu · nā-ma · ya-nā-mu"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L02.17",
+      "type": "listen_choose",
+      "objective": "obj.L1.F2.L02.2",
+      "targets": [
+        "g.long.vowels"
+      ],
+      "facet": "listen",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "زَارَ",
+          "en": "zāra (he visited)",
+          "translit": "zā-ra"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "زَرَ",
+              "en": ""
+            },
+            "errorTag": "long_vs_short_vowel"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "زَارَ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "زُورَ",
+              "en": ""
+            },
+            "errorTag": "long_vowel_letter"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L02.18",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F2.L02.3",
+      "targets": [
+        "g.long.vowels"
+      ],
+      "facet": "spell",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which spelling says mā (what)?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "مَا",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "مَ",
+              "en": ""
+            },
+            "errorTag": "long_vs_short_vowel"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "مُو",
+              "en": ""
+            },
+            "errorTag": "long_vowel_letter"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F2.L02.19",
+      "type": "listen_choose",
+      "objective": "obj.L1.F2.L02.1",
+      "targets": [
+        "g.long.vowels"
+      ],
+      "facet": "listen",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "يَنَامُ",
+          "en": "yanāmu (he sleeps)",
+          "translit": "ya-nā-mu"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "يَنَمُ",
+              "en": ""
+            },
+            "errorTag": "long_vs_short_vowel"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "يَنُومُ",
+              "en": ""
+            },
+            "errorTag": "long_vowel_letter"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "يَنَامُ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    }
+  ],
+  "mastery": {
+    "minAccuracy": 0.85,
+    "minFacets": 2,
+    "requireDelayedRecall": true
+  },
+  "sources": [
+    {
+      "book": "ABY1.1",
+      "locator": "Unit 7 writing, p.186 (wāw of madd); Unit 6 writing, p.160 (ي ى ا)",
+      "relation": "reorders"
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "needsTeacherReview": true,
+    "flags": [
+      "diacritics",
+      "translation",
+      "pronunciation"
+    ],
+    "notes": "Draft note for the teacher: the words are قَالَ (he said), يَقُولُ (he says), كَتَبَ / كَاتَبَ (he wrote / he wrote to someone), نَامَ (he slept), يَنَامُ (he sleeps), زَارَ (he visited), يَزُورُ (he visits), يَطِيرُ (it flies), فِي (in), مَا (what), وَلَدٌ (a boy). Please check harakat and glosses. Wrong options such as قَلَ and يَنُومُ are made-up spellings for the listening checks. In this course a long-vowel letter carries no sukūn; say if you prefer it marked."
+  }
+}
