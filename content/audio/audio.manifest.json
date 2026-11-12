@@ -112,6 +112,23 @@
         }
       }
     },
+    "0362e858e005d86f": {
+      "text": "وَلَدٌ صَغِيرٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/4dcab902eb7b456b.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/9a5041cc0718c6ee.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/3321184a7361ae4f.mp3",
+          "verified": false
+        }
+      }
+    },
     "040d0fff887a751a": {
       "text": "ضُ",
       "tts": {
@@ -248,6 +265,23 @@
         }
       }
     },
+    "09fab4d9f950fc6a": {
+      "text": "سَعَلَ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/1a93754905c2425b.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/833489e91dff6454.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/62ccc348d0bff8fd.mp3",
+          "verified": false
+        }
+      }
+    },
     "0a3a86c2be20d289": {
       "text": "هَمْزَةُ الْوَصْلِ",
       "tts": {
@@ -261,6 +295,23 @@
         },
         "google/ar-XA-Wavenet-B": {
           "file": "audio/f2b6a2f7b0719183.mp3",
+          "verified": false
+        }
+      }
+    },
+    "0a6a6f2e1db62683": {
+      "text": "ضَلَّ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/0c806bf058bda51f.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/c7194e6c0d99b51e.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/9df58ce1d49644bc.mp3",
           "verified": false
         }
       }
@@ -299,6 +350,23 @@
         }
       }
     },
+    "0d40607f3243a70c": {
+      "text": "عَالَمٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/45912d567e1dcbad.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/07bd4e91505939ae.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/41c28c90227c625e.mp3",
+          "verified": false
+        }
+      }
+    },
     "0e4b62f80a1bae23": {
       "text": "كَافٌ",
       "tts": {
@@ -312,6 +380,23 @@
         },
         "google/ar-XA-Wavenet-B": {
           "file": "audio/5eaaa8ae5a74b006.mp3",
+          "verified": false
+        }
+      }
+    },
+    "0eb51a530c239fdb": {
+      "text": "سَيْفٌ صَيْفٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/5052d84264b7cdfa.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/89d508034ef607de.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/dea327d7ff2267bc.mp3",
           "verified": false
         }
       }
@@ -333,6 +418,23 @@
         }
       }
     },
+    "1052f229214a6bb4": {
+      "text": "رَ رَا رِي رُو",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/330c3a2ca4bbbb97.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/40a0335f8a2e03c9.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/9d27cf5dcdd99f3c.mp3",
+          "verified": false
+        }
+      }
+    },
     "10a264e337cbe3bd": {
       "text": "عَ غَ",
       "tts": {
@@ -346,6 +448,40 @@
         },
         "google/ar-XA-Wavenet-B": {
           "file": "audio/1f77fc614bd4a956.mp3",
+          "verified": false
+        }
+      }
+    },
+    "12117608e9555fff": {
+      "text": "عَلَمٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/62afe3f16a65c3d6.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/06e99b25fc8757b5.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/2d47474aeecad810.mp3",
+          "verified": false
+        }
+      }
+    },
+    "1394f8178e04c3f8": {
+      "text": "ظَلَّ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/a5c07082a8fa76b2.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/60409c7a8278eb20.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/08b5dd58d9fc720a.mp3",
           "verified": false
         }
       }
@@ -384,6 +520,23 @@
         }
       }
     },
+    "158cb3640e616a7a": {
+      "text": "كِتَابٌ جَدِيدٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/27fee9aa656986ca.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/39929cde50e3f194.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/9cb9ba614315b214.mp3",
+          "verified": false
+        }
+      }
+    },
     "199cee76927d679a": {
       "text": "أَنَا",
       "tts": {
@@ -418,6 +571,23 @@
         }
       }
     },
+    "1ac4e7a578d8b9ef": {
+      "text": "عَلِمَ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/99c85731af9c7e78.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/7f7c087778804726.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/3f2044459b284688.mp3",
+          "verified": false
+        }
+      }
+    },
     "1b487e806f99f6db": {
       "text": "سَأَلَ",
       "tts": {
@@ -448,6 +618,40 @@
         },
         "google/ar-XA-Wavenet-B": {
           "file": "audio/c35bb4f0b8f8fcb1.mp3",
+          "verified": false
+        }
+      }
+    },
+    "1cf11dd1501f97a4": {
+      "text": "الرَّاءُ وَاللَّامُ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/260cc7299fc44649.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/86d3ab9f8ba82104.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/c1d67da1af093e0f.mp3",
+          "verified": false
+        }
+      }
+    },
+    "1fee544b946f489b": {
+      "text": "مَرَّ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/7ae4305e091c7ba9.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/4c0c59c69688219d.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/ba9e04253723b5cc.mp3",
           "verified": false
         }
       }
@@ -503,6 +707,23 @@
         }
       }
     },
+    "2137f1febedbe27e": {
+      "text": "أَ هَ عَ حَ غَ خَ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/a462f920091952dd.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/7d8e435d7eb4845d.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/3dcc9547af8485c1.mp3",
+          "verified": false
+        }
+      }
+    },
     "22e69dfc0ae7e2ce": {
       "text": "أَمْرِيكَا",
       "tts": {
@@ -550,6 +771,23 @@
         },
         "google/ar-XA-Wavenet-B": {
           "file": "audio/ee95a4a021e061a0.mp3",
+          "verified": false
+        }
+      }
+    },
+    "2419d8a2b8c51a84": {
+      "text": "عَيْنٌ أَيْنَ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/960adcd979a01abb.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/3916fbbdc44c58e0.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/f9732841f2163008.mp3",
           "verified": false
         }
       }
@@ -707,6 +945,23 @@
         }
       }
     },
+    "28f97335c8e365a1": {
+      "text": "جَمَلٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/30e8c5188b3e8994.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/c2dcb74ff21a468f.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/ad772541a455d8f3.mp3",
+          "verified": false
+        }
+      }
+    },
     "295fb9806c5ff63a": {
       "text": "أَنَا مِصْرِيَّةٌ.",
       "tts": {
@@ -758,6 +1013,23 @@
         }
       }
     },
+    "2a8a121902862e6a": {
+      "text": "سَارَ صَارَ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/993f6d0c380afc01.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/4c86ce15c98a6ed4.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/c320c022f65d0fc1.mp3",
+          "verified": false
+        }
+      }
+    },
     "2ab88e6cedae6e60": {
       "text": "بَيْتٍ",
       "tts": {
@@ -788,6 +1060,23 @@
         },
         "google/ar-XA-Wavenet-B": {
           "file": "audio/3fa0f72d6f23e423.mp3",
+          "verified": false
+        }
+      }
+    },
+    "2b3da37b13002a5c": {
+      "text": "سَيْفٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/de3e7ae85c384f6b.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/c0c96e206d086e0a.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/b76c4913ba6a7793.mp3",
           "verified": false
         }
       }
@@ -860,6 +1149,23 @@
         }
       }
     },
+    "2e196d8c8ce9e68d": {
+      "text": "كَلْبٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/5f1a920922985681.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/968759b07b798eea.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/a5665baa9740a666.mp3",
+          "verified": false
+        }
+      }
+    },
     "2eb09eb9b19f8806": {
       "text": "مِصْرِيٌّ",
       "tts": {
@@ -911,6 +1217,23 @@
         }
       }
     },
+    "2ff28c4d08cde9e4": {
+      "text": "رَجُلٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/4a5d21480bc0d0b4.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/ede457b8a2dc2119.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/e959c4b6c6d224ed.mp3",
+          "verified": false
+        }
+      }
+    },
     "30828856ca627dde": {
       "text": "الْقَمَرُ",
       "tts": {
@@ -958,6 +1281,23 @@
         },
         "google/ar-XA-Wavenet-B": {
           "file": "audio/0e8105936ec38c80.mp3",
+          "verified": false
+        }
+      }
+    },
+    "3103496c07fbdd83": {
+      "text": "حَمَامٌ حَمَّامٌ عَلِمَ عَلَّمَ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/7d05d7a47f156bc5.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/a0792793d82a1f40.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/4fb33d6d1298cb32.mp3",
           "verified": false
         }
       }
@@ -1060,6 +1400,23 @@
         },
         "google/ar-XA-Wavenet-B": {
           "file": "audio/dd582c9772ea557b.mp3",
+          "verified": false
+        }
+      }
+    },
+    "360701fd6b8d1e8f": {
+      "text": "لَيْلٌ لَحْمٌ رَجُلٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/08f0822440b77e64.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/4f5a22de25f22447.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/01d004ad8263c684.mp3",
           "verified": false
         }
       }
@@ -1200,6 +1557,23 @@
         }
       }
     },
+    "3aa693b48f6d19cb": {
+      "text": "عَ حَ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/5d6f62b83307c8b1.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/79d98725ece9d43c.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/1c82f883f55b3063.mp3",
+          "verified": false
+        }
+      }
+    },
     "3b8732d73847a0f9": {
       "text": "غِ",
       "tts": {
@@ -1247,6 +1621,40 @@
         },
         "google/ar-XA-Wavenet-B": {
           "file": "audio/d8172457ded603aa.mp3",
+          "verified": false
+        }
+      }
+    },
+    "3e98d5f90fed7724": {
+      "text": "تِينٌ طِينٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/af070a1f418a2caa.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/5673e9e101d59c83.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/bace49983c97e2f6.mp3",
+          "verified": false
+        }
+      }
+    },
+    "3e9ed88bc5081375": {
+      "text": "حَمَامٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/6c46b2d6e43c27d5.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/f9da888fe48a4d43.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/f2b1373b0fb24eb4.mp3",
           "verified": false
         }
       }
@@ -1332,6 +1740,23 @@
         },
         "google/ar-XA-Wavenet-B": {
           "file": "audio/7fd280a3aa750875.mp3",
+          "verified": false
+        }
+      }
+    },
+    "40ba1d2b8687c7ae": {
+      "text": "بَحْرٌ نَارٌ دَارٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/9fe8842b0f134484.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/23613c296e7f5d5b.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/546cf2fbceb0d009.mp3",
           "verified": false
         }
       }
@@ -1455,6 +1880,23 @@
         }
       }
     },
+    "468c789a0a8d079d": {
+      "text": "طَابَ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/9e437711a5717305.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/a66e00cb2d5db682.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/5da968070f01b961.mp3",
+          "verified": false
+        }
+      }
+    },
     "46cc2f8661bd94bd": {
       "text": "قَدْ",
       "tts": {
@@ -1489,6 +1931,23 @@
         }
       }
     },
+    "4a5ff5a5c4e3f001": {
+      "text": "غَ خَ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/84e00cbb9cdf6e7e.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/9154216f68b873e3.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/1f79e71082a0bc98.mp3",
+          "verified": false
+        }
+      }
+    },
     "4b15652dbacdd6c7": {
       "text": "سَجَدَ",
       "tts": {
@@ -1519,6 +1978,40 @@
         },
         "google/ar-XA-Wavenet-B": {
           "file": "audio/920d2f11e1aea584.mp3",
+          "verified": false
+        }
+      }
+    },
+    "4bafa7099c5ce2c2": {
+      "text": "غَلَبَ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/0372153eaee86f9a.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/72bc4e1a2a3996ab.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/b2c7bc1a48b9bf3e.mp3",
+          "verified": false
+        }
+      }
+    },
+    "4bed312b1e3de8e3": {
+      "text": "رَ لَ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/44287b4f1c3f5102.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/d5af0b5e7059ec20.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/b5b0742b6d674f29.mp3",
           "verified": false
         }
       }
@@ -1570,6 +2063,23 @@
         },
         "google/ar-XA-Wavenet-B": {
           "file": "audio/b199948ca81f97bd.mp3",
+          "verified": false
+        }
+      }
+    },
+    "50582bc4257c0c32": {
+      "text": "لَيْلٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/ec5b0e3b15ec65ff.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/0875e805ac1ef976.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/dbab69830ad8ebb5.mp3",
           "verified": false
         }
       }
@@ -1706,6 +2216,23 @@
         },
         "google/ar-XA-Wavenet-B": {
           "file": "audio/0fcd81c828f77a85.mp3",
+          "verified": false
+        }
+      }
+    },
+    "59b5e0152abe48a7": {
+      "text": "ذَلَّ ظَلَّ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/c293a9b5663ba6ef.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/f06b858c49170bab.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/56583a02ec3818b0.mp3",
           "verified": false
         }
       }
@@ -2084,6 +2611,23 @@
         }
       }
     },
+    "684d7f3e6289d890": {
+      "text": "نَظِيرٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/306ac2725c2bd540.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/97e4079da753933f.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/8cd1794bc4f5fae8.mp3",
+          "verified": false
+        }
+      }
+    },
     "6966d71edb0937f3": {
       "text": "بَ بَا بِ بِي بُ بُو",
       "tts": {
@@ -2114,6 +2658,40 @@
         },
         "google/ar-XA-Wavenet-B": {
           "file": "audio/b1fa2c54cfa4e796.mp3",
+          "verified": false
+        }
+      }
+    },
+    "6b2f8a3c59d2e2c7": {
+      "text": "ذَلِيلٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/4605cd682da0916c.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/6aeee2e350c9ac67.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/bb6afcf9199ee77c.mp3",
+          "verified": false
+        }
+      }
+    },
+    "6be6b040c58c68d5": {
+      "text": "حَرَمٌ هَرَمٌ خَالٍ غَالٍ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/0e177a83e49a1d59.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/b1a9ce63ff6cd26d.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/1791e9be92472bc6.mp3",
           "verified": false
         }
       }
@@ -2165,6 +2743,40 @@
         },
         "google/ar-XA-Wavenet-B": {
           "file": "audio/b2e15d883c45b4d2.mp3",
+          "verified": false
+        }
+      }
+    },
+    "6f48cf6aba3c0a92": {
+      "text": "أَ هَ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/9e2ea3104091b358.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/76fe3756f60ce743.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/7e55923c4cecb0a4.mp3",
+          "verified": false
+        }
+      }
+    },
+    "703c1c2a56b5925c": {
+      "text": "بَابٌ كَبِيرٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/6d231ab46fea8df3.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/d1e4016cb4c7af15.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/dd4be4461d1f719b.mp3",
           "verified": false
         }
       }
@@ -2322,6 +2934,23 @@
         }
       }
     },
+    "7864203e6d9d01bf": {
+      "text": "الْقَافُ وَالْكَافُ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/53a02bca2107320d.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/7f3084e8c797516d.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/e5b83116cedba96c.mp3",
+          "verified": false
+        }
+      }
+    },
     "79a5e4461bac4446": {
       "text": "ثَ",
       "tts": {
@@ -2352,6 +2981,23 @@
         },
         "google/ar-XA-Wavenet-B": {
           "file": "audio/56fcdc824f873aa8.mp3",
+          "verified": false
+        }
+      }
+    },
+    "7a638bc47b625587": {
+      "text": "دَرْبٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/4689a14aa3592b20.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/45d2b08206cdefc0.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/8cbb6725c2b90b12.mp3",
           "verified": false
         }
       }
@@ -2458,6 +3104,23 @@
         }
       }
     },
+    "7c8bf66b50ebf453": {
+      "text": "بَابٌ كَبِيرٌ بَيْتٌ جَمِيلٌ كِتَابٌ جَدِيدٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/fb52fed18e42d442.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/3935f37bbe574d9c.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/499fc5aba38283da.mp3",
+          "verified": false
+        }
+      }
+    },
     "7d03230196c2d219": {
       "text": "وَلَدٌ",
       "tts": {
@@ -2543,6 +3206,91 @@
         }
       }
     },
+    "7fc2d4779047bafd": {
+      "text": "خَالٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/2286ddc15cd63cd4.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/d6358a677540da91.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/f573dd5ea2dfba01.mp3",
+          "verified": false
+        }
+      }
+    },
+    "80384f7b78bd267b": {
+      "text": "حَالٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/edb5f01847a78943.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/a4969fb1a6e6d105.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/34bf2f9e12940bce.mp3",
+          "verified": false
+        }
+      }
+    },
+    "81da662f42c8561f": {
+      "text": "حَالٌ خَالٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/a23cdddc2a87ee5c.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/32696e0292156efe.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/dd5c0019a36b0cf8.mp3",
+          "verified": false
+        }
+      }
+    },
+    "82c0bb26e70a9420": {
+      "text": "صَيْفٌ سَيْفٌ ضَرْبٌ دَرْبٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/0a6f50e033847856.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/7c0e64e6e1223059.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/cb0834dc5f4245f8.mp3",
+          "verified": false
+        }
+      }
+    },
+    "84537ac8c0ed93a4": {
+      "text": "قَالَ كَالَ ثَارَ سَارَ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/08b7533fd5ed16f7.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/6d0c3ae9507f6ffa.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/0b2001b00e1873ad.mp3",
+          "verified": false
+        }
+      }
+    },
     "848b4968c36a090d": {
       "text": "بُ بُو",
       "tts": {
@@ -2556,6 +3304,23 @@
         },
         "google/ar-XA-Wavenet-B": {
           "file": "audio/2a84750462d3a366.mp3",
+          "verified": false
+        }
+      }
+    },
+    "84ca9d44b54e60c3": {
+      "text": "حَرَمٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/599f76882ae88438.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/2213aabad058852a.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/328a4c5c497c3a62.mp3",
           "verified": false
         }
       }
@@ -2611,6 +3376,40 @@
         }
       }
     },
+    "879ccb82ff46fd0a": {
+      "text": "الْبَيْتُ كَبِيرٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/cc1dbc011bfceb27.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/d5dc2b1d31d0eb05.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/099e5cdf7425cdba.mp3",
+          "verified": false
+        }
+      }
+    },
+    "87b726e8e118af8c": {
+      "text": "ثَ ذَ ظَ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/be4370a90e56118b.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/d8e0c546e54956f2.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/2ccd4fb036e767f8.mp3",
+          "verified": false
+        }
+      }
+    },
     "8897532caff9b2b1": {
       "text": "مَلَكَ",
       "tts": {
@@ -2624,6 +3423,23 @@
         },
         "google/ar-XA-Wavenet-B": {
           "file": "audio/0be34f879219c468.mp3",
+          "verified": false
+        }
+      }
+    },
+    "8bd42bdfd0b71f9e": {
+      "text": "الْحُرُوفُ الْمُفَخَّمَةُ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/1e89c75848eac636.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/d3bc147742aa9534.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/bb746435c90ed54e.mp3",
           "verified": false
         }
       }
@@ -2713,6 +3529,23 @@
         }
       }
     },
+    "91387ad8851d97cc": {
+      "text": "بَيْتٌ جَمِيلٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/8a98980fba5a15b7.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/086779fcca3bbe6f.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/099f502be384d292.mp3",
+          "verified": false
+        }
+      }
+    },
     "91b3ea0962652512": {
       "text": "طَ ظَ",
       "tts": {
@@ -2726,6 +3559,40 @@
         },
         "google/ar-XA-Wavenet-B": {
           "file": "audio/989109a874d5e4ce.mp3",
+          "verified": false
+        }
+      }
+    },
+    "92590291ec22d44a": {
+      "text": "كَالَ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/f49041ede65c1e43.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/692c23f35a7448a9.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/f848ed7b19045f13.mp3",
+          "verified": false
+        }
+      }
+    },
+    "92ded8330fd5e8e2": {
+      "text": "بَحْرٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/3e8ba6ced0b5a235.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/b667163cd7966400.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/79fc2a00c43d2a9c.mp3",
           "verified": false
         }
       }
@@ -2832,6 +3699,23 @@
         }
       }
     },
+    "997f18d8fa32ec5a": {
+      "text": "سَارَ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/3d17847ea5868916.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/d1d72bedb287d20b.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/aeba294c71a02740.mp3",
+          "verified": false
+        }
+      }
+    },
     "9a5e5477275387d4": {
       "text": "قَلَمٌ",
       "tts": {
@@ -2879,6 +3763,23 @@
         },
         "google/ar-XA-Wavenet-B": {
           "file": "audio/92644951acbd91ce.mp3",
+          "verified": false
+        }
+      }
+    },
+    "9b8a6e86af063a95": {
+      "text": "مُدَرِّسَةٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/f69e23010af44d32.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/177dc2bee1dd703d.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/328dd7d145f86350.mp3",
           "verified": false
         }
       }
@@ -2981,6 +3882,23 @@
         },
         "google/ar-XA-Wavenet-B": {
           "file": "audio/cdfc0c7124f055cb.mp3",
+          "verified": false
+        }
+      }
+    },
+    "a166771bda097a96": {
+      "text": "الْحُرُوفُ اللِّثَوِيَّةُ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/53d9cebf62637378.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/f206faf554b4a252.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/d7c15ef5dfbbd8b8.mp3",
           "verified": false
         }
       }
@@ -3104,6 +4022,40 @@
         }
       }
     },
+    "a660c58ade2aa1a0": {
+      "text": "قَلْبٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/64950a9344d89279.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/1d4b3360ce134898.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/53dbd7d639ae5c3d.mp3",
+          "verified": false
+        }
+      }
+    },
+    "a76642ebd5cdde29": {
+      "text": "خَالٍ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/8f6c085b67c0ca65.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/a7451539261e6624.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/9fb9d726b9331fb4.mp3",
+          "verified": false
+        }
+      }
+    },
     "a7ccaf0f1752414f": {
       "text": "تَحْتَ",
       "tts": {
@@ -3117,6 +4069,40 @@
         },
         "google/ar-XA-Wavenet-B": {
           "file": "audio/99984e9c28aa48bf.mp3",
+          "verified": false
+        }
+      }
+    },
+    "a8ece32639f647b6": {
+      "text": "قَلَبَ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/e18e5a35c3087216.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/e99ce1cbcf217062.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/d4e41a41c5e92ebb.mp3",
+          "verified": false
+        }
+      }
+    },
+    "a9ff07a9560c17e0": {
+      "text": "ضَرْبٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/f32c1a2629816caf.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/e839943d1e1d072a.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/06e7b9032cd4c112.mp3",
           "verified": false
         }
       }
@@ -3172,6 +4158,40 @@
         }
       }
     },
+    "aeb1bff257c11595": {
+      "text": "عَلَمٌ عَالَمٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/f5fe73a4ac8bdb6d.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/c5255f7af9b5e61a.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/5ac7671608f32d45.mp3",
+          "verified": false
+        }
+      }
+    },
+    "af7732177ad43e85": {
+      "text": "ثَارَ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/aab826209ddb3084.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/cc1079af7a09888e.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/a0b0334c2d7c628d.mp3",
+          "verified": false
+        }
+      }
+    },
     "b03e507decd76ff6": {
       "text": "غُ",
       "tts": {
@@ -3185,6 +4205,23 @@
         },
         "google/ar-XA-Wavenet-B": {
           "file": "audio/3067dbc02c5696a5.mp3",
+          "verified": false
+        }
+      }
+    },
+    "b08b0182919ed0d4": {
+      "text": "ذَهَبٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/da18cade0463e9dc.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/79eb3fb0bae9bc88.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/2729d1563f68f05f.mp3",
           "verified": false
         }
       }
@@ -3274,6 +4311,23 @@
         }
       }
     },
+    "b5a24d06f0b57257": {
+      "text": "ذَلَّ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/0fe0bc9363e0751b.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/ab8545446c6e2b46.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/be1ddb1f1af355c7.mp3",
+          "verified": false
+        }
+      }
+    },
     "b75f8601cca61d41": {
       "text": "حَاءٌ",
       "tts": {
@@ -3355,6 +4409,23 @@
         },
         "google/ar-XA-Wavenet-B": {
           "file": "audio/a47f11d09e06b024.mp3",
+          "verified": false
+        }
+      }
+    },
+    "bc16c69834491582": {
+      "text": "نَهْرٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/3ce332b8ea8d3d23.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/43bcf7884e8c7255.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/c07e6df454deb763.mp3",
           "verified": false
         }
       }
@@ -3665,6 +4736,23 @@
         }
       }
     },
+    "c9f371db4a4ec0d3": {
+      "text": "مَرَّ مَرَّةً",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/8797e40d1c9419ab.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/1d9eeb204add0004.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/d7f68a1a6d13897a.mp3",
+          "verified": false
+        }
+      }
+    },
     "cadb5be1c4fcc9aa": {
       "text": "كَسَرَ",
       "tts": {
@@ -3801,6 +4889,23 @@
         }
       }
     },
+    "cfabc85d40c43058": {
+      "text": "قِي",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/449d7b8fc1ab9113.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/271c952fbda1e2e1.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/9ce9b2ca760a2bcd.mp3",
+          "verified": false
+        }
+      }
+    },
     "cfe8658b06bef56a": {
       "text": "بَابٌ قَلَمٌ كِتَابٌ وَلَدٌ",
       "tts": {
@@ -3886,6 +4991,40 @@
         }
       }
     },
+    "d4555db7c0655c6a": {
+      "text": "طِينٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/8e573bb244872753.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/95900118e3c936d2.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/8b152d90ab30f6e4.mp3",
+          "verified": false
+        }
+      }
+    },
+    "d48faf02f463b571": {
+      "text": "غَالٍ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/785888159d3d2fa1.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/f5967a02b5fc54e7.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/151bc18b72ecf6df.mp3",
+          "verified": false
+        }
+      }
+    },
     "d4ed5209d00e1dc6": {
       "text": "لَمْ",
       "tts": {
@@ -3967,6 +5106,23 @@
         },
         "google/ar-XA-Wavenet-B": {
           "file": "audio/e9ed7c2a87411c2c.mp3",
+          "verified": false
+        }
+      }
+    },
+    "d749c9866d6ae8e2": {
+      "text": "جَمَالٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/917fc075e742e7c3.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/1b558f8dbb512d62.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/230fdac0010f4834.mp3",
           "verified": false
         }
       }
@@ -4141,6 +5297,23 @@
         }
       }
     },
+    "dea461963bfd56f8": {
+      "text": "تِينٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/11a0d81f4d9d6922.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/c039c39308067a42.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/ae993ce4b03ff596.mp3",
+          "verified": false
+        }
+      }
+    },
     "dfcc73cefb38fb54": {
       "text": "لَا تَلَا بِلَا",
       "tts": {
@@ -4209,6 +5382,23 @@
         }
       }
     },
+    "e367e2529132b44a": {
+      "text": "أَلِمَ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/5e6fecbe9b1d6102.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/972167c93245837d.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/6878d70893ae5631.mp3",
+          "verified": false
+        }
+      }
+    },
     "e37107149dfcaee5": {
       "text": "أُخْتٌ",
       "tts": {
@@ -4256,6 +5446,23 @@
         },
         "google/ar-XA-Wavenet-B": {
           "file": "audio/1d63924e4aacde09.mp3",
+          "verified": false
+        }
+      }
+    },
+    "e426a5d56d2ccb2d": {
+      "text": "حَمَّامٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/3186c993b66d20fd.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/b6adf87e3bb9874d.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/4e41e2f72f7b7cd1.mp3",
           "verified": false
         }
       }
@@ -4345,6 +5552,23 @@
         }
       }
     },
+    "e898025094eaa054": {
+      "text": "دَلِيلٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/5c5dac6ed9e65c89.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/37573343ab57a197.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/75a8a005c01c5882.mp3",
+          "verified": false
+        }
+      }
+    },
     "e8fddf53504b89bf": {
       "text": "غُرْفَةٌ",
       "tts": {
@@ -4375,6 +5599,23 @@
         },
         "google/ar-XA-Wavenet-B": {
           "file": "audio/561a35b9de2eb51b.mp3",
+          "verified": false
+        }
+      }
+    },
+    "e9d43f5ab41b3283": {
+      "text": "صَيْفٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/a316e86f1bcf6ac3.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/48c8f8197876f3e6.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/369532437a4a4839.mp3",
           "verified": false
         }
       }
@@ -4426,6 +5667,23 @@
         },
         "google/ar-XA-Wavenet-B": {
           "file": "audio/51f14f4f07df4920.mp3",
+          "verified": false
+        }
+      }
+    },
+    "ec8854ad94d52a22": {
+      "text": "حُرُوفُ الْحَلْقِ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/a0ec87ee52044c6f.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/2239eb6295b3ea1a.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/25b16ac9021244d7.mp3",
           "verified": false
         }
       }
@@ -4617,6 +5875,23 @@
         }
       }
     },
+    "f5bba658159dc292": {
+      "text": "قَلْبٌ كَلْبٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/d63f1fcc17a0a773.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/46a7059e7367c2b3.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/1b1096bf16e00b31.mp3",
+          "verified": false
+        }
+      }
+    },
     "f66211ea2a3749a5": {
       "text": "مَاءٌ",
       "tts": {
@@ -4685,6 +5960,23 @@
         }
       }
     },
+    "f9cb3925d0e9ed5c": {
+      "text": "دَرْبٌ ضَرْبٌ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/21a19cfd5f6e8254.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/13d40e9a78b8ef59.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/88d32b9b23dd8f63.mp3",
+          "verified": false
+        }
+      }
+    },
     "fa4eab9a88c994a6": {
       "text": "يَلْعَبُ",
       "tts": {
@@ -4698,6 +5990,23 @@
         },
         "google/ar-XA-Wavenet-B": {
           "file": "audio/da6387a0c64f8775.mp3",
+          "verified": false
+        }
+      }
+    },
+    "fafc58f6f284369f": {
+      "text": "تَمَّ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/c461122cb22107fa.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/7a7fb776efa01d0c.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/c868e343d5570085.mp3",
           "verified": false
         }
       }
@@ -4749,6 +6058,23 @@
         },
         "google/ar-XA-Wavenet-B": {
           "file": "audio/1a62afc63f074ad2.mp3",
+          "verified": false
+        }
+      }
+    },
+    "fe882cd90e501c6d": {
+      "text": "صَارَ",
+      "tts": {
+        "google/ar-XA-Chirp3-HD-Achernar": {
+          "file": "audio/eb19990ffbd56f1d.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Chirp3-HD-Achird": {
+          "file": "audio/6c05d159b63044ea.mp3",
+          "verified": false
+        },
+        "google/ar-XA-Wavenet-B": {
+          "file": "audio/e7a3fafe23b1fbac.mp3",
           "verified": false
         }
       }

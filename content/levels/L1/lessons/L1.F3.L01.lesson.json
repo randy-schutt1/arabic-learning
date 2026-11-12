@@ -1,0 +1,728 @@
+{
+  "kind": "lesson",
+  "id": "L1.F3.L01",
+  "schemaVersion": "0.2",
+  "contentVersion": 1,
+  "title": {
+    "ar": "",
+    "en": "The throat letters: ء ه · ع ح · غ خ"
+  },
+  "unit": "L1.F3",
+  "order": 1,
+  "track": "foundations",
+  "estimatedMinutes": 12,
+  "objectives": [
+    {
+      "id": "obj.L1.F3.L01.1",
+      "canDo": "I can say the six throat letters in their three pairs: ء ه, ع ح, غ خ.",
+      "skill": "pronunciation"
+    },
+    {
+      "id": "obj.L1.F3.L01.2",
+      "canDo": "I can hear ح from ه and خ, and ع from ء and غ.",
+      "skill": "listening"
+    }
+  ],
+  "prerequisites": {
+    "hard": []
+  },
+  "introduces": {
+    "grammar": [
+      "g.throat.letters"
+    ]
+  },
+  "recycles": [
+    "s.hamza",
+    "s.ha",
+    "s.ain",
+    "s.hha",
+    "s.ghain",
+    "s.kha",
+    "g.hamza.seats",
+    "g.tanwin",
+    "g.sukun"
+  ],
+  "steps": [
+    {
+      "id": "ex.L1.F3.L01.01",
+      "type": "explain",
+      "objective": "obj.L1.F3.L01.1",
+      "targets": [
+        "g.throat.letters",
+        "s.hamza",
+        "s.ha",
+        "s.ain",
+        "s.hha",
+        "s.ghain",
+        "s.kha"
+      ],
+      "prompt": {
+        "ar": "أَ هَ عَ حَ غَ خَ",
+        "en": "Six letters are made in the throat, in three pairs from deep to high: ء ه, then ع ح, then غ خ. In the middle and top pairs, one letter buzzes (ع غ) and one is only breath (ح خ).",
+        "translit": "ʾa · ha · ʿa · ḥa · gha · kha"
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "أَ هَ",
+            "en": "deepest: a catch, then a light breath",
+            "translit": "ʾa · ha"
+          },
+          {
+            "ar": "عَ حَ",
+            "en": "middle: a squeeze, then a strong breath",
+            "translit": "ʿa · ḥa"
+          },
+          {
+            "ar": "غَ خَ",
+            "en": "highest: a voiced rasp, then a rasp of breath",
+            "translit": "gha · kha"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F3.L01.02",
+      "type": "explain",
+      "objective": "obj.L1.F3.L01.1",
+      "targets": [
+        "g.throat.letters"
+      ],
+      "prompt": {
+        "ar": "",
+        "en": "In the middle and top pairs, one letter buzzes and one is only breath. Touch your throat: ع and غ buzz; ح and خ don't."
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "عَيْنٌ",
+            "en": "ʿaynun (an eye)",
+            "translit": "ʿay-nun"
+          },
+          {
+            "ar": "حَالٌ",
+            "en": "ḥālun (a state)",
+            "translit": "ḥā-lun"
+          },
+          {
+            "ar": "غَالٍ",
+            "en": "ghālin (expensive)",
+            "translit": "ghā-lin"
+          },
+          {
+            "ar": "خَالٍ",
+            "en": "khālin (empty)",
+            "translit": "khā-lin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F3.L01.03",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L01.2",
+      "targets": [
+        "g.throat.letters",
+        "s.hha"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "حَ",
+          "en": "ḥa",
+          "translit": "ḥa"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "حَ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "هَ",
+              "en": ""
+            },
+            "errorTag": "ha_vs_hha"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L01.04",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L01.2",
+      "targets": [
+        "g.throat.letters",
+        "s.kha"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "خَالٌ",
+          "en": "khālun (a maternal uncle)",
+          "translit": "khā-lun"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "حَالٌ",
+              "en": ""
+            },
+            "errorTag": "hha_vs_kha"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "خَالٌ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L01.05",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L01.2",
+      "targets": [
+        "g.throat.letters",
+        "s.hha"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "حَرَمٌ",
+          "en": "ḥaramun (a sanctuary)",
+          "translit": "ḥa-ra-mun"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "هَرَمٌ",
+              "en": ""
+            },
+            "errorTag": "ha_vs_hha"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "حَرَمٌ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L01.06",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L01.2",
+      "targets": [
+        "g.throat.letters",
+        "s.ain"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "عَيْنٌ",
+          "en": "ʿaynun (an eye)",
+          "translit": "ʿay-nun"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "أَيْنَ",
+              "en": ""
+            },
+            "errorTag": "hamza_vs_ain"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "عَيْنٌ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L01.07",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L01.2",
+      "targets": [
+        "g.throat.letters",
+        "s.hamza"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "أَلِمَ",
+          "en": "alima (to feel pain)",
+          "translit": "a-li-ma"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "عَلِمَ",
+              "en": ""
+            },
+            "errorTag": "hamza_vs_ain"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "أَلِمَ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L01.08",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L01.2",
+      "targets": [
+        "g.throat.letters",
+        "s.ghain"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "غَالٍ",
+          "en": "ghālin (expensive)",
+          "translit": "ghā-lin"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "خَالٍ",
+              "en": ""
+            },
+            "errorTag": "ghain_vs_kha"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "غَالٍ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L01.09",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L01.2",
+      "targets": [
+        "g.throat.letters",
+        "s.ghain"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "غَيْنٌ",
+          "en": "ghaynun (the letter ghayn)",
+          "translit": "ghay-nun"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "غَيْنٌ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "عَيْنٌ",
+              "en": ""
+            },
+            "errorTag": "ain_vs_ghain"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L01.10",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F3.L01.1",
+      "targets": [
+        "g.throat.letters"
+      ],
+      "facet": "analyze",
+      "prompt": {
+        "ar": "",
+        "en": "Which pair is made deepest in the throat?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "ء and ه"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "ع and ح"
+            },
+            "errorTag": "throat_order"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "غ and خ"
+            },
+            "errorTag": "throat_order"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L01.11",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F3.L01.1",
+      "targets": [
+        "g.throat.letters",
+        "s.ain"
+      ],
+      "facet": "analyze",
+      "prompt": {
+        "ar": "",
+        "en": "Which of these buzzes in the throat?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "ح",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "voiced_vs_breath"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ع",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "خ",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "voiced_vs_breath"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L01.12",
+      "type": "shadow",
+      "objective": "obj.L1.F3.L01.1",
+      "targets": [
+        "g.throat.letters",
+        "s.hha",
+        "s.kha"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "حَالٌ خَالٌ",
+        "en": "Listen, then say it straight after.",
+        "translit": "ḥā-lun · khā-lun"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L01.13",
+      "type": "shadow",
+      "objective": "obj.L1.F3.L01.1",
+      "targets": [
+        "g.throat.letters",
+        "s.ain",
+        "s.hamza"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "عَيْنٌ أَيْنَ",
+        "en": "Listen, then say it straight after.",
+        "translit": "ʿay-nun · ay-na"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L01.14",
+      "type": "read_aloud",
+      "objective": "obj.L1.F3.L01.1",
+      "targets": [
+        "g.throat.letters",
+        "s.hha",
+        "s.ha",
+        "s.kha",
+        "s.ghain"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "حَرَمٌ هَرَمٌ خَالٍ غَالٍ",
+        "en": "Read aloud, right to left.",
+        "translit": "ḥa-ra-mun · ha-ra-mun · khā-lin · ghā-lin"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L01.15",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L01.2",
+      "targets": [
+        "g.throat.letters",
+        "s.ain"
+      ],
+      "facet": "listen",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "سَعَلَ",
+          "en": "saʿala (to cough)",
+          "translit": "sa-ʿa-la"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "سَأَلَ",
+              "en": ""
+            },
+            "errorTag": "hamza_vs_ain"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "سَعَلَ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L01.16",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L01.2",
+      "targets": [
+        "g.throat.letters",
+        "s.ha"
+      ],
+      "facet": "listen",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "نَهْرٌ",
+          "en": "nahrun (a river)",
+          "translit": "nah-run"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "نَهْرٌ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "نَحْرٌ",
+              "en": ""
+            },
+            "errorTag": "ha_vs_hha"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L01.17",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F3.L01.1",
+      "targets": [
+        "g.throat.letters"
+      ],
+      "facet": "analyze",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which pair is made highest, nearest the mouth?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "ع and ح"
+            },
+            "errorTag": "throat_order"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "ء and ه"
+            },
+            "errorTag": "throat_order"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "غ and خ"
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    }
+  ],
+  "mastery": {
+    "minAccuracy": 0.85,
+    "minFacets": 2,
+    "requireDelayedRecall": true
+  },
+  "sources": [
+    {
+      "book": "ABY1.1",
+      "locator": "Unit 2 sounds, p.40 (ع and ء); Unit 3 sounds, p.68 (ح and هـ); Unit 7 sounds, p.176 (غ)",
+      "relation": "aligned"
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "needsTeacherReview": true,
+    "flags": [
+      "diacritics",
+      "translation",
+      "pronunciation"
+    ],
+    "notes": "Draft note for the reviewer: the pairs are حَالٌ / خَالٌ (a state / a maternal uncle), حَرَمٌ / هَرَمٌ (a sanctuary / a pyramid: هَرَمٌ isn't Level 1 vocabulary), عَيْنٌ / أَيْنَ (an eye / where), عَلِمَ / أَلِمَ (he knew / he felt pain), غَالٍ / خَالٍ (expensive / empty), عَيْنٌ / غَيْنٌ (the letter names), سَعَلَ / سَأَلَ (he coughed / he asked), نَهْرٌ / نَحْرٌ (a river / the upper chest). Please check harakat and glosses, and listen to whether each generated voice keeps the pair apart. Learners can't yet hear themselves against a recording made by a person: the models are generated voices, so listen to the pairs closely."
+  }
+}

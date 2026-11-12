@@ -1,0 +1,655 @@
+{
+  "kind": "lesson",
+  "id": "L1.F3.L05",
+  "schemaVersion": "0.2",
+  "contentVersion": 1,
+  "title": {
+    "ar": "",
+    "en": "Keeping vowel length at speed"
+  },
+  "unit": "L1.F3",
+  "order": 5,
+  "track": "foundations",
+  "estimatedMinutes": 11,
+  "objectives": [
+    {
+      "id": "obj.L1.F3.L05.1",
+      "canDo": "I can keep long vowels long, and short ones short, when I read faster.",
+      "skill": "pronunciation"
+    },
+    {
+      "id": "obj.L1.F3.L05.2",
+      "canDo": "I can read two-word phrases at an easy speed with the right lengths.",
+      "skill": "reading"
+    }
+  ],
+  "prerequisites": {
+    "hard": [
+      "L1.F2.L02"
+    ]
+  },
+  "introduces": {
+    "grammar": [
+      "g.length.in.flow"
+    ]
+  },
+  "recycles": [
+    "g.long.vowels",
+    "g.tanwin",
+    "g.al.sunmoon",
+    "g.shadda"
+  ],
+  "steps": [
+    {
+      "id": "ex.L1.F3.L05.01",
+      "type": "explain",
+      "objective": "obj.L1.F3.L05.1",
+      "targets": [
+        "g.length.in.flow",
+        "g.long.vowels"
+      ],
+      "prompt": {
+        "ar": "عَلَمٌ عَالَمٌ",
+        "en": "Reading faster, keep every long vowel long and every short vowel short: ʿalamun is a flag, ʿālamun the world. Stressing a syllable makes it stronger, never longer.",
+        "translit": "ʿa-la-mun · ʿā-la-mun"
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "عَلَمٌ",
+            "en": "ʿalamun (a flag)",
+            "translit": "ʿa-la-mun"
+          },
+          {
+            "ar": "عَالَمٌ",
+            "en": "ʿālamun (a world)",
+            "translit": "ʿā-la-mun"
+          },
+          {
+            "ar": "جَمَلٌ",
+            "en": "jamalun (a camel)",
+            "translit": "ja-ma-lun"
+          },
+          {
+            "ar": "جَمَالٌ",
+            "en": "jamālun (beauty)",
+            "translit": "ja-mā-lun"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F3.L05.02",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L05.1",
+      "targets": [
+        "g.length.in.flow"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "عَالَمٌ",
+          "en": "ʿālamun (a world)",
+          "translit": "ʿā-la-mun"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "عَلَمٌ",
+              "en": ""
+            },
+            "errorTag": "long_vs_short_vowel"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "عَالَمٌ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L05.03",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L05.1",
+      "targets": [
+        "g.length.in.flow"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "جَمَلٌ",
+          "en": "jamalun (a camel)",
+          "translit": "ja-ma-lun"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "جَمَلٌ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "جَمَالٌ",
+              "en": ""
+            },
+            "errorTag": "short_made_long"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L05.04",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L05.1",
+      "targets": [
+        "g.length.in.flow"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "كَاتَبَ",
+          "en": "kātaba (to write to someone)",
+          "translit": "kā-ta-ba"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "كَتَبَ",
+              "en": ""
+            },
+            "errorTag": "long_vs_short_vowel"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "كَاتَبَ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L05.05",
+      "type": "explain",
+      "objective": "obj.L1.F3.L05.2",
+      "targets": [
+        "g.length.in.flow"
+      ],
+      "prompt": {
+        "ar": "",
+        "en": "Now two-word phrases, at an easy speed. Keep the long vowels long."
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "بَابٌ كَبِيرٌ",
+            "en": "a big door",
+            "translit": "bā-bun ka-bī-run"
+          },
+          {
+            "ar": "بَيْتٌ جَمِيلٌ",
+            "en": "a beautiful house",
+            "translit": "bay-tun ja-mī-lun"
+          },
+          {
+            "ar": "كِتَابٌ جَدِيدٌ",
+            "en": "a new book",
+            "translit": "ki-tā-bun ja-dī-dun"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F3.L05.06",
+      "type": "listen_choose",
+      "objective": "obj.L1.F3.L05.2",
+      "targets": [
+        "g.length.in.flow"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "بَابٌ كَبِيرٌ",
+          "en": "bābun kabīrun (a big door)",
+          "translit": "bā-bun ka-bī-run"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "بَابٌ كَبِيرٌ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "بَبٌ كَبِيرٌ",
+              "en": ""
+            },
+            "errorTag": "long_vs_short_vowel"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "بَابٌ كَبِرٌ",
+              "en": ""
+            },
+            "errorTag": "long_vs_short_vowel"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L05.07",
+      "type": "listen_choose",
+      "objective": "obj.L1.F3.L05.2",
+      "targets": [
+        "g.length.in.flow"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "وَلَدٌ صَغِيرٌ",
+          "en": "waladun ṣaghīrun (a small boy)",
+          "translit": "wa-la-dun ṣa-ghī-run"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "وَالِدٌ صَغِيرٌ",
+              "en": ""
+            },
+            "errorTag": "short_made_long"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "وَلَدٌ صَغِيرٌ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "وَلَدٌ صَغِرٌ",
+              "en": ""
+            },
+            "errorTag": "long_vs_short_vowel"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L05.08",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F3.L05.2",
+      "targets": [
+        "g.length.in.flow",
+        "g.long.vowels"
+      ],
+      "facet": "analyze",
+      "prompt": {
+        "ar": "كِتَابٌ جَدِيدٌ",
+        "en": "Which vowels are long?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "the ā of kitābun and the ī of jadīdun"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "only the ā"
+            },
+            "errorTag": "long_vs_short_vowel"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "all of them"
+            },
+            "errorTag": "short_made_long"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L05.09",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F3.L05.1",
+      "targets": [
+        "g.length.in.flow"
+      ],
+      "facet": "analyze",
+      "prompt": {
+        "ar": "عَلَمٌ",
+        "en": "Read it fast. How long is each a?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "all three short"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "the first one long"
+            },
+            "errorTag": "short_made_long"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L05.10",
+      "type": "shadow",
+      "objective": "obj.L1.F3.L05.1",
+      "targets": [
+        "g.length.in.flow"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "عَلَمٌ عَالَمٌ",
+        "en": "Listen, then say it straight after.",
+        "translit": "ʿa-la-mun · ʿā-la-mun"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L05.11",
+      "type": "shadow",
+      "objective": "obj.L1.F3.L05.2",
+      "targets": [
+        "g.length.in.flow"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "بَيْتٌ جَمِيلٌ",
+        "en": "Listen, then say it straight after.",
+        "translit": "bay-tun ja-mī-lun"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L05.12",
+      "type": "read_aloud",
+      "objective": "obj.L1.F3.L05.2",
+      "targets": [
+        "g.length.in.flow"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "بَابٌ كَبِيرٌ بَيْتٌ جَمِيلٌ كِتَابٌ جَدِيدٌ",
+        "en": "Read aloud, right to left.",
+        "translit": "bā-bun ka-bī-run · bay-tun ja-mī-lun · ki-tā-bun ja-dī-dun"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L05.13",
+      "type": "read_aloud",
+      "objective": "obj.L1.F3.L05.2",
+      "targets": [
+        "g.length.in.flow",
+        "g.al.sunmoon"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "الْبَيْتُ كَبِيرٌ",
+        "en": "Read aloud, right to left.",
+        "translit": "al-bay-tu ka-bī-run"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L05.14",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L05.1",
+      "targets": [
+        "g.length.in.flow"
+      ],
+      "facet": "listen",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "جَمَالٌ",
+          "en": "jamālun (beauty)",
+          "translit": "ja-mā-lun"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "جَمَلٌ",
+              "en": ""
+            },
+            "errorTag": "long_vs_short_vowel"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "جَمَالٌ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L05.15",
+      "type": "listen_choose",
+      "objective": "obj.L1.F3.L05.2",
+      "targets": [
+        "g.length.in.flow"
+      ],
+      "facet": "listen",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "كِتَابٌ جَدِيدٌ",
+          "en": "kitābun jadīdun (a new book)",
+          "translit": "ki-tā-bun ja-dī-dun"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "كِتَبٌ جَدِيدٌ",
+              "en": ""
+            },
+            "errorTag": "long_vs_short_vowel"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "كِتَابٌ جَدِيدٌ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "كِتَابٌ جَدِدٌ",
+              "en": ""
+            },
+            "errorTag": "long_vs_short_vowel"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L05.16",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F3.L05.1",
+      "targets": [
+        "g.length.in.flow"
+      ],
+      "facet": "analyze",
+      "role": "exit",
+      "prompt": {
+        "ar": "عَالَمٌ",
+        "en": "Which vowel is long?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "the first a"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "the second a"
+            },
+            "errorTag": "long_vs_short_vowel"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "none"
+            },
+            "errorTag": "long_vs_short_vowel"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    }
+  ],
+  "mastery": {
+    "minAccuracy": 0.85,
+    "minFacets": 2,
+    "requireDelayedRecall": true
+  },
+  "sources": [
+    {
+      "book": "ABY1.1",
+      "locator": "no single ABY1.1 page; builds on F2.L02",
+      "relation": "fills_gap"
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "needsTeacherReview": true,
+    "flags": [
+      "diacritics",
+      "translation",
+      "pronunciation"
+    ],
+    "notes": "Draft note for the reviewer: the words are عَلَمٌ / عَالَمٌ (a flag / a world), جَمَلٌ / جَمَالٌ (a camel / beauty), كَتَبَ / كَاتَبَ, and the phrases بَابٌ كَبِيرٌ (a big door), بَيْتٌ جَمِيلٌ (a beautiful house), كِتَابٌ جَدِيدٌ (a new book), وَلَدٌ صَغِيرٌ (a small boy), الْبَيْتُ كَبِيرٌ (the house is big). These are for reading only; the words are taught as vocabulary later. Wrong options such as بَبٌ and كِتَبٌ are deliberate misspellings. Learners can't yet hear themselves against a recording made by a person: the models are generated voices, so listen to the pairs closely."
+  }
+}

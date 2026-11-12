@@ -1,0 +1,627 @@
+{
+  "kind": "lesson",
+  "id": "L1.F3.L04",
+  "schemaVersion": "0.2",
+  "contentVersion": 1,
+  "title": {
+    "ar": "",
+    "en": "ر, ل and doubled letters"
+  },
+  "unit": "L1.F3",
+  "order": 4,
+  "track": "foundations",
+  "estimatedMinutes": 11,
+  "objectives": [
+    {
+      "id": "obj.L1.F3.L04.1",
+      "canDo": "I can tap ر, and keep ل clear.",
+      "skill": "pronunciation"
+    },
+    {
+      "id": "obj.L1.F3.L04.2",
+      "canDo": "I can hold a doubled letter, and hear one from a single letter.",
+      "skill": "pronunciation"
+    }
+  ],
+  "prerequisites": {
+    "hard": [
+      "L1.F2.L03"
+    ]
+  },
+  "introduces": {
+    "grammar": [
+      "g.ra.lam"
+    ]
+  },
+  "recycles": [
+    "s.ra",
+    "s.lam",
+    "g.shadda",
+    "g.long.vowels",
+    "g.tanwin",
+    "g.ta.marbuta"
+  ],
+  "steps": [
+    {
+      "id": "ex.L1.F3.L04.01",
+      "type": "explain",
+      "objective": "obj.L1.F3.L04.1",
+      "targets": [
+        "g.ra.lam",
+        "s.ra",
+        "s.lam"
+      ],
+      "prompt": {
+        "ar": "رَ لَ",
+        "en": "Rā' is one quick tap of the tongue tip behind the upper teeth, like tt in American “butter”, never the English r. Doubled, it becomes a short roll. Lām is a clear l, as in “leaf”.",
+        "translit": "ra · la"
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "رَجُلٌ",
+            "en": "rajulun (a man): one tap",
+            "translit": "ra-ju-lun"
+          },
+          {
+            "ar": "بَحْرٌ",
+            "en": "baḥrun (a sea): tap the final r too",
+            "translit": "baḥ-run"
+          },
+          {
+            "ar": "لَيْلٌ",
+            "en": "laylun (a night): a clear l",
+            "translit": "lay-lun"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F3.L04.02",
+      "type": "explain",
+      "objective": "obj.L1.F3.L04.2",
+      "targets": [
+        "g.ra.lam",
+        "g.shadda"
+      ],
+      "prompt": {
+        "ar": "",
+        "en": "A doubled rā' is a short roll of two or three taps. Hold any doubled letter a moment longer: it can change the word."
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "مَرَّ",
+            "en": "marra (to pass by)",
+            "translit": "mar-ra"
+          },
+          {
+            "ar": "حَمَامٌ",
+            "en": "ḥamāmun (pigeons)",
+            "translit": "ḥa-mā-mun"
+          },
+          {
+            "ar": "حَمَّامٌ",
+            "en": "ḥammāmun (a bathroom)",
+            "translit": "ḥam-mā-mun"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F3.L04.03",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L04.2",
+      "targets": [
+        "g.ra.lam",
+        "g.shadda"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "حَمَّامٌ",
+          "en": "ḥammāmun (a bathroom)",
+          "translit": "ḥam-mā-mun"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "حَمَامٌ",
+              "en": ""
+            },
+            "errorTag": "shadda_missed"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "حَمَّامٌ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L04.04",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L04.2",
+      "targets": [
+        "g.ra.lam",
+        "g.shadda"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "حَمَامٌ",
+          "en": "ḥamāmun (pigeons)",
+          "translit": "ḥa-mā-mun"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "حَمَامٌ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "حَمَّامٌ",
+              "en": ""
+            },
+            "errorTag": "shadda_added"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L04.05",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L04.2",
+      "targets": [
+        "g.ra.lam",
+        "g.shadda"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "مُدَرِّسَةٌ",
+          "en": "mudarrisatun (a teacher, a woman)",
+          "translit": "mu-dar-ri-sa-tun"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "مَدْرَسَةٌ",
+              "en": ""
+            },
+            "errorTag": "shadda_missed"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "مُدَرِّسَةٌ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L04.06",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L04.2",
+      "targets": [
+        "g.ra.lam",
+        "g.shadda"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "عَلِمَ",
+          "en": "ʿalima (to know)",
+          "translit": "ʿa-li-ma"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "عَلِمَ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "عَلَّمَ",
+              "en": ""
+            },
+            "errorTag": "shadda_added"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L04.07",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F3.L04.1",
+      "targets": [
+        "g.ra.lam",
+        "s.ra"
+      ],
+      "facet": "analyze",
+      "prompt": {
+        "ar": "",
+        "en": "How is rā' said?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "one quick tap of the tongue tip"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "like English r, with the tongue curled back"
+            },
+            "errorTag": "ra_english"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "a rasp at the back of the mouth"
+            },
+            "errorTag": "ra_vs_ghain"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L04.08",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F3.L04.2",
+      "targets": [
+        "g.ra.lam",
+        "s.ra",
+        "g.shadda"
+      ],
+      "facet": "analyze",
+      "prompt": {
+        "ar": "مَرَّ",
+        "en": "How is this rā' said?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "one tap"
+            },
+            "errorTag": "shadda_missed"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "a short roll of two or three taps"
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L04.09",
+      "type": "shadow",
+      "objective": "obj.L1.F3.L04.1",
+      "targets": [
+        "g.ra.lam",
+        "s.ra"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "رَ رَا رِي رُو",
+        "en": "Listen, then say it straight after.",
+        "translit": "ra · rā · rī · rū"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L04.10",
+      "type": "shadow",
+      "objective": "obj.L1.F3.L04.1",
+      "targets": [
+        "g.ra.lam",
+        "s.ra"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "بَحْرٌ نَارٌ دَارٌ",
+        "en": "Listen, then say it straight after.",
+        "translit": "baḥ-run · nā-run · dā-run"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L04.11",
+      "type": "shadow",
+      "objective": "obj.L1.F3.L04.2",
+      "targets": [
+        "g.ra.lam",
+        "s.ra",
+        "g.shadda"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "مَرَّ مَرَّةً",
+        "en": "Listen, then say it straight after.",
+        "translit": "mar-ra mar-ra-tan"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L04.12",
+      "type": "read_aloud",
+      "objective": "obj.L1.F3.L04.1",
+      "targets": [
+        "g.ra.lam",
+        "s.lam",
+        "s.ra"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "لَيْلٌ لَحْمٌ رَجُلٌ",
+        "en": "Read aloud, right to left.",
+        "translit": "lay-lun · laḥ-mun · ra-ju-lun"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L04.13",
+      "type": "read_aloud",
+      "objective": "obj.L1.F3.L04.2",
+      "targets": [
+        "g.ra.lam",
+        "g.shadda"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "حَمَامٌ حَمَّامٌ عَلِمَ عَلَّمَ",
+        "en": "Read aloud, right to left.",
+        "translit": "ḥa-mā-mun · ḥam-mā-mun · ʿa-li-ma · ʿal-la-ma"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L04.14",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L04.2",
+      "targets": [
+        "g.ra.lam",
+        "g.shadda"
+      ],
+      "facet": "listen",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "كَسَّرَ",
+          "en": "kassara (to smash)",
+          "translit": "kas-sa-ra"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "كَسَرَ",
+              "en": ""
+            },
+            "errorTag": "shadda_missed"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "كَسَّرَ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L04.15",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F3.L04.2",
+      "targets": [
+        "g.ra.lam",
+        "g.shadda"
+      ],
+      "facet": "recognize",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which word has a doubled letter?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "حَمَامٌ",
+              "en": ""
+            },
+            "errorTag": "shadda_missed"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "حَمَّامٌ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "مَدْرَسَةٌ",
+              "en": ""
+            },
+            "errorTag": "shadda_missed"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L04.16",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F3.L04.1",
+      "targets": [
+        "g.ra.lam",
+        "s.ra"
+      ],
+      "facet": "analyze",
+      "role": "exit",
+      "prompt": {
+        "ar": "رَجُلٌ",
+        "en": "Where does the tongue tap for the first letter?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "just behind the upper teeth"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "at the back of the mouth"
+            },
+            "errorTag": "ra_vs_ghain"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "it doesn't: the lips make it"
+            },
+            "errorTag": "ra_english"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    }
+  ],
+  "mastery": {
+    "minAccuracy": 0.85,
+    "minFacets": 2,
+    "requireDelayedRecall": true
+  },
+  "sources": [
+    {
+      "book": "ABY1.1",
+      "locator": "no single ABY1.1 page; doubled letters build on F2.L03",
+      "relation": "fills_gap"
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "needsTeacherReview": true,
+    "flags": [
+      "diacritics",
+      "translation",
+      "pronunciation"
+    ],
+    "notes": "Draft note for the reviewer: the words are رَجُلٌ (a man), بَحْرٌ (a sea), نَارٌ (fire), دَارٌ (a house), لَيْلٌ (a night), لَحْمٌ (meat), مَرَّ (he passed by), مَرَّةً (once), حَمَامٌ / حَمَّامٌ (pigeons / a bathroom), مَدْرَسَةٌ / مُدَرِّسَةٌ (a school / a teacher, a woman), عَلِمَ / عَلَّمَ (he knew / he taught), كَسَرَ / كَسَّرَ. The rā' rules here are plain pronunciation, not Tajweed's heavy and light rā'. Please check harakat and glosses. Learners can't yet hear themselves against a recording made by a person: the models are generated voices, so listen to the pairs closely."
+  }
+}

@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### M9 content, batch 4: Foundations F3.L01–L05, articulation (drafts for review; branch `m9-f3-batch4`, not deployed)
+- **F3.L01**, the six throat letters in three pairs (ء ه · ع ح · غ خ), heard in real word pairs such as حَالٌ / خَالٌ and عَيْنٌ / أَيْنَ: 17 steps.
+- **F3.L02**, heavy and light (ص/س · ض/د · ط/ت · ظ/ذ), and how a heavy letter darkens its vowel (سَارَ / صَارَ): 17 steps.
+- **F3.L03**, ق from ك (قَلْبٌ / كَلْبٌ) and from غ, and ث ذ ظ with the tongue between the teeth: 18 steps.
+- **F3.L04**, the tapped ر, a clear ل, and holding doubled letters (حَمَامٌ / حَمَّامٌ). Requires F2.L03: 16 steps.
+- **F3.L05**, keeping vowel length at speed (عَلَمٌ / عَالَمٌ), up to two-word phrases. Requires F2.L02: 16 steps.
+- The first `minimal_pair` and `shadow` steps in the course, so the sound remediation loop (minimal pair, then shadow, then read aloud) now has material for the F1 error tags it reuses.
+- **Banks:** 6 articulation points, each with a full explanation, a table and *Watch out*. All drafts. Two Arabic names are left for the reviewer (vowel length) or flagged as possibly unfamiliar (اللثوية).
+- Each lesson's note lists every pair with its glosses. The pairs are real words; the models are generated voices, so the notes ask the reviewer to listen that each voice keeps them apart. Pronunciation only, no Tajweed rules. The articulation diagrams the syllabus mentions are not drawn.
+- **Audio:** 234 new clips (78 texts × 3 voices); all 356 spoken texts have all 3 voices.
+
 ### M9 content, batch 3: Foundations F2.L01–L06 (drafts for review; deployed 2026-11-11)
 - **F2.L01**, sukūn and closed syllables, with the glides ay and aw (مِنْ، بَيْنَ، فَوْقَ): 16 steps.
 - **F2.L02**, long vowels ā ī ū, short against long by ear, and wāw/yā' as vowel or consonant: 19 steps.

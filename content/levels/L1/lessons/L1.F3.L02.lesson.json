@@ -1,0 +1,712 @@
+{
+  "kind": "lesson",
+  "id": "L1.F3.L02",
+  "schemaVersion": "0.2",
+  "contentVersion": 1,
+  "title": {
+    "ar": "",
+    "en": "Heavy and light: ص/س · ض/د · ط/ت · ظ/ذ"
+  },
+  "unit": "L1.F3",
+  "order": 2,
+  "track": "foundations",
+  "estimatedMinutes": 12,
+  "objectives": [
+    {
+      "id": "obj.L1.F3.L02.1",
+      "canDo": "I can say ص ض ط ظ heavy, and keep س د ت ذ light.",
+      "skill": "pronunciation"
+    },
+    {
+      "id": "obj.L1.F3.L02.2",
+      "canDo": "I can hear whether a letter and its vowel are heavy or light.",
+      "skill": "listening"
+    }
+  ],
+  "prerequisites": {
+    "hard": []
+  },
+  "introduces": {
+    "grammar": [
+      "g.emphasis"
+    ]
+  },
+  "recycles": [
+    "s.sad",
+    "s.sin",
+    "s.dad",
+    "s.dal",
+    "s.tta",
+    "s.ta",
+    "s.zza",
+    "s.dhal",
+    "g.long.vowels",
+    "g.shadda",
+    "g.tanwin"
+  ],
+  "steps": [
+    {
+      "id": "ex.L1.F3.L02.01",
+      "type": "explain",
+      "objective": "obj.L1.F3.L02.1",
+      "targets": [
+        "g.emphasis",
+        "s.sad",
+        "s.sin"
+      ],
+      "prompt": {
+        "ar": "سَارَ صَارَ",
+        "en": "Heavy letters (ص ض ط ظ) are said with the back of the tongue raised. They darken the vowels next to them: the ā of ṣāra is deep, as in “father”; the ā of sāra is bright.",
+        "translit": "sā-ra · ṣā-ra"
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "سَارَ",
+            "en": "sāra (to walk): a bright ā",
+            "translit": "sā-ra"
+          },
+          {
+            "ar": "صَارَ",
+            "en": "ṣāra (to become): a deep ā",
+            "translit": "ṣā-ra"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F3.L02.02",
+      "type": "explain",
+      "objective": "obj.L1.F3.L02.2",
+      "targets": [
+        "g.emphasis",
+        "s.sad",
+        "s.dad",
+        "s.tta",
+        "s.zza"
+      ],
+      "prompt": {
+        "ar": "",
+        "en": "Four pairs: light, then heavy. Listen for the vowel as well as the letter."
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "سَيْفٌ صَيْفٌ",
+            "en": "a sword, then summer",
+            "translit": "say-fun · ṣay-fun"
+          },
+          {
+            "ar": "دَرْبٌ ضَرْبٌ",
+            "en": "a path, then a blow",
+            "translit": "dar-bun · ḍar-bun"
+          },
+          {
+            "ar": "تِينٌ طِينٌ",
+            "en": "figs, then clay",
+            "translit": "tī-nun · ṭī-nun"
+          },
+          {
+            "ar": "ذَلَّ ظَلَّ",
+            "en": "to be humbled, then to remain",
+            "translit": "dhal-la · ẓal-la"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F3.L02.03",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L02.2",
+      "targets": [
+        "g.emphasis",
+        "s.sad"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "صَيْفٌ",
+          "en": "ṣayfun (summer)",
+          "translit": "ṣay-fun"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "سَيْفٌ",
+              "en": ""
+            },
+            "errorTag": "sad_vs_sin"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "صَيْفٌ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L02.04",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L02.2",
+      "targets": [
+        "g.emphasis",
+        "s.tta"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "تِينٌ",
+          "en": "tīnun (figs)",
+          "translit": "tī-nun"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "تِينٌ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "طِينٌ",
+              "en": ""
+            },
+            "errorTag": "tta_vs_ta"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L02.05",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L02.2",
+      "targets": [
+        "g.emphasis",
+        "s.dad"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "ضَلَّ",
+          "en": "ḍalla (to go astray)",
+          "translit": "ḍal-la"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "دَلَّ",
+              "en": ""
+            },
+            "errorTag": "dad_vs_dal"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ضَلَّ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L02.06",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L02.2",
+      "targets": [
+        "g.emphasis",
+        "s.dad"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "دَرْبٌ",
+          "en": "darbun (a path)",
+          "translit": "dar-bun"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "ضَرْبٌ",
+              "en": ""
+            },
+            "errorTag": "dad_vs_dal"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "دَرْبٌ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L02.07",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L02.2",
+      "targets": [
+        "g.emphasis",
+        "s.zza"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "ظَلَّ",
+          "en": "ẓalla (to remain)",
+          "translit": "ẓal-la"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "ظَلَّ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ذَلَّ",
+              "en": ""
+            },
+            "errorTag": "zza_vs_dhal"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L02.08",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L02.2",
+      "targets": [
+        "g.emphasis",
+        "s.tta"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "طَابَ",
+          "en": "ṭāba (to be good)",
+          "translit": "ṭā-ba"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "تَابَ",
+              "en": ""
+            },
+            "errorTag": "tta_vs_ta"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "طَابَ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L02.09",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F3.L02.1",
+      "targets": [
+        "g.emphasis",
+        "s.sad"
+      ],
+      "facet": "analyze",
+      "prompt": {
+        "ar": "صَارَ",
+        "en": "Is the ā here bright or deep?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "deep: ص is heavy"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "bright: ص is light"
+            },
+            "errorTag": "emphasis_vowel"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L02.10",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F3.L02.1",
+      "targets": [
+        "g.emphasis",
+        "s.tta"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "",
+        "en": "Which of these is a heavy letter?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "ت",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "emphatic_vs_plain"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ط",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "ذ",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "emphatic_vs_plain"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L02.11",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F3.L02.1",
+      "targets": [
+        "g.emphasis",
+        "s.sin"
+      ],
+      "facet": "analyze",
+      "prompt": {
+        "ar": "سَيْفٌ",
+        "en": "Is the first letter heavy or light?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "light"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "heavy"
+            },
+            "errorTag": "emphatic_vs_plain"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L02.12",
+      "type": "shadow",
+      "objective": "obj.L1.F3.L02.1",
+      "targets": [
+        "g.emphasis",
+        "s.sin",
+        "s.sad"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "سَارَ صَارَ",
+        "en": "Listen, then say it straight after.",
+        "translit": "sā-ra · ṣā-ra"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L02.13",
+      "type": "shadow",
+      "objective": "obj.L1.F3.L02.1",
+      "targets": [
+        "g.emphasis",
+        "s.ta",
+        "s.tta"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "تِينٌ طِينٌ",
+        "en": "Listen, then say it straight after.",
+        "translit": "tī-nun · ṭī-nun"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L02.14",
+      "type": "read_aloud",
+      "objective": "obj.L1.F3.L02.1",
+      "targets": [
+        "g.emphasis",
+        "s.sad",
+        "s.dad"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "صَيْفٌ سَيْفٌ ضَرْبٌ دَرْبٌ",
+        "en": "Read aloud, right to left.",
+        "translit": "ṣay-fun · say-fun · ḍar-bun · dar-bun"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L02.15",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L02.2",
+      "targets": [
+        "g.emphasis",
+        "s.sin"
+      ],
+      "facet": "listen",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "سَارَ",
+          "en": "sāra (to walk)",
+          "translit": "sā-ra"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "صَارَ",
+              "en": ""
+            },
+            "errorTag": "sad_vs_sin"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "سَارَ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L02.16",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L02.2",
+      "targets": [
+        "g.emphasis",
+        "s.zza"
+      ],
+      "facet": "listen",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "نَظِيرٌ",
+          "en": "naẓīrun (an equal)",
+          "translit": "na-ẓī-run"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "نَذِيرٌ",
+              "en": ""
+            },
+            "errorTag": "zza_vs_dhal"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "نَظِيرٌ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L02.17",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F3.L02.1",
+      "targets": [
+        "g.emphasis",
+        "s.dad"
+      ],
+      "facet": "analyze",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which pair is heavy, then light?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "ض, then د"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "د, then ض"
+            },
+            "errorTag": "emphatic_vs_plain"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "ذ, then ظ"
+            },
+            "errorTag": "emphatic_vs_plain"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    }
+  ],
+  "mastery": {
+    "minAccuracy": 0.85,
+    "minFacets": 2,
+    "requireDelayedRecall": true
+  },
+  "sources": [
+    {
+      "book": "ABY1.1",
+      "locator": "Unit 4 sounds, p.94 (ط and ت); Unit 6 sounds, p.148 (ص and س); Unit 8 sounds, p.202 (ض and د)",
+      "relation": "aligned"
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "needsTeacherReview": true,
+    "flags": [
+      "diacritics",
+      "translation",
+      "pronunciation"
+    ],
+    "notes": "Draft note for the reviewer: the pairs are سَيْفٌ / صَيْفٌ (a sword / summer), دَرْبٌ / ضَرْبٌ (a path / a blow), تِينٌ / طِينٌ (figs / clay), ذَلَّ / ظَلَّ (to be humbled / to remain), دَلَّ / ضَلَّ (to point the way / to go astray), تَابَ / طَابَ (to repent / to be good), سَارَ / صَارَ (to walk / to become), نَذِيرٌ / نَظِيرٌ (a warner / an equal). Please check harakat and glosses, and listen for the heavy vowels in each voice. Learners can't yet hear themselves against a recording made by a person: the models are generated voices, so listen to the pairs closely."
+  }
+}

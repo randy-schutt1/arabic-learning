@@ -1621,6 +1621,622 @@
           "relation": "reorders"
         }
       ]
+    },
+    {
+      "id": "g.throat.letters",
+      "name": {
+        "ar": "حُرُوفُ الْحَلْقِ",
+        "en": "The six throat letters"
+      },
+      "level": "use",
+      "explanation": {
+        "short": "Six letters are made in the throat, in three pairs from deep to high: ء ه, then ع ح, then غ خ. In the middle and top pairs, one letter buzzes (ع غ) and one is only breath (ح خ).",
+        "full": "Six Arabic letters are made in the throat. Learn them as three pairs, from the deepest to the highest.\n\nDeepest: hamza (ء), a catch that closes the throat for a moment, and hā' (ه), a light breath like English h.\n\nMiddle: ʿayn (ع), a squeeze of the throat with the voice on, and ḥā' (ح), the same squeeze with only breath: a strong, hoarse h.\n\nHighest, near the mouth: ghayn (غ), a voiced rasp like a light gargle, and khā' (خ), the same rasp with only breath, as in “Bach”.\n\nTouch your throat as you say them: ع and غ buzz; ح and خ don't. English has only ء and ه, so give the other four extra practice.",
+        "table": {
+          "head": [
+            "Where",
+            "With voice",
+            "Only breath"
+          ],
+          "rows": [
+            [
+              "deepest",
+              "ء",
+              "ه"
+            ],
+            [
+              "middle",
+              "ع",
+              "ح"
+            ],
+            [
+              "highest",
+              "غ",
+              "خ"
+            ]
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ar": "عَيْنٌ",
+          "en": "ʿaynun (an eye)",
+          "translit": "ʿay-nun"
+        },
+        {
+          "ar": "حَالٌ",
+          "en": "ḥālun (a state)",
+          "translit": "ḥā-lun"
+        },
+        {
+          "ar": "خَالٌ",
+          "en": "khālun (a maternal uncle)",
+          "translit": "khā-lun"
+        }
+      ],
+      "commonErrors": [
+        {
+          "tag": "ha_vs_hha",
+          "wrong": "a soft English h for ح",
+          "right": "a strong, hoarse ḥ",
+          "why": "ح is made by squeezing the throat; ه is a light breath."
+        },
+        {
+          "tag": "hha_vs_kha",
+          "wrong": "a rasp for ح",
+          "right": "a smooth, hoarse ḥ",
+          "why": "ح is a squeeze in the throat with no scrape; خ rasps higher up."
+        },
+        {
+          "tag": "hamza_vs_ain",
+          "wrong": "a plain catch for ع",
+          "right": "a voiced squeeze",
+          "why": "ء closes the throat for a moment; ع squeezes it with the voice on."
+        },
+        {
+          "tag": "ain_vs_ghain",
+          "wrong": "a gargle for ع",
+          "right": "a squeeze, with no rasp",
+          "why": "غ rasps near the mouth; ع is a smooth squeeze lower down."
+        },
+        {
+          "tag": "throat_order",
+          "wrong": "mixing up the pairs",
+          "right": "ء ه, ع ح, غ خ",
+          "why": "Deepest to highest: ء ه, then ع ح, then غ خ."
+        }
+      ],
+      "dependsOn": [
+        "g.hamza.seats"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "grammar_explanation",
+          "pronunciation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 2 sounds, p.40 (ع and ء); Unit 3 sounds, p.68 (ح and هـ); Unit 7 sounds, p.176 (غ)",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "g.emphasis",
+      "name": {
+        "ar": "الْحُرُوفُ الْمُفَخَّمَةُ",
+        "en": "Heavy letters and their vowels"
+      },
+      "level": "use",
+      "explanation": {
+        "short": "Heavy letters (ص ض ط ظ) are said with the back of the tongue raised. They darken the vowels next to them: the ā of ṣāra is deep, as in “father”; the ā of sāra is bright.",
+        "full": "Four letters are fully heavy: ص ض ط ظ. Each is said like a light partner (س د ت ذ) but with the back of the tongue raised towards the roof of the mouth, so the sound is deep and full.\n\nYou hear the difference most in the vowels. After a heavy letter, a and ā sound deep, close to the a in “father”; after a light one they are bright, closer to the a in “cat”. So sāra (he walked) and ṣāra (it became) differ in the whole syllable, not only the first sound.\n\nخ غ ق are also said with the back of the tongue raised, a little less strongly.\n\nKeep the heavy sound on the letter and its vowel only; the rest of the word stays light.",
+        "table": {
+          "head": [
+            "Light",
+            "Heavy"
+          ],
+          "rows": [
+            [
+              {
+                "ar": "سَيْفٌ",
+                "en": "sayfun (a sword)",
+                "translit": "say-fun"
+              },
+              {
+                "ar": "صَيْفٌ",
+                "en": "ṣayfun (summer)",
+                "translit": "ṣay-fun"
+              }
+            ],
+            [
+              {
+                "ar": "دَرْبٌ",
+                "en": "darbun (a path)",
+                "translit": "dar-bun"
+              },
+              {
+                "ar": "ضَرْبٌ",
+                "en": "ḍarbun (a blow)",
+                "translit": "ḍar-bun"
+              }
+            ],
+            [
+              {
+                "ar": "تِينٌ",
+                "en": "tīnun (figs)",
+                "translit": "tī-nun"
+              },
+              {
+                "ar": "طِينٌ",
+                "en": "ṭīnun (clay)",
+                "translit": "ṭī-nun"
+              }
+            ],
+            [
+              {
+                "ar": "ذَلَّ",
+                "en": "dhalla (to be humbled)",
+                "translit": "dhal-la"
+              },
+              {
+                "ar": "ظَلَّ",
+                "en": "ẓalla (to remain)",
+                "translit": "ẓal-la"
+              }
+            ]
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ar": "سَارَ",
+          "en": "sāra (to walk)",
+          "translit": "sā-ra"
+        },
+        {
+          "ar": "صَارَ",
+          "en": "ṣāra (to become)",
+          "translit": "ṣā-ra"
+        }
+      ],
+      "commonErrors": [
+        {
+          "tag": "sad_vs_sin",
+          "wrong": "a light s for ص",
+          "right": "a heavy ṣ",
+          "why": "Raise the back of the tongue, and let the vowel go deep."
+        },
+        {
+          "tag": "dad_vs_dal",
+          "wrong": "a light d for ض",
+          "right": "a heavy ḍ",
+          "why": "ض is a d with the back of the tongue raised."
+        },
+        {
+          "tag": "tta_vs_ta",
+          "wrong": "a light t for ط",
+          "right": "a heavy ṭ",
+          "why": "ط is a t with the back of the tongue raised, and no puff of air."
+        },
+        {
+          "tag": "zza_vs_dhal",
+          "wrong": "a light dh for ظ",
+          "right": "a heavy ẓ",
+          "why": "ظ is ذ with the back of the tongue raised."
+        },
+        {
+          "tag": "emphasis_vowel",
+          "wrong": "a bright a after a heavy letter",
+          "right": "a deep a, as in “father”",
+          "why": "A heavy letter darkens the vowel next to it."
+        },
+        {
+          "tag": "emphatic_vs_plain",
+          "wrong": "taking a light letter for a heavy one",
+          "right": "ص ض ط ظ are the heavy four",
+          "why": "Their light partners are س د ت ذ."
+        }
+      ],
+      "dependsOn": [
+        "g.long.vowels"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "grammar_explanation",
+          "pronunciation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 4 sounds, p.94 (ط and ت); Unit 6 sounds, p.148 (ص and س); Unit 8 sounds, p.202 (ض and د)",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "g.qaf.kaf",
+      "name": {
+        "ar": "الْقَافُ وَالْكَافُ",
+        "en": "Qāf, kāf and ghayn"
+      },
+      "level": "use",
+      "explanation": {
+        "short": "Qāf is made further back than kāf, at the very back of the mouth, where you gargle; kāf is where English k is. Ghayn is made where qāf is, but rasps instead of stopping.",
+        "full": "Kāf (ك) is the English k: the back of the tongue touches the soft part of the roof of the mouth.\n\nQāf (ق) is made further back still, at the very back of the mouth, where you gargle. The tongue stops the air there for a moment, with no puff of air after it. It sounds deeper than k, and the vowel after it darkens a little. Qalbun is a heart; kalbun is a dog.\n\nGhayn (غ) is made in the same place as qāf, but the air never stops: it rasps through, like a light gargle. Ghalaba means he defeated; qalaba means he turned over.",
+        "table": {
+          "head": [
+            "Letter",
+            "Where",
+            "How"
+          ],
+          "rows": [
+            [
+              "ك",
+              "soft roof of the mouth",
+              "a stop, like k"
+            ],
+            [
+              "ق",
+              "the very back of the mouth",
+              "a deeper stop"
+            ],
+            [
+              "غ",
+              "the very back of the mouth",
+              "a voiced rasp"
+            ]
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ar": "قَلْبٌ",
+          "en": "qalbun (a heart)",
+          "translit": "qal-bun"
+        },
+        {
+          "ar": "كَلْبٌ",
+          "en": "kalbun (a dog)",
+          "translit": "kal-bun"
+        }
+      ],
+      "commonErrors": [
+        {
+          "tag": "kaf_vs_qaf",
+          "wrong": "an English k for ق",
+          "right": "a deeper q",
+          "why": "ق is made further back than ك, where you gargle."
+        },
+        {
+          "tag": "qaf_vs_ghain",
+          "wrong": "a rasp for ق",
+          "right": "a short stop",
+          "why": "ق stops the air; غ lets it rasp through."
+        }
+      ],
+      "dependsOn": [
+        "g.throat.letters"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "grammar_explanation",
+          "pronunciation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 5 sounds, p.122 (ق and ك); Unit 7 sounds, p.176 (غ and ق)",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "g.interdentals",
+      "name": {
+        "ar": "الْحُرُوفُ اللِّثَوِيَّةُ",
+        "en": "Tongue-between-teeth letters: ث ذ ظ"
+      },
+      "level": "use",
+      "explanation": {
+        "short": "Three letters put the tip of the tongue between the teeth: ث (th in “think”), ذ (th in “this”) and heavy ظ. Don't turn them into s, z, t or d.",
+        "full": "For ث ذ ظ, let the tip of your tongue rest lightly between your upper and lower teeth and push air past it.\n\nث is the th of “think”, with no voice. ذ is the th of “this”, with the voice on. ظ is ذ said heavy, with the back of the tongue raised.\n\nMany speakers of other languages turn these into s or t (for ث) and z or d (for ذ). That changes the word: thāra means he rose up; sāra means he walked. Dalīlun is a guide; dhalīlun means humble.\n\nIf you're unsure, check in a mirror: you should see the tip of your tongue.",
+        "table": {
+          "head": [
+            "Letter",
+            "Like",
+            "Not"
+          ],
+          "rows": [
+            [
+              "ث",
+              "th in “think”",
+              "s or t"
+            ],
+            [
+              "ذ",
+              "th in “this”",
+              "z or d"
+            ],
+            [
+              "ظ",
+              "a heavy ذ",
+              "z or ḍ"
+            ]
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ar": "ثَارَ",
+          "en": "thāra (to rise up)",
+          "translit": "thā-ra"
+        },
+        {
+          "ar": "ذَلِيلٌ",
+          "en": "dhalīlun (humble)",
+          "translit": "dha-lī-lun"
+        }
+      ],
+      "commonErrors": [
+        {
+          "tag": "sin_vs_tha",
+          "wrong": "s for ث",
+          "right": "th as in “think”",
+          "why": "Put the tongue tip between the teeth."
+        },
+        {
+          "tag": "ta_vs_tha",
+          "wrong": "t for ث",
+          "right": "th as in “think”",
+          "why": "ث lets the air flow; ت stops it."
+        },
+        {
+          "tag": "dhal_vs_zay",
+          "wrong": "z for ذ",
+          "right": "th as in “this”",
+          "why": "Put the tongue tip between the teeth, with the voice on."
+        },
+        {
+          "tag": "dal_vs_dhal",
+          "wrong": "d for ذ",
+          "right": "th as in “this”",
+          "why": "ذ lets the air flow; د stops it."
+        }
+      ],
+      "dependsOn": [
+        "g.emphasis"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "grammar_explanation",
+          "pronunciation",
+          "diacritics"
+        ],
+        "notes": "Draft note for the reviewer: the Arabic name given (اللثوية, the classical name for ث ذ ظ) may be unfamiliar; change it if you prefer a plainer one."
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "no single ABY1.1 page; the sounds appear across Units 1–8",
+          "relation": "fills_gap"
+        }
+      ]
+    },
+    {
+      "id": "g.ra.lam",
+      "name": {
+        "ar": "الرَّاءُ وَاللَّامُ",
+        "en": "Rā' and lām"
+      },
+      "level": "use",
+      "explanation": {
+        "short": "Rā' is one quick tap of the tongue tip behind the upper teeth, like tt in American “butter”, never the English r. Doubled, it becomes a short roll. Lām is a clear l, as in “leaf”.",
+        "full": "Rā' (ر) is a tap: the tip of the tongue flicks once against the ridge just behind the upper teeth, like the tt in American “butter” or the r in Spanish “pero”. Don't curl the tongue back as for English r, and don't drop it at the end of a word: baḥrun, nārun.\n\nA doubled rā' (رّ), as in marra, is a short roll of two or three taps.\n\nLām (ل) is always a clear l, with the tongue tip on the same ridge, as in “leaf”, never the dark l of “full”.\n\nAny doubled letter is held a moment longer: ḥamāmun means pigeons; ḥammāmun is a bathroom.",
+        "table": {
+          "head": [
+            "Sound",
+            "Example",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "one tap",
+              {
+                "ar": "رَجُلٌ",
+                "en": "rajulun",
+                "translit": "ra-ju-lun"
+              },
+              "a man"
+            ],
+            [
+              "a short roll",
+              {
+                "ar": "مَرَّ",
+                "en": "marra",
+                "translit": "mar-ra"
+              },
+              "he passed by"
+            ],
+            [
+              "clear l",
+              {
+                "ar": "لَيْلٌ",
+                "en": "laylun",
+                "translit": "lay-lun"
+              },
+              "a night"
+            ]
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ar": "بَحْرٌ",
+          "en": "baḥrun (a sea)",
+          "translit": "baḥ-run"
+        },
+        {
+          "ar": "مَرَّ",
+          "en": "marra (to pass by)",
+          "translit": "mar-ra"
+        },
+        {
+          "ar": "لَيْلٌ",
+          "en": "laylun (a night)",
+          "translit": "lay-lun"
+        }
+      ],
+      "commonErrors": [
+        {
+          "tag": "ra_english",
+          "wrong": "an English r, with the tongue curled back",
+          "right": "one quick tap",
+          "why": "Arabic ر is a tap of the tongue tip."
+        },
+        {
+          "tag": "ra_vs_ghain",
+          "wrong": "a rasp at the back of the mouth for ر",
+          "right": "a tap at the front",
+          "why": "A rasp at the back is غ; ر is made with the tongue tip."
+        },
+        {
+          "tag": "shadda_missed",
+          "wrong": "ḥamāmun for حَمَّامٌ",
+          "right": "ḥammāmun",
+          "why": "A doubled letter is held a moment longer."
+        },
+        {
+          "tag": "shadda_added",
+          "wrong": "ḥammāmun for حَمَامٌ",
+          "right": "ḥamāmun",
+          "why": "With no shadda, say the letter once."
+        }
+      ],
+      "dependsOn": [
+        "g.shadda"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "grammar_explanation",
+          "pronunciation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "no single ABY1.1 page",
+          "relation": "fills_gap"
+        }
+      ]
+    },
+    {
+      "id": "g.length.in.flow",
+      "name": {
+        "ar": "",
+        "en": "Keeping vowel length at speed"
+      },
+      "level": "use",
+      "explanation": {
+        "short": "Reading faster, keep every long vowel long and every short vowel short: ʿalamun is a flag, ʿālamun the world. Stressing a syllable makes it stronger, never longer.",
+        "full": "When you read faster, two things go wrong easily: long vowels get clipped, and short vowels get stretched where you put the beat of the word. Both can change the word.\n\nʿalamun (عَلَمٌ) is a flag; ʿālamun (عَالَمٌ) is the world. Jamalun (جَمَلٌ) is a camel; jamālun (جَمَالٌ) is beauty.\n\nSo keep the long vowels about twice as long as the short ones, whatever the speed. Every word has a syllable you say a little more strongly; make it louder if you like, but never longer.\n\nPractise at an easy speed first, then faster, listening for the same lengths.",
+        "table": {
+          "head": [
+            "Short",
+            "Long"
+          ],
+          "rows": [
+            [
+              {
+                "ar": "عَلَمٌ",
+                "en": "ʿalamun (a flag)",
+                "translit": "ʿa-la-mun"
+              },
+              {
+                "ar": "عَالَمٌ",
+                "en": "ʿālamun (a world)",
+                "translit": "ʿā-la-mun"
+              }
+            ],
+            [
+              {
+                "ar": "جَمَلٌ",
+                "en": "jamalun (a camel)",
+                "translit": "ja-ma-lun"
+              },
+              {
+                "ar": "جَمَالٌ",
+                "en": "jamālun (beauty)",
+                "translit": "ja-mā-lun"
+              }
+            ]
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ar": "عَلَمٌ",
+          "en": "ʿalamun (a flag)",
+          "translit": "ʿa-la-mun"
+        },
+        {
+          "ar": "عَالَمٌ",
+          "en": "ʿālamun (a world)",
+          "translit": "ʿā-la-mun"
+        }
+      ],
+      "commonErrors": [
+        {
+          "tag": "long_vs_short_vowel",
+          "wrong": "clipping a long vowel",
+          "right": "hold it about twice as long",
+          "why": "Length is part of the word: ʿālamun is not ʿalamun."
+        },
+        {
+          "tag": "short_made_long",
+          "wrong": "stretching a short vowel to stress it",
+          "right": "keep it short",
+          "why": "Stress makes a syllable louder, never longer."
+        }
+      ],
+      "dependsOn": [
+        "g.long.vowels"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "grammar_explanation",
+          "pronunciation",
+          "diacritics"
+        ],
+        "notes": "Draft note for the reviewer: the Arabic name of this point is left blank; give one if you'd like it shown. Stress is kept to one safe rule (it never lengthens a vowel); say if you want stress taught in more detail."
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "no single ABY1.1 page",
+          "relation": "fills_gap"
+        }
+      ]
     }
   ]
 }

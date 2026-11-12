@@ -1,0 +1,756 @@
+{
+  "kind": "lesson",
+  "id": "L1.F3.L03",
+  "schemaVersion": "0.2",
+  "contentVersion": 1,
+  "title": {
+    "ar": "",
+    "en": "ق and ك, غ and ق, and ث ذ ظ"
+  },
+  "unit": "L1.F3",
+  "order": 3,
+  "track": "foundations",
+  "estimatedMinutes": 13,
+  "objectives": [
+    {
+      "id": "obj.L1.F3.L03.1",
+      "canDo": "I can say ق further back than ك, and tell it from غ.",
+      "skill": "pronunciation"
+    },
+    {
+      "id": "obj.L1.F3.L03.2",
+      "canDo": "I can hear ق from ك and from غ.",
+      "skill": "listening"
+    },
+    {
+      "id": "obj.L1.F3.L03.3",
+      "canDo": "I can say ث ذ ظ with the tongue between the teeth.",
+      "skill": "pronunciation"
+    }
+  ],
+  "prerequisites": {
+    "hard": []
+  },
+  "introduces": {
+    "grammar": [
+      "g.qaf.kaf",
+      "g.interdentals"
+    ]
+  },
+  "recycles": [
+    "s.qaf",
+    "s.kaf",
+    "s.ghain",
+    "s.tha",
+    "s.dhal",
+    "s.zza",
+    "s.sin",
+    "s.ta",
+    "s.dal",
+    "g.emphasis",
+    "g.throat.letters",
+    "g.shadda",
+    "g.long.vowels"
+  ],
+  "steps": [
+    {
+      "id": "ex.L1.F3.L03.01",
+      "type": "explain",
+      "objective": "obj.L1.F3.L03.1",
+      "targets": [
+        "g.qaf.kaf",
+        "s.qaf",
+        "s.kaf"
+      ],
+      "prompt": {
+        "ar": "قَلْبٌ كَلْبٌ",
+        "en": "Qāf is made further back than kāf, at the very back of the mouth, where you gargle; kāf is where English k is. Ghayn is made where qāf is, but rasps instead of stopping.",
+        "translit": "qal-bun · kal-bun"
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "قَلْبٌ",
+            "en": "qalbun (a heart)",
+            "translit": "qal-bun"
+          },
+          {
+            "ar": "كَلْبٌ",
+            "en": "kalbun (a dog)",
+            "translit": "kal-bun"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F3.L03.02",
+      "type": "explain",
+      "objective": "obj.L1.F3.L03.1",
+      "targets": [
+        "g.qaf.kaf",
+        "s.ghain"
+      ],
+      "prompt": {
+        "ar": "",
+        "en": "Ghayn and qāf are made in the same place. Qāf stops the air for a moment; ghayn lets it rasp through."
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "قَلَبَ",
+            "en": "qalaba (to turn over)",
+            "translit": "qa-la-ba"
+          },
+          {
+            "ar": "غَلَبَ",
+            "en": "ghalaba (to defeat)",
+            "translit": "gha-la-ba"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F3.L03.03",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L03.2",
+      "targets": [
+        "g.qaf.kaf",
+        "s.qaf"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "قَلْبٌ",
+          "en": "qalbun (a heart)",
+          "translit": "qal-bun"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "كَلْبٌ",
+              "en": ""
+            },
+            "errorTag": "kaf_vs_qaf"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "قَلْبٌ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L03.04",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L03.2",
+      "targets": [
+        "g.qaf.kaf",
+        "s.kaf"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "كَالَ",
+          "en": "kāla (to measure out)",
+          "translit": "kā-la"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "كَالَ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "قَالَ",
+              "en": ""
+            },
+            "errorTag": "kaf_vs_qaf"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L03.05",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L03.2",
+      "targets": [
+        "g.qaf.kaf",
+        "s.qaf"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "قَلَبَ",
+          "en": "qalaba (to turn over)",
+          "translit": "qa-la-ba"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "غَلَبَ",
+              "en": ""
+            },
+            "errorTag": "qaf_vs_ghain"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "قَلَبَ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L03.06",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F3.L03.1",
+      "targets": [
+        "g.qaf.kaf",
+        "s.qaf"
+      ],
+      "facet": "analyze",
+      "prompt": {
+        "ar": "",
+        "en": "Which letter is made further back in the mouth?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "ق",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ك",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "kaf_vs_qaf"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L03.07",
+      "type": "explain",
+      "objective": "obj.L1.F3.L03.3",
+      "targets": [
+        "g.interdentals",
+        "s.tha",
+        "s.dhal",
+        "s.zza"
+      ],
+      "prompt": {
+        "ar": "ثَ ذَ ظَ",
+        "en": "Three letters put the tip of the tongue between the teeth: ث (th in “think”), ذ (th in “this”) and heavy ظ. Don't turn them into s, z, t or d.",
+        "translit": "tha · dha · ẓa"
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "ثَارَ",
+            "en": "thāra (to rise up)",
+            "translit": "thā-ra"
+          },
+          {
+            "ar": "ذَلِيلٌ",
+            "en": "dhalīlun (humble)",
+            "translit": "dha-lī-lun"
+          },
+          {
+            "ar": "نَظِيرٌ",
+            "en": "naẓīrun (an equal)",
+            "translit": "na-ẓī-run"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F3.L03.08",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L03.3",
+      "targets": [
+        "g.interdentals",
+        "s.tha"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "ثَارَ",
+          "en": "thāra (to rise up)",
+          "translit": "thā-ra"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "سَارَ",
+              "en": ""
+            },
+            "errorTag": "sin_vs_tha"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ثَارَ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L03.09",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L03.3",
+      "targets": [
+        "g.interdentals",
+        "s.ta"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "تَمَّ",
+          "en": "tamma (to be completed)",
+          "translit": "tam-ma"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "ثَمَّ",
+              "en": ""
+            },
+            "errorTag": "ta_vs_tha"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "تَمَّ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L03.10",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L03.3",
+      "targets": [
+        "g.interdentals",
+        "s.dal"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "دَلِيلٌ",
+          "en": "dalīlun (a guide)",
+          "translit": "da-lī-lun"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "دَلِيلٌ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ذَلِيلٌ",
+              "en": ""
+            },
+            "errorTag": "dal_vs_dhal"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L03.11",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L03.3",
+      "targets": [
+        "g.interdentals",
+        "s.dhal"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "ذَلَّ",
+          "en": "dhalla (to be humbled)",
+          "translit": "dhal-la"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "زَلَّ",
+              "en": ""
+            },
+            "errorTag": "dhal_vs_zay"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ذَلَّ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L03.12",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F3.L03.3",
+      "targets": [
+        "g.interdentals",
+        "s.tha"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "",
+        "en": "Which letter is said with the tongue between the teeth?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "س",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "sin_vs_tha"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ث",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "ت",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "ta_vs_tha"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L03.13",
+      "type": "shadow",
+      "objective": "obj.L1.F3.L03.2",
+      "targets": [
+        "g.qaf.kaf",
+        "s.qaf",
+        "s.kaf"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "قَلْبٌ كَلْبٌ",
+        "en": "Listen, then say it straight after.",
+        "translit": "qal-bun · kal-bun"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L03.14",
+      "type": "shadow",
+      "objective": "obj.L1.F3.L03.3",
+      "targets": [
+        "g.interdentals",
+        "s.tha",
+        "s.dhal",
+        "s.zza"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "ثَ ذَ ظَ",
+        "en": "Listen, then say it straight after.",
+        "translit": "tha · dha · ẓa"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L03.15",
+      "type": "read_aloud",
+      "objective": "obj.L1.F3.L03.2",
+      "targets": [
+        "g.qaf.kaf",
+        "g.interdentals",
+        "s.qaf",
+        "s.kaf",
+        "s.tha",
+        "s.sin"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "قَالَ كَالَ ثَارَ سَارَ",
+        "en": "Read aloud, right to left.",
+        "translit": "qā-la · kā-la · thā-ra · sā-ra"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L03.16",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L03.2",
+      "targets": [
+        "g.qaf.kaf",
+        "s.qaf"
+      ],
+      "facet": "listen",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "قِي",
+          "en": "qī",
+          "translit": "qī"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "كِي",
+              "en": ""
+            },
+            "errorTag": "kaf_vs_qaf"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "قِي",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L03.17",
+      "type": "minimal_pair",
+      "objective": "obj.L1.F3.L03.3",
+      "targets": [
+        "g.interdentals",
+        "s.dhal"
+      ],
+      "facet": "listen",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "ذَهَبٌ",
+          "en": "dhahabun (gold)",
+          "translit": "dha-ha-bun"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "ذَهَبٌ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "زَهَبٌ",
+              "en": ""
+            },
+            "errorTag": "dhal_vs_zay"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F3.L03.18",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F3.L03.3",
+      "targets": [
+        "g.interdentals",
+        "s.zza"
+      ],
+      "facet": "recognize",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which is the heavy one of the three tongue-between-teeth letters?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "ذ",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "zza_vs_dhal"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ث",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "emphatic_vs_plain"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "ظ",
+              "en": "",
+              "diacritics": "none"
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    }
+  ],
+  "mastery": {
+    "minAccuracy": 0.85,
+    "minFacets": 2,
+    "requireDelayedRecall": true
+  },
+  "sources": [
+    {
+      "book": "ABY1.1",
+      "locator": "Unit 5 sounds, p.122 (ق and ك); Unit 7 sounds, p.176 (غ and ق); ث ذ ظ fill a gap",
+      "relation": "aligned"
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "needsTeacherReview": true,
+    "flags": [
+      "diacritics",
+      "translation",
+      "pronunciation"
+    ],
+    "notes": "Draft note for the reviewer: the pairs are قَلْبٌ / كَلْبٌ (a heart / a dog), قَالَ / كَالَ (he said / he measured out), قَلَبَ / غَلَبَ (he turned over / he defeated), ثَارَ / سَارَ (he rose up / he walked), ثَمَّ / تَمَّ (there / it was completed), ذَلِيلٌ / دَلِيلٌ (humble / a guide), ذَلَّ / زَلَّ (he was humbled / he slipped), and ذَهَبٌ (gold). زَهَبٌ is a made-up spelling. Please check harakat and glosses. Learners can't yet hear themselves against a recording made by a person: the models are generated voices, so listen to the pairs closely."
+  }
+}
