@@ -14,7 +14,7 @@ Order: (1) lesson resume, (2) an actionable exit check, (3) the pilot phone layo
 - The recap says "Ready for the next lesson" or "Not ready to move on yet", names the skills and items to practise, and links to targeted practice and the check again; Today offers the same.
 - Course (was Path) opens on the current unit; Today shows Start or Resume with what the lesson teaches and its time; F1.L01 and F2.L01 have the Learn → Practice → Check strip, the worked example with audio, and (F2.L01) a warm-up from F1.
 - Details in the changelog; decisions (including the open one: rechecks reuse the exit questions) in the decision log.
-- **Not yet checked on a real phone or the live site.**
+- **Preview deployed 2026-11-12** (owner's yes; not production): https://arabic-learning-rcy26yok2-brightwaveai-7821s-projects.vercel.app, build `mwe16hng`. Hosted browser tests: 132 pass. It needs a Vercel login (Deployment Protection); its saved progress is separate from production's. **Not yet checked on a real phone.**
 
 ## Completed
 - Source analysis of ABY1.1 and MAR1, with page citations (`docs/curriculum/source-notes/`)

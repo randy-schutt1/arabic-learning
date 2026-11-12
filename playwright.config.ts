@@ -4,6 +4,9 @@ import { defineConfig, devices } from '@playwright/test';
 // on a separate port. Set E2E_BASE_URL to run them against a deployed copy.
 const PORT = Number(process.env.E2E_PORT ?? 3047);
 const HOSTED = process.env.E2E_BASE_URL;
+// A protected Vercel preview: the short-lived development token from `vercel env pull` (never
+// committed or printed), sent as Vercel's Trusted Sources header. Unset for local runs and production.
+const PROTECTION = HOSTED && process.env.VERCEL_OIDC_TOKEN ? { 'x-vercel-trusted-oidc-idp-token': process.env.VERCEL_OIDC_TOKEN } : undefined;
 
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -21,6 +24,7 @@ export default defineConfig({
     trace: 'retain-on-failure',
     serviceWorkers: 'allow',
     locale: 'en-US',
+    ...(PROTECTION ? { extraHTTPHeaders: PROTECTION } : {}),
   },
   webServer: HOSTED
     ? undefined
