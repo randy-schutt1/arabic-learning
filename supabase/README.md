@@ -14,14 +14,21 @@ Holds the teacher's review decisions (M7). Profiles and sync arrive in M8, in th
 
 ## Accounts and sync (Course 1 step 4): `migrations/20261112200000_arabic_learning_accounts.sql`
 
-**Not applied.** Built and tested locally on 2026-11-12 (branch `course1-m4-google-sync`). Applying it, and each live setting below, needs the owner's yes at the time.
+**Applied on 2026-11-12 at the owner's "Yes, set it up"**, in one transaction, and recorded in the migration history as `20261112200000` (58 versions before, 59 after). Built and tested first on branch `course1-m4-google-sync`.
+
+- **Before:** `arabic_learning` held only `content_reviews` and `teacher_codes`; `postgres` may reference `auth.users`. A dry run on the real database inside a transaction that rolled back made 5 tables and 10 functions, then left 2 tables.
+- **Read back after:** five tables, each with row level security on and forced; ten functions, none a security definer; the three new tables empty; the schema still in the exposed list. `notify pgrst, 'reload schema'` was sent.
+- **Access on the real database, in a transaction that rolled back** (no user was added to `auth.users`): a signed-in user with no profile got `{"learner": null}`, pulled nothing, saw 0 learners and 0 events, and was refused (42501) pushing before claiming and updating events; the `anon` role was refused (42501) calling `my_learner` and reading events.
+- **Through the real API, with the public key:** `my_learner` 401 (42501); the review function `whoami` still 200 `{"teacher": null}`.
+- **Google provider:** on. The authorize endpoint sends the browser to `accounts.google.com` with Supabase's own callback (`…supabase.co/auth/v1/callback`), so nothing changes in Google Cloud.
+- **Not yet done:** the redirect list (step 2 below) and reading the sign-up and consent-screen settings (steps 4–5). Not yet seen: a real Google sign-in reaching the app.
 
 - **What it adds:** `learners` (one profile per Google account, each profile in one account), `events` (append-only, stored once per id), `docs` (settings, lesson runs, test attempts and packs, by version), a change sequence, and four functions: `my_learner`, `claim_learner`, `push_changes`, `pull_changes`. Row level security on and forced; every row is `user_id = auth.uid()`; the `anon` role gets nothing; no function is a security definer. It reads the `auth` schema (a foreign key to `auth.users`, so deleting an Auth user deletes its rows here) and changes nothing outside `arabic_learning`.
 - **How it was checked:** `tests/unit/cloud-accounts.test.ts` (10 tests, two users and a signed-out caller, on in-process Postgres with Supabase's `auth.uid()` stubbed) and `tests/unit/cloud-schema.test.ts` (the whole schema's tables, functions and column grants). Four weakened versions (another user's events readable, events updatable, a stale document accepted, events insertable for anyone) each fail a test. `tests/unit/sync.test.ts` (7) runs the app's sync service against it; `tests/e2e/account.spec.ts` (6, WebKit and Chromium) runs the real browser sign-in redirect against a stand-in for Supabase Auth.
 
 ### What a live test needs (each at the owner's yes)
 
-1. **Apply the migration**, in one transaction, as for the first one: `{ echo 'begin;'; cat supabase/migrations/20261112200000_arabic_learning_accounts.sql; echo 'commit;'; } > /tmp/apply.sql`, then `supabase db query --linked -f /tmp/apply.sql` and `supabase migration repair --status applied 20261112200000 --linked`. Read back: five tables with RLS forced, ten functions, none a definer, the new tables empty. Then `notify pgrst, 'reload schema'` (the schema is already exposed).
+1. ~~**Apply the migration**~~ (done 2026-11-12, above), in one transaction, as for the first one: `{ echo 'begin;'; cat supabase/migrations/20261112200000_arabic_learning_accounts.sql; echo 'commit;'; } > /tmp/apply.sql`, then `supabase db query --linked -f /tmp/apply.sql` and `supabase migration repair --status applied 20261112200000 --linked`. Read back: five tables with RLS forced, ten functions, none a definer, the new tables empty. Then `notify pgrst, 'reload schema'` (the schema is already exposed).
 2. **Supabase → Authentication → URL Configuration → Redirect URLs: append** (never replace; the other apps use this list):
    - `https://arabic-learning-three.vercel.app/settings/`
    - `https://arabic-learning-*-brightwaveai-7821s-projects.vercel.app/settings/` (previews)

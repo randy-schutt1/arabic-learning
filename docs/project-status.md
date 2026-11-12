@@ -163,7 +163,7 @@ Each milestone ends with a commit on a feature branch, plus checks. Merging to `
 | M10 | Today, Path and Progress screens; remediation UI; review session | All of the UAT passes |
 | M11 | Release: QA checklist, UAT with the owner, deploy (owner's yes), live Principle 7 check, portfolio status set to MVP | Definition of Done in the build standard is met |
 
-**Step 4 (branch `course1-m4-google-sync`), built and checked locally:** Google sign-in, an account each, import of a chosen profile, sync with visible pending saves, reconnect, account switching and recovery on a new device; ownership enforced by row level security and tested with two users. **Not live:** the migration is not applied, and the Supabase redirect list, Google consent-screen test users and sign-ups need checking (`supabase/README.md` lists each, for the owner's yes).
+**Step 4 (branch `course1-m4-google-sync`), built and checked locally:** Google sign-in, an account each, import of a chosen profile, sync with visible pending saves, reconnect, account switching and recovery on a new device; ownership enforced by row level security and tested with two users. **The accounts migration is applied** to the shared project (2026-11-12, owner's yes; read back and access-checked, see `supabase/README.md`). Still needed before a live sign-in: the redirect list in Supabase's dashboard, and a look at sign-ups and the Google consent screen. The app code is not deployed.
 
 ## Blockers
 - None.
