@@ -1,6 +1,6 @@
 # Project Status — Arabic Learning
 
-**Current phase:** live at https://arabic-learning-three.vercel.app. **The review gate is suspended (owner, 2026-11-12):** every written lesson is open to the learners, the owner and his wife, who report problems themselves. 25 lessons live: all of Foundations (F1–F4), and U01.L05. Review still works but is optional. **F4 (L01–L04) is live** (2026-11-12), and **the Foundations checkpoint is live** (deployed 2026-11-12): passing it opens Unit 1. **Unit 1 L01–L04 and L06 are written** (batch 6, branch `m9-batch6-unit1`, not yet deployed), so Unit 1 has all six lessons. Next: the Qur'an Bridge 1 lesson and the Unit 1 test, then sync (M8b)
+**Current phase:** live at https://arabic-learning-three.vercel.app. **The review gate is suspended (owner, 2026-11-12):** every written lesson is open to the learners, the owner and his wife, who report problems themselves. 30 lessons live: all of Foundations (F1–F4), and all six Unit 1 lessons. Review still works but is optional. **F4 (L01–L04) is live** (2026-11-12), and **the Foundations checkpoint is live** (deployed 2026-11-12): passing it opens Unit 1. **Unit 1 L01–L04 and L06 are live** (batch 6, deployed 2026-11-12), so Unit 1 has all six lessons. Next: the Qur'an Bridge 1 lesson and the Unit 1 test, then sync (M8b)
 **Overall status:** plan approved 2026-11-10; building
 **Last updated:** 2026-11-12
 

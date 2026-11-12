@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-### M9 content, batch 6: Unit 1 lessons L01–L04 and L06 (branch `m9-batch6-unit1`, not deployed)
+### M9 content, batch 6: Unit 1 lessons L01–L04 and L06 (deployed 2026-11-12)
 - **U01.L01**, greeting and reply: وَعَلَيْكُمُ السَّلَامُ, كَيْفَ حَالُكَ / حَالُكِ؟, بِخَيْرٍ, أَهْلًا وَسَهْلًا and أَهْلًا بِكَ / بِكِ, with two short dialogues: 25 steps.
 - **U01.L02**, my name is…: اسْمٌ, اسْمِي, مَا اسْمُكَ / اسْمُكِ؟, وَأَنْتَ / وَأَنْتِ؟, تَشَرَّفْنَا, and noticing the endings -ī, -ka, -ki: 24 steps.
 - **U01.L03**, pronouns and sentences with no “is”: أَنَا, أَنْتَ / أَنْتِ, هُوَ / هِيَ, هُنَا: 22 steps.
@@ -13,6 +13,7 @@
 - **Audio:** 288 new clips (96 texts in 3 voices). The Qur'an guard refused هُوَ خَالِدٌ (a run of Qur'anic words); the exit question that used it now asks for أَنَا هُنَا. No new refusals remain.
 - **Tests:** the checkpoint browser tests now expect U01.L01, not L05, to open when the checkpoint is passed.
 - Checks (`npm run check`): 216 unit and 140 browser tests pass.
+- **Deployed 2026-11-12** at the owner's "Yes, merge and deploy": 30 lessons live, all six of Unit 1. Hosted browser tests 123 pass (2 local-only skipped); the live Principle 7 update check passed all 12 checks.
 
 ### The checkpoint screen: the Foundations checkpoint can be taken, and passing it opens Unit 1 (deployed 2026-11-12)
 - **`/checkpoint/?id=L1.F4.CP`:** what the test covers and the pass marks, then the questions, then the result by area (letters and their sounds, letters inside words, reading with all the marks, long and short vowels) with what to practise for any area short of its mark.
