@@ -38,9 +38,14 @@ export function cloudConfig(): CloudConfig | null {
   return { url, key };
 }
 
-export async function callCloud<T>(fn: string, args: Record<string, unknown>, teacherCode: string): Promise<T> {
+/**
+ * Calls a function of the arabic_learning schema. `as`: a teacher code (sent in its header, as the
+ * anon role), or a signed-in learner's access token (as the authenticated role; Course 1 step 4).
+ */
+export async function callCloud<T>(fn: string, args: Record<string, unknown>, as: string | { accessToken: string }): Promise<T> {
   const config = cloudConfig();
-  if (!config) throw new CloudError('not-configured', 'This copy of the app has no database to send reviews to.');
+  const signedIn = typeof as === 'object';
+  if (!config) throw new CloudError('not-configured', signedIn ? 'This copy of the app has no account service.' : 'This copy of the app has no database to send reviews to.');
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   let response: Response;
@@ -51,11 +56,11 @@ export async function callCloud<T>(fn: string, args: Record<string, unknown>, te
       cache: 'no-store',
       headers: {
         apikey: config.key,
-        Authorization: `Bearer ${config.key}`,
+        Authorization: `Bearer ${signedIn ? as.accessToken : config.key}`,
         'Content-Type': 'application/json',
         'Content-Profile': SCHEMA,
         'Accept-Profile': SCHEMA,
-        [TEACHER_HEADER]: teacherCode,
+        ...(signedIn ? {} : { [TEACHER_HEADER]: as }),
       },
       body: JSON.stringify(args),
       signal: controller.signal,
@@ -76,7 +81,8 @@ export async function callCloud<T>(fn: string, args: Record<string, unknown>, te
   if (response.ok) return body as T;
   const code = (body as { code?: string } | null)?.code;
   const detail = (body as { message?: string } | null)?.message ?? `HTTP ${response.status}`;
-  if (code === '42501') throw new CloudError('denied', 'This teacher code is not accepted.', code);
+  if (response.status === 401 && signedIn) throw new CloudError('denied', 'Your sign-in has expired. Sign in again.', code ?? 'PGRST303');
+  if (code === '42501') throw new CloudError('denied', signedIn ? 'Your account refused this. Sign in again.' : 'This teacher code is not accepted.', code);
   if (response.status >= 500 || response.status === 429 || response.status === 408) throw new CloudError('unavailable', 'The database is busy or down. Try again in a minute.', code);
   throw new CloudError('rejected', detail, code);
 }

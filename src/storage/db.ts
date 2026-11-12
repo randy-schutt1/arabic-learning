@@ -6,7 +6,7 @@ import Dexie, { type Table } from 'dexie';
 import type { LearnerEvent } from '@/domain/types';
 
 export const DB_NAME = 'arabic-learning';
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 export interface ProfileRow {
   id: string;
@@ -74,11 +74,27 @@ export interface PackRow {
   clearedAt?: number;
 }
 
-export interface SyncQueueRow {
-  eventId: string;
+/**
+ * A local profile kept in a Google account (Course 1 step 4). One row per linked profile; the
+ * account holds that one profile. Not part of backups: it says where this device syncs.
+ */
+export interface LinkRow {
   profileId: string;
-  attempts: number;
-  lastError?: string;
+  /** The Supabase Auth user id of the account. */
+  userId: string;
+  email: string;
+  linkedAt: string;
+  /** The last change (seq) pulled from the account. */
+  pulledSeq: number;
+  /** The newest document version (settings, run, attempt, pack) sent to the account. */
+  docsPushedVersion: string;
+  lastSyncedAt?: string;
+}
+
+/** An event saved here and not yet stored in the account. Written in the same transaction as the event. */
+export interface OutboxRow {
+  key: string;
+  profileId: string;
 }
 
 export class AppDB extends Dexie {
@@ -88,7 +104,8 @@ export class AppDB extends Dexie {
   sessions!: Table<SessionRow, string>;
   attempts!: Table<AttemptRow, string>;
   packs!: Table<PackRow, string>;
-  syncQueue!: Table<SyncQueueRow, string>;
+  links!: Table<LinkRow, string>;
+  outbox!: Table<OutboxRow, string>;
 
   constructor(name = DB_NAME) {
     super(name);
@@ -100,6 +117,12 @@ export class AppDB extends Dexie {
       attempts: 'id, profileId, assessmentId',
       packs: 'id, profileId, tag',
       syncQueue: 'eventId, profileId',
+    });
+    // Accounts and sync: links and the outbox. The unused syncQueue of version 1 is removed.
+    this.version(2).stores({
+      syncQueue: null,
+      links: 'profileId, userId',
+      outbox: 'key, profileId',
     });
   }
 }

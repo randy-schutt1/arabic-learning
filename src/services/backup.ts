@@ -185,7 +185,7 @@ export interface ImportResult {
 export async function importBackup(db: AppDB, text: string): Promise<ImportResult> {
   const b = inspectBackup(text);
   try {
-    return await db.transaction('rw', [db.profiles, db.settings, db.events, db.sessions, db.attempts, db.packs], async () => {
+    return await db.transaction('rw', [db.profiles, db.settings, db.events, db.sessions, db.attempts, db.packs, db.links, db.outbox], async () => {
       const owner = b.profile.id;
       const existingProfile = await db.profiles.get(owner);
       if (!existingProfile) await db.profiles.add(b.profile);
@@ -202,6 +202,8 @@ export async function importBackup(db: AppDB, text: string): Promise<ImportResul
         else present += 1;
       });
       await db.events.bulkAdd(fresh);
+      // A profile kept in an account sends what the backup added there on the next sync.
+      if (await db.links.get(owner)) await db.outbox.bulkPut(fresh.map((e) => ({ key: e.id, profileId: owner })));
 
       for (const [table, rows] of [
         [db.sessions, b.sessions],

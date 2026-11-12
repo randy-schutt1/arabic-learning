@@ -22,6 +22,14 @@ const SUPABASE_STUB = `
   create role authenticated nologin;
   create role project_owner nologin bypassrls;
   grant create on database postgres to project_owner;
+  -- Supabase Auth's part: its users, and auth.uid() read from the request's verified JWT claims.
+  create schema auth;
+  create table auth.users (id uuid primary key, email text);
+  create function auth.uid() returns uuid language sql stable as
+    $f$ select nullif(nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub', '')::uuid $f$;
+  grant usage on schema auth to anon, authenticated, project_owner;
+  grant execute on function auth.uid() to anon, authenticated, project_owner;
+  grant select, insert, delete, references on auth.users to project_owner;
 `;
 
 export class CloudCallError extends Error {
@@ -44,6 +52,12 @@ export interface FakeCloud {
   admin<T = Record<string, unknown>>(sql: string, params?: unknown[]): Promise<T[]>;
   /** Register a teacher code (its hash) as the project owner does by hand. */
   addTeacher(code: string, name: string, active?: boolean): Promise<void>;
+  /** A Supabase Auth user, as a first Google sign-in creates one. */
+  addUser(id: string, email: string): Promise<void>;
+  /** Call a function as a signed-in user (the authenticated role, with that user's JWT claims). */
+  callAs(fn: string, args: Record<string, unknown>, userId: string): Promise<unknown>;
+  /** Run SQL as a signed-in user, for checks on direct table access. */
+  asUser<T = Record<string, unknown>>(userId: string, sql: string, params?: unknown[]): Promise<T[]>;
   close(): Promise<void>;
 }
 
@@ -71,11 +85,16 @@ export async function createFakeCloud(): Promise<FakeCloud> {
   );
   for (const f of described.rows) functions.set(f.name, { returnsSet: f.returns_set, args: f.arg_types.map((type, i) => ({ name: (f.arg_names ?? [])[i], type })) });
 
-  const withRole = async <T>(code: string | null, run: (tx: { query: PGlite['query'] }) => Promise<T>): Promise<T> =>
+  /** Who is calling: a teacher code (or null) as the anon role, or a signed-in user. */
+  type Who = string | null | { userId: string };
+  const withRole = async <T>(who: Who, run: (tx: { query: PGlite['query'] }) => Promise<T>): Promise<T> =>
     db.transaction(async (tx) => {
+      const user = who !== null && typeof who === 'object' ? who.userId : null;
+      const code = typeof who === 'string' ? who : null;
       const headers = code === null ? {} : { [TEACHER_HEADER]: code };
       await tx.query(`select set_config('request.headers', $1, true)`, [JSON.stringify(headers)]);
-      await tx.exec('set local role anon');
+      await tx.query(`select set_config('request.jwt.claims', $1, true)`, [user ? JSON.stringify({ sub: user, role: 'authenticated' }) : '']);
+      await tx.exec(user ? 'set local role authenticated' : 'set local role anon');
       return run(tx as unknown as { query: PGlite['query'] });
     }) as Promise<T>;
 
@@ -93,6 +112,25 @@ export async function createFakeCloud(): Promise<FakeCloud> {
     }
   };
 
+  const run = async (fn: string, args: Record<string, unknown>, who: Who): Promise<unknown> => {
+    const info = functions.get(fn);
+    if (!info) throw new CloudCallError('PGRST202', `Could not find the function ${SCHEMA}.${fn}`);
+    const unknown = Object.keys(args).filter((name) => !info.args.some((a) => a.name === name));
+    if (unknown.length > 0 || Object.keys(args).length !== info.args.length) throw new CloudCallError('PGRST202', `Could not find the function ${SCHEMA}.${fn} with those arguments`);
+    const values = info.args.map((a) => (a.type === 'jsonb' || a.type === 'json' ? JSON.stringify(args[a.name]) : args[a.name]));
+    const list = info.args.map((a, i) => `${a.name} => $${i + 1}::${a.type}`).join(', ');
+    try {
+      const result = await withRole(who, async (tx) => {
+        const { rows } = await tx.query<{ v: unknown }>(`select ${SCHEMA}.${fn}(${list}) as v`, values);
+        return info.returnsSet ? rows.map((r) => r.v) : rows[0].v;
+      });
+      // The API answers in JSON: a time arrives as text, never as a Date.
+      return JSON.parse(JSON.stringify(result ?? null)) as unknown;
+    } catch (error) {
+      return rethrow(error);
+    }
+  };
+
   return {
     db,
     admin,
@@ -100,19 +138,17 @@ export async function createFakeCloud(): Promise<FakeCloud> {
       await admin(`insert into ${SCHEMA}.teacher_codes (code_hash, reviewer_name, active) values (encode(sha256(convert_to($1, 'UTF8')), 'hex'), $2, $3)`, [code, name, active]);
     },
     async call(fn, args, code) {
-      const info = functions.get(fn);
-      if (!info) throw new CloudCallError('PGRST202', `Could not find the function ${SCHEMA}.${fn}`);
-      const unknown = Object.keys(args).filter((name) => !info.args.some((a) => a.name === name));
-      if (unknown.length > 0 || Object.keys(args).length !== info.args.length) throw new CloudCallError('PGRST202', `Could not find the function ${SCHEMA}.${fn} with those arguments`);
-      const values = info.args.map((a) => (a.type === 'jsonb' || a.type === 'json' ? JSON.stringify(args[a.name]) : args[a.name]));
-      const list = info.args.map((a, i) => `${a.name} => $${i + 1}::${a.type}`).join(', ');
+      return run(fn, args, code);
+    },
+    async callAs(fn, args, userId) {
+      return run(fn, args, { userId });
+    },
+    async addUser(id, email) {
+      await admin('insert into auth.users (id, email) values ($1, $2) on conflict (id) do nothing', [id, email]);
+    },
+    async asUser<T>(userId: string, sql: string, params: unknown[] = []) {
       try {
-        const result = await withRole(code, async (tx) => {
-          const { rows } = await tx.query<{ v: unknown }>(`select ${SCHEMA}.${fn}(${list}) as v`, values);
-          return info.returnsSet ? rows.map((r) => r.v) : rows[0].v;
-        });
-        // The API answers in JSON: a time arrives as text, never as a Date.
-        return JSON.parse(JSON.stringify(result ?? null)) as unknown;
+        return await withRole({ userId }, async (tx) => (await tx.query<T>(sql, params)).rows);
       } catch (error) {
         return rethrow(error);
       }

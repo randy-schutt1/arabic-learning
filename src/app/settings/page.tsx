@@ -3,6 +3,7 @@ import { Card, PageTitle } from '@/components/ui';
 import { approvedBundle } from '@/content/source';
 import { VoicePicker } from '@/features/audio/VoicePicker';
 import { BackupCard, YouCard } from '@/features/learner/SettingsCards';
+import { AccountCard } from '@/features/account/AccountCard';
 import { REVIEW_GATE } from '@/lib/review-rules.mjs';
 
 const VERSION = process.env.NEXT_PUBLIC_APP_VERSION ?? 'unknown';
@@ -11,7 +12,8 @@ const BUILD = process.env.NEXT_PUBLIC_BUILD ?? 'development';
 export default function SettingsPage() {
   return (
     <>
-      <PageTitle lead="Your profile, voice and backup. Sync between devices comes next.">Settings</PageTitle>
+      <PageTitle lead="Your account, profile, voice and backup.">Settings</PageTitle>
+      <AccountCard />
       <YouCard />
       <Card className="mb-4">
         <h2 className="font-serif text-xl font-semibold">Voice</h2>

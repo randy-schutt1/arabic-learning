@@ -9,6 +9,7 @@ import '@fontsource/noto-naskh-arabic/600.css';
 import './globals.css';
 import { AppShell } from '@/components/AppShell';
 import { LearnerProvider } from '@/features/learner/LearnerProvider';
+import { AccountProvider } from '@/features/account/AccountProvider';
 
 export const metadata: Metadata = {
   title: 'Arabic Learning',
@@ -32,7 +33,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body>
         <LearnerProvider>
-          <AppShell>{children}</AppShell>
+          <AccountProvider>
+            <AppShell>{children}</AppShell>
+          </AccountProvider>
         </LearnerProvider>
       </body>
     </html>

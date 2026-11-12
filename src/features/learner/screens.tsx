@@ -15,6 +15,8 @@ import { BackupCard } from './SettingsCards';
 import type { LessonView, TestView, UnitView } from './view';
 import { FocusList, lessonHref, useLessonPlan } from '@/features/lesson/Recap';
 import { Mixed } from '@/components/Mixed';
+import { SignInButton, SyncLine } from '@/features/account/AccountCard';
+import { useAccount } from '@/features/account/AccountProvider';
 
 const GOALS: SettingsRow['dailyGoalMinutes'][] = [10, 15, 20];
 const LEVELS = ['New', 'Introduced', 'Learning', 'Familiar', 'Mastered', 'Retained'];
@@ -92,8 +94,24 @@ function FirstRun() {
   return (
     <div className="space-y-4">
       <WelcomeCard />
+      <AccountStart />
       <BackupCard />
     </div>
+  );
+}
+
+/** First open: someone with an account (a new or reset phone, or starting fresh with Google) signs in instead. */
+function AccountStart() {
+  const a = useAccount();
+  if (a.state === 'off') return null;
+  return (
+    <Card>
+      <h2 className="font-serif text-xl font-semibold">Use your Google account</h2>
+      <p className="mt-2 text-muted">Sign in to start your own account, or to bring your progress from another phone or computer.</p>
+      <div className="mt-4">
+        <SignInButton />
+      </div>
+    </Card>
   );
 }
 
@@ -183,6 +201,7 @@ function TodayBody() {
           <p className="font-medium">{lessonAfter.title}</p>
         </Card>
       ) : null}
+      <SyncLine compact />
       <p className="text-[15px] text-muted" data-testid="streak">
         {view.studyDays === 0 ? 'Your first day starts with your first answer.' : `${view.streak} ${view.streak === 1 ? 'day' : 'days'} in a row · ${view.studyDays} ${view.studyDays === 1 ? 'day' : 'days'} of study`}
       </p>

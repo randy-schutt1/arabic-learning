@@ -44,7 +44,7 @@ describe('cloud schema: structure', () => {
       `select c.relname, c.relrowsecurity, c.relforcerowsecurity from pg_class c join pg_namespace n on n.oid = c.relnamespace
         where n.nspname = 'arabic_learning' and c.relkind = 'r' order by 1`,
     );
-    expect(rows.map((r) => r.relname)).toEqual(['content_reviews', 'teacher_codes']);
+    expect(rows.map((r) => r.relname)).toEqual(['content_reviews', 'docs', 'events', 'learners', 'teacher_codes']);
     for (const r of rows) expect(r, r.relname).toMatchObject({ relrowsecurity: true, relforcerowsecurity: true });
   });
 
@@ -52,16 +52,32 @@ describe('cloud schema: structure', () => {
     const rows = await cloud.admin<{ name: string; definer: boolean }>(
       `select p.proname as name, p.prosecdef as definer from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'arabic_learning' order by 1`,
     );
-    expect(rows.map((r) => r.name)).toEqual(['caller_teacher_hash', 'my_reviews', 'submit_reviews', 'teacher_name', 'whoami']);
+    expect(rows.map((r) => r.name)).toEqual(['caller_teacher_hash', 'claim_learner', 'docs_next_seq', 'my_learner', 'my_reviews', 'pull_changes', 'push_changes', 'submit_reviews', 'teacher_name', 'whoami']);
     expect(rows.filter((r) => r.definer)).toEqual([]);
   });
 
-  it('grants the API role only reading, and adding decisions; never changing or removing', async () => {
+  it('grants the API roles only reading and adding (and, for accounts, renaming and newer documents); never removing, never changing an event', async () => {
     const rows = await cloud.admin<{ grantee: string; table_name: string; privilege_type: string }>(
       `select grantee, table_name, privilege_type from information_schema.role_table_grants
         where table_schema = 'arabic_learning' and grantee in ('anon', 'authenticated', 'PUBLIC') order by 1, 2, 3`,
     );
-    expect(rows.map((r) => `${r.grantee} ${r.table_name} ${r.privilege_type}`)).toEqual(['anon content_reviews SELECT', 'anon teacher_codes SELECT']);
+    expect(rows.map((r) => `${r.grantee} ${r.table_name} ${r.privilege_type}`)).toEqual([
+      'anon content_reviews SELECT',
+      'anon teacher_codes SELECT',
+      'authenticated docs SELECT',
+      'authenticated events SELECT',
+      'authenticated learners SELECT',
+    ]);
+    // Column grants: what a signed-in user may write. Never seq, received_at, created_at, or an event's body after the fact.
+    const writable = await cloud.admin<{ t: string }>(
+      `select table_name || '.' || column_name || ' ' || privilege_type as t from information_schema.column_privileges
+        where table_schema = 'arabic_learning' and grantee = 'authenticated' and privilege_type in ('INSERT', 'UPDATE') order by 1`,
+    );
+    expect(writable.map((r) => r.t)).toEqual([
+      'docs.body INSERT', 'docs.body UPDATE', 'docs.id INSERT', 'docs.kind INSERT', 'docs.user_id INSERT', 'docs.version INSERT', 'docs.version UPDATE',
+      'events.body INSERT', 'events.id INSERT', 'events.user_id INSERT',
+      'learners.name INSERT', 'learners.name UPDATE', 'learners.profile_id INSERT', 'learners.user_id INSERT',
+    ]);
     const cols = await cloud.admin<{ column_name: string }>(
       `select column_name from information_schema.column_privileges where table_schema = 'arabic_learning' and table_name = 'content_reviews' and grantee = 'anon' and privilege_type = 'INSERT' order by 1`,
     );

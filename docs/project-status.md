@@ -163,8 +163,10 @@ Each milestone ends with a commit on a feature branch, plus checks. Merging to `
 | M10 | Today, Path and Progress screens; remediation UI; review session | All of the UAT passes |
 | M11 | Release: QA checklist, UAT with the owner, deploy (owner's yes), live Principle 7 check, portfolio status set to MVP | Definition of Done in the build standard is met |
 
+**Step 4 (branch `course1-m4-google-sync`), built and checked locally:** Google sign-in, an account each, import of a chosen profile, sync with visible pending saves, reconnect, account switching and recovery on a new device; ownership enforced by row level security and tested with two users. **Not live:** the migration is not applied, and the Supabase redirect list, Google consent-screen test users and sign-ups need checking (`supabase/README.md` lists each, for the owner's yes).
+
 ## Blockers
 - None.
 
 ## Next action
-- The owner tries Milestone 1 (local preview, then a deploy at his yes). Then Course 1 step 4: Google sign-in and individual sync, built locally against the test database; the Google Cloud and Supabase settings it needs are listed for the owner before any live test.
+- The owner tries Milestone 1 on the preview. For step 4's live test, the owner's yes to apply the accounts migration and to the Supabase and Google settings in `supabase/README.md`. Meanwhile, step 5: the Qur'an Bridge lesson and the Unit 1 test.

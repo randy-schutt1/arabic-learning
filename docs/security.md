@@ -9,7 +9,7 @@
 | Supabase URL + **publishable** key | `.env.local`, Vercel env vars | Yes. Public by design; access is enforced by RLS and RPC |
 | Supabase service-role key | **Not used.** `reviews-pull.mjs` reads with the owner's own Supabase CLI login (`supabase db query --linked`), so no such key is kept on disk (M7) | — |
 | TTS provider key | `.env.local` only, used by `gen-audio.mjs` | **Never** |
-| Learner passphrase | The learner's head | Never stored or sent. Only a PBKDF2-derived key is held on the device, and only `sha256(key)` is in the database |
+| Learner sign-in (Google, through Supabase Auth) | The device's localStorage (`arabic-learning:auth`): an access token (about an hour) and a refresh token | Never logged, shown or put in backups. Signing out removes it. The PKCE verifier stays on the device that started the sign-in |
 | Teacher code | Given to the teacher as a link (`/review/#teacher=…`; the part after `#` is never sent to a server). Made by `npm run teacher:code`, which writes it only to `.teacher-codes/` (gitignored) and never prints it | Only its SHA-256 is in `teacher_codes`. The teacher's device keeps the code in local storage until 'Sign out of Review' |
 
 - `.env*` is gitignored. `.env.example` lists the variable names with placeholders only.
@@ -44,7 +44,8 @@
 
 ## 6. Known limitations
 
-- Anyone who learns a learner's passphrase can read that learner's progress and add to it.
+- Anyone signed in to a learner's Google account on a device can read and add to that learner's progress. Each account sees only its own rows (row level security, tested with two users).
+- The Supabase project is shared: a Google sign-in here creates a user in that project's Auth, which the owner's other apps use too. What any other app lets that user see is decided by that app's own rules, not this one's.
 - Draft content is publicly fetchable on the hosted site.
 - Device TTS voices are third-party and are not reviewed.
 

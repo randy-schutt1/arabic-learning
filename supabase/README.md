@@ -12,6 +12,27 @@ Holds the teacher's review decisions (M7). Profiles and sync arrive in M8, in th
 | The app's database address | **Set on 2026-11-11**: the two public values are in `.env.local` and in the Vercel project's production variables (copied from Quran Class Mastery's, the same project) |
 | The hosted app | **Live since 2026-11-11** at https://arabic-learning-three.vercel.app. A made-up teacher code opened there reached `whoami` and was refused, with nothing blocked by the security policy |
 
+## Accounts and sync (Course 1 step 4): `migrations/20261112200000_arabic_learning_accounts.sql`
+
+**Not applied.** Built and tested locally on 2026-11-12 (branch `course1-m4-google-sync`). Applying it, and each live setting below, needs the owner's yes at the time.
+
+- **What it adds:** `learners` (one profile per Google account, each profile in one account), `events` (append-only, stored once per id), `docs` (settings, lesson runs, test attempts and packs, by version), a change sequence, and four functions: `my_learner`, `claim_learner`, `push_changes`, `pull_changes`. Row level security on and forced; every row is `user_id = auth.uid()`; the `anon` role gets nothing; no function is a security definer. It reads the `auth` schema (a foreign key to `auth.users`, so deleting an Auth user deletes its rows here) and changes nothing outside `arabic_learning`.
+- **How it was checked:** `tests/unit/cloud-accounts.test.ts` (10 tests, two users and a signed-out caller, on in-process Postgres with Supabase's `auth.uid()` stubbed) and `tests/unit/cloud-schema.test.ts` (the whole schema's tables, functions and column grants). Four weakened versions (another user's events readable, events updatable, a stale document accepted, events insertable for anyone) each fail a test. `tests/unit/sync.test.ts` (7) runs the app's sync service against it; `tests/e2e/account.spec.ts` (6, WebKit and Chromium) runs the real browser sign-in redirect against a stand-in for Supabase Auth.
+
+### What a live test needs (each at the owner's yes)
+
+1. **Apply the migration**, in one transaction, as for the first one: `{ echo 'begin;'; cat supabase/migrations/20261112200000_arabic_learning_accounts.sql; echo 'commit;'; } > /tmp/apply.sql`, then `supabase db query --linked -f /tmp/apply.sql` and `supabase migration repair --status applied 20261112200000 --linked`. Read back: five tables with RLS forced, ten functions, none a definer, the new tables empty. Then `notify pgrst, 'reload schema'` (the schema is already exposed).
+2. **Supabase → Authentication → URL Configuration → Redirect URLs: append** (never replace; the other apps use this list):
+   - `https://arabic-learning-three.vercel.app/settings/`
+   - `https://arabic-learning-*-brightwaveai-7821s-projects.vercel.app/settings/` (previews)
+   - `http://localhost:3037/settings/` (local dev)
+
+   Without this, Supabase sends the browser to the project's Site URL (another app) instead of back here.
+3. **Google provider:** amanah-ledger already signs in with Google on this project, so it is probably on. Check it is enabled; nothing changes in Google Cloud (Supabase's own callback is the redirect Google knows).
+4. **Google consent screen:** if its publishing status is "Testing", only listed test users can sign in. Add the owner's wife's Google address as a test user, or publish it. The consent screen shows the name of that Google client (shared by every app in this project).
+5. **New sign-ups allowed** (Authentication → Sign In / Providers): the wife's first sign-in creates her user; if sign-ups are off, it is refused.
+6. **Vercel:** production already has the two public values. A preview deployment needs them in the Preview environment too, or the Account card stays hidden there.
+
 ## What was seen when it was applied (2026-11-11)
 
 - **Before:** no `arabic_learning` schema. The exposed list in force (on the `authenticator` role) was `public, graphql_public, amanah_ledger, quran_ht, amanah, brightwave, tcthh, hifdh, quran_mastery, names99`.

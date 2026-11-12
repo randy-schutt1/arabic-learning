@@ -15,7 +15,7 @@ The layering and most of the libraries come from **Quran Class Mastery** (`apps/
 | Local storage | Dexie (IndexedDB) | 4.4.x | QCM |
 | Scheduler | `ts-fsrs` | 5.4.x | QCM |
 | Validation | `zod` at runtime; `ajv` for JSON Schema in the build | zod 4.6.x | QCM (zod) |
-| Sync | `@supabase/supabase-js`, passphrase-derived key | — | QCM `passphrase.ts`, `sync.ts` pattern |
+| Sync | Supabase Auth (Google, PKCE) and the schema's functions, called with `fetch` (`services/auth.ts`, `services/cloud.ts`, `services/sync.ts`) | — | QCM's sync pattern; the passphrase plan was replaced 2026-11-12 |
 | Staying current | `keep-current.ts` + `build-app.mjs` + `/version.json` | — | QCM |
 | Unit tests | Vitest | 5.x | QCM |
 | Browser tests | Playwright (WebKit + Chromium) | — | QCM, 99 Names `e2e/update.mjs` |
@@ -75,8 +75,11 @@ The projections (item memory, mastery, lesson states) are **always rebuilt** fro
 ## 5. Sync
 
 - **Model:** append-only events plus last-writer-wins settings documents. This is the model QCM proved.
-- **Identity:** the learner chooses a passphrase. It goes through PBKDF2 with a fixed salt and fixed rounds to make a profile key. The database stores only `sha256(key)`. RLS and a security-definer RPC check the key hash on every read and write. The salt and the number of rounds are fixed forever (a QCM lesson: changing either would orphan every profile).
-- **Schedule:** sync runs on open, on returning to the front, after each lesson, and every 5 minutes while the app is open. It runs offline-tolerantly: a failure queues the work and does not block studying.
+- **Identity (revised 2026-11-12):** each person signs in with Google through Supabase Auth, using the PKCE flow (`src/services/auth.ts`, plain `fetch`, no client library). The account holds one learner profile (`arabic_learning.learners`, one per account, each profile in one account). Row level security ties every row to `auth.uid()`; no function runs with more rights than its caller (`supabase/migrations/20261112200000_arabic_learning_accounts.sql`).
+- **What syncs:** answer and exposure events (append-only, stored once per id) and documents (settings, lesson runs, test attempts, packs) by version: the newer copy wins, and an edit is always given a version after the one it edits (`editVersion`), so a device whose clock is behind still moves a run forward.
+- **The outbox:** while a profile is linked, each event is also written to the device's `outbox` in the same transaction as the event. It leaves the outbox only after the account answers that it holds it, so a dropped connection loses nothing and the "waiting to sync" count is honest. Restoring a backup into a linked profile queues what it added.
+- **Pulling:** changes come in order of a server sequence; each page is applied in one transaction, then the place is saved, and the projections are rebuilt from the events.
+- **Schedule:** sync runs on open, on returning to the front, when the connection returns, on each change of screen (so after each lesson), every 5 minutes while the app is open, and on Sync now. One runs at a time. A failure leaves the work queued and never blocks studying.
 - **Teacher decisions** (M7) live in `arabic_learning.content_reviews`. The Review screen writes them with the teacher's code, via `submit_reviews`; the database keeps only the code's hash. The `reviews-pull` script reads them with the owner's CLI login. It applies a decision only to an item unchanged since the teacher saw it (`reviewHash`), never lets 'approve the rest' cover Qur'anic, religious or Tajweed items, and checks the content after each decision. It writes `content/` and never commits; the owner's commit is what reaches learners. The rules shared by the build, the pull and the Review screen are in `src/lib/review-rules.mjs`. See `supabase/README.md`.
 
 ## 6. Staying current (Principle 7)

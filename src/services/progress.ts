@@ -59,6 +59,16 @@ export interface AnswerOutcome {
   duplicate: boolean;
 }
 
+/**
+ * The version for an edit of a saved row: now, or just after the version it edits if that is later
+ * (another device's clock ahead of this one). Sync keeps the newer copy, so an edit must always be
+ * newer than what it edits.
+ */
+export function editVersion(previous: string | undefined, now: string): string {
+  if (!previous || previous < now) return now;
+  return new Date(Date.parse(previous) + 1).toISOString();
+}
+
 /** The domain event inside a stored row (drops the owner and content version). */
 function strip(row: EventRow): LearnerEvent {
   const e: Partial<EventRow> = { ...row };
@@ -130,7 +140,7 @@ export class ProgressStore {
       this.db.transaction('rw', this.db.settings, async () => {
         const current = await this.db.settings.get(profileId);
         if (!current) throw new ProgressError(`No settings for profile ${profileId}`);
-        const next = { ...current, ...patch, profileId, updatedAt: this.iso() };
+        const next = { ...current, ...patch, profileId, updatedAt: editVersion(current.updatedAt, this.iso()) };
         await this.db.settings.put(next);
         return next;
       }),
@@ -148,7 +158,12 @@ export class ProgressStore {
 
   async endRun(runId: string, status: 'done' | 'abandoned' = 'done'): Promise<void> {
     const at = this.iso();
-    await this.guard(() => this.db.sessions.update(runId, { status, endedAt: at, updatedAt: at }));
+    await this.guard(() =>
+      this.db.transaction('rw', this.db.sessions, async () => {
+        const run = await this.db.sessions.get(runId);
+        await this.db.sessions.update(runId, { status, endedAt: at, updatedAt: editVersion(run?.updatedAt, at) });
+      }),
+    );
   }
 
   /** One run by its id (a test attempt's run has the attempt's id). */
@@ -204,7 +219,7 @@ export class ProgressStore {
     if (!grade.graded) throw new ProgressError(`Step ${a.stepId} is not graded; record an exposure instead`);
 
     const result = await this.guard(() =>
-      this.db.transaction('rw', this.db.events, this.db.sessions, async () => {
+      this.db.transaction('rw', [this.db.events, this.db.sessions, this.db.links, this.db.outbox], async () => {
         const existing = await this.db.events.get(a.eventId);
         if (existing) {
           if (existing.profileId !== a.profileId || existing.kind !== 'answer') throw new ProgressError(`Event id ${a.eventId} is already used`);
@@ -231,8 +246,9 @@ export class ProgressStore {
           ...('selfRating' in a.response ? { selfRating: a.response.selfRating } : {}),
         };
         await this.db.events.add({ ...event, profileId: a.profileId, contentVersion: this.contentVersion });
+        await this.queueForAccount(a.profileId, event.id);
         const stepIndex = run.lessonId ? Math.max(run.stepIndex, this.stepPosition(run.lessonId, a.stepId) + 1) : run.stepIndex + 1;
-        await this.db.sessions.update(run.id, { stepIndex, updatedAt: at });
+        await this.db.sessions.update(run.id, { stepIndex, updatedAt: editVersion(run.updatedAt, at) });
         return { event, duplicate: false };
       }),
     );
@@ -243,19 +259,25 @@ export class ProgressStore {
   /** Records that items were presented (explain, dialogue), which makes them "Introduced". */
   async recordExposure(x: { profileId: string; runId: string; eventId: string; targets: string[]; stepId?: string }): Promise<ExposureEvent> {
     const event = await this.guard(() =>
-      this.db.transaction('rw', this.db.events, this.db.sessions, async () => {
+      this.db.transaction('rw', [this.db.events, this.db.sessions, this.db.links, this.db.outbox], async () => {
         const existing = await this.db.events.get(x.eventId);
         if (existing) return strip(existing) as ExposureEvent;
         const run = await this.runFor(x.profileId, x.runId);
         const at = this.iso();
         const e: ExposureEvent = { kind: 'exposure', id: x.eventId, at, context: run.kind, runId: run.id, ...(run.lessonId ? { lessonId: run.lessonId } : {}), targets: x.targets, ...(x.stepId ? { stepId: x.stepId } : {}) };
         await this.db.events.add({ ...e, profileId: x.profileId, contentVersion: this.contentVersion });
-        if (x.stepId && run.lessonId) await this.db.sessions.update(run.id, { stepIndex: Math.max(run.stepIndex, this.stepPosition(run.lessonId, x.stepId) + 1), updatedAt: at });
+        await this.queueForAccount(x.profileId, e.id);
+        if (x.stepId && run.lessonId) await this.db.sessions.update(run.id, { stepIndex: Math.max(run.stepIndex, this.stepPosition(run.lessonId, x.stepId) + 1), updatedAt: editVersion(run.updatedAt, at) });
         return e;
       }),
     );
     this.afterCommit(x.profileId, event);
     return event;
+  }
+
+  /** Inside an event's transaction: a profile kept in an account sends the event there on the next sync. */
+  private async queueForAccount(profileId: string, eventId: string): Promise<void> {
+    if (await this.db.links.get(profileId)) await this.db.outbox.put({ key: eventId, profileId });
   }
 
   private stepPosition(lessonId: string, stepId: string): number {

@@ -94,7 +94,7 @@
 ### 4.1 Profiles and identity
 - **FR-001** A device can hold several profiles. Each profile has a display name and keeps its own progress, settings and review schedule.
 - **FR-002** Creating a profile asks for a name and a daily goal (5, 10, 15 or 20 minutes; default 15). Transliteration is shown according to the curriculum rule and can be changed in Settings.
-- **FR-003** Syncing a profile requires a **passphrase the learner chooses**, following the Quran Class Mastery pattern (`apps/quran-class-mastery/src/lib/passphrase.ts`). The passphrase is never stored or sent; only a derived key is kept on the device. A profile that is never synced stays local only.
+- **FR-003** *(Revised 2026-11-12, owner: Google sign-in supersedes the passphrase.)* Syncing a profile requires **signing in with Google** (Supabase Auth). Each person has their own account, which holds one profile: they choose which profile on the device goes into it, or bring the account's profile to a new device. A profile that is never put in an account stays local only.
 - **FR-004** Switching profile takes at most two taps from Settings. The active profile's name is always visible on the Today screen.
 
 ### 4.2 Today screen and navigation
@@ -168,7 +168,7 @@
   - daily goal;
   - transliteration override;
   - audio: speed (0.75× / 1×), and choice of device voice;
-  - sync: passphrase, status;
+  - account: sign in with Google, the profile it keeps, saves waiting to sync, Sync now, sign out;
   - export and import;
   - draft preview (owner only);
   - app version and build id.
@@ -200,7 +200,7 @@ See [data-model.md](data-model.md). The data falls into three groups:
 
 ## 7. Security requirements (summary)
 See [security.md](security.md). In short:
-- passphrase-derived keys, with the passphrase never stored;
+- Google sign-in through Supabase Auth (PKCE); every synced row tied to the account by row level security;
 - a separate teacher code, hashed in the database;
 - the shared Supabase project limited to the `arabic_learning` schema only;
 - no migration without the owner saying yes;
