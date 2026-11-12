@@ -2,13 +2,14 @@
 
 ## Unreleased
 
-### The review gate is suspended: every lesson is open (owner, 2026-11-12; branch `open-all-content`)
+### The review gate is suspended: every lesson is open (owner, 2026-11-12; deployed the same day)
 - **All 21 lessons are in the learner build:** F1, F2, F3 and U01.L05, with 31 letters, 21 points and 9 words. Lessons still open one after another as each becomes familiar.
 - `REVIEW_GATE` in `src/lib/review-rules.mjs` (false) is the one switch. The build passes it to the bundler; with it off, any lesson that isn't `retired` is playable. The build report still lists what isn't approved, so Review keeps working if wanted.
 - The app no longer mentions a teacher's approval while the gate is off: the Path heading, the "not open yet" notice, and the draft preview card in Settings (the preview page itself stays). The voice samples now play in Settings.
 - **Fix (found by the accessibility check):** locked lessons on the Path were drawn faded, which failed the contrast check (38 elements) now that many are listed. They keep their dashed border, without the fading.
 - **Tests:** the bundler's gate tests still run with the gate on; two new unit tests cover the gate off and the shipped setting (each mutation-checked: turning the gate back on, or breaking the gate-off rule, fails a test). New browser test: after a perfect F1.L01, Today offers F1.L02 and it plays. The Notes test now expects every letter, point, word and lesson for learners.
 - Checks (`npm run check`): 209 unit and 118 browser tests pass.
+- **Deployed 2026-11-12** at the owner's request ("Let's start bringing it out on the front end"): hosted browser tests 102 pass (2 local-only skipped), including F1.L02 opening after a perfect F1.L01 on the live site; the live Principle 7 update check passed all 12 checks.
 
 ### M9 content, batch 4: Foundations F3.L01–L05, articulation (drafts for review; deployed 2026-11-12)
 - **F3.L01**, the six throat letters in three pairs (ء ه · ع ح · غ خ), heard in real word pairs such as حَالٌ / خَالٌ and عَيْنٌ / أَيْنَ: 17 steps.
