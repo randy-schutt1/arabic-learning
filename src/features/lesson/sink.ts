@@ -102,3 +102,34 @@ export class PracticeSink implements LessonSink {
     if (this.runId) await this.store.endRun(this.runId, status);
   }
 }
+
+/**
+ * A unit test attempt (curriculum 05 § 5): answers go to the attempt's run, which was opened when
+ * the attempt was drawn (services/assessment.ts). Tests have no teaching steps. Finishing scores
+ * the attempt (`onFinish`); leaving part way keeps it for later.
+ */
+export class AssessmentSink implements LessonSink {
+  readonly mode = 'study' as const;
+  constructor(
+    private readonly store: ProgressStore,
+    private readonly profileId: string,
+    private readonly attemptId: string,
+    private readonly resumeAt: number,
+    private readonly onFinish: () => Promise<void>,
+  ) {}
+
+  async start() {
+    return { resumeAt: this.resumeAt };
+  }
+
+  async expose() {}
+
+  async answer(step: Step, response: Response, meta: AnswerMeta) {
+    const out = await this.store.submitAnswer({ profileId: this.profileId, runId: this.attemptId, eventId: eventId(), stepId: step.id, response, ...meta });
+    return out.grade;
+  }
+
+  async finish(status: 'done' | 'abandoned') {
+    if (status === 'done') await this.onFinish();
+  }
+}

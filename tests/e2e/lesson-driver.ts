@@ -11,8 +11,10 @@ export const stepById = new Map(draft.lessons.flatMap((l) => l.steps.map((s) => 
 
 export const footerButton = (page: Page, name: string) => page.locator('footer').getByRole('button', { name, exact: true });
 
-export async function answer(page: Page, step: Step, right: boolean) {
+/** Answers one step. In a test (`test: true`) the button is "Next" and there is no feedback to wait for. */
+export async function answer(page: Page, step: Step, right: boolean, { test = false }: { test?: boolean } = {}) {
   const a = step.answer;
+  const submit = test ? 'Next' : 'Check';
   switch (step.type) {
     case 'explain':
     case 'dialogue':
@@ -43,29 +45,30 @@ export async function answer(page: Page, step: Step, right: boolean) {
         const target = right ? r : rights[(rights.indexOf(r) + 1) % rights.length];
         await page.locator(`[data-match-id="${target}"]`).click();
       }
-      await footerButton(page, 'Check').click();
+      await footerButton(page, submit).click();
       break;
     }
     case 'sentence_build':
     case 'word_order': {
       const words = right ? String((a as string[])[0]).split(' ') : [...String((a as string[])[0]).split(' ')].reverse();
       for (const w of words) await page.getByLabel('Words').locator(`[data-tile="${w}"]`).first().click();
-      await footerButton(page, 'Check').click();
+      await footerButton(page, submit).click();
       break;
     }
     case 'fill_blank': {
       const pick = right ? String(a) : step.payload!.bank!.find((w) => w !== a)!;
       await page.locator(`[data-bank="${pick}"]`).click();
-      await footerButton(page, 'Check').click();
+      await footerButton(page, submit).click();
       break;
     }
     default: {
       const opts = step.payload!.options!;
       const pick = right ? String(a) : opts.find((o) => o.id !== a)!.id;
       await page.locator(`[data-option-id="${pick}"]`).click();
-      await footerButton(page, 'Check').click();
+      await footerButton(page, submit).click();
     }
   }
+  if (test) return;
   await expect(page.getByRole('status')).toBeVisible();
   await footerButton(page, 'Continue').click();
 }

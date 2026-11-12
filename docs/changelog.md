@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### The checkpoint screen: the Foundations checkpoint can be taken, and passing it opens Unit 1 (branch `checkpoint-screen`, not deployed)
+- **`/checkpoint/?id=L1.F4.CP`:** what the test covers and the pass marks, then the questions, then the result by area (letters and their sounds, letters inside words, reading with all the marks, long and short vowels) with what to practise for any area short of its mark.
+- **The test runs in the player's new test mode:** no feedback until the end, no repeats, "Next" instead of Check, "Question n of 47", and the tab bar hidden (focus mode). Leaving keeps the attempt; it carries on from the next question.
+- **47 questions**, drawn fresh each attempt from F1–F4 (avoiding the last attempt's questions where it can), so every area allows one slip. A fail waits 24 hours; a pass is final.
+- **Today** offers the checkpoint after reviews, before the next lesson ("Ready for the test"), and names the retake time after a fail, whatever it offers next. **Path** shows the checkpoint under F4: locked, open, in progress, not yet (with the score and retake time) or passed.
+- **The checkpoint is attached to F4**, so Unit 1 opens only after it is passed (the Foundations gate, curriculum 05 § 4.3).
+- **Engine:** `assessmentState` (locked, open, in progress, wait, passed) and `passedAssessmentIds`; Today's next step gains "assessment". **Service:** `prepareAttempt` and `finishAttempt` (`src/services/assessment.ts`). Attempts were already in the database and in backups.
+- **Content schema:** a test can have a `title` and an `intro`.
+- **Fix (found by the new browser test):** the tab bar covered the player's button on the checkpoint page; `/checkpoint` now runs in focus mode like lessons.
+- **Tests:** 3 engine tests (written first; each failed before the code), 3 service tests on an in-memory database, and 2 browser tests in both browsers. The browser tests restore a full Foundations history from a backup, take the checkpoint (leave and resume, one slip and still pass), and fail it (what to practise, the retake time, Unit 1 still locked). Mutation-checked: a pass not being final, the test after the next lesson, and re-scoring a finished attempt each fail a test.
+- Checks (`npm run check`): 216 unit and 130 browser tests pass.
+
 ### M9 content, batch 5: Foundations F4.L01–L04 and the checkpoint content (deployed 2026-11-12)
 - **F4.L01**, reading whole words: the three kinds of syllable (short, long, closed), then words of two to four syllables read whole: 15 steps.
 - **F4.L02**, everyday phrases I: السَّلَامُ عَلَيْكُمْ, بِسْمِ اللّٰهِ, الْحَمْدُ لِلّٰهِ, شُكْرًا, عَفْوًا, with what each means and when to say it: 5 Learn cards, 19 steps.

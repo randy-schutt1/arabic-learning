@@ -5,7 +5,7 @@
 // The whole player holds back app updates while it is open (data-hold-updates; M1).
 
 import Link from 'next/link';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { GradeResult, Response } from '@/domain';
 import { isGraded } from '@/domain/content-index';
 import type { ArabicText, Lesson, Step } from '@/content/types';
@@ -38,7 +38,12 @@ function feedbackMessage(step: Step, result: GradeResult): string {
   return byTag ?? 'Not quite. Here is the answer:';
 }
 
-export function LessonPlayer({ lesson, sink, exitHref, showTranslit }: { lesson: Lesson; sink: LessonSink; exitHref: string; showTranslit: boolean }) {
+/**
+ * `test` (a unit test such as the Foundations checkpoint, curriculum 05 § 5): each answer is saved
+ * and the next question follows at once, with no feedback and no repeats; the sink is finished
+ * before `renderDone` shows the result.
+ */
+export function LessonPlayer({ lesson, sink, exitHref, showTranslit, test = false, renderDone }: { lesson: Lesson; sink: LessonSink; exitHref: string; showTranslit: boolean; test?: boolean; renderDone?: () => ReactNode }) {
   const [queue, setQueue] = useState<Queue | null>(null);
   const [phase, setPhase] = useState<Phase>('loading');
   const [response, setResponse] = useState<Response | null>(null);
@@ -77,6 +82,15 @@ export function LessonPlayer({ lesson, sink, exitHref, showTranslit }: { lesson:
       setError(null);
       try {
         const g = await sink.answer(step, r, { latencyMs: performance.now() - shownAt.current });
+        if (test && queue) {
+          // A test moves straight on: no feedback, and a wrong answer is not asked again.
+          const q = advance(queue, lesson, undefined);
+          setResponse(null);
+          if (!q.pending.length) await sink.finish('done');
+          setQueue(q);
+          setPhase(q.pending.length ? 'answer' : 'done');
+          return;
+        }
         setResult(g);
         setPhase('feedback');
         if (!seen.current.has(step.id)) {
@@ -89,7 +103,7 @@ export function LessonPlayer({ lesson, sink, exitHref, showTranslit }: { lesson:
         setSaving(false);
       }
     },
-    [step, sink, saving],
+    [step, sink, saving, test, queue, lesson],
   );
 
   const next = useCallback(async () => {
@@ -119,6 +133,7 @@ export function LessonPlayer({ lesson, sink, exitHref, showTranslit }: { lesson:
 
   if (phase === 'loading' || !queue) return <p className="p-6 text-muted">Opening the lesson…</p>;
 
+  if (phase === 'done' && renderDone) return <>{renderDone()}</>;
   if (phase === 'done') {
     return (
       <main data-hold-updates className="mx-auto flex min-h-dvh max-w-[640px] flex-col px-4 pb-10 pt-10">
@@ -150,14 +165,19 @@ export function LessonPlayer({ lesson, sink, exitHref, showTranslit }: { lesson:
   return (
     <div data-hold-updates className="mx-auto flex min-h-dvh max-w-[640px] flex-col">
       <header className="sticky top-0 z-10 flex items-center gap-3 bg-paper/95 px-2 pb-2 pt-[max(env(safe-area-inset-top),0.5rem)] backdrop-blur">
-        <button type="button" aria-label="Leave lesson" onClick={() => leave.current?.showModal()} className="flex h-11 w-11 items-center justify-center rounded-full text-muted hover:text-ink">
+        <button type="button" aria-label={test ? 'Leave test' : 'Leave lesson'} onClick={() => leave.current?.showModal()} className="flex h-11 w-11 items-center justify-center rounded-full text-muted hover:text-ink">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
             <path d="M6 6l12 12M18 6L6 18" />
           </svg>
         </button>
-        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-line" role="progressbar" aria-label="Lesson progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress(queue) * 100)}>
+        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-line" role="progressbar" aria-label={test ? 'Test progress' : 'Lesson progress'} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress(queue) * 100)}>
           <div className="h-full rounded-full bg-accent transition-[width] duration-200" style={{ width: `${progress(queue) * 100}%` }} />
         </div>
+        {test ? (
+          <span className="shrink-0 text-[14px] text-muted" data-testid="test-count">
+            {queue.done + 1} of {queue.done + queue.pending.length}
+          </span>
+        ) : null}
         {sink.mode === 'preview' ? <span className="rounded-full border border-draft px-2 py-0.5 text-[12px] text-draft">Draft</span> : null}
       </header>
 
@@ -200,15 +220,15 @@ export function LessonPlayer({ lesson, sink, exitHref, showTranslit }: { lesson:
             <p className="min-h-14 py-4 text-center text-sm text-muted">Rate yourself above to continue.</p>
           ) : (
             <button type="button" onClick={() => response && void check(response)} disabled={!response || saving} className="min-h-14 w-full rounded-xl bg-accent font-medium text-accent-ink disabled:opacity-40">
-              {error ? 'Try again' : 'Check'}
+              {error ? 'Try again' : test ? 'Next' : 'Check'}
             </button>
           )}
         </div>
       </footer>
 
-      <dialog ref={leave} aria-label="Leave lesson" className="m-auto max-w-sm rounded-2xl border border-line bg-surface p-6 text-ink backdrop:bg-black/40">
-        <p className="font-semibold">Leave this lesson?</p>
-        <p className="mt-2 text-[15px] text-muted">{sink.mode === 'preview' ? 'This is a preview; nothing is saved.' : 'Your answers so far are saved. You can pick up where you left off.'}</p>
+      <dialog ref={leave} aria-label={test ? 'Leave test' : 'Leave lesson'} className="m-auto max-w-sm rounded-2xl border border-line bg-surface p-6 text-ink backdrop:bg-black/40">
+        <p className="font-semibold">{test ? 'Leave the test?' : 'Leave this lesson?'}</p>
+        <p className="mt-2 text-[15px] text-muted">{sink.mode === 'preview' ? 'This is a preview; nothing is saved.' : test ? 'Your answers so far are saved. You can finish it later, from the question you stopped at.' : 'Your answers so far are saved. You can pick up where you left off.'}</p>
         <div className="mt-5 grid grid-cols-2 gap-3">
           <button type="button" onClick={() => leave.current?.close()} className="min-h-12 rounded-xl border border-line">
             Stay

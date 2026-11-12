@@ -151,6 +151,11 @@ export class ProgressStore {
     await this.guard(() => this.db.sessions.update(runId, { status, endedAt: at, updatedAt: at }));
   }
 
+  /** One run by its id (a test attempt's run has the attempt's id). */
+  run(runId: string): Promise<SessionRow | undefined> {
+    return this.guard(() => this.db.sessions.get(runId));
+  }
+
   /** The most recent open run of a kind, to resume where the learner left off (FR-023). */
   async openRun(profileId: string, kind: SessionRow['kind'], lessonId?: string): Promise<SessionRow | undefined> {
     const open = await this.guard(() => this.db.sessions.where('[profileId+status]').equals([profileId, 'open']).toArray());

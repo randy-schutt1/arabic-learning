@@ -58,6 +58,9 @@ export interface BlueprintRow {
 export interface ContentAssessment {
   id: string;
   type?: string;
+  /** Learner-facing name and one-line description (content schema). */
+  title?: { en: string; ar?: string };
+  intro?: string;
   scope: string[];
   blueprint: BlueprintRow[];
   passRule?: { overall?: number; perSkillFloor?: number; retakeAfterHours?: number; areaFloors?: Record<string, number> };

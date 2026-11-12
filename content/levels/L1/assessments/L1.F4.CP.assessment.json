@@ -2,6 +2,10 @@
   "kind": "assessment",
   "id": "L1.F4.CP",
   "type": "checkpoint",
+  "title": {
+    "en": "Foundations checkpoint"
+  },
+  "intro": "Forty-seven quick questions on everything in Foundations: the letters and their sounds, their shapes inside words, reading with all the marks, and long and short vowels. There's no feedback until the end.",
   "scope": [
     "L1.F1",
     "L1.F2",
@@ -17,7 +21,7 @@
         "match",
         "minimal_pair"
       ],
-      "count": 4,
+      "count": 7,
       "targets": [
         "s.alif",
         "s.ba",
@@ -58,7 +62,7 @@
         "match",
         "minimal_pair"
       ],
-      "count": 3,
+      "count": 6,
       "targets": [
         "s.alif",
         "s.ba",
@@ -99,7 +103,7 @@
         "match",
         "minimal_pair"
       ],
-      "count": 4,
+      "count": 7,
       "targets": [
         "s.alif",
         "s.ba",
@@ -137,7 +141,7 @@
       "stepTypes": [
         "multiple_choice"
       ],
-      "count": 5,
+      "count": 10,
       "targets": [
         "g.letter.forms"
       ],
@@ -149,7 +153,7 @@
         "multiple_choice",
         "listen_choose"
       ],
-      "count": 6,
+      "count": 10,
       "targets": [
         "g.sukun",
         "g.shadda",
@@ -170,7 +174,7 @@
         "listen_choose",
         "minimal_pair"
       ],
-      "count": 2,
+      "count": 4,
       "targets": [
         "g.long.vowels",
         "g.length.in.flow"
@@ -183,29 +187,11 @@
         "minimal_pair",
         "multiple_choice"
       ],
-      "count": 2,
+      "count": 3,
       "targets": [
         "g.length.in.flow"
       ],
       "area": "vowel_length"
-    },
-    {
-      "skill": "vocabulary",
-      "stepTypes": [
-        "listen_choose",
-        "multiple_choice"
-      ],
-      "count": 2,
-      "targets": [
-        "p.assalamu.alaykum",
-        "p.bismillah",
-        "p.alhamdulillah",
-        "p.shukran",
-        "p.afwan",
-        "p.inshaallah",
-        "p.min.fadlik",
-        "p.maa.salama"
-      ]
     }
   ],
   "passRule": {
@@ -224,6 +210,6 @@
   "review": {
     "status": "draft",
     "needsTeacherReview": true,
-    "notes": "Draft note: the Foundations checkpoint (curriculum 05 § 4.3), drawn fresh from the F1–F4 lessons each time. Not attached to F4 yet: the app has no screen to take a checkpoint, and attaching it would lock Unit 1."
+    "notes": "Draft note: the Foundations checkpoint (curriculum 05 § 4.3), drawn fresh from the F1–F4 lessons each time: 47 items, so every area and skill allows one slip (decision log, 2026-11-12). Passing it opens Unit 1."
   }
 }

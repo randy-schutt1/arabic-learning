@@ -12,7 +12,7 @@ import { SECONDS_PER_REVIEW_ITEM, type LockReason } from '@/domain';
 import type { SettingsRow } from '@/storage/db';
 import { useLearner } from './LearnerProvider';
 import { BackupCard } from './SettingsCards';
-import type { LessonView } from './view';
+import type { LessonView, TestView } from './view';
 
 const GOALS: SettingsRow['dailyGoalMinutes'][] = [10, 15, 20];
 const LEVELS = ['New', 'Introduced', 'Learning', 'Familiar', 'Mastered', 'Retained'];
@@ -149,6 +149,8 @@ function TodayBody() {
               Start practice
             </Link>
           </>
+        ) : next.kind === 'assessment' ? (
+          <TestNext test={view.units.flatMap((u) => u.tests).find((t) => t.id === next.assessmentId)!} />
         ) : next.kind === 'lesson' ? (
           <>
             <p className="text-sm font-medium uppercase tracking-wide text-muted">{view.units.flatMap((u) => u.lessons).find((x) => x.id === next.lessonId)?.status === 'in_progress' ? 'Continue' : 'Next lesson'}</p>
@@ -174,6 +176,13 @@ function TodayBody() {
           </>
         )}
       </Card>
+      {view.waitingTest && view.waitingTest.state.status === 'wait' ? (
+        <Card>
+          <p className="text-[15px]" data-testid="test-wait">
+            You can try the {view.waitingTest.title.toLowerCase()} again from {when(view.waitingTest.state.retakeAt)}. Practise first: the lessons it found weak come back on Today.
+          </p>
+        </Card>
+      ) : null}
       {next.kind === 'review' && lessonAfter ? (
         <Card>
           <p className="text-[15px] text-muted">After practice: {lessonAfter.status === 'in_progress' ? 'continue' : 'next lesson'}</p>
@@ -184,6 +193,61 @@ function TodayBody() {
         {view.studyDays === 0 ? 'Your first day starts with your first answer.' : `${view.streak} ${view.streak === 1 ? 'day' : 'days'} in a row · ${view.studyDays} ${view.studyDays === 1 ? 'day' : 'days'} of study`}
       </p>
     </div>
+  );
+}
+
+const when = (t: number) => new Date(t).toLocaleString(undefined, { weekday: 'long', hour: 'numeric', minute: '2-digit' });
+const testMinutes = (items: number) => Math.max(5, Math.round((items * 18) / 60));
+
+/** Today's card for an open unit test (curriculum 05 § 5): after reviews, before the next lesson. */
+function TestNext({ test }: { test: TestView }) {
+  const going = test.state.status === 'in_progress';
+  return (
+    <>
+      <p className="text-sm font-medium uppercase tracking-wide text-muted">{going ? 'Continue' : 'Ready for the test'}</p>
+      <h2 className="mt-1 font-serif text-2xl font-semibold" data-testid="today-next">
+        {test.title}
+      </h2>
+      <p className="mt-1 text-muted">
+        {test.items} questions, about {testMinutes(test.items)} minutes. Passing it opens the next unit.
+      </p>
+      <Link href={`/checkpoint/?id=${encodeURIComponent(test.id)}`} className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-accent font-medium text-accent-ink">
+        {going ? 'Carry on' : 'Start the test'}
+      </Link>
+    </>
+  );
+}
+
+/** A unit test's row on the Path: its state, and a link once it can be taken or reviewed. */
+function TestRow({ test }: { test: TestView }) {
+  const s = test.state;
+  const score = test.lastScore !== undefined ? ` · ${Math.round(test.lastScore * 100)}%` : '';
+  const badge =
+    s.status === 'passed' ? { text: `Passed${score}`, tone: 'border-correct text-correct' }
+    : s.status === 'in_progress' ? { text: 'In progress', tone: 'border-accent text-accent' }
+    : s.status === 'open' ? { text: 'Open', tone: 'border-accent text-accent' }
+    : s.status === 'wait' ? { text: `Not yet${score}`, tone: 'border-line text-muted' }
+    : { text: 'Locked', tone: 'border-line text-muted' };
+  const note = s.status === 'locked' ? 'Opens when every lesson above is familiar.' : s.status === 'wait' ? `Try again from ${when(s.retakeAt)}.` : `${test.items} questions. Passing it opens the next unit.`;
+  const body = (
+    <>
+      <span className="min-w-0">
+        <span className="block font-medium">{test.title}</span>
+        <span className="block text-[14px] text-muted">{note}</span>
+      </span>
+      <span className={`shrink-0 rounded-full border px-2 py-0.5 text-[12px] ${badge.tone}`}>{badge.text}</span>
+    </>
+  );
+  return (
+    <li data-test-id={test.id} data-status={s.status}>
+      {s.status === 'locked' ? (
+        <div className="flex min-h-14 items-center justify-between gap-3 rounded-lg border border-dashed border-line px-3 py-2">{body}</div>
+      ) : (
+        <Link href={`/checkpoint/?id=${encodeURIComponent(test.id)}`} className="flex min-h-14 items-center justify-between gap-3 rounded-lg border border-line px-3 py-2 hover:border-accent">
+          {body}
+        </Link>
+      )}
+    </li>
   );
 }
 
@@ -260,6 +324,13 @@ function PathBody() {
                       </li>
                     );
                   })}
+                </ol>
+              ) : null}
+              {u.tests.length ? (
+                <ol className="mt-2 space-y-2" aria-label="Unit test">
+                  {u.tests.map((t) => (
+                    <TestRow key={t.id} test={t} />
+                  ))}
                 </ol>
               ) : null}
               {waiting ? (

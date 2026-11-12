@@ -2,6 +2,11 @@
 // Pure: the clock (`now`) and the seed come in from the caller, like the rules in src/domain.
 
 import {
+  assessmentOpen,
+  assessmentState,
+  passedAssessmentIds,
+  type AssessmentState,
+  type AttemptRecord,
   buildReviewSession,
   dueCards,
   itemMastery,
@@ -29,10 +34,22 @@ export interface LessonView {
   reason?: LockReason;
 }
 
+/** A unit test (§ 5), e.g. the Foundations checkpoint, and where the learner stands with it. */
+export interface TestView {
+  id: string;
+  title: string;
+  intro?: string;
+  items: number;
+  state: AssessmentState;
+  /** Score of the latest finished attempt, 0–1. */
+  lastScore?: number;
+}
+
 export interface UnitView {
   id: string;
   title: string;
   lessons: LessonView[];
+  tests: TestView[];
 }
 
 export interface LearnerView {
@@ -41,6 +58,8 @@ export interface LearnerView {
   /** Distinct items with a review due now. */
   dueItems: number;
   next: NextAction;
+  /** A failed test waiting for its retake time, if any (shown on Today when nothing else is next). */
+  waitingTest?: TestView;
   /** Items the learner has met, by mastery level (index = level 0–5). */
   byLevel: number[];
   lessonsFamiliar: number;
@@ -57,6 +76,8 @@ export interface ViewInput {
   memory: Map<string, ItemMemory>;
   now: number;
   passedAssessments?: ReadonlySet<string>;
+  /** This learner's test attempts (stored AttemptRows); passes open the next unit. */
+  attempts?: readonly (AttemptRecord & { overall?: number })[];
   /** The learner's local day for a time (their time zone), as YYYY-MM-DD. */
   dayOf?: (t: number) => string;
 }
@@ -64,7 +85,7 @@ export interface ViewInput {
 const utcDay = (t: number) => new Date(t).toISOString().slice(0, 10);
 
 export function gateContext(i: ViewInput, dueItems: number): GateContext {
-  return { index: i.index, memory: i.memory, events: i.events, now: i.now, passedAssessments: i.passedAssessments ?? new Set(), overdueItems: dueItems };
+  return { index: i.index, memory: i.memory, events: i.events, now: i.now, passedAssessments: i.passedAssessments ?? passedAssessmentIds(i.attempts ?? []), overdueItems: dueItems };
 }
 
 export function levelOf(i: ViewInput): (itemId: string) => MasteryLevel {
@@ -100,7 +121,22 @@ export function learnerView(i: ViewInput): LearnerView {
       id: u.id,
       title: u.title.en,
       lessons: u.lessons.map((l) => ({ id: l.id, title: titleOf.get(l.id) ?? l.id, ...lessonStatus(l.id, ctx) })),
+      tests: (u.assessments ?? []).flatMap((id) => {
+        const a = i.index.assessment.get(id);
+        if (!a) return [];
+        const mine = (i.attempts ?? []).filter((x) => x.assessmentId === id && x.finishedAt).sort((x, y) => x.finishedAt!.localeCompare(y.finishedAt!));
+        return [{
+          id,
+          title: a.title?.en ?? 'Unit test',
+          intro: a.intro,
+          items: a.blueprint.reduce((n, r) => n + r.count, 0),
+          state: assessmentState(a, assessmentOpen(id, ctx), i.attempts ?? [], i.now),
+          lastScore: mine.at(-1)?.overall,
+        }];
+      }),
     }));
+  const tests = units.flatMap((u) => u.tests);
+  const openTest = tests.find((t) => t.state.status === 'open' || t.state.status === 'in_progress');
   const statuses = units.flatMap((u) => u.lessons.map((l) => l.status));
   const byLevel = [0, 0, 0, 0, 0, 0];
   for (const id of i.memory.keys()) byLevel[level(id)] += 1;
@@ -110,7 +146,8 @@ export function learnerView(i: ViewInput): LearnerView {
     units,
     due,
     dueItems,
-    next: nextAction({ dueItems, nextLessonId: nextLesson(ctx) }),
+    next: nextAction({ dueItems, assessmentId: openTest?.id, nextLessonId: nextLesson(ctx) }),
+    waitingTest: tests.find((t) => t.state.status === 'wait'),
     byLevel,
     lessonsFamiliar: statuses.filter((s) => s === 'familiar' || s === 'mastered').length,
     lessonsMastered: statuses.filter((s) => s === 'mastered').length,

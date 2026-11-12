@@ -11,7 +11,7 @@ import { approvedBundle } from '@/content/source';
 import { toDomainBundle } from '@/content/types';
 import { buildIndex, type ContentIndex, type ItemMemory, type LearnerEvent } from '@/domain';
 import { ProgressStore } from '@/services/progress';
-import { AppDB, StorageError, type ProfileRow, type SettingsRow } from '@/storage/db';
+import { AppDB, StorageError, type AttemptRow, type ProfileRow, type SettingsRow } from '@/storage/db';
 import { learnerView, type LearnerView } from './view';
 
 const CURRENT = 'arabic-learning:profile';
@@ -40,6 +40,8 @@ interface Learner {
   settings?: SettingsRow;
   events: LearnerEvent[];
   memory: Map<string, ItemMemory>;
+  /** Unit test attempts (the Foundations checkpoint); a pass opens the next unit. */
+  attempts: AttemptRow[];
   view?: LearnerView;
   now: number;
   refresh: () => Promise<void>;
@@ -67,7 +69,7 @@ function writeCurrent(id: string) {
 
 export function LearnerProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const [state, setState] = useState<Omit<Learner, 'refresh' | 'choose' | 'create' | 'updateSettings'>>({ status: 'loading', profiles: [], events: [], memory: new Map(), now: 0 });
+  const [state, setState] = useState<Omit<Learner, 'refresh' | 'choose' | 'create' | 'updateSettings'>>({ status: 'loading', profiles: [], events: [], memory: new Map(), attempts: [], now: 0 });
   const [chosen, setChosen] = useState<string | null>(null);
 
   const refresh = useCallback(async () => {
@@ -80,10 +82,10 @@ export function LearnerProvider({ children }: { children: ReactNode }) {
         setState((s) => ({ ...s, status: profiles.length ? 'choose' : 'no-profile', profiles, profile: undefined, view: undefined }));
         return;
       }
-      const [settings, events, memory] = await Promise.all([store.getSettings(profile.id), store.events(profile.id), store.memory(profile.id)]);
+      const [settings, events, memory, attempts] = await Promise.all([store.getSettings(profile.id), store.events(profile.id), store.memory(profile.id), store.listAttempts(profile.id)]);
       const now = Date.now();
-      const view = learnerView({ bundle: approvedBundle, index, events, memory, now, dayOf: localDay });
-      setState({ status: 'ready', profiles, profile, settings, events, memory, view, now });
+      const view = learnerView({ bundle: approvedBundle, index, events, memory, attempts, now, dayOf: localDay });
+      setState({ status: 'ready', profiles, profile, settings, events, memory, attempts, view, now });
     } catch (e) {
       setState((s) => ({ ...s, status: 'error', error: e instanceof StorageError ? e.message : 'This device’s storage could not be opened.' }));
     }

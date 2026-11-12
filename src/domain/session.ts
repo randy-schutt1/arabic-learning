@@ -96,12 +96,18 @@ export function pickReviewStep(itemId: string, facet: Facet, index: ContentIndex
   return shuffle(options, `${seed}:${itemId}:${facet}`).sort((a, b) => (lastUsed.get(a) ?? 0) - (lastUsed.get(b) ?? 0))[0];
 }
 
-export type NextAction = { kind: 'review'; count: number } | { kind: 'remediation'; packId: string } | { kind: 'lesson'; lessonId: string } | { kind: 'done' };
+export type NextAction =
+  | { kind: 'review'; count: number }
+  | { kind: 'remediation'; packId: string }
+  | { kind: 'assessment'; assessmentId: string }
+  | { kind: 'lesson'; lessonId: string }
+  | { kind: 'done' };
 
-/** FR-010 / § 6.3: due reviews first, then active remediation, then the next lesson. */
-export function nextAction(s: { dueItems: number; activePackId?: string; nextLessonId?: string }): NextAction {
+/** FR-010 / § 6.3: due reviews first, then active remediation, then an open unit test (§ 5), then the next lesson. */
+export function nextAction(s: { dueItems: number; activePackId?: string; assessmentId?: string; nextLessonId?: string }): NextAction {
   if (s.dueItems > 0) return { kind: 'review', count: s.dueItems };
   if (s.activePackId) return { kind: 'remediation', packId: s.activePackId };
+  if (s.assessmentId) return { kind: 'assessment', assessmentId: s.assessmentId };
   if (s.nextLessonId) return { kind: 'lesson', lessonId: s.nextLessonId };
   return { kind: 'done' };
 }

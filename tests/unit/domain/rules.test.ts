@@ -2,6 +2,9 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  assessmentState,
+  passedAssessmentIds,
+  type AttemptRecord,
   buildRemediationPack,
   buildReviewSession,
   drawAssessment,
@@ -33,7 +36,7 @@ import {
   type GateContext,
   type LearnerEvent,
 } from '@/domain';
-import { ans, bundle, D, H, index, l1Done, seen, T0 } from './fixtures';
+import { ans, bundle, D, H, index, iso, l1Done, seen, T0 } from './fixtures';
 
 const step = (id: string) => index.step.get(id)!.step;
 const ctxAt = (events: LearnerEvent[], now: number, extra: Partial<GateContext> = {}): GateContext => ({
@@ -285,6 +288,26 @@ describe('assessments (§ 5)', () => {
     expect(scoreAssessment(a1, drawn, run([]), 'att2').overall).toBe(0);
   });
 
+  it('a test is locked until its unit is familiar, then open; an unfinished attempt resumes; a fail waits 24 h; any pass is final', () => {
+    const at = (id: string, extra: Partial<AttemptRecord> = {}): AttemptRecord => ({ id, assessmentId: 'A1', startedAt: iso(T0), ...extra });
+    expect(assessmentState(a1, false, [], T0)).toEqual({ status: 'locked' });
+    expect(assessmentState(a1, true, [], T0)).toEqual({ status: 'open' });
+    expect(assessmentState(a1, true, [at('t1')], T0)).toEqual({ status: 'in_progress', attemptId: 't1' });
+    const failed = at('t1', { finishedAt: iso(T0 + H), passed: false });
+    expect(assessmentState(a1, true, [failed], T0 + 2 * H)).toEqual({ status: 'wait', retakeAt: T0 + 25 * H, attemptId: 't1' });
+    // A fail's wrong answers are evidence too, and can drop the unit below familiar: the wait shows first,
+    // and after it the test stays locked until the lessons are familiar again.
+    expect(assessmentState(a1, false, [failed], T0 + 2 * H)).toEqual({ status: 'wait', retakeAt: T0 + 25 * H, attemptId: 't1' });
+    expect(assessmentState(a1, false, [failed], T0 + 25 * H)).toEqual({ status: 'locked' });
+    expect(assessmentState(a1, true, [failed], T0 + 25 * H)).toEqual({ status: 'open', lastAttemptId: 't1' });
+    const passed = at('t2', { startedAt: iso(T0 + 26 * H), finishedAt: iso(T0 + 27 * H), passed: true });
+    // A pass stays a pass, even if the unit's lessons later slip below familiar.
+    expect(assessmentState(a1, false, [failed, passed], T0 + 28 * H)).toEqual({ status: 'passed', attemptId: 't2' });
+    // Another test's attempts don't count.
+    expect(assessmentState(a1, true, [{ ...passed, assessmentId: 'B1' }], T0)).toEqual({ status: 'open' });
+    expect([...passedAssessmentIds([failed, passed, { ...failed, id: 't3', assessmentId: 'B1' }])]).toEqual(['A1']);
+  });
+
   it('a failed attempt can be retaken after 24 hours', () => {
     expect(retakeAllowedAt(a1, T0)).toBe(T0 + 24 * H);
     expect(retakeAllowedAt({ ...a1, passRule: undefined }, T0)).toBe(T0 + 24 * H);
@@ -417,6 +440,10 @@ describe('review sessions and Today (§ 4.1, § 5, § 6.3, FR-010, FR-034)', () 
     expect(nextAction({ dueItems: 0, activePackId: 'p', nextLessonId: 'L2' })).toEqual({ kind: 'remediation', packId: 'p' });
     expect(nextAction({ dueItems: 0, nextLessonId: 'L2' })).toEqual({ kind: 'lesson', lessonId: 'L2' });
     expect(nextAction({ dueItems: 0 })).toEqual({ kind: 'done' });
+    // An open unit test comes after reviews and remediation, before the next lesson.
+    expect(nextAction({ dueItems: 0, assessmentId: 'A1', nextLessonId: 'L3' })).toEqual({ kind: 'assessment', assessmentId: 'A1' });
+    expect(nextAction({ dueItems: 2, assessmentId: 'A1' })).toEqual({ kind: 'review', count: 2 });
+    expect(nextAction({ dueItems: 0, activePackId: 'p', assessmentId: 'A1' })).toEqual({ kind: 'remediation', packId: 'p' });
   });
 
   it('the three weakest objectives still short of Mastered, lowest accuracy first', () => {

@@ -18,7 +18,9 @@
     "L1.F4.L03",
     "L1.F4.L04"
   ],
-  "assessments": [],
+  "assessments": [
+    "L1.F4.CP"
+  ],
   "review": {
     "status": "draft",
     "needsTeacherReview": true

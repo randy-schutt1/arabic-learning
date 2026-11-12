@@ -98,3 +98,43 @@ export function scoreAssessment(a: ContentAssessment, drawn: readonly DrawnItem[
 export function retakeAllowedAt(a: ContentAssessment, lastFailedAt: number): number {
   return lastFailedAt + (a.passRule?.retakeAfterHours ?? RETAKE_AFTER_HOURS) * HOUR;
 }
+
+/** An attempt as the rules see it (the stored AttemptRow carries more). */
+export interface AttemptRecord {
+  id: string;
+  assessmentId: string;
+  startedAt: string;
+  finishedAt?: string;
+  passed?: boolean;
+}
+
+export type AssessmentState =
+  | { status: 'locked' }
+  | { status: 'open'; lastAttemptId?: string }
+  | { status: 'in_progress'; attemptId: string }
+  | { status: 'wait'; retakeAt: number; attemptId: string }
+  | { status: 'passed'; attemptId: string };
+
+/**
+ * Where a learner stands with one test (§ 5). Any passed attempt is final. Otherwise an unfinished
+ * attempt is resumed; a failed one waits `retakeAfterHours`; and after that the test opens only when
+ * `open` (its unit's lessons are all familiar again: `assessmentOpen`).
+ */
+export function assessmentState(a: ContentAssessment, open: boolean, attempts: readonly AttemptRecord[], now: number): AssessmentState {
+  const mine = attempts.filter((x) => x.assessmentId === a.id).sort((x, y) => x.startedAt.localeCompare(y.startedAt) || x.id.localeCompare(y.id));
+  const passed = mine.filter((x) => x.passed).at(-1);
+  if (passed) return { status: 'passed', attemptId: passed.id };
+  const unfinished = mine.filter((x) => !x.finishedAt).at(-1);
+  if (unfinished) return { status: 'in_progress', attemptId: unfinished.id };
+  const last = mine.at(-1);
+  // A fail's own wrong answers can drop the unit below familiar, so the wait is shown first.
+  const retakeAt = last?.finishedAt ? retakeAllowedAt(a, Date.parse(last.finishedAt)) : undefined;
+  if (last && retakeAt !== undefined && now < retakeAt) return { status: 'wait', retakeAt, attemptId: last.id };
+  if (!open) return { status: 'locked' };
+  return last ? { status: 'open', lastAttemptId: last.id } : { status: 'open' };
+}
+
+/** The tests this learner has passed (gating: `GateContext.passedAssessments`). */
+export function passedAssessmentIds(attempts: readonly AttemptRecord[]): Set<string> {
+  return new Set(attempts.filter((x) => x.passed).map((x) => x.assessmentId));
+}

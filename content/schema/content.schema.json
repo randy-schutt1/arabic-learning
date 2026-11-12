@@ -991,6 +991,26 @@
         },
         "review": {
           "$ref": "#/$defs/Review"
+        },
+        "title": {
+          "type": "object",
+          "required": [
+            "en"
+          ],
+          "properties": {
+            "en": {
+              "type": "string"
+            },
+            "ar": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "description": "What learners see on Today and Path, e.g. 'Foundations checkpoint'."
+        },
+        "intro": {
+          "type": "string",
+          "description": "One or two sentences shown before the learner starts: what the test covers."
         }
       }
     },
