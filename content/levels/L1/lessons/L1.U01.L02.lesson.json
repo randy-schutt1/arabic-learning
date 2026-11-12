@@ -1,0 +1,822 @@
+{
+  "kind": "lesson",
+  "id": "L1.U01.L02",
+  "schemaVersion": "0.2",
+  "contentVersion": 1,
+  "title": {
+    "ar": "مَا اسْمُكَ؟",
+    "en": "My name is…"
+  },
+  "unit": "L1.U01",
+  "order": 2,
+  "track": "core",
+  "estimatedMinutes": 12,
+  "objectives": [
+    {
+      "id": "obj.L1.U01.L02.1",
+      "canDo": "I can say my name, and ask someone theirs.",
+      "skill": "speaking"
+    },
+    {
+      "id": "obj.L1.U01.L02.2",
+      "canDo": "I can tell my from your in اسْمِي, اسْمُكَ and اسْمُكِ.",
+      "skill": "grammar"
+    }
+  ],
+  "prerequisites": {
+    "hard": []
+  },
+  "introduces": {
+    "vocab": [
+      "v.ism"
+    ],
+    "phrases": [
+      "p.ismi",
+      "p.ma.ismuk",
+      "p.wa.anta",
+      "p.tasharrafna"
+    ],
+    "grammar": [
+      "g.possessive.notice"
+    ]
+  },
+  "recycles": [
+    "p.assalamu.alaykum",
+    "p.wa.alaykum.salam",
+    "p.afwan",
+    "p.maa.salama",
+    "g.hamzat.wasl"
+  ],
+  "steps": [
+    {
+      "id": "ex.L1.U01.L02.01",
+      "type": "dialogue",
+      "objective": "obj.L1.U01.L02.1",
+      "targets": [
+        "p.ma.ismuk",
+        "p.ismi",
+        "p.wa.anta",
+        "p.tasharrafna"
+      ],
+      "payload": {
+        "lines": [
+          {
+            "speaker": "Khalid",
+            "text": {
+              "ar": "السَّلَامُ عَلَيْكُمْ. مَا اسْمُكِ؟",
+              "en": "Peace be upon you. What's your name?"
+            }
+          },
+          {
+            "speaker": "Fatima",
+            "text": {
+              "ar": "وَعَلَيْكُمُ السَّلَامُ. اسْمِي فَاطِمَةُ. وَأَنْتَ؟",
+              "en": "And upon you be peace. My name is Fatima. And you?"
+            }
+          },
+          {
+            "speaker": "Khalid",
+            "text": {
+              "ar": "اسْمِي خَالِدٌ.",
+              "en": "My name is Khalid."
+            }
+          },
+          {
+            "speaker": "Fatima",
+            "text": {
+              "ar": "تَشَرَّفْنَا.",
+              "en": "Pleased to meet you."
+            }
+          },
+          {
+            "speaker": "Khalid",
+            "text": {
+              "ar": "تَشَرَّفْنَا.",
+              "en": "Pleased to meet you."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.U01.L02.02",
+      "type": "learn",
+      "targets": [
+        "v.ism"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L02.03",
+      "type": "learn",
+      "targets": [
+        "p.ismi"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L02.04",
+      "type": "learn",
+      "targets": [
+        "p.ma.ismuk"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L02.05",
+      "type": "learn",
+      "targets": [
+        "p.wa.anta"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L02.06",
+      "type": "learn",
+      "targets": [
+        "p.tasharrafna"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L02.07",
+      "type": "explain",
+      "objective": "obj.L1.U01.L02.2",
+      "targets": [
+        "g.possessive.notice"
+      ],
+      "prompt": {
+        "ar": "اسْمِي / اسْمُكَ / اسْمُكِ",
+        "en": "An ending can mean my or your. اسْمِي is my name; اسْمُكَ is your name, to a man; اسْمُكِ is your name, to a woman. Notice them for now: Unit 3 teaches the full set."
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "اسْمِي",
+            "en": "my name",
+            "translit": "ismī"
+          },
+          {
+            "ar": "اسْمُكَ",
+            "en": "your name (a man)",
+            "translit": "ismuka"
+          },
+          {
+            "ar": "اسْمُكِ",
+            "en": "your name (a woman)",
+            "translit": "ismuki"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.U01.L02.08",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L02.1",
+      "targets": [
+        "p.ma.ismuk"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "مَا اسْمُكَ؟",
+        "en": "What does this mean?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "What's your name?"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "My name is…"
+            },
+            "errorTag": "phrase_meaning"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "How are you?"
+            },
+            "errorTag": "phrase_meaning"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L02.09",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L02.1",
+      "targets": [
+        "p.ma.ismuk",
+        "g.possessive.notice"
+      ],
+      "facet": "recall",
+      "prompt": {
+        "ar": "",
+        "en": "Which do you ask a woman?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "مَا اسْمُكَ؟",
+              "en": ""
+            },
+            "errorTag": "gender_address"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "مَا اسْمُكِ؟",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L02.10",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L02.2",
+      "targets": [
+        "p.ismi",
+        "v.ism",
+        "g.possessive.notice"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "اسْمِي",
+        "en": "What does this mean?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "your name"
+            },
+            "errorTag": "possessive_ending"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "my name"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "a name"
+            },
+            "errorTag": "possessive_ending"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L02.11",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L02.2",
+      "targets": [
+        "v.ism",
+        "g.possessive.notice"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "اسْمٌ",
+        "en": "What does this mean?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "a name"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "my name"
+            },
+            "errorTag": "possessive_ending"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "your name"
+            },
+            "errorTag": "possessive_ending"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L02.12",
+      "type": "listen_choose",
+      "objective": "obj.L1.U01.L02.1",
+      "targets": [
+        "p.ismi"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "What is her name?"
+      },
+      "payload": {
+        "say": {
+          "ar": "اسْمِي فَاطِمَةُ.",
+          "en": "ismī fāṭimah (my name is Fatima)",
+          "translit": "is-mī fā-ṭi-mah"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "Khalid"
+            },
+            "errorTag": "name_confusion"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "Fatima"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "Maryam"
+            },
+            "errorTag": "name_confusion"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L02.13",
+      "type": "fill_blank",
+      "objective": "obj.L1.U01.L02.1",
+      "targets": [
+        "p.ma.ismuk",
+        "v.ism",
+        "g.possessive.notice"
+      ],
+      "facet": "recall",
+      "prompt": {
+        "ar": "",
+        "en": "Ask a man his name."
+      },
+      "payload": {
+        "template": "مَا ___؟",
+        "bank": [
+          "اسْمُكَ",
+          "اسْمُكِ",
+          "اسْمِي"
+        ]
+      },
+      "answer": "اسْمُكَ",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L02.14",
+      "type": "sentence_build",
+      "objective": "obj.L1.U01.L02.1",
+      "targets": [
+        "p.ismi",
+        "v.ism"
+      ],
+      "facet": "produce_written",
+      "prompt": {
+        "ar": "",
+        "en": "Build: My name is Khalid."
+      },
+      "payload": {
+        "tiles": [
+          "خَالِدٌ",
+          "اسْمُكَ",
+          "اسْمِي"
+        ],
+        "distractors": [
+          "اسْمُكَ"
+        ],
+        "distractorTags": {
+          "اسْمُكَ": "possessive_ending"
+        }
+      },
+      "answer": [
+        "اسْمِي خَالِدٌ"
+      ],
+      "grading": {
+        "mode": "order_match"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L02.15",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L02.1",
+      "targets": [
+        "p.tasharrafna"
+      ],
+      "facet": "recall",
+      "prompt": {
+        "ar": "",
+        "en": "Someone has just told you their name. What do you say?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "تَشَرَّفْنَا",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "عَفْوًا",
+              "en": ""
+            },
+            "errorTag": "phrase_use"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "مَعَ السَّلَامَةِ",
+              "en": ""
+            },
+            "errorTag": "phrase_use"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L02.16",
+      "type": "listen_choose",
+      "objective": "obj.L1.U01.L02.1",
+      "targets": [
+        "p.tasharrafna"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "What did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "تَشَرَّفْنَا",
+          "en": "tasharrafnā (pleased to meet you)",
+          "translit": "ta-shar-raf-nā"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "Pleased to meet you"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "Thank you"
+            },
+            "errorTag": "phrase_meaning"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "Welcome"
+            },
+            "errorTag": "phrase_meaning"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L02.17",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L02.1",
+      "targets": [
+        "p.wa.anta"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "اسْمِي خَالِدٌ. وَأَنْتِ؟",
+        "en": "Khalid says this. Who is he asking?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "A woman"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "A man"
+            },
+            "errorTag": "gender_address"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L02.18",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L02.1",
+      "targets": [
+        "p.wa.anta"
+      ],
+      "facet": "recall",
+      "prompt": {
+        "ar": "",
+        "en": "Fatima has said her name. Now she asks Khalid. What does she say?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "وَأَنْتَ؟",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "وَأَنْتِ؟",
+              "en": ""
+            },
+            "errorTag": "gender_address"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L02.19",
+      "type": "speak_respond",
+      "objective": "obj.L1.U01.L02.1",
+      "targets": [
+        "p.ismi",
+        "p.ma.ismuk"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "مَا اسْمُكَ؟",
+        "en": "Answer aloud with your own name: اسْمِي …"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L02.20",
+      "type": "shadow",
+      "objective": "obj.L1.U01.L02.1",
+      "targets": [
+        "p.ma.ismuk"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "مَا اسْمُكِ؟",
+        "en": "Listen, then say it straight after.",
+        "translit": "mas-mu-ki"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L02.21",
+      "type": "read_aloud",
+      "objective": "obj.L1.U01.L02.1",
+      "targets": [
+        "p.tasharrafna"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "تَشَرَّفْنَا",
+        "en": "Read aloud, right to left.",
+        "translit": "ta-shar-raf-nā"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L02.22",
+      "type": "listen_choose",
+      "objective": "obj.L1.U01.L02.1",
+      "targets": [
+        "p.ma.ismuk"
+      ],
+      "facet": "listen",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Who is being asked?"
+      },
+      "payload": {
+        "say": {
+          "ar": "مَا اسْمُكِ؟",
+          "en": "masmuki (what's your name? to a woman)",
+          "translit": "mas-mu-ki"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "A man"
+            },
+            "errorTag": "gender_address"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "A woman"
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L02.23",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L02.1",
+      "targets": [
+        "p.wa.anta"
+      ],
+      "facet": "recognize",
+      "role": "exit",
+      "prompt": {
+        "ar": "وَأَنْتَ؟",
+        "en": "What does this mean?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "And you? (to a man)"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "And you? (to a woman)"
+            },
+            "errorTag": "gender_address"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "What's your name?"
+            },
+            "errorTag": "phrase_meaning"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L02.24",
+      "type": "sentence_build",
+      "objective": "obj.L1.U01.L02.1",
+      "targets": [
+        "p.ma.ismuk",
+        "g.possessive.notice"
+      ],
+      "facet": "produce_written",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Build: What's your name? (to a woman)"
+      },
+      "payload": {
+        "tiles": [
+          "اسْمُكِ",
+          "اسْمِي",
+          "مَا"
+        ],
+        "distractors": [
+          "اسْمِي"
+        ],
+        "distractorTags": {
+          "اسْمِي": "possessive_ending"
+        }
+      },
+      "answer": [
+        "مَا اسْمُكِ"
+      ],
+      "grading": {
+        "mode": "order_match"
+      }
+    }
+  ],
+  "mastery": {
+    "minAccuracy": 0.85,
+    "minFacets": 2,
+    "requireDelayedRecall": true
+  },
+  "sources": [
+    {
+      "book": "ABY1.1",
+      "locator": "Unit 1, introductions",
+      "relation": "aligned"
+    },
+    {
+      "book": "MAR1",
+      "locator": "Lesson 10 (attached pronouns, as chunks here)",
+      "relation": "reorders"
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "needsTeacherReview": true,
+    "flags": [
+      "diacritics",
+      "translation",
+      "pronunciation"
+    ],
+    "notes": "Draft note: original dialogue. مَا اسْمُكَ is said masmuka: the alif of اسْم is hamzat al-waṣl, so it is silent after مَا. فَاطِمَةُ takes no tanwīn (a feminine name). Please check the harakat on اسْمٌ and the endings."
+  }
+}

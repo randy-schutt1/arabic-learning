@@ -1,0 +1,856 @@
+{
+  "kind": "lesson",
+  "id": "L1.U01.L04",
+  "schemaVersion": "0.2",
+  "contentVersion": 1,
+  "title": {
+    "ar": "طَالِبٌ وَطَالِبَةٌ",
+    "en": "Professions, for a man and a woman"
+  },
+  "unit": "L1.U01",
+  "order": 4,
+  "track": "core",
+  "estimatedMinutes": 12,
+  "objectives": [
+    {
+      "id": "obj.L1.U01.L04.1",
+      "canDo": "I can name four professions, for a man and for a woman.",
+      "skill": "vocabulary"
+    },
+    {
+      "id": "obj.L1.U01.L04.2",
+      "canDo": "I can make the feminine with ة, and I know tanwīn means a.",
+      "skill": "grammar"
+    }
+  ],
+  "prerequisites": {
+    "hard": []
+  },
+  "introduces": {
+    "vocab": [
+      "v.talib",
+      "v.mudarris",
+      "v.tabib",
+      "v.muhandis"
+    ],
+    "grammar": [
+      "g.feminine",
+      "g.indefinite"
+    ]
+  },
+  "recycles": [
+    "v.ana",
+    "v.huwa",
+    "v.anta",
+    "g.verbless",
+    "p.wa.anta",
+    "p.tasharrafna",
+    "g.ta.marbuta",
+    "g.tanwin"
+  ],
+  "steps": [
+    {
+      "id": "ex.L1.U01.L04.01",
+      "type": "dialogue",
+      "objective": "obj.L1.U01.L04.1",
+      "targets": [
+        "v.tabib",
+        "v.talib",
+        "p.wa.anta"
+      ],
+      "payload": {
+        "lines": [
+          {
+            "speaker": "Khalid",
+            "text": {
+              "ar": "أَنَا طَبِيبٌ. وَأَنْتِ؟",
+              "en": "I'm a doctor. And you?"
+            }
+          },
+          {
+            "speaker": "Fatima",
+            "text": {
+              "ar": "أَنَا طَالِبَةٌ.",
+              "en": "I'm a student."
+            }
+          },
+          {
+            "speaker": "Khalid",
+            "text": {
+              "ar": "تَشَرَّفْنَا.",
+              "en": "Pleased to meet you."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.U01.L04.02",
+      "type": "learn",
+      "targets": [
+        "v.talib"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L04.03",
+      "type": "learn",
+      "targets": [
+        "v.mudarris"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L04.04",
+      "type": "learn",
+      "targets": [
+        "v.tabib"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L04.05",
+      "type": "learn",
+      "targets": [
+        "v.muhandis"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L04.06",
+      "type": "explain",
+      "objective": "obj.L1.U01.L04.2",
+      "targets": [
+        "g.feminine"
+      ],
+      "prompt": {
+        "ar": "طَالِبٌ ← طَالِبَةٌ",
+        "en": "Most words for people have a form for a woman: add ة, with a fatha before it. طَالِبٌ, a student (a man), becomes طَالِبَةٌ, a student (a woman)."
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "مُدَرِّسٌ / مُدَرِّسَةٌ",
+            "en": "a teacher (a man / a woman)",
+            "translit": "mudarris / mudarrisah"
+          },
+          {
+            "ar": "هِيَ طَبِيبَةٌ",
+            "en": "she is a doctor",
+            "translit": "hiya ṭabībah"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.U01.L04.07",
+      "type": "explain",
+      "objective": "obj.L1.U01.L04.2",
+      "targets": [
+        "g.indefinite"
+      ],
+      "prompt": {
+        "ar": "هُوَ طَالِبٌ",
+        "en": "The tanwīn ending (-un) means a or an: طَالِبٌ is a student, طَبِيبَةٌ a doctor (a woman). Arabic has no separate word for a.",
+        "translit": "huwa ṭālib"
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "هُوَ طَالِبٌ",
+            "en": "he is a student",
+            "translit": "huwa ṭālib"
+          },
+          {
+            "ar": "هِيَ مُهَنْدِسَةٌ",
+            "en": "she is an engineer",
+            "translit": "hiya muhandisah"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.U01.L04.08",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L04.1",
+      "targets": [
+        "v.tabib",
+        "g.feminine"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "طَبِيبَةٌ",
+        "en": "What does this mean?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "a doctor (a woman)"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "a doctor (a man)"
+            },
+            "errorTag": "feminine_ta"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "a student (a woman)"
+            },
+            "errorTag": "word_meaning"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L04.09",
+      "type": "listen_choose",
+      "objective": "obj.L1.U01.L04.1",
+      "targets": [
+        "v.muhandis",
+        "v.huwa",
+        "g.indefinite"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "What is his job?"
+      },
+      "payload": {
+        "say": {
+          "ar": "هُوَ مُهَنْدِسٌ.",
+          "en": "huwa muhandis (he is an engineer)",
+          "translit": "hu-wa mu-han-dis"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "an engineer"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "a teacher"
+            },
+            "errorTag": "word_meaning"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "a doctor"
+            },
+            "errorTag": "word_meaning"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L04.10",
+      "type": "listen_choose",
+      "objective": "obj.L1.U01.L04.1",
+      "targets": [
+        "v.mudarris",
+        "g.feminine"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "What did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "هِيَ مُدَرِّسَةٌ.",
+          "en": "hiya mudarrisah (she is a teacher)",
+          "translit": "hi-ya mu-dar-ri-sah"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "He is a teacher."
+            },
+            "errorTag": "pronoun_gender"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "She is a student."
+            },
+            "errorTag": "word_meaning"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "She is a teacher."
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L04.11",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L04.1",
+      "targets": [
+        "v.mudarris",
+        "g.indefinite"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "مُدَرِّسٌ",
+        "en": "What does this mean?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "a student (a man)"
+            },
+            "errorTag": "word_meaning"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "a teacher (a man)"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "an engineer (a man)"
+            },
+            "errorTag": "word_meaning"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L04.12",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L04.2",
+      "targets": [
+        "g.indefinite",
+        "v.talib"
+      ],
+      "facet": "analyze",
+      "prompt": {
+        "ar": "طَالِبٌ",
+        "en": "What does the tanwīn (-un) add?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "a: a student"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "the: the student"
+            },
+            "errorTag": "definiteness"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "my: my student"
+            },
+            "errorTag": "possessive_ending"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L04.13",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L04.2",
+      "targets": [
+        "v.muhandis",
+        "g.feminine"
+      ],
+      "facet": "analyze",
+      "prompt": {
+        "ar": "مُهَنْدِسٌ",
+        "en": "Make it feminine: an engineer (a woman)."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "مُهَنْدِسٌ",
+              "en": ""
+            },
+            "errorTag": "feminine_ta"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "مُهَنْدِسَةٌ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "مُهَنْدِسَتٌ",
+              "en": ""
+            },
+            "errorTag": "ta_marbuta_spelling"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L04.14",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L04.2",
+      "targets": [
+        "v.tabib",
+        "g.feminine"
+      ],
+      "facet": "analyze",
+      "prompt": {
+        "ar": "طَبِيبٌ",
+        "en": "Make it feminine: a doctor (a woman)."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "طَبِيبَتٌ",
+              "en": ""
+            },
+            "errorTag": "ta_marbuta_spelling"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "طَبِيبٌ",
+              "en": ""
+            },
+            "errorTag": "feminine_ta"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "طَبِيبَةٌ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L04.15",
+      "type": "fill_blank",
+      "objective": "obj.L1.U01.L04.2",
+      "targets": [
+        "v.talib",
+        "g.feminine"
+      ],
+      "facet": "recall",
+      "prompt": {
+        "ar": "",
+        "en": "She is a student."
+      },
+      "payload": {
+        "template": "هِيَ ___",
+        "bank": [
+          "طَالِبَةٌ",
+          "طَالِبٌ",
+          "طَبِيبَةٌ"
+        ]
+      },
+      "answer": "طَالِبَةٌ",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L04.16",
+      "type": "match",
+      "objective": "obj.L1.U01.L04.1",
+      "targets": [
+        "v.talib",
+        "v.mudarris",
+        "v.tabib",
+        "v.muhandis",
+        "g.feminine"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "",
+        "en": "Match each word to its meaning."
+      },
+      "payload": {
+        "left": [
+          {
+            "id": "l1",
+            "text": {
+              "ar": "طَالِبَةٌ",
+              "en": ""
+            }
+          },
+          {
+            "id": "l2",
+            "text": {
+              "ar": "مُدَرِّسَةٌ",
+              "en": ""
+            }
+          },
+          {
+            "id": "l3",
+            "text": {
+              "ar": "طَبِيبَةٌ",
+              "en": ""
+            }
+          },
+          {
+            "id": "l4",
+            "text": {
+              "ar": "مُهَنْدِسَةٌ",
+              "en": ""
+            }
+          }
+        ],
+        "right": [
+          {
+            "id": "r1",
+            "text": {
+              "ar": "",
+              "en": "a doctor (a woman)"
+            }
+          },
+          {
+            "id": "r2",
+            "text": {
+              "ar": "",
+              "en": "an engineer (a woman)"
+            }
+          },
+          {
+            "id": "r3",
+            "text": {
+              "ar": "",
+              "en": "a student (a woman)"
+            }
+          },
+          {
+            "id": "r4",
+            "text": {
+              "ar": "",
+              "en": "a teacher (a woman)"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "l1": "r3",
+        "l2": "r4",
+        "l3": "r1",
+        "l4": "r2"
+      },
+      "grading": {
+        "mode": "set_match"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L04.17",
+      "type": "sentence_build",
+      "objective": "obj.L1.U01.L04.2",
+      "targets": [
+        "v.tabib",
+        "g.feminine",
+        "v.ana"
+      ],
+      "facet": "produce_written",
+      "prompt": {
+        "ar": "",
+        "en": "Build: I am a doctor. (said by a woman)"
+      },
+      "payload": {
+        "tiles": [
+          "طَبِيبَةٌ",
+          "طَبِيبٌ",
+          "أَنَا"
+        ],
+        "distractors": [
+          "طَبِيبٌ"
+        ],
+        "distractorTags": {
+          "طَبِيبٌ": "feminine_ta"
+        }
+      },
+      "answer": [
+        "أَنَا طَبِيبَةٌ"
+      ],
+      "grading": {
+        "mode": "order_match"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L04.18",
+      "type": "speak_respond",
+      "objective": "obj.L1.U01.L04.1",
+      "targets": [
+        "g.feminine",
+        "v.ana"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "أَنَا طَالِبٌ. وَأَنْتَ؟",
+        "en": "Answer aloud: say what you are (أَنَا …). A woman adds ة."
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L04.19",
+      "type": "read_aloud",
+      "objective": "obj.L1.U01.L04.2",
+      "targets": [
+        "v.talib",
+        "v.mudarris"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "طَالِبٌ طَالِبَةٌ، مُدَرِّسٌ مُدَرِّسَةٌ",
+        "en": "Read aloud, right to left.",
+        "translit": "ṭā-li-bun ṭā-li-ba-tun · mu-dar-ri-sun mu-dar-ri-sah"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L04.20",
+      "type": "shadow",
+      "objective": "obj.L1.U01.L04.1",
+      "targets": [
+        "v.tabib",
+        "v.muhandis"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "هُوَ طَبِيبٌ، وَهِيَ مُهَنْدِسَةٌ.",
+        "en": "Listen, then say it straight after.",
+        "translit": "hu-wa ṭa-bī-bun, wa-hi-ya mu-han-di-sah"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L04.21",
+      "type": "listen_choose",
+      "objective": "obj.L1.U01.L04.2",
+      "targets": [
+        "v.tabib",
+        "g.feminine"
+      ],
+      "facet": "listen",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Who is speaking?"
+      },
+      "payload": {
+        "say": {
+          "ar": "أَنَا طَبِيبَةٌ.",
+          "en": "anā ṭabībah (I'm a doctor, said by a woman)",
+          "translit": "a-nā ṭa-bī-bah"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "A man who is a doctor"
+            },
+            "errorTag": "feminine_ta"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "A woman who is a doctor"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "A woman who is a student"
+            },
+            "errorTag": "word_meaning"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L04.22",
+      "type": "fill_blank",
+      "objective": "obj.L1.U01.L04.1",
+      "targets": [
+        "v.muhandis",
+        "g.indefinite"
+      ],
+      "facet": "recall",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "He is an engineer."
+      },
+      "payload": {
+        "template": "هُوَ ___",
+        "bank": [
+          "مُهَنْدِسٌ",
+          "مُهَنْدِسَةٌ",
+          "مُدَرِّسٌ"
+        ]
+      },
+      "answer": "مُهَنْدِسٌ",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L04.23",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L04.2",
+      "targets": [
+        "v.mudarris",
+        "g.feminine"
+      ],
+      "facet": "recall",
+      "role": "exit",
+      "prompt": {
+        "ar": "مُدَرِّسٌ",
+        "en": "Which is the feminine?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "مُدَرِّسَتٌ",
+              "en": ""
+            },
+            "errorTag": "ta_marbuta_spelling"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "مُدَرِّسَةٌ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "مُدَرِّسٌ",
+              "en": ""
+            },
+            "errorTag": "feminine_ta"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    }
+  ],
+  "mastery": {
+    "minAccuracy": 0.85,
+    "minFacets": 2,
+    "requireDelayedRecall": true
+  },
+  "sources": [
+    {
+      "book": "ABY1.1",
+      "locator": "Units 1–2 (طالب/طالبة) and Unit 8 (work)",
+      "relation": "reorders"
+    },
+    {
+      "book": "MAR1",
+      "locator": "Lessons 4 and 6 (masculine and feminine)",
+      "relation": "aligned"
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "needsTeacherReview": true,
+    "flags": [
+      "diacritics",
+      "translation",
+      "pronunciation"
+    ],
+    "notes": "Draft note: original sentences. Wrong options such as مُهَنْدِسَتٌ and طَبِيبَتٌ are deliberate misspellings (ت for ة). Plurals (طُلَّابٌ…) are left for later units."
+  }
+}

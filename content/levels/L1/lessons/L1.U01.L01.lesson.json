@@ -1,0 +1,937 @@
+{
+  "kind": "lesson",
+  "id": "L1.U01.L01",
+  "schemaVersion": "0.2",
+  "contentVersion": 1,
+  "title": {
+    "ar": "السَّلَامُ عَلَيْكُمْ",
+    "en": "Greeting and reply"
+  },
+  "unit": "L1.U01",
+  "order": 1,
+  "track": "core",
+  "estimatedMinutes": 12,
+  "objectives": [
+    {
+      "id": "obj.L1.U01.L01.1",
+      "canDo": "I can greet someone and reply to a greeting, to a man, a woman or a group.",
+      "skill": "speaking"
+    },
+    {
+      "id": "obj.L1.U01.L01.2",
+      "canDo": "I can ask how someone is, and answer.",
+      "skill": "speaking"
+    }
+  ],
+  "prerequisites": {
+    "hard": []
+  },
+  "introduces": {
+    "phrases": [
+      "p.wa.alaykum.salam",
+      "p.kayfa.haluk",
+      "p.bi.khayr",
+      "p.ahlan.wa.sahlan",
+      "p.ahlan.bik"
+    ]
+  },
+  "recycles": [
+    "p.assalamu.alaykum",
+    "p.shukran",
+    "p.afwan",
+    "p.maa.salama",
+    "g.al.sunmoon",
+    "g.hamzat.wasl"
+  ],
+  "steps": [
+    {
+      "id": "ex.L1.U01.L01.01",
+      "type": "dialogue",
+      "objective": "obj.L1.U01.L01.1",
+      "targets": [
+        "p.assalamu.alaykum",
+        "p.wa.alaykum.salam",
+        "p.kayfa.haluk",
+        "p.bi.khayr"
+      ],
+      "payload": {
+        "lines": [
+          {
+            "speaker": "Khalid",
+            "text": {
+              "ar": "السَّلَامُ عَلَيْكُمْ.",
+              "en": "Peace be upon you."
+            }
+          },
+          {
+            "speaker": "Fatima",
+            "text": {
+              "ar": "وَعَلَيْكُمُ السَّلَامُ.",
+              "en": "And upon you be peace."
+            }
+          },
+          {
+            "speaker": "Khalid",
+            "text": {
+              "ar": "كَيْفَ حَالُكِ؟",
+              "en": "How are you?"
+            }
+          },
+          {
+            "speaker": "Fatima",
+            "text": {
+              "ar": "بِخَيْرٍ، شُكْرًا. كَيْفَ حَالُكَ؟",
+              "en": "Fine, thanks. How are you?"
+            }
+          },
+          {
+            "speaker": "Khalid",
+            "text": {
+              "ar": "بِخَيْرٍ، شُكْرًا.",
+              "en": "Fine, thanks."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.U01.L01.02",
+      "type": "learn",
+      "targets": [
+        "p.wa.alaykum.salam"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L01.03",
+      "type": "learn",
+      "targets": [
+        "p.kayfa.haluk"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L01.04",
+      "type": "learn",
+      "targets": [
+        "p.bi.khayr"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L01.05",
+      "type": "explain",
+      "objective": "obj.L1.U01.L01.1",
+      "targets": [
+        "p.wa.alaykum.salam",
+        "p.kayfa.haluk"
+      ],
+      "prompt": {
+        "ar": "وَعَلَيْكُمُ السَّلَامُ",
+        "en": "Answer the greeting with its reply. Ask a man كَيْفَ حَالُكَ؟ and a woman كَيْفَ حَالُكِ؟: only the last vowel changes. The greeting and its reply are the same for one person or a group: عَلَيْكُمْ is “upon you all”.",
+        "translit": "wa-ʿalaykumu s-salām"
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "كَيْفَ حَالُكَ؟",
+            "en": "How are you? (to a man)",
+            "translit": "kayfa ḥāluka"
+          },
+          {
+            "ar": "كَيْفَ حَالُكِ؟",
+            "en": "How are you? (to a woman)",
+            "translit": "kayfa ḥāluki"
+          },
+          {
+            "ar": "بِخَيْرٍ، شُكْرًا",
+            "en": "Fine, thanks",
+            "translit": "bi-khayr, shukran"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.U01.L01.06",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L01.1",
+      "targets": [
+        "p.wa.alaykum.salam",
+        "p.assalamu.alaykum"
+      ],
+      "facet": "recall",
+      "prompt": {
+        "ar": "السَّلَامُ عَلَيْكُمْ",
+        "en": "Someone says this to you. What do you answer?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "وَعَلَيْكُمُ السَّلَامُ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "مَعَ السَّلَامَةِ",
+              "en": ""
+            },
+            "errorTag": "phrase_use"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "شُكْرًا",
+              "en": ""
+            },
+            "errorTag": "phrase_use"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L01.07",
+      "type": "listen_choose",
+      "objective": "obj.L1.U01.L01.1",
+      "targets": [
+        "p.wa.alaykum.salam"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "What did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "وَعَلَيْكُمُ السَّلَامُ",
+          "en": "wa-ʿalaykumu s-salām (and upon you be peace)",
+          "translit": "wa-ʿa-lay-ku-mus-sa-lām"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "And upon you be peace (the reply)"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "How are you?"
+            },
+            "errorTag": "phrase_meaning"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "Welcome"
+            },
+            "errorTag": "phrase_meaning"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L01.08",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L01.2",
+      "targets": [
+        "p.kayfa.haluk"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "كَيْفَ حَالُكَ؟",
+        "en": "What does this mean?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "How are you?"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "Fine, thanks"
+            },
+            "errorTag": "phrase_meaning"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "What's your name?"
+            },
+            "errorTag": "phrase_meaning"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L01.09",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L01.2",
+      "targets": [
+        "p.kayfa.haluk"
+      ],
+      "facet": "recall",
+      "prompt": {
+        "ar": "",
+        "en": "Which do you ask a woman?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "كَيْفَ حَالُكَ؟",
+              "en": ""
+            },
+            "errorTag": "gender_address"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "كَيْفَ حَالُكِ؟",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L01.10",
+      "type": "listen_choose",
+      "objective": "obj.L1.U01.L01.2",
+      "targets": [
+        "p.bi.khayr",
+        "p.shukran"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "What did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "بِخَيْرٍ، شُكْرًا.",
+          "en": "bi-khayr, shukran (fine, thanks)",
+          "translit": "bi-khay-rin, shuk-ran"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "Welcome"
+            },
+            "errorTag": "phrase_meaning"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "Fine, thanks"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "Goodbye"
+            },
+            "errorTag": "phrase_meaning"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L01.11",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L01.2",
+      "targets": [
+        "p.bi.khayr",
+        "p.kayfa.haluk"
+      ],
+      "facet": "recall",
+      "prompt": {
+        "ar": "كَيْفَ حَالُكَ؟",
+        "en": "Someone asks you this. What do you answer?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "بِخَيْرٍ، شُكْرًا",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "عَفْوًا",
+              "en": ""
+            },
+            "errorTag": "phrase_use"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "مَعَ السَّلَامَةِ",
+              "en": ""
+            },
+            "errorTag": "phrase_use"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L01.12",
+      "type": "sentence_build",
+      "objective": "obj.L1.U01.L01.2",
+      "targets": [
+        "p.kayfa.haluk"
+      ],
+      "facet": "produce_written",
+      "prompt": {
+        "ar": "",
+        "en": "Build: How are you? (to a woman)"
+      },
+      "payload": {
+        "tiles": [
+          "حَالُكِ",
+          "حَالُكَ",
+          "كَيْفَ"
+        ],
+        "distractors": [
+          "حَالُكَ"
+        ],
+        "distractorTags": {
+          "حَالُكَ": "gender_address"
+        }
+      },
+      "answer": [
+        "كَيْفَ حَالُكِ"
+      ],
+      "grading": {
+        "mode": "order_match"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L01.13",
+      "type": "shadow",
+      "objective": "obj.L1.U01.L01.1",
+      "targets": [
+        "p.wa.alaykum.salam"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "وَعَلَيْكُمُ السَّلَامُ",
+        "en": "Listen, then say it straight after.",
+        "translit": "wa-ʿa-lay-ku-mus-sa-lām"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L01.14",
+      "type": "speak_respond",
+      "objective": "obj.L1.U01.L01.2",
+      "targets": [
+        "p.bi.khayr",
+        "p.kayfa.haluk"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "كَيْفَ حَالُكَ؟",
+        "en": "Answer aloud: say you are fine, and thank them."
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L01.15",
+      "type": "dialogue",
+      "objective": "obj.L1.U01.L01.1",
+      "targets": [
+        "p.ahlan.wa.sahlan",
+        "p.ahlan.bik"
+      ],
+      "payload": {
+        "lines": [
+          {
+            "speaker": "Khalid",
+            "text": {
+              "ar": "أَهْلًا وَسَهْلًا!",
+              "en": "Welcome!"
+            }
+          },
+          {
+            "speaker": "Fatima",
+            "text": {
+              "ar": "أَهْلًا بِكَ.",
+              "en": "Welcome to you."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.U01.L01.16",
+      "type": "learn",
+      "targets": [
+        "p.ahlan.wa.sahlan"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L01.17",
+      "type": "learn",
+      "targets": [
+        "p.ahlan.bik"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L01.18",
+      "type": "explain",
+      "objective": "obj.L1.U01.L01.1",
+      "targets": [
+        "p.ahlan.bik"
+      ],
+      "prompt": {
+        "ar": "أَهْلًا بِكَ / أَهْلًا بِكِ",
+        "en": "أَهْلًا وَسَهْلًا welcomes someone; the reply is أَهْلًا بِكَ to a man and أَهْلًا بِكِ to a woman. To a group: ahlan bikum."
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "أَهْلًا بِكَ",
+            "en": "Welcome to you (to a man)",
+            "translit": "ahlan bika"
+          },
+          {
+            "ar": "أَهْلًا بِكِ",
+            "en": "Welcome to you (to a woman)",
+            "translit": "ahlan biki"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.U01.L01.19",
+      "type": "listen_choose",
+      "objective": "obj.L1.U01.L01.1",
+      "targets": [
+        "p.ahlan.wa.sahlan"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "What did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "أَهْلًا وَسَهْلًا",
+          "en": "ahlan wa-sahlan (welcome)",
+          "translit": "ah-lan wa-sah-lan"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "Thank you"
+            },
+            "errorTag": "phrase_meaning"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "Goodbye"
+            },
+            "errorTag": "phrase_meaning"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "Welcome"
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L01.20",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L01.1",
+      "targets": [
+        "p.ahlan.bik",
+        "p.ahlan.wa.sahlan"
+      ],
+      "facet": "recall",
+      "prompt": {
+        "ar": "أَهْلًا وَسَهْلًا",
+        "en": "A man welcomes you like this. What do you answer?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "أَهْلًا بِكَ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "أَهْلًا بِكِ",
+              "en": ""
+            },
+            "errorTag": "gender_address"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "عَفْوًا",
+              "en": ""
+            },
+            "errorTag": "phrase_use"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L01.21",
+      "type": "match",
+      "objective": "obj.L1.U01.L01.1",
+      "targets": [
+        "p.wa.alaykum.salam",
+        "p.ahlan.wa.sahlan",
+        "p.ahlan.bik",
+        "p.kayfa.haluk",
+        "p.bi.khayr"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "",
+        "en": "Match each phrase to its meaning."
+      },
+      "payload": {
+        "left": [
+          {
+            "id": "l1",
+            "text": {
+              "ar": "وَعَلَيْكُمُ السَّلَامُ",
+              "en": ""
+            }
+          },
+          {
+            "id": "l2",
+            "text": {
+              "ar": "أَهْلًا وَسَهْلًا",
+              "en": ""
+            }
+          },
+          {
+            "id": "l3",
+            "text": {
+              "ar": "أَهْلًا بِكَ",
+              "en": ""
+            }
+          },
+          {
+            "id": "l4",
+            "text": {
+              "ar": "كَيْفَ حَالُكَ؟",
+              "en": ""
+            }
+          },
+          {
+            "id": "l5",
+            "text": {
+              "ar": "بِخَيْرٍ",
+              "en": ""
+            }
+          }
+        ],
+        "right": [
+          {
+            "id": "r1",
+            "text": {
+              "ar": "",
+              "en": "Welcome to you (the reply)"
+            }
+          },
+          {
+            "id": "r2",
+            "text": {
+              "ar": "",
+              "en": "How are you?"
+            }
+          },
+          {
+            "id": "r3",
+            "text": {
+              "ar": "",
+              "en": "Fine"
+            }
+          },
+          {
+            "id": "r4",
+            "text": {
+              "ar": "",
+              "en": "And upon you be peace (the reply)"
+            }
+          },
+          {
+            "id": "r5",
+            "text": {
+              "ar": "",
+              "en": "Welcome"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "l1": "r4",
+        "l2": "r5",
+        "l3": "r1",
+        "l4": "r2",
+        "l5": "r3"
+      },
+      "grading": {
+        "mode": "set_match"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L01.22",
+      "type": "read_aloud",
+      "objective": "obj.L1.U01.L01.1",
+      "targets": [
+        "p.ahlan.wa.sahlan"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "أَهْلًا وَسَهْلًا",
+        "en": "Read aloud, right to left.",
+        "translit": "ah-lan wa-sah-lan"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L01.23",
+      "type": "listen_choose",
+      "objective": "obj.L1.U01.L01.2",
+      "targets": [
+        "p.kayfa.haluk"
+      ],
+      "facet": "listen",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Who is being asked?"
+      },
+      "payload": {
+        "say": {
+          "ar": "كَيْفَ حَالُكِ؟",
+          "en": "kayfa ḥāluki (how are you? to a woman)",
+          "translit": "kay-fa ḥā-lu-ki"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "A woman"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "A man"
+            },
+            "errorTag": "gender_address"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L01.24",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L01.1",
+      "targets": [
+        "p.ahlan.bik"
+      ],
+      "facet": "recognize",
+      "role": "exit",
+      "prompt": {
+        "ar": "أَهْلًا بِكِ",
+        "en": "What does this mean?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "Welcome to you, said to a woman"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "Welcome to you, said to a man"
+            },
+            "errorTag": "gender_address"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "How are you? (to a woman)"
+            },
+            "errorTag": "phrase_meaning"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L01.25",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L01.2",
+      "targets": [
+        "p.bi.khayr",
+        "p.wa.alaykum.salam"
+      ],
+      "facet": "recall",
+      "role": "exit",
+      "prompt": {
+        "ar": "كَيْفَ حَالُكِ؟",
+        "en": "Someone asks you this. Which answer fits?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "وَعَلَيْكُمُ السَّلَامُ",
+              "en": ""
+            },
+            "errorTag": "phrase_use"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "بِخَيْرٍ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "أَهْلًا وَسَهْلًا",
+              "en": ""
+            },
+            "errorTag": "phrase_use"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    }
+  ],
+  "mastery": {
+    "minAccuracy": 0.85,
+    "minFacets": 2,
+    "requireDelayedRecall": true
+  },
+  "sources": [
+    {
+      "book": "ABY1.1",
+      "locator": "Unit 1, greetings and Dialogue 1",
+      "relation": "aligned"
+    },
+    {
+      "book": "MAR1",
+      "locator": "Lesson 1 (greetings)",
+      "relation": "aligned"
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "needsTeacherReview": true,
+    "flags": [
+      "diacritics",
+      "translation",
+      "pronunciation"
+    ],
+    "notes": "Draft note: original dialogues; Khalid and Fatima are invented. The answer to كَيْفَ حَالُكَ؟ is given as بِخَيْرٍ، شُكْرًا; many people add الْحَمْدُ لِلّٰهِ, which is left out of these sentences because the audio guard gives any sentence containing it no generated voice. أَهْلًا بِكُمْ (to a group) is mentioned in transliteration only: plural persons come in Unit 12."
+  }
+}

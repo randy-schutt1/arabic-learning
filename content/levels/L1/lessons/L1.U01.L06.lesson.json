@@ -1,0 +1,1159 @@
+{
+  "kind": "lesson",
+  "id": "L1.U01.L06",
+  "schemaVersion": "0.2",
+  "contentVersion": 1,
+  "title": {
+    "ar": "نَعَمْ وَلَا",
+    "en": "Yes and no; numbers 1–5"
+  },
+  "unit": "L1.U01",
+  "order": 6,
+  "track": "core",
+  "estimatedMinutes": 13,
+  "objectives": [
+    {
+      "id": "obj.L1.U01.L06.1",
+      "canDo": "I can ask a yes/no question with هَلْ, and answer نَعَمْ or لَا truthfully.",
+      "skill": "speaking"
+    },
+    {
+      "id": "obj.L1.U01.L06.2",
+      "canDo": "I can count from one to five.",
+      "skill": "vocabulary"
+    }
+  ],
+  "prerequisites": {
+    "hard": []
+  },
+  "introduces": {
+    "vocab": [
+      "v.hal",
+      "v.naam",
+      "v.la",
+      "v.wahid",
+      "v.ithnan",
+      "v.thalatha",
+      "v.arbaa",
+      "v.khamsa"
+    ],
+    "grammar": [
+      "g.hal"
+    ]
+  },
+  "recycles": [
+    "g.verbless",
+    "v.ana",
+    "v.anta",
+    "v.huwa",
+    "v.talib",
+    "v.mudarris",
+    "v.tabib",
+    "v.muhandis",
+    "v.misri",
+    "v.suri",
+    "p.wa.anta",
+    "g.digits",
+    "g.feminine"
+  ],
+  "steps": [
+    {
+      "id": "ex.L1.U01.L06.01",
+      "type": "dialogue",
+      "objective": "obj.L1.U01.L06.1",
+      "targets": [
+        "v.hal",
+        "v.naam",
+        "v.la",
+        "v.talib",
+        "v.misri"
+      ],
+      "payload": {
+        "lines": [
+          {
+            "speaker": "Khalid",
+            "text": {
+              "ar": "هَلْ أَنْتِ طَالِبَةٌ؟",
+              "en": "Are you a student?"
+            }
+          },
+          {
+            "speaker": "Fatima",
+            "text": {
+              "ar": "نَعَمْ، أَنَا طَالِبَةٌ. هَلْ أَنْتَ طَالِبٌ؟",
+              "en": "Yes, I'm a student. Are you a student?"
+            }
+          },
+          {
+            "speaker": "Khalid",
+            "text": {
+              "ar": "لَا، أَنَا مُدَرِّسٌ.",
+              "en": "No, I'm a teacher."
+            }
+          },
+          {
+            "speaker": "Fatima",
+            "text": {
+              "ar": "هَلْ أَنْتَ مِصْرِيٌّ؟",
+              "en": "Are you Egyptian?"
+            }
+          },
+          {
+            "speaker": "Khalid",
+            "text": {
+              "ar": "نَعَمْ، أَنَا مِصْرِيٌّ. وَأَنْتِ؟",
+              "en": "Yes, I'm Egyptian. And you?"
+            }
+          },
+          {
+            "speaker": "Fatima",
+            "text": {
+              "ar": "أَنَا سُورِيَّةٌ.",
+              "en": "I'm Syrian."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.U01.L06.02",
+      "type": "learn",
+      "targets": [
+        "v.hal"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L06.03",
+      "type": "learn",
+      "targets": [
+        "v.naam"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L06.04",
+      "type": "learn",
+      "targets": [
+        "v.la"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L06.05",
+      "type": "explain",
+      "objective": "obj.L1.U01.L06.1",
+      "targets": [
+        "g.hal"
+      ],
+      "prompt": {
+        "ar": "هَلْ هُوَ طَبِيبٌ؟",
+        "en": "Put هَلْ in front of a sentence to ask a yes/no question: هُوَ طَبِيبٌ, he is a doctor; هَلْ هُوَ طَبِيبٌ؟ is he a doctor? Answer نَعَمْ, yes, or لَا, no.",
+        "translit": "hal huwa ṭabīb"
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "هَلْ أَنْتَ مِصْرِيٌّ؟",
+            "en": "Are you Egyptian? (to a man)",
+            "translit": "hal anta miṣriyy"
+          },
+          {
+            "ar": "لَا، أَنَا سُورِيٌّ",
+            "en": "No, I'm Syrian",
+            "translit": "lā, anā sūriyy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.U01.L06.06",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L06.1",
+      "targets": [
+        "g.hal",
+        "v.hal"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "هَلْ هُوَ طَبِيبٌ؟",
+        "en": "What does this mean?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "Is he a doctor?"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "He is a doctor."
+            },
+            "errorTag": "question_statement"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "Is she a doctor?"
+            },
+            "errorTag": "pronoun_gender"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L06.07",
+      "type": "listen_choose",
+      "objective": "obj.L1.U01.L06.1",
+      "targets": [
+        "v.la"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Is the answer yes or no?"
+      },
+      "payload": {
+        "say": {
+          "ar": "لَا، هِيَ مُهَنْدِسَةٌ.",
+          "en": "lā, hiya muhandisah (no, she is an engineer)",
+          "translit": "lā, hi-ya mu-han-di-sah"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "Yes"
+            },
+            "errorTag": "yes_no"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "No"
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L06.08",
+      "type": "listen_choose",
+      "objective": "obj.L1.U01.L06.1",
+      "targets": [
+        "v.naam"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "What did he say?"
+      },
+      "payload": {
+        "say": {
+          "ar": "نَعَمْ، أَنَا طَالِبٌ.",
+          "en": "naʿam, anā ṭālib (yes, I'm a student)",
+          "translit": "na-ʿam, a-nā ṭā-lib"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "Yes, I'm a student."
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "No, I'm a teacher."
+            },
+            "errorTag": "yes_no"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "Yes, I'm a teacher."
+            },
+            "errorTag": "word_meaning"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L06.09",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L06.1",
+      "targets": [
+        "v.naam"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "نَعَمْ",
+        "en": "What does this mean?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "no"
+            },
+            "errorTag": "yes_no"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "yes"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "and"
+            },
+            "errorTag": "word_meaning"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L06.10",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L06.1",
+      "targets": [
+        "v.la",
+        "g.hal",
+        "v.suri"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "هَلْ أَنْتَ مِصْرِيٌّ؟",
+        "en": "You are a man from Syria. Which answer is true?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "نَعَمْ، أَنَا مِصْرِيٌّ",
+              "en": ""
+            },
+            "errorTag": "yes_no"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "لَا، أَنَا سُورِيٌّ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "نَعَمْ، أَنَا سُورِيٌّ",
+              "en": ""
+            },
+            "errorTag": "yes_no"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L06.11",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L06.1",
+      "targets": [
+        "g.hal",
+        "v.hal"
+      ],
+      "facet": "recall",
+      "prompt": {
+        "ar": "",
+        "en": "How do you ask a woman “Are you a doctor?”"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "هَلْ أَنْتِ طَبِيبَةٌ؟",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "هَلْ أَنْتَ طَبِيبٌ؟",
+              "en": ""
+            },
+            "errorTag": "gender_address"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "أَنْتِ طَبِيبَةٌ.",
+              "en": ""
+            },
+            "errorTag": "question_statement"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L06.12",
+      "type": "sentence_build",
+      "objective": "obj.L1.U01.L06.1",
+      "targets": [
+        "g.hal",
+        "v.hal"
+      ],
+      "facet": "produce_written",
+      "prompt": {
+        "ar": "",
+        "en": "Build: Is she Egyptian?"
+      },
+      "payload": {
+        "tiles": [
+          "هِيَ",
+          "هُوَ",
+          "مِصْرِيَّةٌ",
+          "هَلْ"
+        ],
+        "distractors": [
+          "هُوَ"
+        ],
+        "distractorTags": {
+          "هُوَ": "pronoun_gender"
+        }
+      },
+      "answer": [
+        "هَلْ هِيَ مِصْرِيَّةٌ"
+      ],
+      "grading": {
+        "mode": "order_match"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L06.13",
+      "type": "speak_respond",
+      "objective": "obj.L1.U01.L06.1",
+      "targets": [
+        "v.naam",
+        "v.la",
+        "g.hal"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "هَلْ أَنْتَ طَالِبٌ؟",
+        "en": "Answer aloud, truthfully: نَعَمْ، أَنَا … or لَا، أَنَا …"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L06.14",
+      "type": "explain",
+      "objective": "obj.L1.U01.L06.2",
+      "targets": [
+        "v.wahid",
+        "v.ithnan",
+        "v.thalatha",
+        "v.arbaa",
+        "v.khamsa"
+      ],
+      "prompt": {
+        "ar": "وَاحِدٌ، اثْنَانِ، ثَلَاثَةٌ، أَرْبَعَةٌ، خَمْسَةٌ",
+        "en": "Counting from one to five. The digits are the ones you met in F4: ١ ٢ ٣ ٤ ٥.",
+        "translit": "wāḥid, ithnān, thalāthah, arbaʿah, khamsah"
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "وَاحِدٌ",
+            "en": "١ one",
+            "translit": "wāḥid"
+          },
+          {
+            "ar": "اثْنَانِ",
+            "en": "٢ two",
+            "translit": "ithnān"
+          },
+          {
+            "ar": "ثَلَاثَةٌ",
+            "en": "٣ three",
+            "translit": "thalāthah"
+          },
+          {
+            "ar": "أَرْبَعَةٌ",
+            "en": "٤ four",
+            "translit": "arbaʿah"
+          },
+          {
+            "ar": "خَمْسَةٌ",
+            "en": "٥ five",
+            "translit": "khamsah"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.U01.L06.15",
+      "type": "learn",
+      "targets": [
+        "v.wahid"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L06.16",
+      "type": "learn",
+      "targets": [
+        "v.ithnan"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L06.17",
+      "type": "learn",
+      "targets": [
+        "v.thalatha"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L06.18",
+      "type": "learn",
+      "targets": [
+        "v.arbaa"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L06.19",
+      "type": "learn",
+      "targets": [
+        "v.khamsa"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L06.20",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L06.2",
+      "targets": [
+        "v.thalatha"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "ثَلَاثَةٌ",
+        "en": "Which number is this?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "3"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "5"
+            },
+            "errorTag": "number_confusion"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "4"
+            },
+            "errorTag": "number_confusion"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L06.21",
+      "type": "listen_choose",
+      "objective": "obj.L1.U01.L06.2",
+      "targets": [
+        "v.arbaa",
+        "g.digits"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which number did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "أَرْبَعَةٌ",
+          "en": "arbaʿah (four)",
+          "translit": "ar-ba-ʿah"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "٤",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "٥",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "number_confusion"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "٣",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "number_confusion"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L06.22",
+      "type": "listen_choose",
+      "objective": "obj.L1.U01.L06.2",
+      "targets": [
+        "v.khamsa"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which number did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "خَمْسَةٌ",
+          "en": "khamsah (five)",
+          "translit": "kham-sah"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "4"
+            },
+            "errorTag": "number_confusion"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "2"
+            },
+            "errorTag": "number_confusion"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "5"
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L06.23",
+      "type": "listen_choose",
+      "objective": "obj.L1.U01.L06.2",
+      "targets": [
+        "v.wahid"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which number did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "وَاحِدٌ",
+          "en": "wāḥid (one)",
+          "translit": "wā-ḥid"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "2"
+            },
+            "errorTag": "number_confusion"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "1"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "4"
+            },
+            "errorTag": "number_confusion"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L06.24",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L06.2",
+      "targets": [
+        "v.ithnan"
+      ],
+      "facet": "recall",
+      "prompt": {
+        "ar": "",
+        "en": "Which is two?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "اثْنَانِ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ثَلَاثَةٌ",
+              "en": ""
+            },
+            "errorTag": "number_confusion"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "وَاحِدٌ",
+              "en": ""
+            },
+            "errorTag": "number_confusion"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L06.25",
+      "type": "match",
+      "objective": "obj.L1.U01.L06.2",
+      "targets": [
+        "v.wahid",
+        "v.ithnan",
+        "v.thalatha",
+        "v.arbaa",
+        "v.khamsa"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "",
+        "en": "Match each number to its value."
+      },
+      "payload": {
+        "left": [
+          {
+            "id": "l1",
+            "text": {
+              "ar": "وَاحِدٌ",
+              "en": ""
+            }
+          },
+          {
+            "id": "l2",
+            "text": {
+              "ar": "اثْنَانِ",
+              "en": ""
+            }
+          },
+          {
+            "id": "l3",
+            "text": {
+              "ar": "ثَلَاثَةٌ",
+              "en": ""
+            }
+          },
+          {
+            "id": "l4",
+            "text": {
+              "ar": "أَرْبَعَةٌ",
+              "en": ""
+            }
+          },
+          {
+            "id": "l5",
+            "text": {
+              "ar": "خَمْسَةٌ",
+              "en": ""
+            }
+          }
+        ],
+        "right": [
+          {
+            "id": "r1",
+            "text": {
+              "ar": "",
+              "en": "3"
+            }
+          },
+          {
+            "id": "r2",
+            "text": {
+              "ar": "",
+              "en": "4"
+            }
+          },
+          {
+            "id": "r3",
+            "text": {
+              "ar": "",
+              "en": "5"
+            }
+          },
+          {
+            "id": "r4",
+            "text": {
+              "ar": "",
+              "en": "1"
+            }
+          },
+          {
+            "id": "r5",
+            "text": {
+              "ar": "",
+              "en": "2"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "l1": "r4",
+        "l2": "r5",
+        "l3": "r1",
+        "l4": "r2",
+        "l5": "r3"
+      },
+      "grading": {
+        "mode": "set_match"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L06.26",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L06.2",
+      "targets": [
+        "v.ithnan",
+        "g.digits"
+      ],
+      "facet": "recall",
+      "prompt": {
+        "ar": "٢",
+        "en": "How do you say this number?",
+        "diacritics": "none"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "خَمْسَةٌ",
+              "en": ""
+            },
+            "errorTag": "number_confusion"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "اثْنَانِ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "وَاحِدٌ",
+              "en": ""
+            },
+            "errorTag": "number_confusion"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L06.27",
+      "type": "read_aloud",
+      "objective": "obj.L1.U01.L06.2",
+      "targets": [
+        "v.wahid",
+        "v.ithnan",
+        "v.thalatha",
+        "v.arbaa",
+        "v.khamsa"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "وَاحِدٌ، اثْنَانِ، ثَلَاثَةٌ، أَرْبَعَةٌ، خَمْسَةٌ",
+        "en": "Read aloud, right to left.",
+        "translit": "wā-ḥid, ith-nān, tha-lā-thah, ar-ba-ʿah, kham-sah"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L06.28",
+      "type": "listen_choose",
+      "objective": "obj.L1.U01.L06.1",
+      "targets": [
+        "g.hal",
+        "v.hal"
+      ],
+      "facet": "listen",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "What did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "هَلْ هِيَ طَبِيبَةٌ؟",
+          "en": "hal hiya ṭabībah (is she a doctor?)",
+          "translit": "hal hi-ya ṭa-bī-bah"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "She is a doctor."
+            },
+            "errorTag": "question_statement"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "Is she a doctor?"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "Is he a doctor?"
+            },
+            "errorTag": "pronoun_gender"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L06.29",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L06.1",
+      "targets": [
+        "v.la",
+        "g.hal"
+      ],
+      "facet": "recognize",
+      "role": "exit",
+      "prompt": {
+        "ar": "هَلْ هُوَ مُدَرِّسٌ؟",
+        "en": "He is a student, not a teacher. Which answer is true?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "نَعَمْ، هُوَ مُدَرِّسٌ",
+              "en": ""
+            },
+            "errorTag": "yes_no"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "لَا، هُوَ مُدَرِّسٌ",
+              "en": ""
+            },
+            "errorTag": "yes_no"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "لَا، هُوَ طَالِبٌ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L06.30",
+      "type": "listen_choose",
+      "objective": "obj.L1.U01.L06.2",
+      "targets": [
+        "v.thalatha"
+      ],
+      "facet": "listen",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which number did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "ثَلَاثَةٌ",
+          "en": "thalāthah (three)",
+          "translit": "tha-lā-thah"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "3"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "2"
+            },
+            "errorTag": "number_confusion"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "5"
+            },
+            "errorTag": "number_confusion"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    }
+  ],
+  "mastery": {
+    "minAccuracy": 0.85,
+    "minFacets": 2,
+    "requireDelayedRecall": true
+  },
+  "sources": [
+    {
+      "book": "ABY1.1",
+      "locator": "Unit 1, questions with هل, p.19; numbers, p.9",
+      "relation": "aligned"
+    },
+    {
+      "book": "MAR1",
+      "locator": "Lesson 1 (yes and no)",
+      "relation": "reorders"
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "needsTeacherReview": true,
+    "flags": [
+      "diacritics",
+      "translation",
+      "pronunciation"
+    ],
+    "notes": "Draft note: original dialogue and sentences (the unit's six-turn introduction exchange, in both genders). لَا is taught here, not held back (curriculum decision D4). The numbers are the counting forms; agreement with nouns comes in Unit 11."
+  }
+}

@@ -1,0 +1,862 @@
+{
+  "kind": "lesson",
+  "id": "L1.U01.L03",
+  "schemaVersion": "0.2",
+  "contentVersion": 1,
+  "title": {
+    "ar": "أَنَا وَأَنْتَ",
+    "en": "Pronouns and sentences with no “is”"
+  },
+  "unit": "L1.U01",
+  "order": 3,
+  "track": "core",
+  "estimatedMinutes": 12,
+  "objectives": [
+    {
+      "id": "obj.L1.U01.L03.1",
+      "canDo": "I can use أَنَا, أَنْتَ, أَنْتِ, هُوَ and هِيَ.",
+      "skill": "vocabulary"
+    },
+    {
+      "id": "obj.L1.U01.L03.2",
+      "canDo": "I can make “X is Y” sentences with no word for is.",
+      "skill": "grammar"
+    }
+  ],
+  "prerequisites": {
+    "hard": []
+  },
+  "introduces": {
+    "vocab": [
+      "v.ana",
+      "v.anta",
+      "v.huwa",
+      "v.huna"
+    ],
+    "grammar": [
+      "g.verbless"
+    ]
+  },
+  "recycles": [
+    "p.bi.khayr",
+    "p.ismi",
+    "g.tanwin"
+  ],
+  "steps": [
+    {
+      "id": "ex.L1.U01.L03.01",
+      "type": "explain",
+      "objective": "obj.L1.U01.L03.1",
+      "targets": [
+        "v.ana",
+        "v.anta",
+        "v.huwa"
+      ],
+      "prompt": {
+        "ar": "",
+        "en": "Five words for people: I, you (a man), you (a woman), he and she."
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "أَنَا",
+            "en": "I",
+            "translit": "anā"
+          },
+          {
+            "ar": "أَنْتَ",
+            "en": "you (to a man)",
+            "translit": "anta"
+          },
+          {
+            "ar": "أَنْتِ",
+            "en": "you (to a woman)",
+            "translit": "anti"
+          },
+          {
+            "ar": "هُوَ",
+            "en": "he",
+            "translit": "huwa"
+          },
+          {
+            "ar": "هِيَ",
+            "en": "she",
+            "translit": "hiya"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.U01.L03.02",
+      "type": "learn",
+      "targets": [
+        "v.ana"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L03.03",
+      "type": "learn",
+      "targets": [
+        "v.anta"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L03.04",
+      "type": "learn",
+      "targets": [
+        "v.huwa"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L03.05",
+      "type": "learn",
+      "targets": [
+        "v.huna"
+      ]
+    },
+    {
+      "id": "ex.L1.U01.L03.06",
+      "type": "explain",
+      "objective": "obj.L1.U01.L03.2",
+      "targets": [
+        "g.verbless"
+      ],
+      "prompt": {
+        "ar": "أَنَا بِخَيْرٍ",
+        "en": "Arabic has no word for am, is or are in sentences like these. Say who you mean, then what you say about them: أَنَا بِخَيْرٍ, I am fine; هُوَ هُنَا, he is here.",
+        "translit": "anā bi-khayr"
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "أَنَا بِخَيْرٍ",
+            "en": "I am fine",
+            "translit": "anā bi-khayr"
+          },
+          {
+            "ar": "هُوَ هُنَا",
+            "en": "he is here",
+            "translit": "huwa hunā"
+          },
+          {
+            "ar": "هِيَ فَاطِمَةُ",
+            "en": "she is Fatima",
+            "translit": "hiya fāṭimah"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.U01.L03.07",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L03.1",
+      "targets": [
+        "v.huwa"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "هِيَ",
+        "en": "What does this mean?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "he"
+            },
+            "errorTag": "pronoun_gender"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "she"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "you (a woman)"
+            },
+            "errorTag": "pronoun_confusion"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L03.08",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L03.1",
+      "targets": [
+        "v.anta"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "أَنْتِ",
+        "en": "What does this mean?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "you, to a woman"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "you, to a man"
+            },
+            "errorTag": "pronoun_gender"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "I"
+            },
+            "errorTag": "pronoun_confusion"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L03.09",
+      "type": "listen_choose",
+      "objective": "obj.L1.U01.L03.1",
+      "targets": [
+        "v.ana"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "أَنَا",
+          "en": "anā (I)",
+          "translit": "a-nā"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "أَنَا",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "أَنْتَ",
+              "en": ""
+            },
+            "errorTag": "pronoun_confusion"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "هُوَ",
+              "en": ""
+            },
+            "errorTag": "pronoun_confusion"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L03.10",
+      "type": "listen_choose",
+      "objective": "obj.L1.U01.L03.2",
+      "targets": [
+        "v.huwa",
+        "v.huna",
+        "g.verbless"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "What did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "هُوَ هُنَا.",
+          "en": "huwa hunā (he is here)",
+          "translit": "hu-wa hu-nā"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "He is here."
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "She is here."
+            },
+            "errorTag": "pronoun_gender"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "I am here."
+            },
+            "errorTag": "pronoun_confusion"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L03.11",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L03.2",
+      "targets": [
+        "v.ana",
+        "g.verbless",
+        "p.bi.khayr"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "أَنَا بِخَيْرٍ.",
+        "en": "What does this mean?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "I am fine."
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "You are fine."
+            },
+            "errorTag": "pronoun_confusion"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "He is fine."
+            },
+            "errorTag": "pronoun_confusion"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L03.12",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L03.2",
+      "targets": [
+        "v.huwa",
+        "v.huna",
+        "g.verbless"
+      ],
+      "facet": "recall",
+      "prompt": {
+        "ar": "",
+        "en": "How do you say “She is here”?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "هِيَ هُنَا",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "هُوَ هُنَا",
+              "en": ""
+            },
+            "errorTag": "pronoun_gender"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "أَنْتِ هُنَا",
+              "en": ""
+            },
+            "errorTag": "pronoun_confusion"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L03.13",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L03.2",
+      "targets": [
+        "g.verbless"
+      ],
+      "facet": "analyze",
+      "prompt": {
+        "ar": "خَالِدٌ هُنَا.",
+        "en": "Which word means “is” here?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "None: “is” is understood"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "هُنَا",
+              "en": ""
+            },
+            "errorTag": "verbless_is"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "خَالِدٌ",
+              "en": ""
+            },
+            "errorTag": "verbless_is"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L03.14",
+      "type": "sentence_build",
+      "objective": "obj.L1.U01.L03.2",
+      "targets": [
+        "v.ana",
+        "g.verbless"
+      ],
+      "facet": "produce_written",
+      "prompt": {
+        "ar": "",
+        "en": "Build: I am fine."
+      },
+      "payload": {
+        "tiles": [
+          "بِخَيْرٍ",
+          "أَنْتَ",
+          "أَنَا"
+        ],
+        "distractors": [
+          "أَنْتَ"
+        ],
+        "distractorTags": {
+          "أَنْتَ": "pronoun_confusion"
+        }
+      },
+      "answer": [
+        "أَنَا بِخَيْرٍ"
+      ],
+      "grading": {
+        "mode": "order_match"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L03.15",
+      "type": "fill_blank",
+      "objective": "obj.L1.U01.L03.2",
+      "targets": [
+        "v.huwa",
+        "g.verbless"
+      ],
+      "facet": "recall",
+      "prompt": {
+        "ar": "",
+        "en": "She is Fatima."
+      },
+      "payload": {
+        "template": "___ فَاطِمَةُ.",
+        "bank": [
+          "هِيَ",
+          "هُوَ",
+          "أَنْتِ"
+        ]
+      },
+      "answer": "هِيَ",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L03.16",
+      "type": "match",
+      "objective": "obj.L1.U01.L03.1",
+      "targets": [
+        "v.ana",
+        "v.anta",
+        "v.huwa"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "",
+        "en": "Match each word to its meaning."
+      },
+      "payload": {
+        "left": [
+          {
+            "id": "l1",
+            "text": {
+              "ar": "أَنَا",
+              "en": ""
+            }
+          },
+          {
+            "id": "l2",
+            "text": {
+              "ar": "أَنْتَ",
+              "en": ""
+            }
+          },
+          {
+            "id": "l3",
+            "text": {
+              "ar": "أَنْتِ",
+              "en": ""
+            }
+          },
+          {
+            "id": "l4",
+            "text": {
+              "ar": "هُوَ",
+              "en": ""
+            }
+          },
+          {
+            "id": "l5",
+            "text": {
+              "ar": "هِيَ",
+              "en": ""
+            }
+          }
+        ],
+        "right": [
+          {
+            "id": "r1",
+            "text": {
+              "ar": "",
+              "en": "you (a woman)"
+            }
+          },
+          {
+            "id": "r2",
+            "text": {
+              "ar": "",
+              "en": "he"
+            }
+          },
+          {
+            "id": "r3",
+            "text": {
+              "ar": "",
+              "en": "she"
+            }
+          },
+          {
+            "id": "r4",
+            "text": {
+              "ar": "",
+              "en": "I"
+            }
+          },
+          {
+            "id": "r5",
+            "text": {
+              "ar": "",
+              "en": "you (a man)"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "l1": "r4",
+        "l2": "r5",
+        "l3": "r1",
+        "l4": "r2",
+        "l5": "r3"
+      },
+      "grading": {
+        "mode": "set_match"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L03.17",
+      "type": "fill_blank",
+      "objective": "obj.L1.U01.L03.2",
+      "targets": [
+        "v.anta",
+        "g.verbless"
+      ],
+      "facet": "recall",
+      "prompt": {
+        "ar": "",
+        "en": "Are you fine? (to a woman)"
+      },
+      "payload": {
+        "template": "___ بِخَيْرٍ؟",
+        "bank": [
+          "أَنْتِ",
+          "أَنْتَ",
+          "هِيَ"
+        ]
+      },
+      "answer": "أَنْتِ",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L03.18",
+      "type": "read_aloud",
+      "objective": "obj.L1.U01.L03.2",
+      "targets": [
+        "v.huna",
+        "v.ana",
+        "v.huwa"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "أَنَا هُنَا. هُوَ هُنَا. هِيَ هُنَا.",
+        "en": "Read aloud, right to left.",
+        "translit": "a-nā hu-nā · hu-wa hu-nā · hi-ya hu-nā"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L03.19",
+      "type": "shadow",
+      "objective": "obj.L1.U01.L03.2",
+      "targets": [
+        "v.huwa",
+        "g.verbless"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "هِيَ فَاطِمَةُ، وَهُوَ خَالِدٌ.",
+        "en": "Listen, then say it straight after.",
+        "translit": "hi-ya fā-ṭi-ma-tu, wa-hu-wa khā-lid"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L03.20",
+      "type": "listen_choose",
+      "objective": "obj.L1.U01.L03.1",
+      "targets": [
+        "v.anta",
+        "v.huna"
+      ],
+      "facet": "listen",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "What did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "أَنْتِ هُنَا.",
+          "en": "anti hunā (you are here, to a woman)",
+          "translit": "an-ti hu-nā"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "You are here (to a man)."
+            },
+            "errorTag": "pronoun_gender"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "You are here (to a woman)."
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "She is here."
+            },
+            "errorTag": "pronoun_confusion"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L03.21",
+      "type": "multiple_choice",
+      "objective": "obj.L1.U01.L03.2",
+      "targets": [
+        "v.ana",
+        "v.huna",
+        "g.verbless"
+      ],
+      "facet": "recall",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "How do you say “I am here”?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "أَنْتَ هُنَا",
+              "en": ""
+            },
+            "errorTag": "pronoun_confusion"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "هُوَ هُنَا",
+              "en": ""
+            },
+            "errorTag": "pronoun_confusion"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "أَنَا هُنَا",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.U01.L03.22",
+      "type": "sentence_build",
+      "objective": "obj.L1.U01.L03.2",
+      "targets": [
+        "v.huwa",
+        "g.verbless"
+      ],
+      "facet": "produce_written",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Build: She is fine."
+      },
+      "payload": {
+        "tiles": [
+          "بِخَيْرٍ",
+          "هُوَ",
+          "هِيَ"
+        ],
+        "distractors": [
+          "هُوَ"
+        ],
+        "distractorTags": {
+          "هُوَ": "pronoun_gender"
+        }
+      },
+      "answer": [
+        "هِيَ بِخَيْرٍ"
+      ],
+      "grading": {
+        "mode": "order_match"
+      }
+    }
+  ],
+  "mastery": {
+    "minAccuracy": 0.85,
+    "minFacets": 2,
+    "requireDelayedRecall": true
+  },
+  "sources": [
+    {
+      "book": "ABY1.1",
+      "locator": "Unit 1, structures, p.13",
+      "relation": "aligned"
+    },
+    {
+      "book": "MAR1",
+      "locator": "Lessons 1 and 4",
+      "relation": "aligned"
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "needsTeacherReview": true,
+    "flags": [
+      "diacritics",
+      "translation",
+      "pronunciation"
+    ],
+    "notes": "Draft note: the sentences are original and use only names, بِخَيْرٍ and هُنَا, so the pronouns are practised before the professions (L04) and nationalities (L05). أَنْتَ and أَنْتِ are one bank item (masculine and feminine), as are هُوَ and هِيَ."
+  }
+}

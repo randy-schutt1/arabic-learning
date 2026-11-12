@@ -509,6 +509,797 @@
           "relation": "aligned"
         }
       ]
+    },
+    {
+      "id": "p.wa.alaykum.salam",
+      "lemma": {
+        "ar": "وَعَلَيْكُمُ السَّلَامُ",
+        "en": "And upon you be peace (the reply)"
+      },
+      "pos": "phrase",
+      "gloss": [
+        "And upon you be peace",
+        "hello (the reply)"
+      ],
+      "register": "msa",
+      "introducedIn": "L1.U01.L01",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1, greetings and Dialogue 1",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "p.ahlan.wa.sahlan",
+      "lemma": {
+        "ar": "أَهْلًا وَسَهْلًا",
+        "en": "Welcome"
+      },
+      "pos": "phrase",
+      "gloss": [
+        "Welcome"
+      ],
+      "register": "msa",
+      "introducedIn": "L1.U01.L01",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1, greetings and Dialogue 1",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "p.ahlan.bik",
+      "lemma": {
+        "ar": "أَهْلًا بِكَ",
+        "en": "Welcome to you (the reply, to a man)"
+      },
+      "pos": "phrase",
+      "gloss": [
+        "Welcome to you (the reply)"
+      ],
+      "feminine": {
+        "ar": "أَهْلًا بِكِ",
+        "en": "Welcome to you (the reply, to a woman)"
+      },
+      "register": "msa",
+      "introducedIn": "L1.U01.L01",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1, greetings and Dialogue 1",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "p.kayfa.haluk",
+      "lemma": {
+        "ar": "كَيْفَ حَالُكَ؟",
+        "en": "How are you? (to a man)"
+      },
+      "pos": "phrase",
+      "gloss": [
+        "How are you?"
+      ],
+      "feminine": {
+        "ar": "كَيْفَ حَالُكِ؟",
+        "en": "How are you? (to a woman)"
+      },
+      "register": "msa",
+      "introducedIn": "L1.U01.L01",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1, greetings and Dialogue 1",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "p.bi.khayr",
+      "lemma": {
+        "ar": "بِخَيْرٍ",
+        "en": "Fine, well"
+      },
+      "pos": "phrase",
+      "gloss": [
+        "fine",
+        "well"
+      ],
+      "register": "msa",
+      "introducedIn": "L1.U01.L01",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1, greetings and Dialogue 1",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "v.ism",
+      "lemma": {
+        "ar": "اسْمٌ",
+        "en": "a name"
+      },
+      "pos": "noun",
+      "gloss": [
+        "name"
+      ],
+      "gender": "m",
+      "introducedIn": "L1.U01.L02",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1, introductions",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "p.ismi",
+      "lemma": {
+        "ar": "اسْمِي",
+        "en": "my name (is)"
+      },
+      "pos": "phrase",
+      "gloss": [
+        "my name (is)"
+      ],
+      "register": "msa",
+      "introducedIn": "L1.U01.L02",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1, introductions",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "p.ma.ismuk",
+      "lemma": {
+        "ar": "مَا اسْمُكَ؟",
+        "en": "What's your name? (to a man)"
+      },
+      "pos": "phrase",
+      "gloss": [
+        "What's your name?"
+      ],
+      "feminine": {
+        "ar": "مَا اسْمُكِ؟",
+        "en": "What's your name? (to a woman)"
+      },
+      "register": "msa",
+      "introducedIn": "L1.U01.L02",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1, introductions",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "p.wa.anta",
+      "lemma": {
+        "ar": "وَأَنْتَ؟",
+        "en": "And you? (to a man)"
+      },
+      "pos": "phrase",
+      "gloss": [
+        "And you?"
+      ],
+      "feminine": {
+        "ar": "وَأَنْتِ؟",
+        "en": "And you? (to a woman)"
+      },
+      "register": "msa",
+      "introducedIn": "L1.U01.L02",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1, introductions",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "p.tasharrafna",
+      "lemma": {
+        "ar": "تَشَرَّفْنَا",
+        "en": "Pleased to meet you"
+      },
+      "pos": "phrase",
+      "gloss": [
+        "Pleased to meet you"
+      ],
+      "register": "msa",
+      "introducedIn": "L1.U01.L02",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ],
+        "notes": "Literally “we are honoured”; said by both people on meeting."
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1, introductions",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "v.ana",
+      "lemma": {
+        "ar": "أَنَا",
+        "en": "I"
+      },
+      "pos": "pronoun",
+      "gloss": [
+        "I"
+      ],
+      "gender": "both",
+      "introducedIn": "L1.U01.L03",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1",
+          "relation": "aligned"
+        },
+        {
+          "book": "MAR1",
+          "locator": "Lesson 4",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "v.anta",
+      "lemma": {
+        "ar": "أَنْتَ",
+        "en": "you (to a man)"
+      },
+      "pos": "pronoun",
+      "gloss": [
+        "you"
+      ],
+      "feminine": {
+        "ar": "أَنْتِ",
+        "en": "you (to a woman)"
+      },
+      "gender": "both",
+      "introducedIn": "L1.U01.L03",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1",
+          "relation": "aligned"
+        },
+        {
+          "book": "MAR1",
+          "locator": "Lesson 4",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "v.huwa",
+      "lemma": {
+        "ar": "هُوَ",
+        "en": "he"
+      },
+      "pos": "pronoun",
+      "gloss": [
+        "he"
+      ],
+      "feminine": {
+        "ar": "هِيَ",
+        "en": "she"
+      },
+      "gender": "both",
+      "introducedIn": "L1.U01.L03",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1",
+          "relation": "aligned"
+        },
+        {
+          "book": "MAR1",
+          "locator": "Lesson 4",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "v.huna",
+      "lemma": {
+        "ar": "هُنَا",
+        "en": "here"
+      },
+      "pos": "demonstrative",
+      "gloss": [
+        "here"
+      ],
+      "gender": "n/a",
+      "introducedIn": "L1.U01.L03",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "MAR1",
+          "locator": "Lesson 2",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "v.talib",
+      "lemma": {
+        "ar": "طَالِبٌ",
+        "en": "a student (a man)"
+      },
+      "pos": "noun",
+      "gloss": [
+        "student"
+      ],
+      "feminine": {
+        "ar": "طَالِبَةٌ",
+        "en": "a student (a woman)"
+      },
+      "gender": "both",
+      "introducedIn": "L1.U01.L04",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1 (طالب/طالبة)",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "v.mudarris",
+      "lemma": {
+        "ar": "مُدَرِّسٌ",
+        "en": "a teacher (a man)"
+      },
+      "pos": "noun",
+      "gloss": [
+        "teacher"
+      ],
+      "feminine": {
+        "ar": "مُدَرِّسَةٌ",
+        "en": "a teacher (a woman)"
+      },
+      "gender": "both",
+      "introducedIn": "L1.U01.L04",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 8, work",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "v.tabib",
+      "lemma": {
+        "ar": "طَبِيبٌ",
+        "en": "a doctor (a man)"
+      },
+      "pos": "noun",
+      "gloss": [
+        "doctor"
+      ],
+      "feminine": {
+        "ar": "طَبِيبَةٌ",
+        "en": "a doctor (a woman)"
+      },
+      "gender": "both",
+      "introducedIn": "L1.U01.L04",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 8, work",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "v.muhandis",
+      "lemma": {
+        "ar": "مُهَنْدِسٌ",
+        "en": "an engineer (a man)"
+      },
+      "pos": "noun",
+      "gloss": [
+        "engineer"
+      ],
+      "feminine": {
+        "ar": "مُهَنْدِسَةٌ",
+        "en": "an engineer (a woman)"
+      },
+      "gender": "both",
+      "introducedIn": "L1.U01.L04",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 8, work",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "v.hal",
+      "lemma": {
+        "ar": "هَلْ",
+        "en": "(starts a yes/no question)"
+      },
+      "pos": "interrogative",
+      "gloss": [
+        "(yes/no question word)"
+      ],
+      "gender": "n/a",
+      "introducedIn": "L1.U01.L06",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1, p.19",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "v.naam",
+      "lemma": {
+        "ar": "نَعَمْ",
+        "en": "yes"
+      },
+      "pos": "particle",
+      "gloss": [
+        "yes"
+      ],
+      "gender": "n/a",
+      "introducedIn": "L1.U01.L06",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "MAR1",
+          "locator": "Lesson 1",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "v.la",
+      "lemma": {
+        "ar": "لَا",
+        "en": "no"
+      },
+      "pos": "particle",
+      "gloss": [
+        "no"
+      ],
+      "gender": "n/a",
+      "introducedIn": "L1.U01.L06",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "MAR1",
+          "locator": "Lesson 1",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "v.wahid",
+      "lemma": {
+        "ar": "وَاحِدٌ",
+        "en": "one"
+      },
+      "pos": "number",
+      "gloss": [
+        "one"
+      ],
+      "gender": "n/a",
+      "introducedIn": "L1.U01.L06",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ],
+        "notes": "The counting form. The forms that agree with a noun (وَاحِدَةٌ, ثَلَاثُ…) come in Unit 11."
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Units 1–2, numbers, p.9",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "v.ithnan",
+      "lemma": {
+        "ar": "اثْنَانِ",
+        "en": "two"
+      },
+      "pos": "number",
+      "gloss": [
+        "two"
+      ],
+      "gender": "n/a",
+      "introducedIn": "L1.U01.L06",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ],
+        "notes": "The counting form. The forms that agree with a noun (وَاحِدَةٌ, ثَلَاثُ…) come in Unit 11."
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Units 1–2, numbers, p.9",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "v.thalatha",
+      "lemma": {
+        "ar": "ثَلَاثَةٌ",
+        "en": "three"
+      },
+      "pos": "number",
+      "gloss": [
+        "three"
+      ],
+      "gender": "n/a",
+      "introducedIn": "L1.U01.L06",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ],
+        "notes": "The counting form. The forms that agree with a noun (وَاحِدَةٌ, ثَلَاثُ…) come in Unit 11."
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Units 1–2, numbers, p.9",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "v.arbaa",
+      "lemma": {
+        "ar": "أَرْبَعَةٌ",
+        "en": "four"
+      },
+      "pos": "number",
+      "gloss": [
+        "four"
+      ],
+      "gender": "n/a",
+      "introducedIn": "L1.U01.L06",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ],
+        "notes": "The counting form. The forms that agree with a noun (وَاحِدَةٌ, ثَلَاثُ…) come in Unit 11."
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Units 1–2, numbers, p.9",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "v.khamsa",
+      "lemma": {
+        "ar": "خَمْسَةٌ",
+        "en": "five"
+      },
+      "pos": "number",
+      "gloss": [
+        "five"
+      ],
+      "gender": "n/a",
+      "introducedIn": "L1.U01.L06",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ],
+        "notes": "The counting form. The forms that agree with a noun (وَاحِدَةٌ, ثَلَاثُ…) come in Unit 11."
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Units 1–2, numbers, p.9",
+          "relation": "aligned"
+        }
+      ]
     }
   ]
 }

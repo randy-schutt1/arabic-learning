@@ -8,7 +8,7 @@
     "en": "Where are you from?"
   },
   "unit": "L1.U01",
-  "order": 1,
+  "order": 5,
   "track": "core",
   "estimatedMinutes": 10,
   "objectives": [
@@ -770,6 +770,13 @@
       "translation",
       "pronunciation"
     ],
-    "notes": "Pilot lesson (M5). Original dialogue and sentences. Earlier Unit 1 lessons (L01–L04) don't exist yet, so this pilot introduces its own items. أَمْرِيكَا spelling and the nisba explanation need teacher review."
-  }
+    "notes": "Pilot lesson (M5), now fifth in Unit 1: it uses the pronouns from L03. Original dialogue and sentences. أَمْرِيكَا spelling and the nisba explanation need checking."
+  },
+  "recycles": [
+    "g.verbless",
+    "p.wa.anta",
+    "v.ana",
+    "v.anta",
+    "v.huwa"
+  ]
 }

@@ -86,7 +86,7 @@ test('after Foundations, Today offers the checkpoint; it runs with no feedback, 
   await page.goto('/path/');
   await expect(page.locator(`[data-test-id="${TEST_ID}"]`)).toHaveAttribute('data-status', 'open');
   // Unit 1 stays closed until the checkpoint is passed.
-  await expect(page.locator('[data-lesson="L1.U01.L05"]')).toHaveAttribute('data-status', 'locked');
+  await expect(page.locator('[data-lesson="L1.U01.L01"]')).toHaveAttribute('data-status', 'locked');
   await checks(page, 'path with the checkpoint');
 
   await page.goto('/');
@@ -120,7 +120,7 @@ test('after Foundations, Today offers the checkpoint; it runs with no feedback, 
 
   await page.goto('/path/');
   await expect(page.locator(`[data-test-id="${TEST_ID}"]`)).toHaveAttribute('data-status', 'passed');
-  await expect(page.locator('[data-lesson="L1.U01.L05"]')).toHaveAttribute('data-status', 'available');
+  await expect(page.locator('[data-lesson="L1.U01.L01"]')).toHaveAttribute('data-status', 'available');
 });
 
 test('a checkpoint that is not passed shows what to practise, and can be tried again only the next day', async ({ page }, info) => {
@@ -140,7 +140,7 @@ test('a checkpoint that is not passed shows what to practise, and can be tried a
   await expect(page.getByTestId('test-wait')).toContainText('again from');
   await page.goto('/path/');
   await expect(page.locator(`[data-test-id="${TEST_ID}"]`)).toHaveAttribute('data-status', 'wait');
-  await expect(page.locator('[data-lesson="L1.U01.L05"]')).toHaveAttribute('data-status', 'locked');
+  await expect(page.locator('[data-lesson="L1.U01.L01"]')).toHaveAttribute('data-status', 'locked');
   // Opening it again shows the result and the retake time, not a new attempt.
   await page.goto(`/checkpoint/?id=${TEST_ID}`);
   await expect(page.locator('[data-test-result="not-passed"]')).toBeVisible();

@@ -2546,6 +2546,516 @@
           "relation": "extends"
         }
       ]
+    },
+    {
+      "id": "g.possessive.notice",
+      "name": {
+        "ar": "الضَّمَائِرُ الْمُتَّصِلَةُ",
+        "en": "My and your: the endings -ī, -ka, -ki"
+      },
+      "level": "notice",
+      "explanation": {
+        "short": "An ending can mean my or your. اسْمِي is my name; اسْمُكَ is your name, to a man; اسْمُكِ is your name, to a woman. Notice them for now: Unit 3 teaches the full set.",
+        "full": "Arabic says my and your with an ending on the word, not a separate word.\n\n-ī means my: اسْمِي (ismī), my name.\n-ka means your, to a man: اسْمُكَ (ismuka), حَالُكَ (ḥāluka).\n-ki means your, to a woman: اسْمُكِ (ismuki), حَالُكِ (ḥāluki).\n\nSo the same question changes with the person you ask: مَا اسْمُكَ؟ to a man, مَا اسْمُكِ؟ to a woman. Only the last vowel differs, so listen for it.\n\nFor now, learn these words as they are. Unit 3 teaches all the endings and how to add them to any word.",
+        "table": {
+          "head": [
+            "Ending",
+            "Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "-ī",
+              "my",
+              {
+                "ar": "اسْمِي",
+                "en": "my name",
+                "translit": "ismī"
+              }
+            ],
+            [
+              "-ka",
+              "your (a man)",
+              {
+                "ar": "اسْمُكَ",
+                "en": "your name (a man)",
+                "translit": "ismuka"
+              }
+            ],
+            [
+              "-ki",
+              "your (a woman)",
+              {
+                "ar": "اسْمُكِ",
+                "en": "your name (a woman)",
+                "translit": "ismuki"
+              }
+            ]
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ar": "اسْمِي",
+          "en": "my name",
+          "translit": "ismī"
+        },
+        {
+          "ar": "مَا اسْمُكِ؟",
+          "en": "What's your name? (to a woman)",
+          "translit": "masmuki"
+        }
+      ],
+      "commonErrors": [
+        {
+          "tag": "possessive_ending",
+          "wrong": "اسْمُكَ for my name",
+          "right": "اسْمِي",
+          "why": "-ī means my; -ka and -ki mean your."
+        },
+        {
+          "tag": "gender_address",
+          "wrong": "مَا اسْمُكَ؟ to a woman",
+          "right": "مَا اسْمُكِ؟",
+          "why": "To a woman, your ends in -ki."
+        }
+      ],
+      "dependsOn": [],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "grammar_explanation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1, greetings and introductions (chunks)",
+          "relation": "aligned"
+        },
+        {
+          "book": "MAR1",
+          "locator": "Lesson 10 (attached pronouns)",
+          "relation": "reorders"
+        }
+      ]
+    },
+    {
+      "id": "g.verbless",
+      "name": {
+        "ar": "الْمُبْتَدَأُ وَالْخَبَرُ",
+        "en": "Sentences with no “is”"
+      },
+      "level": "use",
+      "explanation": {
+        "short": "Arabic has no word for am, is or are in sentences like these. Say who you mean, then what you say about them: أَنَا بِخَيْرٍ, I am fine; هُوَ هُنَا, he is here.",
+        "full": "In English, am, is and are join the two halves of a sentence. Arabic leaves them out: the sentence is complete without them.\n\nStart with who you are talking about, a pronoun or a name. Then say something about them:\n\nأَنَا خَالِدٌ, I am Khalid.\nهِيَ فَاطِمَةُ, she is Fatima.\nخَالِدٌ هُنَا, Khalid is here.\n\nA question can keep the same words, said with a rising voice: أَنْتِ بِخَيْرٍ؟ are you fine?\n\nThe pronouns: أَنَا I; أَنْتَ you, to a man; أَنْتِ you, to a woman; هُوَ he; هِيَ she. As with -ka and -ki, Arabic has one you for a man and another for a woman.",
+        "table": {
+          "head": [
+            "Pronoun",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              {
+                "ar": "أَنَا",
+                "en": "I",
+                "translit": "anā"
+              },
+              "I"
+            ],
+            [
+              {
+                "ar": "أَنْتَ",
+                "en": "you (a man)",
+                "translit": "anta"
+              },
+              "you (a man)"
+            ],
+            [
+              {
+                "ar": "أَنْتِ",
+                "en": "you (a woman)",
+                "translit": "anti"
+              },
+              "you (a woman)"
+            ],
+            [
+              {
+                "ar": "هُوَ",
+                "en": "he",
+                "translit": "huwa"
+              },
+              "he"
+            ],
+            [
+              {
+                "ar": "هِيَ",
+                "en": "she",
+                "translit": "hiya"
+              },
+              "she"
+            ]
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ar": "أَنَا بِخَيْرٍ",
+          "en": "I am fine",
+          "translit": "anā bi-khayr"
+        },
+        {
+          "ar": "هُوَ هُنَا",
+          "en": "he is here",
+          "translit": "huwa hunā"
+        },
+        {
+          "ar": "هِيَ فَاطِمَةُ",
+          "en": "she is Fatima",
+          "translit": "hiya fāṭimah"
+        }
+      ],
+      "commonErrors": [
+        {
+          "tag": "verbless_is",
+          "wrong": "looking for a word for is",
+          "right": "هُوَ هُنَا",
+          "why": "There is none: he here means he is here."
+        },
+        {
+          "tag": "pronoun_gender",
+          "wrong": "هُوَ for she",
+          "right": "هِيَ",
+          "why": "هُوَ is he; هِيَ is she."
+        },
+        {
+          "tag": "pronoun_confusion",
+          "wrong": "أَنْتَ for I",
+          "right": "أَنَا",
+          "why": "أَنَا is I; أَنْتَ and أَنْتِ are you."
+        }
+      ],
+      "dependsOn": [],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "grammar_explanation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1, structures, p.13",
+          "relation": "aligned"
+        },
+        {
+          "book": "MAR1",
+          "locator": "Lesson 1, p.12",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "g.feminine",
+      "name": {
+        "ar": "الْمُذَكَّرُ وَالْمُؤَنَّثُ",
+        "en": "Masculine and feminine: adding ة"
+      },
+      "level": "use",
+      "explanation": {
+        "short": "Most words for people have a form for a woman: add ة, with a fatha before it. طَالِبٌ, a student (a man), becomes طَالِبَةٌ, a student (a woman).",
+        "full": "Words for people come in pairs: one for a man, one for a woman. To make the feminine, add tā' marbūṭa (ة) to the end. The letter before it takes a fatha, and the ending moves onto the ة:\n\nطَالِبٌ ṭālibun → طَالِبَةٌ ṭālibatun\nمُدَرِّسٌ mudarrisun → مُدَرِّسَةٌ mudarrisatun\n\nUse the feminine for a woman: هُوَ طَبِيبٌ, he is a doctor; هِيَ طَبِيبَةٌ, she is a doctor. A woman says أَنَا طَالِبَةٌ, a man أَنَا طَالِبٌ.\n\nWrite the round ة, not ت. At the end of a sentence it is said as h: ṭālibah.",
+        "table": {
+          "head": [
+            "A man",
+            "A woman"
+          ],
+          "rows": [
+            [
+              {
+                "ar": "طَالِبٌ",
+                "en": "a student (a man)",
+                "translit": "ṭālibun"
+              },
+              {
+                "ar": "طَالِبَةٌ",
+                "en": "a student (a woman)",
+                "translit": "ṭālibatun"
+              }
+            ],
+            [
+              {
+                "ar": "مُدَرِّسٌ",
+                "en": "a teacher (a man)",
+                "translit": "mudarrisun"
+              },
+              {
+                "ar": "مُدَرِّسَةٌ",
+                "en": "a teacher (a woman)",
+                "translit": "mudarrisatun"
+              }
+            ],
+            [
+              {
+                "ar": "طَبِيبٌ",
+                "en": "a doctor (a man)",
+                "translit": "ṭabībun"
+              },
+              {
+                "ar": "طَبِيبَةٌ",
+                "en": "a doctor (a woman)",
+                "translit": "ṭabībatun"
+              }
+            ],
+            [
+              {
+                "ar": "مُهَنْدِسٌ",
+                "en": "an engineer (a man)",
+                "translit": "muhandisun"
+              },
+              {
+                "ar": "مُهَنْدِسَةٌ",
+                "en": "an engineer (a woman)",
+                "translit": "muhandisatun"
+              }
+            ]
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ar": "هُوَ طَبِيبٌ",
+          "en": "he is a doctor",
+          "translit": "huwa ṭabīb"
+        },
+        {
+          "ar": "هِيَ طَبِيبَةٌ",
+          "en": "she is a doctor",
+          "translit": "hiya ṭabībah"
+        }
+      ],
+      "commonErrors": [
+        {
+          "tag": "feminine_ta",
+          "wrong": "هِيَ طَبِيبٌ",
+          "right": "هِيَ طَبِيبَةٌ",
+          "why": "For a woman, add ة."
+        },
+        {
+          "tag": "ta_marbuta_spelling",
+          "wrong": "طَبِيبَتٌ",
+          "right": "طَبِيبَةٌ",
+          "why": "The feminine ending is the round ة, not ت."
+        }
+      ],
+      "dependsOn": [
+        "g.ta.marbuta"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "grammar_explanation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Units 1–2 (masculine and feminine forms)",
+          "relation": "reorders"
+        },
+        {
+          "book": "MAR1",
+          "locator": "Lessons 4 and 6",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "g.indefinite",
+      "name": {
+        "ar": "النَّكِرَةُ",
+        "en": "Tanwīn means “a”"
+      },
+      "level": "use",
+      "explanation": {
+        "short": "The tanwīn ending (-un) means a or an: طَالِبٌ is a student, طَبِيبَةٌ a doctor (a woman). Arabic has no separate word for a.",
+        "full": "You have read tanwīn since F2. In a sentence it has a meaning: a or an.\n\nهُوَ طَالِبٌ, he is a student.\nهِيَ مُهَنْدِسَةٌ, she is an engineer.\n\nArabic has no separate word for a: the ending does that job. A word with ال has no tanwīn and means the: الطَّالِبُ, the student. You will use that from Unit 2.\n\nNames are not a or the: خَالِدٌ keeps its tanwīn, and some names, like فَاطِمَةُ, never take it.",
+        "table": {
+          "head": [
+            "Arabic",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              {
+                "ar": "طَالِبٌ",
+                "en": "a student",
+                "translit": "ṭālibun"
+              },
+              "a student"
+            ],
+            [
+              {
+                "ar": "طَبِيبَةٌ",
+                "en": "a doctor (a woman)",
+                "translit": "ṭabībatun"
+              },
+              "a doctor (a woman)"
+            ],
+            [
+              {
+                "ar": "الطَّالِبُ",
+                "en": "the student",
+                "translit": "aṭ-ṭālibu"
+              },
+              "the student"
+            ]
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ar": "هُوَ طَالِبٌ",
+          "en": "he is a student",
+          "translit": "huwa ṭālib"
+        },
+        {
+          "ar": "هِيَ مُهَنْدِسَةٌ",
+          "en": "she is an engineer",
+          "translit": "hiya muhandisah"
+        }
+      ],
+      "commonErrors": [
+        {
+          "tag": "definiteness",
+          "wrong": "reading طَالِبٌ as the student",
+          "right": "a student",
+          "why": "Tanwīn means a; the student is الطَّالِبُ."
+        }
+      ],
+      "dependsOn": [
+        "g.tanwin"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "grammar_explanation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1 (tanwīn and indefiniteness)",
+          "relation": "aligned"
+        },
+        {
+          "book": "MAR1",
+          "locator": "Lesson 1",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "g.hal",
+      "name": {
+        "ar": "السُّؤَالُ بِهَلْ",
+        "en": "Yes/no questions with هَلْ"
+      },
+      "level": "use",
+      "explanation": {
+        "short": "Put هَلْ in front of a sentence to ask a yes/no question: هُوَ طَبِيبٌ, he is a doctor; هَلْ هُوَ طَبِيبٌ؟ is he a doctor? Answer نَعَمْ, yes, or لَا, no.",
+        "full": "To ask a yes/no question, put هَلْ in front of the sentence. Nothing else changes: the word order stays, and there is still no word for is.\n\nهِيَ مِصْرِيَّةٌ, she is Egyptian.\nهَلْ هِيَ مِصْرِيَّةٌ؟ is she Egyptian?\n\nAnswer with نَعَمْ (yes) or لَا (no), then say the sentence:\n\nنَعَمْ، هِيَ مِصْرِيَّةٌ. Yes, she is Egyptian.\nلَا، هِيَ سُورِيَّةٌ. No, she is Syrian.\n\nAfter لَا, say what is true. Answer truthfully: that is the point of the exercise.",
+        "table": {
+          "head": [
+            "Statement",
+            "Question"
+          ],
+          "rows": [
+            [
+              {
+                "ar": "هُوَ طَبِيبٌ",
+                "en": "he is a doctor",
+                "translit": "huwa ṭabīb"
+              },
+              {
+                "ar": "هَلْ هُوَ طَبِيبٌ؟",
+                "en": "is he a doctor?",
+                "translit": "hal huwa ṭabīb"
+              }
+            ],
+            [
+              {
+                "ar": "أَنْتِ طَالِبَةٌ",
+                "en": "you are a student (a woman)",
+                "translit": "anti ṭālibah"
+              },
+              {
+                "ar": "هَلْ أَنْتِ طَالِبَةٌ؟",
+                "en": "are you a student? (to a woman)",
+                "translit": "hal anti ṭālibah"
+              }
+            ]
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ar": "هَلْ أَنْتَ مِصْرِيٌّ؟",
+          "en": "Are you Egyptian? (to a man)",
+          "translit": "hal anta miṣriyy"
+        },
+        {
+          "ar": "لَا، أَنَا سُورِيٌّ",
+          "en": "No, I'm Syrian",
+          "translit": "lā, anā sūriyy"
+        }
+      ],
+      "commonErrors": [
+        {
+          "tag": "question_statement",
+          "wrong": "هُوَ طَبِيبٌ for is he a doctor?",
+          "right": "هَلْ هُوَ طَبِيبٌ؟",
+          "why": "Without هَلْ (or a rising voice) it is a statement."
+        },
+        {
+          "tag": "yes_no",
+          "wrong": "نَعَمْ when the answer is no",
+          "right": "لَا",
+          "why": "نَعَمْ is yes; لَا is no."
+        }
+      ],
+      "dependsOn": [
+        "g.verbless"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "grammar_explanation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1, questions with هل, p.19",
+          "relation": "aligned"
+        },
+        {
+          "book": "MAR1",
+          "locator": "Lesson 1 (yes and no)",
+          "relation": "reorders"
+        }
+      ]
     }
   ]
 }

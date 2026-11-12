@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### M9 content, batch 6: Unit 1 lessons L01–L04 and L06 (branch `m9-batch6-unit1`, not deployed)
+- **U01.L01**, greeting and reply: وَعَلَيْكُمُ السَّلَامُ, كَيْفَ حَالُكَ / حَالُكِ؟, بِخَيْرٍ, أَهْلًا وَسَهْلًا and أَهْلًا بِكَ / بِكِ, with two short dialogues: 25 steps.
+- **U01.L02**, my name is…: اسْمٌ, اسْمِي, مَا اسْمُكَ / اسْمُكِ؟, وَأَنْتَ / وَأَنْتِ؟, تَشَرَّفْنَا, and noticing the endings -ī, -ka, -ki: 24 steps.
+- **U01.L03**, pronouns and sentences with no “is”: أَنَا, أَنْتَ / أَنْتِ, هُوَ / هِيَ, هُنَا: 22 steps.
+- **U01.L04**, professions for a man and a woman (طَالِبٌ, مُدَرِّسٌ, طَبِيبٌ, مُهَنْدِسٌ), the feminine with ة, and tanwīn meaning “a”: 23 steps.
+- **U01.L06**, yes/no questions with هَلْ, نَعَمْ and لَا, and the numbers 1–5, with the unit's six-turn introduction dialogue: 30 steps.
+- **Unit 1 now runs L01 to L06**; the pilot L05 (countries) moved to fifth place and recycles the L03 pronouns.
+- **Banks:** 26 new items (12 words, 9 phrases, 5 numbers) and 5 grammar points (`g.possessive.notice`, `g.verbless`, `g.feminine`, `g.indefinite`, `g.hal`). Every new item has a Learn or explain card before it is tested, and at least 3 graded steps.
+- **Audio:** 288 new clips (96 texts in 3 voices). The Qur'an guard refused هُوَ خَالِدٌ (a run of Qur'anic words); the exit question that used it now asks for أَنَا هُنَا. No new refusals remain.
+- **Tests:** the checkpoint browser tests now expect U01.L01, not L05, to open when the checkpoint is passed.
+- Checks (`npm run check`): 216 unit and 140 browser tests pass.
+
 ### The checkpoint screen: the Foundations checkpoint can be taken, and passing it opens Unit 1 (deployed 2026-11-12)
 - **`/checkpoint/?id=L1.F4.CP`:** what the test covers and the pass marks, then the questions, then the result by area (letters and their sounds, letters inside words, reading with all the marks, long and short vowels) with what to practise for any area short of its mark.
 - **The test runs in the player's new test mode:** no feedback until the end, no repeats, "Next" instead of Check, "Question n of 47", and the tab bar hidden (focus mode). Leaving keeps the attempt; it carries on from the next question.
