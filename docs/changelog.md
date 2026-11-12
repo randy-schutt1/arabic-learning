@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-### M9 content, batch 4: Foundations F3.L01–L05, articulation (drafts for review; branch `m9-f3-batch4`, not deployed)
+### M9 content, batch 4: Foundations F3.L01–L05, articulation (drafts for review; deployed 2026-11-12)
 - **F3.L01**, the six throat letters in three pairs (ء ه · ع ح · غ خ), heard in real word pairs such as حَالٌ / خَالٌ and عَيْنٌ / أَيْنَ: 17 steps.
 - **F3.L02**, heavy and light (ص/س · ض/د · ط/ت · ظ/ذ), and how a heavy letter darkens its vowel (سَارَ / صَارَ): 17 steps.
 - **F3.L03**, ق from ك (قَلْبٌ / كَلْبٌ) and from غ, and ث ذ ظ with the tongue between the teeth: 18 steps.
@@ -13,6 +13,7 @@
 - Each lesson's note lists every pair with its glosses. The pairs are real words; the models are generated voices, so the notes ask the reviewer to listen that each voice keeps them apart. Pronunciation only, no Tajweed rules. The articulation diagrams the syllabus mentions are not drawn.
 - **Audio:** 234 new clips (78 texts × 3 voices); all 356 spoken texts have all 3 voices.
 - Checks (`npm run check`): 207 unit and 116 browser tests pass; all 21 lessons play end to end in both browsers.
+- **Deployed 2026-11-12** at the owner's "Yes, merge and deploy": hosted browser tests 100 pass (2 local-only skipped); the live Principle 7 update check passed all 12 checks; Review on the live site (read-only, WebKit) shows 77 of 77 items to decide, with no card faults at phone or desktop width and no decision sent.
 
 ### M9 content, batch 3: Foundations F2.L01–L06 (drafts for review; deployed 2026-11-11)
 - **F2.L01**, sukūn and closed syllables, with the glides ay and aw (مِنْ، بَيْنَ، فَوْقَ): 16 steps.
