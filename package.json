@@ -17,7 +17,7 @@
     "pretest": "node scripts/content/build.mjs",
     "test": "vitest run",
     "e2e": "playwright test",
-    "e2e:hosted": "E2E_BASE_URL=https://arabic-learning-three.vercel.app playwright test layout lessons audio teaching study updates",
+    "e2e:hosted": "E2E_BASE_URL=https://arabic-learning-three.vercel.app playwright test layout lessons audio teaching study updates checkpoint",
     "updates:live": "node scripts/check-live-update.mjs https://arabic-learning-three.vercel.app",
     "deploy": "vercel deploy --prod --yes --scope team_ihaEburCSwdCdV97F4wmxHJu && npm run e2e:hosted",
     "check": "npm run typecheck && npm run lint && npm run test && npm run build && npm run e2e"

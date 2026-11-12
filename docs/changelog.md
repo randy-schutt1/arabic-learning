@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-### The checkpoint screen: the Foundations checkpoint can be taken, and passing it opens Unit 1 (branch `checkpoint-screen`, not deployed)
+### The checkpoint screen: the Foundations checkpoint can be taken, and passing it opens Unit 1 (deployed 2026-11-12)
 - **`/checkpoint/?id=L1.F4.CP`:** what the test covers and the pass marks, then the questions, then the result by area (letters and their sounds, letters inside words, reading with all the marks, long and short vowels) with what to practise for any area short of its mark.
 - **The test runs in the player's new test mode:** no feedback until the end, no repeats, "Next" instead of Check, "Question n of 47", and the tab bar hidden (focus mode). Leaving keeps the attempt; it carries on from the next question.
 - **47 questions**, drawn fresh each attempt from F1–F4 (avoiding the last attempt's questions where it can), so every area allows one slip. A fail waits 24 hours; a pass is final.
@@ -13,6 +13,7 @@
 - **Fix (found by the new browser test):** the tab bar covered the player's button on the checkpoint page; `/checkpoint` now runs in focus mode like lessons.
 - **Tests:** 3 engine tests (written first; each failed before the code), 3 service tests on an in-memory database, and 2 browser tests in both browsers. The browser tests restore a full Foundations history from a backup, take the checkpoint (leave and resume, one slip and still pass), and fail it (what to practise, the retake time, Unit 1 still locked). Mutation-checked: a pass not being final, the test after the next lesson, and re-scoring a finished attempt each fail a test.
 - Checks (`npm run check`): 216 unit and 130 browser tests pass.
+- **Deployed 2026-11-12** at the owner's "Yes, merge and deploy". The checkpoint spec is now in the hosted run (`e2e:hosted`): hosted browser tests 114 pass (2 local-only skipped), including both checkpoint tests in WebKit and Chromium against the live site; the live Principle 7 update check passed all 12 checks.
 
 ### M9 content, batch 5: Foundations F4.L01–L04 and the checkpoint content (deployed 2026-11-12)
 - **F4.L01**, reading whole words: the three kinds of syllable (short, long, closed), then words of two to four syllables read whole: 15 steps.
