@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { useState, type ReactNode } from 'react';
 import { Card, PageTitle } from '@/components/ui';
 import { approvedBundle } from '@/content/source';
+import { REVIEW_GATE } from '@/lib/review-rules.mjs';
 import { SECONDS_PER_REVIEW_ITEM, type LockReason } from '@/domain';
 import type { SettingsRow } from '@/storage/db';
 import { useLearner } from './LearnerProvider';
@@ -216,7 +217,7 @@ export function PathScreen() {
   const gate = profileGate(useLearner());
   return (
     <>
-      <PageTitle lead="Each lesson opens when the one before it is familiar. Lessons appear as your teacher approves them.">Path</PageTitle>
+      <PageTitle lead={`Each lesson opens when the one before it is familiar.${REVIEW_GATE ? ' Lessons appear as your teacher approves them.' : ''}`}>Path</PageTitle>
       {gate ?? <PathBody />}
     </>
   );
@@ -254,7 +255,7 @@ function PathBody() {
                             {body}
                           </Link>
                         ) : (
-                          <div className="flex min-h-14 items-center justify-between gap-3 rounded-lg border border-dashed border-line px-3 py-2 opacity-80">{body}</div>
+                          <div className="flex min-h-14 items-center justify-between gap-3 rounded-lg border border-dashed border-line px-3 py-2">{body}</div>
                         )}
                       </li>
                     );

@@ -5,7 +5,8 @@
 //   node scripts/content/build.mjs --check  validate only
 //
 // Outputs (generated, gitignored):
-//   src/content/approved.generated.json   imported by the app: approved, playable content only
+//   src/content/approved.generated.json   imported by the app: the playable content (approved only
+//                                         while the review gate is on; see REVIEW_GATE)
 //   public/content/draft.json             everything, for draft preview and teacher review only;
 //                                         fetched at runtime, never imported into the app's code
 
@@ -19,6 +20,7 @@ import { attachAudio, audioCoverage, checkAudio } from './audio-check.mjs';
 import { loadManifest } from '../audio/manifest.mjs';
 import { collectSpoken } from '../audio/collect.mjs';
 import { buildQuranGuard, quranTextsIn } from '../audio/quran-guard.mjs';
+import { REVIEW_GATE } from '../../src/lib/review-rules.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const CONTENT = join(ROOT, 'content');
@@ -35,7 +37,7 @@ if (errors.length) {
   process.exit(1);
 }
 
-const bundles = bundleContent(files, quran);
+const bundles = bundleContent(files, quran, { gate: REVIEW_GATE });
 
 // Audio (M6): the manifest is checked like content, then each spoken text gets its clip.
 const manifest = loadManifest(join(CONTENT, 'audio', 'audio.manifest.json'));
@@ -52,7 +54,8 @@ const { report } = bundles;
 const cover = audioCoverage(collectSpoken(bundles.draft), manifest);
 const awaiting = Object.keys(report.awaitingReview).length;
 console.log(
-  `Content OK: ${files.length} files, ${report.lessons} lessons (${report.playable} playable, ${awaiting} awaiting teacher review), ` +
+  `Content OK: ${files.length} files, ${report.lessons} lessons (${report.playable} playable, ` +
+    `${REVIEW_GATE ? `${awaiting} awaiting review` : `review gate off; ${awaiting} not yet approved`}), ` +
     `${report.bankItems} bank items (${report.approvedBankItems} approved)`,
 );
 console.log(`Audio OK: ${cover.withClip} of ${cover.spoken} spoken texts have a clip in all ${cover.voices} voices (or a recording); the rest use the device's Arabic voice`);

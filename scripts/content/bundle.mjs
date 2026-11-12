@@ -1,15 +1,18 @@
-// Splits validated content into the learner bundle (approved only) and the draft bundle.
+// Splits validated content into the learner bundle and the draft bundle.
 //
-//   bundleContent(files, quran) → { approved, draft, report }
+//   bundleContent(files, quran, { gate }) → { approved, draft, report }
 //
-// A lesson is playable for learners only when the lesson, every one of its steps,
-// every bank item it introduces, recycles or targets, and every Qur'anic text it
-// shows are approved (requirements FR-061, FR-073). Otherwise it is listed as
-// awaiting review. Qur'anic text is taken from the Tanzil file here, so the app
+// With the review gate on (the default here, and requirements FR-061, FR-073), a lesson is
+// playable for learners only when the lesson, every one of its steps, every bank item it
+// introduces, recycles or targets, and every Qur'anic text it shows are approved; otherwise
+// it is listed as awaiting review. With the gate off (REVIEW_GATE in review-rules.mjs, which
+// the content build passes: suspended by the owner on 2026-11-12), every lesson that isn't
+// retired is playable. Either way the report lists what isn't approved yet, for Review.
+// The learner bundle keeps its old name ("approved") so nothing else has to change. Qur'anic text is taken from the Tanzil file here, so the app
 // never ships the whole text and never shows hand-typed ayahs.
 
 import { quranWords } from '../../src/lib/arabic.mjs';
-import { bankItemsUsedBy, isApproved, lessonBlockers } from '../../src/lib/review-rules.mjs';
+import { bankItemsUsedBy, isApproved, isRetired, lessonBlockers } from '../../src/lib/review-rules.mjs';
 import { reviewHash } from './review-hash.mjs';
 
 /** Learner-facing copy: drops planning fields (source citations, reviewer notes). */
@@ -40,7 +43,7 @@ function withQuranText(lesson, quran) {
   };
 }
 
-export function bundleContent(files, quran) {
+export function bundleContent(files, quran, { gate = true } = {}) {
   const bank = new Map();
   const lessons = [];
   const units = [];
@@ -57,7 +60,7 @@ export function bundleContent(files, quran) {
   for (const l of lessons) {
     const blockers = lessonBlockers(l, bank);
     if (blockers.length) awaiting.set(l.id, blockers);
-    else playable.set(l.id, { lesson: l, used: bankItemsUsedBy(l) });
+    if (gate ? !blockers.length : !isRetired(l)) playable.set(l.id, { lesson: l, used: bankItemsUsedBy(l) });
   }
 
   const approvedBank = new Set();
@@ -90,7 +93,7 @@ export function bundleContent(files, quran) {
     vocab: bankList('vocab_bank', approvedBank),
     grammar: bankList('grammar_bank', approvedBank),
     sounds: bankList('sound_bank', approvedBank),
-    assessments: assessments.filter(isApproved),
+    assessments: assessments.filter((a) => (gate ? isApproved(a) : !isRetired(a))),
   });
 
   // The draft bundle is what the teacher reviews (M7): each item carries the hash of its source
@@ -111,6 +114,7 @@ export function bundleContent(files, quran) {
   };
 
   const report = {
+    reviewGate: gate,
     lessons: lessons.length,
     playable: playable.size,
     awaitingReview: Object.fromEntries(awaiting),

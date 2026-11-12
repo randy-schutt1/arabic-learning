@@ -75,15 +75,15 @@ test('the end of a lesson sums it up: what you can now do, and its new items wit
   await checks(page, 'end screen');
 });
 
-test('Notes: learners see only approved content; the draft notes hold every letter, rule, word and lesson so far', async ({ page }) => {
+test('Notes: learners see every letter, rule, word and lesson (review gate off); the draft notes hold the same', async ({ page }) => {
   await page.goto('/');
   await page.locator('nav[aria-label="Main"]:visible').getByRole('link', { name: 'Notes' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Notes' })).toBeVisible();
-  // Learners see what the teacher approved (L1.F1.L01's four letters, 2026-11-11) and nothing else.
-  await expect(page.locator('#letters [data-learn="letter"]')).toHaveCount(4);
-  await expect(page.locator('#lessons [data-summary]')).toHaveCount(1);
-  await expect(page.locator('#grammar')).toContainText('None yet.');
-  await expect(page.locator('#words')).toContainText('None yet.');
+  // The owner suspended the review gate on 2026-11-12: learners see everything written, approved or not.
+  await expect(page.locator('#letters [data-learn="letter"]')).toHaveCount(draft.sounds.length);
+  await expect(page.locator('#lessons [data-summary]')).toHaveCount(draft.lessons.length);
+  await expect(page.locator('#grammar [data-grammar-more]')).toHaveCount(draft.grammar.length);
+  await expect(page.locator('#words li')).toHaveCount(draft.vocab.length);
   await checks(page, 'learner notes');
 
   await page.goto('/notes/?mode=preview');

@@ -1,8 +1,8 @@
 # Project Status — Arabic Learning
 
-**Current phase:** live at https://arabic-learning-three.vercel.app. **The owner reviews content** in the Review screen (his code registered 2026-11-11): "Ustadh Yassin" was a placeholder and no teacher is available. 51 items wait (F1.L02–L08, F2.L07, U01.L05). When he has decided, `npm run reviews:pull`, check, and deploy at his yes. Next build milestone: sync (M8b)
+**Current phase:** live at https://arabic-learning-three.vercel.app. **The review gate is suspended (owner, 2026-11-12):** every written lesson is open to the learners, the owner and his wife, who report problems themselves. 21 lessons: all of F1, F2 and F3, and U01.L05. Review still works but is optional. Next: F4 and the Foundations checkpoint, then the rest of Unit 1, then sync (M8b)
 **Overall status:** plan approved 2026-11-10; building
-**Last updated:** 2026-11-11
+**Last updated:** 2026-11-12
 
 ## Completed
 - Source analysis of ABY1.1 and MAR1, with page citations (`docs/curriculum/source-notes/`)
@@ -118,7 +118,7 @@
 ## Open items
 - **Known edge (keep-current):** a phone brought to the front during the few seconds of Vercel's alias switch-over can reload onto the old build. It corrects itself the next time it comes to the front. Seen once in `npm run updates:live` on 2026-11-11; the check now waits for a steady build.
 - **Sync between devices** (each person's phone, and the Mac) is the next milestone. Until then progress lives on each device: save a backup now and then.
-- **Content is the limit:** learners study only what is approved in Review, now by the owner. **Batch 1 (F1.L02–L04) is drafted and live in Review** (deployed 2026-11-11): with no layout faults on the live site. **Batch 2 (F1.L05–L08) is drafted and live in Review** (deployed 2026-11-11): the last 17 letters, لا, and the alphabet order, which completes F1. 51 items now wait for review, with no layout faults on the live site. **Batch 3 (F2.L01–L06) is drafted and live in Review** (deployed 2026-11-11), so 66 items now wait: sukūn, long vowels, shadda, tanwīn, ة ى ه and hamza, which completes F2. **Batch 4 (F3.L01–L05, articulation) is drafted and live in Review** (deployed 2026-11-12), so 77 items now wait. Next: F4 and the Foundations checkpoint, then sync (M8b).
+- **Content is the limit:** learners study every lesson written (review gate suspended 2026-11-12); before that, only what was approved in Review. **Batch 1 (F1.L02–L04) is drafted and live in Review** (deployed 2026-11-11): with no layout faults on the live site. **Batch 2 (F1.L05–L08) is drafted and live in Review** (deployed 2026-11-11): the last 17 letters, لا, and the alphabet order, which completes F1. 51 items now wait for review, with no layout faults on the live site. **Batch 3 (F2.L01–L06) is drafted and live in Review** (deployed 2026-11-11), so 66 items now wait: sukūn, long vowels, shadda, tanwīn, ة ى ه and hamza, which completes F2. **Batch 4 (F3.L01–L05, articulation) is drafted and live in Review** (deployed 2026-11-12), so 77 items now wait. Next: F4 and the Foundations checkpoint, then sync (M8b).
 - **Review card layout fixed and deployed 2026-11-11** (the owner's screenshot): tables as learners see them, stacked Arabic rows, the right option marked. Live check: no card faults at phone or desktop width.
 - **Teaching layer approved (curriculum 05 § 9, T1–T6), being built as M7b on branch `m7b-teaching-layer`.** The pilots are updated *before* the teacher's code is made, so the teacher reviews each lesson once, in its final form.
 - **M7 needs, each at the owner's yes:**

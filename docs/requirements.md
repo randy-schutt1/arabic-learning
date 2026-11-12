@@ -145,7 +145,7 @@
 
 ### 4.7 Content review (teacher)
 - **FR-060** Content is authored as JSON files following [`curriculum/schema/lesson.schema.json`](curriculum/schema/lesson.schema.json) and lives in the repo under `content/`.
-- **FR-061** The **learner build includes only items with `review.status = "approved"`**. A lesson that refers to any unapproved item is shown on the Path as "awaiting teacher review" and cannot be started.
+- **FR-061** *(Suspended by the owner on 2026-11-12: there is no teacher, so every lesson that passes the build checks reaches learners. `REVIEW_GATE` in `src/lib/review-rules.mjs` brings it back.)* The **learner build includes only items with `review.status = "approved"`**. A lesson that refers to any unapproved item is shown on the Path as "awaiting teacher review" and cannot be started.
 - **FR-062** A **draft preview** setting (owner and teacher only) lets unapproved lessons be played. Draft content is marked clearly as draft, and answers given in preview mode are kept apart from real progress.
 
 ### 4.8 Teacher review queue

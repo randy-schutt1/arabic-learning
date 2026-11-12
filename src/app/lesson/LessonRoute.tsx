@@ -10,6 +10,7 @@ import { PreviewSink, StoreSink } from '@/features/lesson/sink';
 import { deviceStore, useLearner } from '@/features/learner/LearnerProvider';
 import { lockText } from '@/features/learner/screens';
 import { BankProvider } from '@/features/teaching/bank';
+import { REVIEW_GATE } from '@/lib/review-rules.mjs';
 
 /** /lesson/?id=… studies an approved lesson and saves every answer; &mode=preview tries a draft and saves nothing. */
 export function LessonRoute() {
@@ -30,7 +31,7 @@ export function LessonRoute() {
   if (!bundle) return <p className="p-6 text-muted">Opening the lesson…</p>;
   const lesson = bundle.lessons.find((l) => l.id === id);
   if (!lesson) {
-    return <Notice text={preview ? 'That lesson is not in the draft content.' : 'That lesson is not open yet. Lessons appear here once your teacher has approved them.'} href={exitHref} />;
+    return <Notice text={preview ? 'That lesson is not in the draft content.' : `That lesson is not open yet.${REVIEW_GATE ? ' Lessons appear here once your teacher has approved them.' : ''}`} href={exitHref} />;
   }
   if (!preview) {
     if (learner.status === 'loading') return <p className="p-6 text-muted">Opening the lesson…</p>;

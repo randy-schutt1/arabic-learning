@@ -6,7 +6,7 @@ import { answer, currentStep, footerButton } from './lesson-driver';
 
 // Studying for real (M8 "start studying"): a profile per person on their own device, lessons that
 // save every answer, Today / Path / Progress from those answers, practice when reviews fall due,
-// and a backup that restores onto a new phone. Runs on the approved content (L1.F1.L01).
+// and a backup that restores onto a new phone. The review gate is off (owner, 2026-11-12), so every lesson is in the learner build.
 
 const DAY = 86_400_000;
 
@@ -47,7 +47,10 @@ test('first open asks who is studying; the first lesson saves every answer; Toda
 
   await page.goto('/path/');
   await expect(page.locator('[data-lesson="L1.F1.L01"]')).toHaveAttribute('data-status', 'available');
-  await expect(page.getByText(/waiting for your teacher’s approval/).first()).toBeVisible();
+  // Review gate off (owner, 2026-11-12): every lesson is on the Path, none waits for approval.
+  await expect(page.locator('[data-lesson="L1.F1.L02"]')).toHaveAttribute('data-status', 'locked');
+  await expect(page.locator('[data-lesson="L1.F3.L05"]')).toBeVisible();
+  await expect(page.getByText(/teacher/)).toHaveCount(0);
   await checks(page, 'path');
 
   await page.goto('/');
@@ -138,9 +141,22 @@ test('a backup saved on one phone restores onto a new phone, and nothing else is
   await fresh.close();
 });
 
-test('a lesson the teacher has not approved cannot be studied', async ({ page }) => {
+test('a lesson that is locked, or doesn’t exist, cannot be studied', async ({ page }) => {
   await startAs(page, 'Randy');
   await page.goto('/lesson/?id=L1.F2.L07');
+  await expect(page.getByText('This lesson isn’t open yet.')).toBeVisible();
+  await expect(footerButton(page, 'Check')).toHaveCount(0);
+  await page.goto('/lesson/?id=L1.X.L99');
   await expect(page.getByText('That lesson is not open yet.')).toBeVisible();
   await expect(footerButton(page, 'Check')).toHaveCount(0);
+});
+
+test('a lesson not yet approved opens for study once the one before it is familiar (review gate off)', async ({ page }) => {
+  await startAs(page, 'Randy');
+  await page.getByRole('link', { name: 'Start lesson' }).click();
+  await playToEnd(page);
+  await page.getByRole('link', { name: 'Done' }).click();
+  await expect(page.getByTestId('today-next')).toHaveText('ن ي, kasra and ḍamma');
+  await page.getByRole('link', { name: 'Start lesson' }).click();
+  await expect(page.locator('main[data-step-id]')).toHaveAttribute('data-step-id', /^ex\.L1\.F1\.L02\./);
 });

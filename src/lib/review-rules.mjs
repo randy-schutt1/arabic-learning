@@ -9,8 +9,19 @@ export const TEXT_LEAVES = ['ar', 'en', 'translit', 'literal', 'pausalForm', 'ca
 /** Of those, the ones that may be added where an item has Arabic but lacks them. */
 export const ADDABLE_LEAVES = ['translit', 'literal'];
 
+/**
+ * Whether lessons wait for an approval in Review before learners see them (FR-061).
+ * **Suspended by the owner on 2026-11-12** (decision log): there is no teacher, only the two
+ * learners, who report any problem themselves. While false, every lesson that passes the
+ * build's checks is in the learner build, approved or not, unless it is retired. The rules
+ * below still say what isn't approved, so Review keeps working. Set to true to bring the gate
+ * back; nothing else needs to change.
+ */
+export const REVIEW_GATE = false;
+
 const BANK_ID = /^(v|g|s|p)\.[A-Za-z0-9.-]+$/;
 export const isApproved = (o) => o?.review?.status === 'approved';
+export const isRetired = (o) => o?.review?.status === 'retired';
 
 /** Bank item ids anywhere in a value (a step's payload or answer). */
 export function bankIdsIn(value, out = new Set()) {

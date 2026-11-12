@@ -14,7 +14,7 @@ This is a private, mobile-first, mastery-based MSA course for adult family membe
 6. Visual polish
 
 ## Content rules (highest priority)
-- **Never write Arabic, a Qur'anic citation, a translation or a gloss from memory and present it as approved.** New content is `review.status: "draft"` until a reviewer approves it in the Review screen. **There is no teacher for now: the owner reviews** (decision log, 2026-11-11). The learner build includes only approved items.
+- **Never write Arabic, a Qur'anic citation, a translation or a gloss from memory and present it as approved.** New content stays `review.status: "draft"` unless someone approves it in Review; never mark it approved yourself. **The review gate is suspended (owner, 2026-11-12):** every lesson that passes the build checks reaches the learners, approved or not (`REVIEW_GATE` in `src/lib/review-rules.mjs`). There is no teacher; the owner and his wife report problems themselves, so accuracy rests on the build checks and on writing carefully, and uncertain Arabic still gets a `review.notes`. The learner build includes only approved items.
 - Qur'anic text is taken **only** from the committed Tanzil file, never typed by hand, never spoken by TTS, and always credited.
 - Harakat are part of the spelling. Do not strip, normalise or re-encode Arabic except through `src/lib/arabic.mjs`, the **only** Arabic comparison module (plain JS so build scripts and the app share it).
 - Do not reproduce textbook passages, dialogues, exercises, images or audio. `docs/curriculum/source-notes/` and the PDFs never reach the app bundle.

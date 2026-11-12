@@ -6,6 +6,7 @@ import { loadContentDir, loadQuran } from '../../scripts/content/load.mjs';
 import { compileSchema, validateContent } from '../../scripts/content/validate.mjs';
 import { bundleContent } from '../../scripts/content/bundle.mjs';
 import { scanExport } from '../../scripts/content/scan-bundle.mjs';
+import { REVIEW_GATE } from '../../src/lib/review-rules.mjs';
 
 // The good fixture is a two-unit course in which every check passes and one lesson
 // (L1.T2.L01) is blocked only by a draft word. Each "bad" test plants one fault in a
@@ -241,6 +242,24 @@ describe('bundles', () => {
     lesson(f, 'L1.T1.L02').steps[2].review = { status: 'draft', notes: 'returned' };
     const b = bundleContent(f, quran);
     expect(b.report.awaitingReview['L1.T1.L02']).toEqual(['ex.L1.T1.L02.01']);
+  });
+
+  it('with the review gate off, every lesson but a retired one is playable, and the report still lists what is not approved', () => {
+    const f = fixture();
+    lesson(f, 'L1.T1.L02').review = { status: 'retired' };
+    const open = bundleContent(f, quran, { gate: false });
+    expect(open.approved.lessons.map((l: any) => l.id)).toEqual(['L1.T1.L01', 'L1.T2.L01']);
+    expect(open.approved.units.find((u: any) => u.id === 'L1.T2').lessons).toEqual([{ id: 'L1.T2.L01', status: 'available' }]);
+    expect(open.approved.vocab.map((v: any) => v.id)).toContain('v.qalam');
+    expect(open.report.awaitingReview['L1.T2.L01']).toEqual(['v.qalam']);
+    expect(open.report.reviewGate).toBe(false);
+  });
+
+  it('the shipped setting (owner, 2026-11-12) has the gate off, so the real learner build holds every lesson', () => {
+    expect(REVIEW_GATE).toBe(false);
+    const real = loadContentDir('content').files;
+    const all = real.filter((x: any) => x.data.kind === 'lesson').map((x: any) => x.data.id).sort();
+    expect(bundleContent(real, quran, { gate: REVIEW_GATE }).approved.lessons.map((l: any) => l.id).sort()).toEqual(all);
   });
 
   it('learner copies drop source citations and reviewer notes', () => {
