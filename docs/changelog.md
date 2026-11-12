@@ -12,6 +12,7 @@
 - **Banks:** 6 articulation points, each with a full explanation, a table and *Watch out*. All drafts. Two Arabic names are left for the reviewer (vowel length) or flagged as possibly unfamiliar (اللثوية).
 - Each lesson's note lists every pair with its glosses. The pairs are real words; the models are generated voices, so the notes ask the reviewer to listen that each voice keeps them apart. Pronunciation only, no Tajweed rules. The articulation diagrams the syllabus mentions are not drawn.
 - **Audio:** 234 new clips (78 texts × 3 voices); all 356 spoken texts have all 3 voices.
+- Checks (`npm run check`): 207 unit and 116 browser tests pass; all 21 lessons play end to end in both browsers.
 
 ### M9 content, batch 3: Foundations F2.L01–L06 (drafts for review; deployed 2026-11-11)
 - **F2.L01**, sukūn and closed syllables, with the glides ay and aw (مِنْ، بَيْنَ، فَوْقَ): 16 steps.
