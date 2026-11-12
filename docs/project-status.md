@@ -1,8 +1,20 @@
 # Project Status — Arabic Learning
 
 **Current phase:** live at https://arabic-learning-three.vercel.app. **The review gate is suspended (owner, 2026-11-12):** every written lesson is open to the learners, the owner and his wife, who report problems themselves. 30 lessons live: all of Foundations (F1–F4), and all six Unit 1 lessons. Review still works but is optional. **F4 (L01–L04) is live** (2026-11-12), and **the Foundations checkpoint is live** (deployed 2026-11-12): passing it opens Unit 1. **Unit 1 L01–L04 and L06 are live** (batch 6, deployed 2026-11-12), so Unit 1 has all six lessons. Next: the Qur'an Bridge 1 lesson and the Unit 1 test, then sync (M8b)
-**Overall status:** plan approved 2026-11-10; building
+**Overall status:** plan approved 2026-11-10; building. **Course 1 upgrades** (owner's brief, 2026-11-12) under way: Milestone 1 built and checked locally on branch `course1-m1-resume-path`, not merged or deployed
 **Last updated:** 2026-11-12
+
+## Course 1 upgrades (owner's brief, 2026-11-12)
+Order: (1) lesson resume, (2) an actionable exit check, (3) the pilot phone layout on F1.L01 and F2.L01 — together **Milestone 1**; then (4) Google sign-in and individual sync, (5) finish Greetings & Introductions (the Qur'an Bridge lesson and the Unit 1 test), (6) placement and partial test-out, (7) the Library and study calendar, (8) private Friends progress. Merging, deploying, any migration on the shared Supabase project and any live provider setting each need the owner's yes at the time.
+
+**Live state checked 2026-11-12** (the brief's audit saw build `mwdw0qz3` at commit `57b11bd`): live is build `mwdznt5a` from `20addfe`, with 30 lessons (all 24 of Foundations and all six Unit 1 lessons) and the Foundations checkpoint. The notes below were right; the audit was a day old.
+
+**Milestone 1 (branch `course1-m1-resume-path`), built and checked locally:**
+- Resume rebuilds a lesson from its saved events: same retries and same recap as an uninterrupted sitting (the audit's 9 of 9 is now 9 of 10).
+- The recap says "Ready for the next lesson" or "Not ready to move on yet", names the skills and items to practise, and links to targeted practice and the check again; Today offers the same.
+- Course (was Path) opens on the current unit; Today shows Start or Resume with what the lesson teaches and its time; F1.L01 and F2.L01 have the Learn → Practice → Check strip, the worked example with audio, and (F2.L01) a warm-up from F1.
+- Details in the changelog; decisions (including the open one: rechecks reuse the exit questions) in the decision log.
+- **Not yet checked on a real phone or the live site.**
 
 ## Completed
 - Source analysis of ABY1.1 and MAR1, with page citations (`docs/curriculum/source-notes/`)
@@ -155,4 +167,4 @@ Each milestone ends with a commit on a feature branch, plus checks. Merging to `
 - None.
 
 ## Next action
-- The owner reviews the 51 waiting items in Review; then `npm run reviews:pull`, the check, and a deploy at his yes. In parallel: sync (M8b).
+- The owner tries Milestone 1 (local preview, then a deploy at his yes). Then Course 1 step 4: Google sign-in and individual sync, built locally against the test database; the Google Cloud and Supabase settings it needs are listed for the owner before any live test.

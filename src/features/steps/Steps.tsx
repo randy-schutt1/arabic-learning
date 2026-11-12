@@ -21,6 +21,8 @@ export interface StepProps {
   result?: GradeResult;
   onResponse: (r: Response | null) => void;
   submit: (r: Response) => void;
+  /** The pilot phone layout: teaching cards get more room (features/lesson/parts.tsx). */
+  roomy?: boolean;
 }
 
 const hasArabic = (t?: ArabicText) => !!t && t.ar.trim() !== '';
@@ -376,10 +378,11 @@ export function LearnStep({ step, showTranslit }: StepProps) {
 }
 
 /** explain: a short rule with examples on the copybook line, and "More" for the full explanation (T2). Not graded. */
-export function ExplainStep({ step, showTranslit }: StepProps) {
+export function ExplainStep({ step, showTranslit, roomy }: StepProps) {
   const examples = step.payload?.examples ?? [];
   const bank = useBank();
   const more = morePoints(step.targets, bank);
+  if (roomy) return <RoomyExplain step={step} showTranslit={showTranslit} examples={examples} more={more} />;
   return (
     <>
       <Prompt step={step} showTranslit={showTranslit} hero="large" />
@@ -399,6 +402,49 @@ export function ExplainStep({ step, showTranslit }: StepProps) {
       ) : null}
       <GrammarMore points={more} />
     </>
+  );
+}
+
+/**
+ * The pilot layout of an explain card: the rule in readable type; its Arabic as a worked example on
+ * the copybook line with a large Play button; then each example on a card of its own, the Arabic
+ * large, with its sound and meaning. Same content, more room.
+ */
+function RoomyExplain({ step, showTranslit, examples: all, more }: { step: Step; showTranslit: boolean; examples: ArabicText[]; more: ReturnType<typeof morePoints> }) {
+  const p = step.prompt;
+  // The worked example is not listed again among the examples.
+  const examples = all.filter((e) => e.ar !== p?.ar);
+  return (
+    <div data-layout="roomy">
+      <p className="mb-2 text-[13px] font-semibold uppercase tracking-[0.08em] text-accent">The rule</p>
+      {p?.en ? <p className="text-[19px] leading-[1.6]">{p.en}</p> : null}
+      {hasArabic(p) ? (
+        <figure className="mt-7 rounded-2xl border border-line bg-surface px-4 pb-5 pt-4" data-worked-example>
+          <figcaption className="mb-1 text-[13px] font-semibold uppercase tracking-[0.08em] text-muted">Worked example</figcaption>
+          <div className="flex flex-col items-center gap-4">
+            <Ar text={p!} size="hero" rule translit={showTranslit} />
+            {isSpeakable(p!) ? <AudioButton text={p} big label="Hear it" /> : null}
+          </div>
+        </figure>
+      ) : null}
+      {examples.length ? (
+        <>
+          <p className="mb-3 mt-8 text-[13px] font-semibold uppercase tracking-[0.08em] text-muted">{examples.length === 1 ? 'Example' : 'Examples'}</p>
+          <ul className="grid gap-3">
+            {examples.map((e, i) => (
+              <li key={i} className="flex items-center justify-between gap-4 rounded-2xl border border-line bg-surface px-4 py-3">
+                <span className="min-w-0 text-[16px] text-muted">{e.en}</span>
+                <span className="flex shrink-0 items-center gap-3">
+                  <Ar text={e} size="large" translit={showTranslit} />
+                  {isSpeakable(e) ? <AudioButton text={e} compact /> : null}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
+      <GrammarMore points={more} />
+    </div>
   );
 }
 

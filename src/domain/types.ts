@@ -91,6 +91,8 @@ interface EventBase {
 export interface ExposureEvent extends EventBase {
   kind: 'exposure';
   targets: string[];
+  /** The teaching step shown, so a reopened lesson can rebuild where it was (saved since 2026-11-12; older exposures have none). */
+  stepId?: string;
 }
 
 /** A graded answer. */

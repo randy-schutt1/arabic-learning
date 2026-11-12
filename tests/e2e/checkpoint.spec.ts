@@ -1,8 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
-import { writeFileSync } from 'node:fs';
 import { scrollsSideways, smallTargets } from './helpers';
-import { answer, currentStep, draft, footerButton } from './lesson-driver';
+import { answer, currentStep, footerButton } from './lesson-driver';
+import { restoreUnits } from './backups';
 
 // The Foundations checkpoint (curriculum 05 § 4.3, § 5): it opens when every F1–F4 lesson is
 // familiar, is offered on Today and the Path, runs without feedback, can be left and resumed,
@@ -11,50 +11,8 @@ import { answer, currentStep, draft, footerButton } from './lesson-driver';
 
 const TEST_ID = 'L1.F4.CP';
 const FOUNDATIONS = ['L1.F1', 'L1.F2', 'L1.F3', 'L1.F4'];
-const TEACHING = new Set(['learn', 'explain', 'dialogue']);
-const SELF = new Set(['read_aloud', 'shadow', 'speak_respond', 'flashcard', 'trace_letter']);
 
-function foundationsBackup(info: TestInfo): string {
-  const t0 = Date.now() - 3 * 3_600_000;
-  let t = t0;
-  const events: unknown[] = [];
-  const base = { profileId: 'p-e2e', contentVersion: 'e2e' };
-  for (const unitId of FOUNDATIONS) {
-    for (const { id } of draft.units.find((u) => u.id === unitId)!.lessons) {
-      const lesson = draft.lessons.find((l) => l.id === id)!;
-      const ordered = [...lesson.steps.filter((s) => s.role !== 'exit'), ...lesson.steps.filter((s) => s.role === 'exit')];
-      for (const s of ordered) {
-        t += 1000;
-        const common = { ...base, id: `e2e-${s.id}`, at: new Date(t).toISOString(), context: 'lesson', runId: `run-${id}`, lessonId: id, targets: s.targets ?? [] };
-        if (TEACHING.has(s.type)) events.push({ ...common, kind: 'exposure' });
-        else events.push({ ...common, kind: 'answer', stepId: s.id, ...(s.facet ? { facet: s.facet } : {}), correct: true, hinted: false, latencyMs: 2000, ...(SELF.has(s.type) ? { selfRating: 'good' } : {}) });
-      }
-    }
-  }
-  const at = new Date(t0).toISOString();
-  const backup = {
-    format: 'arabic-learning-backup',
-    version: 1,
-    exportedAt: new Date(t).toISOString(),
-    app: { version: 'e2e', build: 'e2e' },
-    profile: { id: 'p-e2e', name: 'Randy', createdAt: at, mode: 'adult' },
-    settings: { profileId: 'p-e2e', dailyGoalMinutes: 15, translitOverride: 'curriculum', audioRate: 1, draftPreview: false, updatedAt: at },
-    events,
-    sessions: [],
-    attempts: [],
-    packs: [],
-  };
-  const file = info.outputPath('foundations.json');
-  writeFileSync(file, JSON.stringify(backup));
-  return file;
-}
-
-async function restore(page: Page, info: TestInfo) {
-  await page.goto('/');
-  await page.getByTestId('backup-file').setInputFiles(foundationsBackup(info));
-  await page.locator('[data-action="restore"]').click();
-  await expect(page.getByTestId('today-next')).toBeVisible();
-}
+const restore = (page: Page, info: TestInfo) => restoreUnits(page, info, FOUNDATIONS);
 
 async function checks(page: Page, what: string) {
   expect(await scrollsSideways(page), `${what} scrolls sideways`).toBe(false);

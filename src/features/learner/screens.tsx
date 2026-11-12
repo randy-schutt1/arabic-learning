@@ -4,15 +4,17 @@
 // profile card. Everything shown is computed by learnerView from this learner's own saved answers.
 
 import Link from 'next/link';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Card, PageTitle } from '@/components/ui';
 import { approvedBundle } from '@/content/source';
 import { REVIEW_GATE } from '@/lib/review-rules.mjs';
-import { SECONDS_PER_REVIEW_ITEM, type LockReason } from '@/domain';
+import { SECONDS_PER_REVIEW_ITEM, type LockReason, type NextAction } from '@/domain';
 import type { SettingsRow } from '@/storage/db';
-import { useLearner } from './LearnerProvider';
+import { deviceStore, useLearner } from './LearnerProvider';
 import { BackupCard } from './SettingsCards';
-import type { LessonView, TestView } from './view';
+import type { LessonView, TestView, UnitView } from './view';
+import { FocusList, lessonHref, useLessonPlan } from '@/features/lesson/Recap';
+import { Mixed } from '@/components/Mixed';
 
 const GOALS: SettingsRow['dailyGoalMinutes'][] = [10, 15, 20];
 const LEVELS = ['New', 'Introduced', 'Learning', 'Familiar', 'Mastered', 'Retained'];
@@ -152,15 +154,7 @@ function TodayBody() {
         ) : next.kind === 'assessment' ? (
           <TestNext test={view.units.flatMap((u) => u.tests).find((t) => t.id === next.assessmentId)!} />
         ) : next.kind === 'lesson' ? (
-          <>
-            <p className="text-sm font-medium uppercase tracking-wide text-muted">{view.units.flatMap((u) => u.lessons).find((x) => x.id === next.lessonId)?.status === 'in_progress' ? 'Continue' : 'Next lesson'}</p>
-            <h2 className="mt-1 font-serif text-2xl font-semibold" data-testid="today-next">
-              {titleOf(next.lessonId)}
-            </h2>
-            <Link href={`/lesson/?id=${encodeURIComponent(next.lessonId)}`} className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-accent font-medium text-accent-ink">
-              Start lesson
-            </Link>
-          </>
+          <LessonNext lessonId={next.lessonId} />
         ) : (
           <>
             <h2 className="font-serif text-2xl font-semibold" data-testid="today-next">
@@ -192,6 +186,121 @@ function TodayBody() {
       <p className="text-[15px] text-muted" data-testid="streak">
         {view.studyDays === 0 ? 'Your first day starts with your first answer.' : `${view.streak} ${view.streak === 1 ? 'day' : 'days'} in a row · ${view.studyDays} ${view.studyDays === 1 ? 'day' : 'days'} of study`}
       </p>
+    </div>
+  );
+}
+
+/** Whether this learner has an unfinished sitting of a lesson (`whole`) or of its recheck (`recheck`). */
+function useOpenRuns(lessonId: string): { whole: boolean; recheck: boolean } | undefined {
+  const { profile, events } = useLearner();
+  const [open, setOpen] = useState<{ id: string; whole: boolean; recheck: boolean }>();
+  useEffect(() => {
+    if (!profile) return;
+    let live = true;
+    const { store } = deviceStore();
+    void Promise.all([store.openRun(profile.id, 'lesson', lessonId), store.openRun(profile.id, 'lesson', lessonId, 'recheck')]).then(([w, r]) => live && setOpen({ id: lessonId, whole: !!w, recheck: !!r }));
+    return () => {
+      live = false;
+    };
+  }, [profile, lessonId, events]);
+  return open?.id === lessonId ? open : undefined;
+}
+
+const plainCanDo = (canDo: string) => canDo.replace(/^I can /, '').replace(/^./, (c) => c.toUpperCase());
+
+/**
+ * Today's lesson card (Course 1, Milestone 1): Start or Resume, with what the lesson teaches and
+ * about how long it takes. A lesson that has been through its check but isn't ready yet offers
+ * targeted practice and the check again instead of the whole lesson.
+ */
+function LessonNext({ lessonId }: { lessonId: string }) {
+  const { view } = useLearner();
+  const runs = useOpenRuns(lessonId);
+  const plan = useLessonPlan(lessonId);
+  const lesson = approvedBundle.lessons.find((x) => x.id === lessonId);
+  const unit = view?.units.find((u) => u.lessons.some((x) => x.id === lessonId));
+  const row = unit?.lessons.find((x) => x.id === lessonId);
+  if (!lesson || !unit || !row || !runs || !plan) return <p className="text-muted">Loading…</p>;
+  const position = unit.lessons.findIndex((x) => x.id === lessonId) + 1;
+  const eyebrow = `${unit.title} · Lesson ${position} of ${unit.lessons.length}`;
+  const r = plan.readiness;
+
+  if (!runs.whole && row.status === 'in_progress' && r.exitTried && !r.ready) {
+    return (
+      <div data-today="practise-first">
+        <p className="text-sm font-medium uppercase tracking-wide text-muted">{eyebrow}</p>
+        <h2 className="mt-1 font-serif text-2xl font-semibold" data-testid="today-next">
+          <Mixed text={lesson.title.en} />
+        </h2>
+        <p className="mt-2 text-[17px]">{runs.recheck ? 'You started the check again: finish it to see if you can move on.' : 'Not ready to move on yet. Practise these, then take the check again:'}</p>
+        {runs.recheck ? null : (
+          <div className="mt-4">
+            <FocusList lesson={lesson} objectives={r.focusObjectives} items={r.weakItems} />
+          </div>
+        )}
+        <div className="mt-5 flex flex-col gap-3">
+          {runs.recheck ? (
+            <Link href={lessonHref(lessonId, 'recheck')} className="inline-flex min-h-14 w-full items-center justify-center rounded-xl bg-accent font-medium text-accent-ink">
+              Finish the check
+            </Link>
+          ) : (
+            <>
+              {plan.practiceSteps ? (
+                <Link href={lessonHref(lessonId, 'practice')} className="inline-flex min-h-14 w-full items-center justify-center rounded-xl bg-accent font-medium text-accent-ink" data-action="practice">
+                  Practise these · about {minutes(plan.practiceSteps)} min
+                </Link>
+              ) : null}
+              {!r.exitPassed ? (
+                <Link
+                  href={lessonHref(lessonId, 'recheck')}
+                  className={`inline-flex min-h-12 w-full items-center justify-center rounded-xl font-medium ${plan.practiceSteps ? 'border border-accent text-accent' : 'bg-accent text-accent-ink'}`}
+                  data-action="recheck"
+                >
+                  Take the check again
+                </Link>
+              ) : null}
+              {!plan.practiceSteps && r.exitPassed ? (
+                <Link href={lessonHref(lessonId)} className="inline-flex min-h-14 w-full items-center justify-center rounded-xl bg-accent font-medium text-accent-ink">
+                  Go through the lesson again
+                </Link>
+              ) : null}
+            </>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  const resume = runs.whole;
+  return (
+    <div data-today={resume ? 'resume' : 'start'}>
+      <p className="text-sm font-medium uppercase tracking-wide text-muted">{resume ? `Continue · ${eyebrow}` : eyebrow}</p>
+      <h2 className="mt-1 font-serif text-2xl font-semibold" data-testid="today-next">
+        <Mixed text={lesson.title.en} />
+      </h2>
+      <p className="mt-3 text-[15px] font-medium text-muted">{resume ? 'You stopped part way; your answers are saved. In this lesson you will:' : 'In this lesson you will:'}</p>
+      <ul className="mt-1 space-y-1 text-[16px]" data-testid="lesson-outcome">
+        {lesson.objectives.map((o) => (
+          <li key={o.id} className="flex gap-2">
+            <span aria-hidden className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+            <span>
+              <Mixed text={plainCanDo(o.canDo)} />
+            </span>
+          </li>
+        ))}
+      </ul>
+      {lesson.estimatedMinutes ? (
+        <p className="mt-3 flex items-center gap-2 text-[15px] text-muted" data-testid="lesson-minutes">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+          About {lesson.estimatedMinutes} minutes
+        </p>
+      ) : null}
+      <Link href={lessonHref(lessonId)} className="mt-5 inline-flex min-h-14 w-full items-center justify-center rounded-xl bg-accent text-[17px] font-medium text-accent-ink">
+        {resume ? 'Resume lesson' : 'Start lesson'}
+      </Link>
     </div>
   );
 }
@@ -281,8 +390,111 @@ export function PathScreen() {
   const gate = profileGate(useLearner());
   return (
     <>
-      <PageTitle lead={`Each lesson opens when the one before it is familiar.${REVIEW_GATE ? ' Lessons appear as your teacher approves them.' : ''}`}>Path</PageTitle>
+      <PageTitle lead={`Your current unit is open below. Each lesson opens when the one before it is familiar.${REVIEW_GATE ? ' Lessons appear as your teacher approves them.' : ''}`}>Course</PageTitle>
       {gate ?? <PathBody />}
+    </>
+  );
+}
+
+const isDone = (s: LessonView['status']) => s === 'familiar' || s === 'mastered';
+const isOpen = (s: LessonView['status']) => s === 'available' || s === 'in_progress' || isDone(s);
+
+/** The unit the learner is in now: the one holding their next lesson or test, else the first not yet done. */
+function currentUnit(units: UnitView[], next: NextAction): UnitView | undefined {
+  const lessonId = next.kind === 'lesson' ? next.lessonId : undefined;
+  const testId = next.kind === 'assessment' ? next.assessmentId : undefined;
+  return (
+    units.find((u) => u.lessons.some((l) => l.id === lessonId) || u.tests.some((t) => t.id === testId)) ??
+    units.find((u) => u.lessons.some((l) => l.status === 'in_progress' || l.status === 'available') || u.tests.some((t) => t.state.status === 'open' || t.state.status === 'in_progress')) ??
+    units.find((u) => !u.lessons.every((l) => isDone(l.status) || l.status === 'awaiting_review')) ??
+    units[0]
+  );
+}
+
+/** One lesson on the course path: a node on the line, its title, and why it's locked or what to do. */
+function PathRow({ x, current, last, showReason }: { x: LessonView; current: boolean; last: boolean; showReason: boolean }) {
+  const done = isDone(x.status);
+  const open = isOpen(x.status);
+  const node = done ? (
+    <span aria-hidden className={`flex h-9 w-9 items-center justify-center rounded-full bg-accent text-accent-ink ${x.status === 'mastered' ? 'ring-2 ring-mastery ring-offset-2 ring-offset-surface' : ''}`}>
+      ✓
+    </span>
+  ) : current ? (
+    <span aria-hidden className="flex h-9 w-9 items-center justify-center rounded-full border-[3px] border-accent bg-surface">
+      <span className="h-3 w-3 rounded-full bg-accent" />
+    </span>
+  ) : open ? (
+    <span aria-hidden className="h-9 w-9 rounded-full border-2 border-accent bg-surface" />
+  ) : (
+    <span aria-hidden className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-dashed border-line bg-surface text-muted">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+        <rect x="5" y="11" width="14" height="9" rx="2" />
+        <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+      </svg>
+    </span>
+  );
+  const body = (
+    <>
+      <span className="min-w-0">
+        <span className={`block font-medium ${open ? '' : 'text-muted'}`}>
+          <Mixed text={x.title} />
+        </span>
+        {x.status === 'locked' && showReason ? (
+          <span className="block text-[14px] text-muted">
+            <Mixed text={lockText(x.reason)} />
+          </span>
+        ) : null}
+        {current ? <span className="block text-[14px] font-medium text-accent">{x.status === 'in_progress' ? 'You are here' : 'Up next'}</span> : null}
+      </span>
+      <span className={`shrink-0 rounded-full border px-2 py-0.5 text-[12px] ${BADGE[x.status].tone}`}>{BADGE[x.status].text}</span>
+    </>
+  );
+  return (
+    <li data-lesson={x.id} data-status={x.status} data-current={current ? 'yes' : undefined} className="relative flex gap-3">
+      <span className="relative flex w-9 shrink-0 justify-center pt-2.5">
+        {node}
+        {last ? null : <span aria-hidden className={`absolute bottom-[-0.5rem] top-12 w-0.5 ${done ? 'bg-accent' : 'bg-line'}`} />}
+      </span>
+      {open ? (
+        <Link
+          href={`/lesson/?id=${encodeURIComponent(x.id)}`}
+          aria-current={current ? 'step' : undefined}
+          className={`mb-2 flex min-h-14 flex-1 items-center justify-between gap-3 rounded-xl border px-3 py-2 hover:border-accent ${current ? 'border-accent bg-paper' : 'border-line'}`}
+        >
+          {body}
+        </Link>
+      ) : (
+        <div className="mb-2 flex min-h-14 flex-1 items-center justify-between gap-3 rounded-xl border border-dashed border-line px-3 py-2">{body}</div>
+      )}
+    </li>
+  );
+}
+
+function UnitPath({ u, currentLesson }: { u: UnitView; currentLesson?: string }) {
+  const shown = u.lessons.filter((x) => x.status !== 'awaiting_review');
+  const waiting = u.lessons.length - shown.length;
+  const firstLocked = shown.findIndex((x) => x.status === 'locked');
+  return (
+    <>
+      {shown.length ? (
+        <ol className="mt-4" aria-label={`Lessons in ${u.title}`}>
+          {shown.map((x, i) => (
+            <PathRow key={x.id} x={x} current={x.id === currentLesson} last={i === shown.length - 1} showReason={i === firstLocked} />
+          ))}
+        </ol>
+      ) : null}
+      {u.tests.length ? (
+        <ol className="mt-2 space-y-2" aria-label="Unit test">
+          {u.tests.map((t) => (
+            <TestRow key={t.id} test={t} />
+          ))}
+        </ol>
+      ) : null}
+      {waiting ? (
+        <p className="mt-3 text-[14px] text-muted">
+          {waiting} {waiting === 1 ? 'lesson' : 'lessons'} waiting for your teacher&rsquo;s approval
+        </p>
+      ) : null}
     </>
   );
 }
@@ -290,55 +502,61 @@ export function PathScreen() {
 function PathBody() {
   const { view } = useLearner();
   if (!view) return null;
+  const current = currentUnit(view.units, view.next);
+  const currentLesson =
+    view.next.kind === 'lesson' ? view.next.lessonId : current?.lessons.find((l) => l.status === 'in_progress')?.id ?? current?.lessons.find((l) => l.status === 'available')?.id;
+  const at = view.units.findIndex((u) => u.id === current?.id);
   return (
-    <ol className="space-y-4">
-      {view.units.map((u) => {
-        const waiting = u.lessons.filter((x) => x.status === 'awaiting_review').length;
-        const shown = u.lessons.filter((x) => x.status !== 'awaiting_review');
-        return (
-          <li key={u.id}>
-            <Card>
-              <h2 className="font-serif text-xl font-semibold">{u.title}</h2>
-              {shown.length ? (
-                <ol className="mt-3 space-y-2">
-                  {shown.map((x) => {
-                    const open = x.status === 'available' || x.status === 'in_progress' || x.status === 'familiar' || x.status === 'mastered';
-                    const body = (
-                      <>
-                        <span className="min-w-0">
-                          <span className="block font-medium">{x.title}</span>
-                          {x.status === 'locked' ? <span className="block text-[14px] text-muted">{lockText(x.reason)}</span> : null}
-                        </span>
-                        <span className={`shrink-0 rounded-full border px-2 py-0.5 text-[12px] ${BADGE[x.status].tone}`}>{BADGE[x.status].text}</span>
-                      </>
-                    );
-                    return (
-                      <li key={x.id} data-lesson={x.id} data-status={x.status}>
-                        {open ? (
-                          <Link href={`/lesson/?id=${encodeURIComponent(x.id)}`} className="flex min-h-14 items-center justify-between gap-3 rounded-lg border border-line px-3 py-2 hover:border-accent">
-                            {body}
-                          </Link>
-                        ) : (
-                          <div className="flex min-h-14 items-center justify-between gap-3 rounded-lg border border-dashed border-line px-3 py-2">{body}</div>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ol>
-              ) : null}
-              {u.tests.length ? (
-                <ol className="mt-2 space-y-2" aria-label="Unit test">
-                  {u.tests.map((t) => (
-                    <TestRow key={t.id} test={t} />
-                  ))}
-                </ol>
-              ) : null}
-              {waiting ? (
-                <p className="mt-3 text-[14px] text-muted">
-                  {waiting} {waiting === 1 ? 'lesson' : 'lessons'} waiting for your teacher&rsquo;s approval
+    <ol className="space-y-3" aria-label="Units">
+      {view.units.map((u, i) => {
+        const done = u.lessons.filter((x) => isDone(x.status)).length;
+        const complete = done === u.lessons.length && u.tests.every((t) => t.state.status === 'passed');
+        const later = i > at;
+        const status = u.id === current?.id ? 'current' : complete ? 'complete' : later ? 'later' : 'earlier';
+        const summaryNote =
+          status === 'complete' ? `${done} of ${u.lessons.length} lessons familiar` : later && u.lessons.every((x) => x.status === 'locked' || x.status === 'awaiting_review') ? `${u.lessons.length} lessons · opens after ${view.units[i - 1]?.title ?? 'the unit before'}` : `${done} of ${u.lessons.length} lessons familiar`;
+        if (status === 'current') {
+          return (
+            <li key={u.id} data-unit={u.id} data-unit-status="current">
+              <section className="rounded-2xl border-2 border-accent bg-surface p-5" aria-labelledby={`unit-${u.id}`}>
+                <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-accent">
+                  Unit {i + 1} of {view.units.length} · You are here
                 </p>
-              ) : null}
-            </Card>
+                <h2 id={`unit-${u.id}`} className="mt-1 font-serif text-2xl font-semibold">
+                  {u.title}
+                </h2>
+                <div className="mt-3 flex items-center gap-3">
+                  <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-line" role="progressbar" aria-label={`${u.title}: lessons familiar`} aria-valuemin={0} aria-valuemax={u.lessons.length} aria-valuenow={done}>
+                    <div className="h-full rounded-full bg-accent" style={{ width: `${(done / Math.max(1, u.lessons.length)) * 100}%` }} />
+                  </div>
+                  <span className="shrink-0 text-[14px] text-muted">
+                    {done} of {u.lessons.length} familiar
+                  </span>
+                </div>
+                <UnitPath u={u} currentLesson={currentLesson} />
+              </section>
+            </li>
+          );
+        }
+        return (
+          <li key={u.id} data-unit={u.id} data-unit-status={status}>
+            <details className="group rounded-2xl border border-line bg-surface">
+              <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 px-4 py-2 [&::-webkit-details-marker]:hidden">
+                <span aria-hidden className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[14px] ${complete ? 'bg-accent text-accent-ink' : 'border-2 border-dashed border-line text-muted'}`}>
+                  {complete ? '✓' : i + 1}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className={`block font-medium ${later && !complete ? 'text-muted' : ''}`}>{u.title}</span>
+                  <span className="block text-[14px] text-muted">{summaryNote}</span>
+                </span>
+                <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="shrink-0 text-muted transition-transform group-open:rotate-180">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </summary>
+              <div className="px-4 pb-4">
+                <UnitPath u={u} />
+              </div>
+            </details>
           </li>
         );
       })}

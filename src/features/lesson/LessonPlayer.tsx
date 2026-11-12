@@ -14,10 +14,14 @@ import { StorageError } from '@/storage/db';
 import { Ar, AudioButton } from '@/features/steps/Ar';
 import { LessonSummary } from '@/features/teaching/Teach';
 import { SELF_SUBMITTING, STEP_COMPONENTS } from '@/features/steps/Steps';
-import { advance, progress, startQueue, type Queue } from './queue';
+import { advance, firstTryScore, progress, replayQueue, startQueue, type Queue, type RunEntry } from './queue';
 import type { LessonSink } from './sink';
+import { PartStrip, partOf, withWarmup } from './parts';
 
 type Phase = 'loading' | 'answer' | 'feedback' | 'done';
+
+/** A step brought in from another lesson (a warm-up), with that lesson's title for the label. */
+export type StepLookup = (id: string) => { step: Step; lessonTitle: string } | undefined;
 
 /** The right answer to show after Check: the option's own text (with its clip) where there is one. */
 function correctAnswerText(step: Step): ArabicText | string | undefined {
@@ -42,33 +46,67 @@ function feedbackMessage(step: Step, result: GradeResult): string {
  * `test` (a unit test such as the Foundations checkpoint, curriculum 05 § 5): each answer is saved
  * and the next question follows at once, with no feedback and no repeats; the sink is finished
  * before `renderDone` shows the result.
+ *
+ * A lesson run is rebuilt from what it saved (sink.start → replayQueue), so leaving, reloading or
+ * an app update between steps gives the same queue, retries and recap as an uninterrupted sitting.
+ *
+ * `pilot` (the new phone layout, features/lesson/parts.tsx): the Learn → Practice → Check strip,
+ * roomier teaching cards, and any warm-up steps the run brought in from earlier lessons (`stepFor`).
  */
-export function LessonPlayer({ lesson, sink, exitHref, showTranslit, test = false, renderDone }: { lesson: Lesson; sink: LessonSink; exitHref: string; showTranslit: boolean; test?: boolean; renderDone?: () => ReactNode }) {
+export function LessonPlayer({
+  lesson: content,
+  sink,
+  exitHref,
+  showTranslit,
+  test = false,
+  pilot = false,
+  stepFor,
+  renderDone,
+}: {
+  lesson: Lesson;
+  sink: LessonSink;
+  exitHref: string;
+  showTranslit: boolean;
+  test?: boolean;
+  pilot?: boolean;
+  stepFor?: StepLookup;
+  renderDone?: (score: { right: number; total: number }) => ReactNode;
+}) {
+  const [lesson, setLesson] = useState<Lesson>(content);
+  const [warmFrom, setWarmFrom] = useState<Map<string, string>>(new Map());
   const [queue, setQueue] = useState<Queue | null>(null);
   const [phase, setPhase] = useState<Phase>('loading');
   const [response, setResponse] = useState<Response | null>(null);
   const [result, setResult] = useState<GradeResult | undefined>();
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
-  const [firstTry, setFirstTry] = useState({ right: 0, total: 0 });
-  const seen = useRef(new Set<string>());
+  const [entries, setEntries] = useState<RunEntry[]>([]);
   const shownAt = useRef(0);
   const leave = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     let live = true;
-    void sink.start().then(({ resumeAt }) => {
+    void sink.start().then(async ({ resumeAt, history, warmup }) => {
       if (!live) return;
-      const q = startQueue(lesson, resumeAt);
+      const warm = (warmup ?? []).map((id) => stepFor?.(id)).filter((x): x is NonNullable<typeof x> => !!x);
+      const play = warm.length ? withWarmup(content, warm.map((w) => w.step)) : content;
+      const q = history ? replayQueue(play, history) : startQueue(play, resumeAt);
+      // A run whose last answer was saved but never finished (the page closed on its last feedback) finishes now.
+      if (!q.pending.length && !test) await sink.finish('done');
+      if (!live) return;
+      setLesson(play);
+      setWarmFrom(new Map(warm.map((w) => [w.step.id, w.lessonTitle])));
+      setEntries(history ?? []);
       setQueue(q);
       setPhase(q.pending.length ? 'answer' : 'done');
     });
     return () => {
       live = false;
     };
-  }, [lesson, sink]);
+  }, [content, sink, stepFor, test]);
 
   const step = useMemo(() => (queue?.pending[0] ? lesson.steps.find((s) => s.id === queue.pending[0]) : undefined), [queue, lesson]);
+  const firstTry = useMemo(() => firstTryScore(entries), [entries]);
   useEffect(() => {
     shownAt.current = performance.now();
   }, [step]);
@@ -93,10 +131,7 @@ export function LessonPlayer({ lesson, sink, exitHref, showTranslit, test = fals
         }
         setResult(g);
         setPhase('feedback');
-        if (!seen.current.has(step.id)) {
-          seen.current.add(step.id);
-          setFirstTry((f) => ({ right: f.right + (g.correct ? 1 : 0), total: f.total + 1 }));
-        }
+        setEntries((e) => [...e, { stepId: step.id, correct: g.correct }]);
       } catch (e) {
         setError(e instanceof StorageError ? `Not saved: ${e.message}` : `Not saved: ${(e as Error).message}`);
       } finally {
@@ -113,6 +148,7 @@ export function LessonPlayer({ lesson, sink, exitHref, showTranslit, test = fals
       setError(null);
       try {
         await sink.expose(step);
+        setEntries((e) => [...e, { stepId: step.id }]);
       } catch (e) {
         setError(e instanceof StorageError ? `Not saved: ${e.message}` : `Not saved: ${(e as Error).message}`);
         setSaving(false);
@@ -133,11 +169,11 @@ export function LessonPlayer({ lesson, sink, exitHref, showTranslit, test = fals
 
   if (phase === 'loading' || !queue) return <p className="p-6 text-muted">Opening the lesson…</p>;
 
-  if (phase === 'done' && renderDone) return <>{renderDone()}</>;
+  if (phase === 'done' && renderDone) return <>{renderDone(firstTry)}</>;
   if (phase === 'done') {
     return (
-      <main data-hold-updates className="mx-auto flex min-h-dvh max-w-[640px] flex-col px-4 pb-10 pt-10">
-        <h1 className="font-serif text-3xl font-semibold">Lesson finished</h1>
+      <main data-hold-updates data-testid="recap" className="mx-auto flex min-h-dvh max-w-[640px] flex-col px-4 pb-10 pt-10">
+        <h1 className="font-serif text-3xl font-semibold">{lesson.id.startsWith('practice:') ? 'Practice finished' : 'Lesson finished'}</h1>
         <p className="mt-3 text-[17px]">
           {firstTry.right} of {firstTry.total} right the first time.
         </p>
@@ -161,6 +197,8 @@ export function LessonPlayer({ lesson, sink, exitHref, showTranslit, test = fals
   const Component = STEP_COMPONENTS[step.type];
   const selfSubmits = SELF_SUBMITTING.has(step.type);
   const answerText = result && !result.correct ? correctAnswerText(step) : undefined;
+  const again = queue.repeated.includes(step.id) && entries.some((e) => e.stepId === step.id && e.correct === false);
+  const warm = warmFrom.get(step.id);
 
   return (
     <div data-hold-updates className="mx-auto flex min-h-dvh max-w-[640px] flex-col">
@@ -180,10 +218,20 @@ export function LessonPlayer({ lesson, sink, exitHref, showTranslit, test = fals
         ) : null}
         {sink.mode === 'preview' ? <span className="rounded-full border border-draft px-2 py-0.5 text-[12px] text-draft">Draft</span> : null}
       </header>
+      {pilot && !test ? <PartStrip lesson={lesson} current={partOf(lesson, step)} /> : null}
 
       <main data-step-id={step.id} data-step-type={step.type} data-view={queue.done} className="flex-1 px-4 pb-48 pt-4">
+        {warm ? (
+          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-[14px] text-muted" data-note="warmup">
+            Warm-up from &ldquo;{warm}&rdquo;
+          </p>
+        ) : again ? (
+          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-[14px] text-muted" data-note="again">
+            Once more: you missed this one earlier
+          </p>
+        ) : null}
         {Component ? (
-          <Component key={`${step.id}-${queue.done}`} step={step} showTranslit={showTranslit} result={result} onResponse={setResponse} submit={(r) => void check(r)} />
+          <Component key={`${step.id}-${queue.done}`} step={step} showTranslit={showTranslit} roomy={pilot} result={result} onResponse={setResponse} submit={(r) => void check(r)} />
         ) : (
           <p>This exercise type ({step.type}) isn&rsquo;t available yet.</p>
         )}

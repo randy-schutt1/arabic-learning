@@ -37,6 +37,10 @@ export interface SessionRow {
   lessonId?: string;
   assessmentId?: string;
   packId?: string;
+  /** A lesson run that is only the exit check again, after targeted practice (a "recheck"). Absent for a whole lesson. */
+  part?: 'recheck';
+  /** Graded steps from earlier lessons brought into this lesson run as a warm-up, chosen when it started. */
+  warmup?: string[];
   status: 'open' | 'done' | 'abandoned';
   /** Index of the next step to show, for resuming (FR-023). */
   stepIndex: number;

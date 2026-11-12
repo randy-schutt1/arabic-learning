@@ -8,6 +8,7 @@
 import { gradeStep, type GradeResult, type Response } from '@/domain';
 import type { ProgressStore } from '@/services/progress';
 import type { Step } from '@/content/types';
+import type { RunEntry } from './queue';
 
 export interface AnswerMeta {
   latencyMs: number;
@@ -15,9 +16,21 @@ export interface AnswerMeta {
   retried?: boolean;
 }
 
+/**
+ * Where a sitting starts. A lesson run gives its saved `history`, which the player replays to the
+ * same queue and recap an uninterrupted sitting would have (queue.ts); a test attempt gives the
+ * question to resume at. `warmup`: step ids from earlier lessons this run brings in (chosen once,
+ * when the run began).
+ */
+export interface StartState {
+  resumeAt?: number;
+  history?: RunEntry[];
+  warmup?: string[];
+}
+
 export interface LessonSink {
   readonly mode: 'preview' | 'study';
-  start(): Promise<{ resumeAt: number }>;
+  start(): Promise<StartState>;
   expose(step: Step): Promise<void>;
   answer(step: Step, response: Response, meta: AnswerMeta): Promise<GradeResult>;
   finish(status: 'done' | 'abandoned'): Promise<void>;
@@ -27,8 +40,8 @@ const eventId = () => (typeof crypto !== 'undefined' && 'randomUUID' in crypto ?
 
 export class PreviewSink implements LessonSink {
   readonly mode = 'preview' as const;
-  async start() {
-    return { resumeAt: 0 };
+  async start(): Promise<StartState> {
+    return { history: [] };
   }
   async expose() {}
   async answer(step: Step, response: Response) {
@@ -40,17 +53,26 @@ export class PreviewSink implements LessonSink {
 export class StoreSink implements LessonSink {
   readonly mode = 'study' as const;
   private runId?: string;
+  /**
+   * `part: 'recheck'`: a run of the exit check alone, after targeted practice; it is resumed and
+   * counted apart from the whole-lesson run. `warmup`: steps to bring in if a new run starts (an
+   * open run keeps the warm-up it began with).
+   */
   constructor(
     private readonly store: ProgressStore,
     private readonly profileId: string,
     private readonly lessonId: string,
+    private readonly opts: { part?: 'recheck'; warmup?: string[] } = {},
   ) {}
 
-  async start() {
-    const open = await this.store.openRun(this.profileId, 'lesson', this.lessonId);
-    const run = open ?? (await this.store.startRun({ profileId: this.profileId, kind: 'lesson', lessonId: this.lessonId }));
+  async start(): Promise<StartState> {
+    const { part, warmup } = this.opts;
+    const open = await this.store.openRun(this.profileId, 'lesson', this.lessonId, part);
+    const run =
+      open ??
+      (await this.store.startRun({ profileId: this.profileId, kind: 'lesson', lessonId: this.lessonId, ...(part ? { part } : {}), ...(!part && warmup?.length ? { warmup } : {}) }));
     this.runId = run.id;
-    return { resumeAt: run.stepIndex };
+    return { history: await this.store.runHistory(run.id), warmup: run.warmup ?? [] };
   }
 
   async expose(step: Step) {
@@ -81,10 +103,10 @@ export class PracticeSink implements LessonSink {
     private readonly profileId: string,
   ) {}
 
-  async start() {
+  async start(): Promise<StartState> {
     for (let open = await this.store.openRun(this.profileId, 'review'); open; open = await this.store.openRun(this.profileId, 'review')) await this.store.endRun(open.id, 'abandoned');
     this.runId = (await this.store.startRun({ profileId: this.profileId, kind: 'review' })).id;
-    return { resumeAt: 0 };
+    return { history: [] };
   }
 
   async expose(step: Step) {
@@ -118,7 +140,7 @@ export class AssessmentSink implements LessonSink {
     private readonly onFinish: () => Promise<void>,
   ) {}
 
-  async start() {
+  async start(): Promise<StartState> {
     return { resumeAt: this.resumeAt };
   }
 

@@ -33,9 +33,9 @@ async function playToEnd(page: Page) {
     if (!step) break;
     const view = await page.locator('main[data-step-id]').getAttribute('data-view');
     await answer(page, step, true);
-    await expect(page.locator(`main[data-view="${Number(view) + 1}"], h1:has-text("Lesson finished")`)).toBeVisible();
+    await expect(page.locator(`main[data-view="${Number(view) + 1}"], [data-testid="recap"]`)).toBeVisible();
   }
-  await expect(page.getByRole('heading', { name: 'Lesson finished' })).toBeVisible();
+  await expect(page.getByTestId('recap')).toBeVisible();
 }
 
 test('first open asks who is studying; the first lesson saves every answer; Today, Path and Progress show it, also after a reload', async ({ page }) => {
@@ -49,15 +49,20 @@ test('first open asks who is studying; the first lesson saves every answer; Toda
   await expect(page.locator('[data-lesson="L1.F1.L01"]')).toHaveAttribute('data-status', 'available');
   // Review gate off (owner, 2026-11-12): every lesson is on the Path, none waits for approval.
   await expect(page.locator('[data-lesson="L1.F1.L02"]')).toHaveAttribute('data-status', 'locked');
-  await expect(page.locator('[data-lesson="L1.F3.L05"]')).toBeVisible();
+  // Course: the current unit is open; later units are folded away, their lessons still listed inside.
+  await expect(page.locator('[data-unit="L1.F1"]')).toHaveAttribute('data-unit-status', 'current');
+  await expect(page.locator('[data-unit="L1.F3"] details')).not.toHaveAttribute('open', '');
+  await expect(page.locator('[data-lesson="L1.F3.L05"]')).toHaveCount(1);
   await expect(page.getByText(/teacher/)).toHaveCount(0);
   await checks(page, 'path');
 
   await page.goto('/');
   await page.getByRole('link', { name: 'Start lesson' }).click();
   await playToEnd(page);
-  await expect(page.getByText('Your answers are saved.')).toBeVisible();
-  await page.getByRole('link', { name: 'Done' }).click();
+  await expect(page.getByTestId('recap')).toHaveAttribute('data-ready', 'yes');
+  await expect(page.getByRole('heading', { name: 'Ready for the next lesson' })).toBeVisible();
+  await checks(page, 'lesson recap');
+  await page.getByRole('link', { name: 'Back to Today' }).click();
 
   await expect(page.getByTestId('streak')).toHaveText(/1 day in a row/);
   await page.goto('/progress/');
@@ -89,7 +94,7 @@ test('a lesson left part way resumes where it stopped', async ({ page }) => {
   await page.getByRole('button', { name: 'Leave lesson' }).click();
   await page.getByRole('link', { name: 'Leave' }).click();
   await expect(page.getByTestId('today-next')).toBeVisible();
-  await page.getByRole('link', { name: 'Start lesson' }).click();
+  await page.getByRole('link', { name: 'Resume lesson' }).click();
   await expect(page.locator('main[data-step-id]')).toHaveAttribute('data-step-id', resumeAt!);
 });
 
@@ -97,7 +102,7 @@ test('days later, reviews come first: practice plays them and saves them', async
   await startAs(page, 'Randy');
   await page.getByRole('link', { name: 'Start lesson' }).click();
   await playToEnd(page);
-  await page.getByRole('link', { name: 'Done' }).click();
+  await page.getByRole('link', { name: 'Back to Today' }).click();
   await expect(page.getByTestId('today-next')).toBeVisible();
 
   // Ten days on. setFixedTime moves the date only; timers and animation frames keep running.
@@ -116,7 +121,7 @@ test('a backup saved on one phone restores onto a new phone, and nothing else is
   await startAs(page, 'Randy');
   await page.getByRole('link', { name: 'Start lesson' }).click();
   await playToEnd(page);
-  await page.getByRole('link', { name: 'Done' }).click();
+  await page.getByRole('link', { name: 'Back to Today' }).click();
   // Let Done finish arriving on Today first; on the live site it can land after the next goto.
   await expect(page.getByTestId('today-next')).toBeVisible();
   await page.goto('/settings/');
@@ -155,7 +160,7 @@ test('a lesson not yet approved opens for study once the one before it is famili
   await startAs(page, 'Randy');
   await page.getByRole('link', { name: 'Start lesson' }).click();
   await playToEnd(page);
-  await page.getByRole('link', { name: 'Done' }).click();
+  await page.getByRole('link', { name: 'Back to Today' }).click();
   await expect(page.getByTestId('today-next')).toHaveText('ن ي, kasra and ḍamma');
   await page.getByRole('link', { name: 'Start lesson' }).click();
   await expect(page.locator('main[data-step-id]')).toHaveAttribute('data-step-id', /^ex\.L1\.F1\.L02\./);

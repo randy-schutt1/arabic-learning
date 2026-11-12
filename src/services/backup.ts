@@ -31,7 +31,7 @@ const eventBase = {
 };
 
 export const eventSchema = z.discriminatedUnion('kind', [
-  z.object({ ...eventBase, kind: z.literal('exposure') }).strict(),
+  z.object({ ...eventBase, kind: z.literal('exposure'), stepId: id.optional() }).strict(),
   z
     .object({
       ...eventBase,
@@ -68,6 +68,8 @@ const sessionSchema = z
     lessonId: id.optional(),
     assessmentId: id.optional(),
     packId: id.optional(),
+    part: z.literal('recheck').optional(),
+    warmup: z.array(id).optional(),
     status: z.enum(['open', 'done', 'abandoned']),
     stepIndex: z.number().int().nonnegative(),
     startedAt: iso,

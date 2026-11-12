@@ -11,6 +11,7 @@ import type { ArabicText, BankItem, GrammarTable, Lesson } from '@/content/types
 import { isSpeakable } from '@/lib/arabic.mjs';
 import { Ar, AudioButton } from '@/features/steps/Ar';
 import { useBank, type Bank } from './bank';
+import { Mixed } from '@/components/Mixed';
 import { introducedOf, paragraphs, watchOutOrder } from './teaching';
 
 const FORMS: { key: 'isolated' | 'initial' | 'medial' | 'final'; label: string }[] = [
@@ -236,7 +237,9 @@ export function LessonSummary({ lesson, heading = 'You can now' }: { lesson: Pic
       <p className="mb-2 font-semibold">{heading}</p>
       <ul className="mb-5 list-disc space-y-1 pl-5 text-[16px]">
         {lesson.objectives.map((o) => (
-          <li key={o.id}>{o.canDo.replace(/^I can /, '')}</li>
+          <li key={o.id}>
+            <Mixed text={o.canDo.replace(/^I can /, '')} />
+          </li>
         ))}
       </ul>
       {items.length ? (

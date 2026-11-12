@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { buildIndex, gradeStep, type Response } from '@/domain';
 import { toDomainBundle, type Bundle, type Step } from '@/content/types';
-import { advance, progress, startQueue } from '@/features/lesson/queue';
+import { advance, progress, replayQueue, startQueue } from '@/features/lesson/queue';
 import { PreviewSink, StoreSink } from '@/features/lesson/sink';
 import { ProgressStore } from '@/services/progress';
 import { AppDB } from '@/storage/db';
@@ -84,7 +84,7 @@ describe('sinks', () => {
 
   it('the preview sink grades and keeps nothing', async () => {
     const sink = new PreviewSink();
-    expect(await sink.start()).toEqual({ resumeAt: 0 });
+    expect(await sink.start()).toEqual({ history: [] });
     const step = lesson.steps.find((s) => s.type === 'multiple_choice')!;
     expect((await sink.answer(step, rightResponse(step)!)).correct).toBe(true);
   });
@@ -95,7 +95,7 @@ describe('sinks', () => {
     const store = new ProgressStore({ db, index, contentVersion: 'test' });
     const p = await store.createProfile('Randy');
     const sink = new StoreSink(store, p.id, lesson.id);
-    expect(await sink.start()).toEqual({ resumeAt: 0 });
+    expect(await sink.start()).toEqual({ history: [], warmup: [] });
     // Two teaching steps (exposures), then the first graded step (an answer).
     const [first, second] = lesson.steps.filter((s) => ['explain', 'dialogue', 'learn'].includes(s.type));
     const graded = lesson.steps.find((s) => !['explain', 'dialogue', 'learn'].includes(s.type))!;
@@ -104,6 +104,8 @@ describe('sinks', () => {
     await sink.answer(graded, rightResponse(graded)!, { latencyMs: 2000 });
     expect(await db.events.count()).toBe(3);
     const again = new StoreSink(new ProgressStore({ db, index, contentVersion: 'test' }), p.id, lesson.id);
-    expect(await again.start()).toEqual({ resumeAt: lesson.steps.indexOf(graded) + 1 });
+    const { history = [] } = await again.start();
+    expect(history.map((h) => h.stepId)).toEqual(expect.arrayContaining([first.id, second.id, graded.id]));
+    expect(replayQueue(lesson, history).pending[0]).toBe(lesson.steps[lesson.steps.indexOf(graded) + 1].id);
   });
 });

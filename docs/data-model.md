@@ -46,7 +46,7 @@ The engine's types are in `src/domain/types.ts`. Each event has a `kind`: `answe
 | hinted | boolean | yes | A hint used makes the FSRS grade Hard at best |
 | retried | boolean | no | A second try within the step: Hard at best |
 | selfRating | again \| hard \| good \| easy | no | Self-graded steps (flashcard, speaking, tracing) |
-| kind | `answer` \| `exposure` | yes | Exposure events carry only `targets` |
+| kind | `answer` \| `exposure` | yes | Exposure events carry `targets`, and since 2026-11-12 the `stepId` of the teaching step shown (older ones have none) |
 | runId | string | yes | Groups one sitting; a remediation pack's run id is the pack id |
 | latencyMs | number | yes | |
 
@@ -59,7 +59,9 @@ The engine's types are in `src/domain/types.ts`. Each event has a `kind`: `answe
 A test checks that this live projection equals a full rebuild after hundreds of answers, and equals what a reopened app computes. Replaying 20,000 events is well within the test's 3-second limit.
 
 ### Session (one sitting; its id is the events' `runId`)
-`id`, `profileId`, `kind` (lesson, review, remediation, assessment, preview), `lessonId?`, `assessmentId?`, `packId?`, `status` (open, done, abandoned), `stepIndex` (the next step to show, for resuming, FR-023), `startedAt`, `updatedAt`, `endedAt?`.
+`id`, `profileId`, `kind` (lesson, review, remediation, assessment, preview), `lessonId?`, `assessmentId?`, `packId?`, `part?` (`recheck`: a lesson run of the exit check alone), `warmup?` (step ids from earlier lessons this run brought in), `status` (open, done, abandoned), `stepIndex` (the furthest step reached in content order), `startedAt`, `updatedAt`, `endedAt?`.
+
+A lesson is resumed by **replaying its run's events** through the queue rules (`replayQueue`, `src/features/lesson/queue.ts`), so retries and the recap survive a reload. `stepIndex` is used only for runs saved before exposures carried their step id.
 
 ### AssessmentAttempt
 `id`, `profileId`, `assessmentId`, `seed`, `items[]` (stepId, skill, area), `startedAt`, `finishedAt?`, `overall?`, `bySkill?`, `byArea?`, `passed?`.

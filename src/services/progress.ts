@@ -8,7 +8,7 @@
 //  - Submitting the same event id twice records it once (a double tap is harmless).
 //  - Projections are always rebuildable from events; `rebuild` does exactly that.
 
-import { applyEvent, gradeStep, replayMemory, type AnswerEvent, type ContentIndex, type ExposureEvent, type GradeResult, type ItemMemory, type LearnerEvent, type Response } from '@/domain';
+import { applyEvent, chronological as chronologicalEvents, gradeStep, isGraded, replayMemory, type AnswerEvent, type ContentIndex, type ExposureEvent, type GradeResult, type ItemMemory, type LearnerEvent, type Response } from '@/domain';
 import { toStorageError, type AppDB, type EventRow, type PackRow, type AttemptRow, type ProfileRow, type SessionRow, type SettingsRow } from '@/storage/db';
 
 /** A request the rules refuse (wrong run, unknown step, ungraded step). Not a storage failure. */
@@ -139,7 +139,7 @@ export class ProgressStore {
 
   // ── Runs (lesson sittings, review sessions, packs, attempts) ──────────────
 
-  async startRun(r: Pick<SessionRow, 'profileId' | 'kind' | 'lessonId' | 'assessmentId' | 'packId'> & { id?: string }): Promise<SessionRow> {
+  async startRun(r: Pick<SessionRow, 'profileId' | 'kind' | 'lessonId' | 'assessmentId' | 'packId' | 'part' | 'warmup'> & { id?: string }): Promise<SessionRow> {
     const at = this.iso();
     const session: SessionRow = { ...r, id: r.id ?? this.newId(), status: 'open', stepIndex: 0, startedAt: at, updatedAt: at };
     await this.guard(() => this.db.sessions.add(session));
@@ -156,12 +156,36 @@ export class ProgressStore {
     return this.guard(() => this.db.sessions.get(runId));
   }
 
-  /** The most recent open run of a kind, to resume where the learner left off (FR-023). */
-  async openRun(profileId: string, kind: SessionRow['kind'], lessonId?: string): Promise<SessionRow | undefined> {
+  /**
+   * The most recent open run of a kind, to resume where the learner left off (FR-023). For lessons,
+   * `part` tells a whole-lesson run from a recheck run (undefined = whole lesson).
+   */
+  async openRun(profileId: string, kind: SessionRow['kind'], lessonId?: string, part?: SessionRow['part']): Promise<SessionRow | undefined> {
     const open = await this.guard(() => this.db.sessions.where('[profileId+status]').equals([profileId, 'open']).toArray());
     return open
-      .filter((s) => s.kind === kind && (lessonId === undefined || s.lessonId === lessonId))
+      .filter((s) => s.kind === kind && (lessonId === undefined || s.lessonId === lessonId) && (kind !== 'lesson' || s.part === part))
       .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0];
+  }
+
+  /**
+   * A run's saved events, oldest first, as the player replays them (features/lesson/queue.ts). A run
+   * saved before exposures carried their step id is completed from its `stepIndex`: the teaching
+   * steps before that point were shown.
+   */
+  async runHistory(runId: string): Promise<{ stepId?: string; correct?: boolean }[]> {
+    const run = await this.guard(() => this.db.sessions.get(runId));
+    if (!run) return [];
+    const rows = await this.guard(() => this.db.events.where('[profileId+at]').between([run.profileId, ''], [run.profileId, '\uffff']).toArray());
+    const mine = rows.filter((r) => r.runId === runId).map(strip);
+    const entries = chronologicalEvents(mine).map((e) => (e.kind === 'answer' ? { stepId: e.stepId, correct: e.correct } : { stepId: e.stepId }));
+    const lesson = run.lessonId ? this.index.lesson.get(run.lessonId) : undefined;
+    if (lesson && mine.some((e) => e.kind === 'exposure' && !e.stepId)) {
+      const shown = new Set(entries.map((e) => e.stepId));
+      lesson.steps.forEach((s, i) => {
+        if (i < run.stepIndex && !isGraded(s) && !shown.has(s.id)) entries.push({ stepId: s.id });
+      });
+    }
+    return entries;
   }
 
   // ── Answers and exposures ─────────────────────────────────────────────────
@@ -224,7 +248,7 @@ export class ProgressStore {
         if (existing) return strip(existing) as ExposureEvent;
         const run = await this.runFor(x.profileId, x.runId);
         const at = this.iso();
-        const e: ExposureEvent = { kind: 'exposure', id: x.eventId, at, context: run.kind, runId: run.id, ...(run.lessonId ? { lessonId: run.lessonId } : {}), targets: x.targets };
+        const e: ExposureEvent = { kind: 'exposure', id: x.eventId, at, context: run.kind, runId: run.id, ...(run.lessonId ? { lessonId: run.lessonId } : {}), targets: x.targets, ...(x.stepId ? { stepId: x.stepId } : {}) };
         await this.db.events.add({ ...e, profileId: x.profileId, contentVersion: this.contentVersion });
         if (x.stepId && run.lessonId) await this.db.sessions.update(run.id, { stepIndex: Math.max(run.stepIndex, this.stepPosition(run.lessonId, x.stepId) + 1), updatedAt: at });
         return e;

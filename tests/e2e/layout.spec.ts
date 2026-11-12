@@ -4,7 +4,7 @@ import { scrollsSideways, smallTargets } from './helpers';
 
 const SCREENS = [
   { path: '/', heading: 'Today' },
-  { path: '/path/', heading: 'Path' },
+  { path: '/path/', heading: 'Course' },
   { path: '/progress/', heading: 'Progress' },
   { path: '/settings/', heading: 'Settings' },
 ];

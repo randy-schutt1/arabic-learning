@@ -2,6 +2,12 @@
 // Pure: the clock (`now`) and the seed come in from the caller, like the rules in src/domain.
 
 import {
+  correctAnswersToFamiliar,
+  exitSteps,
+  isGraded,
+  lessonReadiness,
+  type Facet,
+  type LessonReadiness,
   assessmentOpen,
   assessmentState,
   passedAssessmentIds,
@@ -26,6 +32,7 @@ import {
   type NextAction,
 } from '@/domain';
 import type { Bundle, Lesson } from '@/content/types';
+import { shuffle } from '@/lib/random';
 
 export interface LessonView {
   id: string;
@@ -195,4 +202,109 @@ export function practiceSession(i: ViewInput, goalMinutes: number, seed: string)
     objectives: [],
     steps,
   } as unknown as Lesson;
+}
+
+/** The readiness of one lesson for this learner (domain/readiness.ts). */
+export function readinessOf(i: ViewInput, lessonId: string): LessonReadiness {
+  return lessonReadiness(lessonId, { index: i.index, memory: i.memory, events: i.events, now: i.now });
+}
+
+/** The most steps a targeted practice round asks (about five minutes, like a remediation pack, curriculum 05 § 6.2). */
+export const TARGETED_MAX_STEPS = 12;
+
+/**
+ * Targeted practice for a lesson that is not ready (curriculum 05 § 4.2, § 6): steps that practise
+ * the items still short of Familiar and the targets of the exit questions missed, from this lesson
+ * (never its exit check, which the recheck asks fresh) and from lessons already seen. Each item gets
+ * as many steps as the Familiar rule still needs (at least two), spread out so the same step never
+ * comes twice in a row. Answers are saved as practice; they count as evidence like any review.
+ * Undefined when nothing is short or no step can practise it.
+ */
+export function targetedPractice(i: ViewInput, lessonId: string, seed: string): Lesson | undefined {
+  const lesson = i.bundle.lessons.find((l) => l.id === lessonId);
+  if (!lesson) return undefined;
+  const r = readinessOf(i, lessonId);
+  const exitIds = new Set(exitSteps(lesson).map((s) => s.id));
+  const focus = [...r.weakItems];
+  for (const id of r.missedExit) for (const t of lesson.steps.find((s) => s.id === id)?.targets ?? []) if (!focus.includes(t)) focus.push(t);
+  if (!focus.length) return undefined;
+
+  const seen = new Set(i.events.map((e) => e.lessonId).filter((x): x is string => !!x));
+  seen.add(lessonId);
+  const all = i.bundle.lessons.flatMap((l) => (seen.has(l.id) ? l.steps.map((s) => ({ s, own: l.id === lessonId })) : []));
+  const candidatesFor = (item: string) => {
+    const own = all.filter(({ s, own }) => own && isGraded(s) && !exitIds.has(s.id) && (s.targets ?? []).includes(item)).map(({ s }) => s);
+    const earlier = all.filter(({ s, own }) => !own && isGraded(s) && (s.targets ?? []).includes(item)).map(({ s }) => s);
+    return shuffle(own, `${seed}:${item}`).concat(shuffle(earlier, `${seed}:${item}:earlier`));
+  };
+
+  const plan = focus
+    .map((item) => {
+      const steps = candidatesFor(item);
+      const m = i.memory.get(item);
+      const facets = [...new Set(steps.map((s) => s.facet).filter((f): f is Facet => !!f))];
+      const need = Math.max(2, correctAnswersToFamiliar(m?.attempts ?? [], facets, i.index.facetsOf.get(item)?.size ?? 1, lesson.mastery?.minAccuracy, lesson.mastery?.minFacets));
+      return { item, steps, need, given: 0, next: 0 };
+    })
+    .filter((p) => p.steps.length);
+  if (!plan.length) return undefined;
+
+  const out: Lesson['steps'] = [];
+  while (out.length < TARGETED_MAX_STEPS && plan.some((p) => p.given < p.need)) {
+    let added = false;
+    for (const p of plan) {
+      if (p.given >= p.need || out.length >= TARGETED_MAX_STEPS) continue;
+      // The item's next step, skipping one that would repeat the step just before.
+      let step = p.steps[p.next % p.steps.length];
+      if (out.at(-1)?.id === step.id && p.steps.length > 1) step = p.steps[++p.next % p.steps.length];
+      if (out.at(-1)?.id === step.id) continue;
+      p.next += 1;
+      out.push({ ...step, role: undefined });
+      added = true;
+      // A step that practises several focus items counts for each of them.
+      for (const q of plan) if ((step.targets ?? []).includes(q.item)) q.given += 1;
+    }
+    if (!added) break;
+  }
+  if (!out.length) return undefined;
+  return {
+    id: `practice:${lessonId}:${seed}`,
+    title: { ar: '', en: `Practice: ${lesson.title.en}` },
+    unit: lesson.unit,
+    order: lesson.order,
+    objectives: lesson.objectives,
+    steps: out,
+  } as unknown as Lesson;
+}
+
+/** How many warm-up steps a lesson brings in from earlier lessons (curriculum 05 § 3, step 1, kept short for the pilot). */
+export const WARMUP_STEPS = 2;
+
+/**
+ * A warm-up for a lesson (curriculum 05 § 3, step 1: review weighted toward what the lesson builds
+ * on): graded steps from earlier lessons for the items this lesson recycles, or the items its
+ * prerequisite lessons introduced, but only items the learner has already answered. Least recently
+ * answered first. Empty for a first lesson or a learner who has not met those items.
+ */
+export function warmupSteps(i: ViewInput, lessonId: string, seed: string): string[] {
+  const lesson = i.bundle.lessons.find((l) => l.id === lessonId) as (Lesson & { recycles?: string[] }) | undefined;
+  if (!lesson) return [];
+  const builtOn = [...(lesson.recycles ?? [])];
+  for (const p of lesson.prerequisites?.hard ?? []) {
+    const pl = i.bundle.lessons.find((l) => l.id === p);
+    for (const t of Object.values(pl?.introduces ?? {}).flat()) if (!builtOn.includes(t)) builtOn.push(t);
+  }
+  const met = builtOn
+    .filter((id) => (i.memory.get(id)?.attempts.length ?? 0) > 0)
+    .sort((a, b) => (i.memory.get(a)!.attempts.at(-1)!.at - i.memory.get(b)!.attempts.at(-1)!.at) || a.localeCompare(b));
+  const seen = new Set(i.events.map((e) => e.lessonId).filter((x): x is string => !!x && x !== lessonId));
+  const lastUsed = new Map<string, number>();
+  for (const e of i.events) if (e.kind === 'answer') lastUsed.set(e.stepId, Math.max(lastUsed.get(e.stepId) ?? 0, Date.parse(e.at)));
+  const out: string[] = [];
+  for (const item of met) {
+    if (out.length >= WARMUP_STEPS) break;
+    const id = (['recognize', 'listen'] as Facet[]).map((f) => pickReviewStep(item, f, i.index, seen, lastUsed, `${seed}:warmup`)).find(Boolean);
+    if (id && !out.includes(id) && i.index.step.get(id)?.lessonId !== lessonId) out.push(id);
+  }
+  return out;
 }

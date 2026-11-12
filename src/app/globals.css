@@ -74,6 +74,14 @@ body {
   line-height: 2;
 }
 
+/* Arabic inside an English line (components/Mixed.tsx): the Arabic font, a size up for its harakat. */
+.ar-inline {
+  font-family: var(--font-arabic);
+  font-size: 1.18em;
+  line-height: 1.4;
+  unicode-bidi: isolate;
+}
+
 /* The copybook baseline: Arabic set on a ruled line, as in a كُرَّاسَة (the one bold device of the player). */
 .copybook {
   position: relative;
