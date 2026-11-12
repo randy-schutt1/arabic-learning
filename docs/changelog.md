@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-### M9 content, batch 5: Foundations F4.L01–L04 and the checkpoint content (branch `m9-f4-batch5`, not deployed)
+### M9 content, batch 5: Foundations F4.L01–L04 and the checkpoint content (deployed 2026-11-12)
 - **F4.L01**, reading whole words: the three kinds of syllable (short, long, closed), then words of two to four syllables read whole: 15 steps.
 - **F4.L02**, everyday phrases I: السَّلَامُ عَلَيْكُمْ, بِسْمِ اللّٰهِ, الْحَمْدُ لِلّٰهِ, شُكْرًا, عَفْوًا, with what each means and when to say it: 5 Learn cards, 19 steps.
 - **F4.L03**, everyday phrases II (إِنْ شَاءَ اللّٰهُ, مِنْ فَضْلِكَ / مِنْ فَضْلِكِ, مَعَ السَّلَامَةِ) and the digits ٠–٩: 3 Learn cards, 22 steps.
@@ -13,6 +13,7 @@
 - **Audio:** 99 new clips. بِسْمِ اللّٰهِ, الْحَمْدُ لِلّٰهِ and إِنْ شَاءَ اللّٰهُ match runs of Qur'anic words, so the guard gives them no generated voice; the phone's own Arabic voice reads them unless a recording is added. A practice phrase that matched 17:1 (إِلَى الْمَسْجِدِ) was swapped for إِلَى الْمَدْرَسَةِ.
 - **Tests:** the audio tests name the three formulas as expected refusals, so any other Qur'anic run in content still fails (the unit test would have caught إِلَى الْمَسْجِدِ). The Review tests found F2.L07 by a heading containing "Reading", which two F4 titles now share; they use "sun and moon letters".
 - Checks (`npm run check`): 212 unit tests pass. Browser tests: 118 pass in the full run; the 8 that failed (the tests above) pass after the fix, 26 of 26 on the same build.
+- **Deployed 2026-11-12** at the owner's "Yes, merge and deploy": 25 lessons live. Hosted browser tests 110 pass (2 local-only skipped); the live Principle 7 update check passed all 12 checks.
 
 ### The review gate is suspended: every lesson is open (owner, 2026-11-12; deployed the same day)
 - **All 21 lessons are in the learner build:** F1, F2, F3 and U01.L05, with 31 letters, 21 points and 9 words. Lessons still open one after another as each becomes familiar.
