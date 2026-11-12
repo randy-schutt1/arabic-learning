@@ -129,12 +129,15 @@ describe('2. the Qur’an guard', () => {
     expect(guard('ذَلِكَ الْكِتَابُ')).toBeTruthy();
   });
 
-  it('lets ordinary Arabic through: single words, and every spoken text in the pilots', () => {
+  it('lets ordinary Arabic through: single words, and every spoken text in the content except the known formulas', () => {
     expect(guard('الْكِتَابُ')).toBeNull();
     expect(guard('الْحَمْدُ')).toBeNull();
     const realGuard = buildQuranGuard(quran, quranTextsIn(real.draft));
     const refused = [...collectSpoken(real.draft).keys()].filter((t) => realGuard(t));
-    expect(refused).toEqual([]);
+    // Everyday formulas (F4.L02–L03) that are also runs of Qur'anic words: refused on purpose, so the
+    // phone's own voice or a recording reads them. Any other refusal is Qur'an slipping into content.
+    const FORMULAS = ['بِسْمِ اللّٰهِ', 'الْحَمْدُ لِلّٰهِ', 'إِنْ شَاءَ اللّٰهُ'].map((t) => t.normalize('NFC'));
+    expect(refused.sort()).toEqual([...FORMULAS].sort());
   });
 });
 

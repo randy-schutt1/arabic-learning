@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### M9 content, batch 5: Foundations F4.L01–L04 and the checkpoint content (branch `m9-f4-batch5`, not deployed)
+- **F4.L01**, reading whole words: the three kinds of syllable (short, long, closed), then words of two to four syllables read whole: 15 steps.
+- **F4.L02**, everyday phrases I: السَّلَامُ عَلَيْكُمْ, بِسْمِ اللّٰهِ, الْحَمْدُ لِلّٰهِ, شُكْرًا, عَفْوًا, with what each means and when to say it: 5 Learn cards, 19 steps.
+- **F4.L03**, everyday phrases II (إِنْ شَاءَ اللّٰهُ, مِنْ فَضْلِكَ / مِنْ فَضْلِكِ, مَعَ السَّلَامَةِ) and the digits ٠–٩: 3 Learn cards, 22 steps.
+- **F4.L04**, reading 3–4-word phrases in one breath: al- after another word, a final long vowel said short before al- (فِي الْبَيْتِ = fil-bayti), and stopping in pausal form. Requires F2.L07: 16 steps.
+- **Banks:** 8 phrases (the first since U01.L05) and 3 points (syllables, the digits, linking and stopping).
+- **The Foundations checkpoint (`L1.F4.CP`) is written but not attached to F4.** The app can draw and score it, but has no screen to take it. Attached, it would lock Unit 1 for everyone. It draws 28 items fresh each time from F1–F4, in the four areas of the Foundations gate (letters ≥ 95%, forms ≥ 90%, reading ≥ 90%, vowel length ≥ 85%); every row fills from its pool.
+- **`arabic.mjs`:** the grammar lint read لِلّٰهِ (lillāh) as li- plus ال before ه and asked for a sukūn. The name of Allah after li- is now exempt; li- plus the article still needs its sukūn (لِلبَيْتِ is still flagged). The new test failed first.
+- **Audio:** 99 new clips. بِسْمِ اللّٰهِ, الْحَمْدُ لِلّٰهِ and إِنْ شَاءَ اللّٰهُ match runs of Qur'anic words, so the guard gives them no generated voice; the phone's own Arabic voice reads them unless a recording is added. A practice phrase that matched 17:1 (إِلَى الْمَسْجِدِ) was swapped for إِلَى الْمَدْرَسَةِ.
+- **Tests:** the audio tests name the three formulas as expected refusals, so any other Qur'anic run in content still fails (the unit test would have caught إِلَى الْمَسْجِدِ). The Review tests found F2.L07 by a heading containing "Reading", which two F4 titles now share; they use "sun and moon letters".
+- Checks (`npm run check`): 212 unit tests pass. Browser tests: 118 pass in the full run; the 8 that failed (the tests above) pass after the fix, 26 of 26 on the same build.
+
 ### The review gate is suspended: every lesson is open (owner, 2026-11-12; deployed the same day)
 - **All 21 lessons are in the learner build:** F1, F2, F3 and U01.L05, with 31 letters, 21 points and 9 words. Lessons still open one after another as each becomes familiar.
 - `REVIEW_GATE` in `src/lib/review-rules.mjs` (false) is the one switch. The build passes it to the bundler; with it off, any lesson that isn't `retired` is playable. The build report still lists what isn't approved, so Review keeps working if wanted.

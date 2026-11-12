@@ -20,13 +20,17 @@ test('a listening step plays its generated clip in the first voice until one is 
   expect(r.headers()['content-type']).toBe('audio/mpeg');
 });
 
-test('every spoken text in the pilot lessons has a clip in every voice offered', async () => {
+// Everyday formulas that are also runs of Qur'anic words get no generated voice on purpose (the
+// Qur'an guard): the phone's own voice or a recording reads them. Kept in step with tests/unit/audio.test.ts.
+const FORMULAS = new Set(['بِسْمِ اللّٰهِ', 'الْحَمْدُ لِلّٰهِ', 'إِنْ شَاءَ اللّٰهُ'].map((t) => t.normalize('NFC')));
+
+test('every spoken text in the lessons has a clip in every voice offered, except the known formulas', async () => {
   expect(draft.voices?.length).toBeGreaterThanOrEqual(2);
   const missing: string[] = [];
   for (const l of draft.lessons) {
     for (const s of l.steps) {
       for (const t of [s.prompt, s.payload?.say, ...(s.payload?.examples ?? []), ...(s.payload?.lines ?? []).map((x) => x.text)]) {
-        if (t && t.ar && t.diacritics !== 'none' && !/_{2,}|…/.test(t.ar) && (t.clips?.tts.length ?? 0) < (draft.voices?.length ?? 1)) missing.push(`${s.id}: ${t.ar}`);
+        if (t && t.ar && t.diacritics !== 'none' && !FORMULAS.has(t.ar) && !/_{2,}|…/.test(t.ar) && (t.clips?.tts.length ?? 0) < (draft.voices?.length ?? 1)) missing.push(`${s.id}: ${t.ar}`);
       }
     }
   }

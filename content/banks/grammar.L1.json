@@ -2237,6 +2237,315 @@
           "relation": "fills_gap"
         }
       ]
+    },
+    {
+      "id": "g.syllables",
+      "name": {
+        "ar": "الْمَقَاطِعُ",
+        "en": "Syllables: reading whole words"
+      },
+      "level": "use",
+      "explanation": {
+        "short": "Arabic words are built from three kinds of syllable: short (ba), long (bā) and closed (bab, ban). Read a new word syllable by syllable once, then again as one smooth word.",
+        "full": "Every Arabic syllable starts with a consonant and has one vowel. There are three common kinds:\n\nshort: a consonant and a short vowel, like ka in kataba;\nlong: a consonant and a long vowel, like tā in kitābun;\nclosed: a consonant, a short vowel and a consonant with no vowel, like mas in masjidun. Tanwīn closes the last syllable too: -bun.\n\nSo كِتَابٌ is ki-tā-bun, مَسْجِدٌ is mas-ji-dun, and مُعَلِّمٌ is mu-ʿal-li-mun: the shadda closes one syllable and starts the next.\n\nTo read fluently, split a new word into syllables once, then say it again as one word without stopping between them. Familiar words you read whole.",
+        "table": {
+          "head": [
+            "Kind",
+            "Example",
+            "Syllables"
+          ],
+          "rows": [
+            [
+              "short",
+              {
+                "ar": "كَتَبَ",
+                "en": "kataba",
+                "translit": "ka-ta-ba"
+              },
+              "ka · ta · ba"
+            ],
+            [
+              "long",
+              {
+                "ar": "كِتَابٌ",
+                "en": "kitābun",
+                "translit": "ki-tā-bun"
+              },
+              "ki · tā · bun"
+            ],
+            [
+              "closed",
+              {
+                "ar": "مَسْجِدٌ",
+                "en": "masjidun",
+                "translit": "mas-ji-dun"
+              },
+              "mas · ji · dun"
+            ]
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ar": "كِتَابٌ",
+          "en": "ki · tā · bun (a book)",
+          "translit": "ki-tā-bun"
+        },
+        {
+          "ar": "مَسْجِدٌ",
+          "en": "mas · ji · dun (a mosque)",
+          "translit": "mas-ji-dun"
+        },
+        {
+          "ar": "مُعَلِّمٌ",
+          "en": "mu · ʿal · li · mun (a teacher)",
+          "translit": "mu-ʿal-li-mun"
+        }
+      ],
+      "commonErrors": [
+        {
+          "tag": "syllable_count",
+          "wrong": "splitting a word in the wrong places",
+          "right": "one vowel per syllable",
+          "why": "Count the vowels: each syllable has exactly one."
+        },
+        {
+          "tag": "letter_by_letter",
+          "wrong": "stopping after every letter",
+          "right": "syllables, then the whole word",
+          "why": "Read in syllables, then join them into one word."
+        }
+      ],
+      "dependsOn": [
+        "g.sukun",
+        "g.long.vowels",
+        "g.shadda",
+        "g.tanwin"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "grammar_explanation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 7 writing, p.187 (reading vowelled words)",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "g.digits",
+      "name": {
+        "ar": "الْأَرْقَامُ",
+        "en": "The digits ٠–٩"
+      },
+      "level": "use",
+      "explanation": {
+        "short": "Arabic text often writes numbers with these ten digits: ٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩. They are read from left to right, as in English, even inside Arabic text: ١٢ is twelve.",
+        "full": "Across the Arab East, numbers are usually written with these ten digits; North Africa uses the digits English uses. Both are “Arabic numerals” in origin.\n\n٠ 0 · ١ 1 · ٢ 2 · ٣ 3 · ٤ 4 · ٥ 5 · ٦ 6 · ٧ 7 · ٨ 8 · ٩ 9\n\nWatch the look-alikes. Zero is a small dot (٠), and five is a small circle (٥). Seven opens upwards like a V (٧); eight opens downwards (٨). Two (٢) has one bump on top; three (٣) has two.\n\nThe letters of a sentence run right to left, but the digits of a number run left to right, as in English: ٢٥ is twenty-five.",
+        "table": {
+          "head": [
+            "Digit",
+            "Value"
+          ],
+          "rows": [
+            [
+              "٠",
+              "0"
+            ],
+            [
+              "١",
+              "1"
+            ],
+            [
+              "٢",
+              "2"
+            ],
+            [
+              "٣",
+              "3"
+            ],
+            [
+              "٤",
+              "4"
+            ],
+            [
+              "٥",
+              "5"
+            ],
+            [
+              "٦",
+              "6"
+            ],
+            [
+              "٧",
+              "7"
+            ],
+            [
+              "٨",
+              "8"
+            ],
+            [
+              "٩",
+              "9"
+            ]
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ar": "١ ٢ ٣",
+          "en": "1 2 3",
+          "diacritics": "none"
+        },
+        {
+          "ar": "٢٥",
+          "en": "25: read left to right",
+          "diacritics": "none"
+        }
+      ],
+      "commonErrors": [
+        {
+          "tag": "digit_five_zero",
+          "wrong": "reading ٥ as zero",
+          "right": "5",
+          "why": "Five is a small circle; zero is a dot (٠)."
+        },
+        {
+          "tag": "digit_seven_eight",
+          "wrong": "mixing up ٧ and ٨",
+          "right": "٧ is 7, ٨ is 8",
+          "why": "Seven opens upwards; eight opens downwards."
+        },
+        {
+          "tag": "digit_lookalike",
+          "wrong": "mixing up ٢ and ٣",
+          "right": "٢ is 2, ٣ is 3",
+          "why": "Two has one bump on top; three has two."
+        },
+        {
+          "tag": "digit_order",
+          "wrong": "reading ٢٥ as 52",
+          "right": "25",
+          "why": "The digits of a number run left to right."
+        }
+      ],
+      "dependsOn": [],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "grammar_explanation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 3 (numbers 1–10 as digits and words)",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "g.phrase.flow",
+      "name": {
+        "ar": "الْوَصْلُ وَالْوَقْفُ",
+        "en": "Linking and stopping in a phrase"
+      },
+      "level": "use",
+      "explanation": {
+        "short": "Read a phrase in one breath: link the words, skip the a of al- after another word, and say a final long vowel short before al-. Stop on the last word in pausal form.",
+        "full": "Inside a phrase, words run together. Three things happen at the joins:\n\nAfter another word, al- loses its a: wal-waladu, not wa al-waladu (you met this in F2.L07).\n\nA long vowel at the end of a word is said short when al- follows, because the next sound has no vowel: فِي الْبَيْتِ is fil-bayti, and عَلَى الْكُرْسِيِّ is ʿala l-kursiyyi. It is still written long.\n\nEvery word keeps its ending until the last one. On the last word you stop in pausal form: no final short vowel or tanwīn, and ة becomes h. So الطَّالِبُ فِي الْمَدْرَسَةِ ends …fil-madrasah.\n\nRead a new phrase word by word once, then again in one breath.",
+        "table": {
+          "head": [
+            "Written",
+            "Said in a phrase"
+          ],
+          "rows": [
+            [
+              {
+                "ar": "فِي الْبَيْتِ",
+                "en": "in the house",
+                "translit": "fil-bayti"
+              },
+              "fil-bayti"
+            ],
+            [
+              {
+                "ar": "عَلَى الْكُرْسِيِّ",
+                "en": "on the chair",
+                "translit": "ʿala l-kursiyyi"
+              },
+              "ʿala l-kursiyyi"
+            ],
+            [
+              {
+                "ar": "إِلَى الْمَدْرَسَةِ",
+                "en": "to the school",
+                "translit": "ila l-madrasati"
+              },
+              "ila l-madrasati"
+            ]
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ar": "فِي الْبَيْتِ",
+          "en": "fil-bayti (in the house)",
+          "translit": "fil-bayti"
+        },
+        {
+          "ar": "الطَّالِبُ فِي الْمَدْرَسَةِ",
+          "en": "the student is at school: stop as …fil-madrasah",
+          "translit": "aṭ-ṭālibu fil-madrasah"
+        }
+      ],
+      "commonErrors": [
+        {
+          "tag": "long_before_wasl",
+          "wrong": "fī l-bayti, with a long ī",
+          "right": "fil-bayti",
+          "why": "A long vowel at the end of a word is said short when al- follows."
+        },
+        {
+          "tag": "wasl_pronounced",
+          "wrong": "fī al-bayti",
+          "right": "fil-bayti",
+          "why": "After another word, al- loses its a."
+        },
+        {
+          "tag": "pausal_form",
+          "wrong": "stopping on …fil-madrasati",
+          "right": "…fil-madrasah",
+          "why": "Stop on the last word without its final vowel; ة becomes h."
+        }
+      ],
+      "dependsOn": [
+        "g.hamzat.wasl",
+        "g.pausal"
+      ],
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "grammar_explanation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 7 writing, p.187 (copying set phrases)",
+          "relation": "extends"
+        }
+      ]
     }
   ]
 }

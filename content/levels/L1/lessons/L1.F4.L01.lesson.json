@@ -1,0 +1,670 @@
+{
+  "kind": "lesson",
+  "id": "L1.F4.L01",
+  "schemaVersion": "0.2",
+  "contentVersion": 1,
+  "title": {
+    "ar": "",
+    "en": "Reading whole words"
+  },
+  "unit": "L1.F4",
+  "order": 1,
+  "track": "foundations",
+  "estimatedMinutes": 10,
+  "objectives": [
+    {
+      "id": "obj.L1.F4.L01.1",
+      "canDo": "I can read two- to four-syllable words as whole words.",
+      "skill": "reading"
+    },
+    {
+      "id": "obj.L1.F4.L01.2",
+      "canDo": "I can split a word into its syllables.",
+      "skill": "reading"
+    }
+  ],
+  "prerequisites": {
+    "hard": []
+  },
+  "introduces": {
+    "grammar": [
+      "g.syllables"
+    ]
+  },
+  "recycles": [
+    "g.sukun",
+    "g.long.vowels",
+    "g.shadda",
+    "g.tanwin",
+    "g.ta.marbuta",
+    "g.hamza.seats"
+  ],
+  "steps": [
+    {
+      "id": "ex.L1.F4.L01.01",
+      "type": "explain",
+      "objective": "obj.L1.F4.L01.2",
+      "targets": [
+        "g.syllables"
+      ],
+      "prompt": {
+        "ar": "كِتَابٌ",
+        "en": "Arabic words are built from three kinds of syllable: short (ba), long (bā) and closed (bab, ban). Read a new word syllable by syllable once, then again as one smooth word.",
+        "translit": "ki-tā-bun"
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "كِتَابٌ",
+            "en": "ki · tā · bun (a book)",
+            "translit": "ki-tā-bun"
+          },
+          {
+            "ar": "مَسْجِدٌ",
+            "en": "mas · ji · dun (a mosque)",
+            "translit": "mas-ji-dun"
+          },
+          {
+            "ar": "مُعَلِّمٌ",
+            "en": "mu · ʿal · li · mun (a teacher)",
+            "translit": "mu-ʿal-li-mun"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F4.L01.02",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F4.L01.2",
+      "targets": [
+        "g.syllables",
+        "g.sukun"
+      ],
+      "facet": "analyze",
+      "prompt": {
+        "ar": "مَسْجِدٌ",
+        "en": "How many syllables does this word have?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "two"
+            },
+            "errorTag": "syllable_count"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "three"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "four"
+            },
+            "errorTag": "syllable_count"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L01.03",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F4.L01.1",
+      "targets": [
+        "g.syllables"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "قَلَمٌ",
+        "en": "How is this read?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "qa-la-mun"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "qal-mun"
+            },
+            "errorTag": "syllable_count"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "qa-lā-mun"
+            },
+            "errorTag": "long_vs_short_vowel"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L01.04",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F4.L01.1",
+      "targets": [
+        "g.syllables",
+        "g.long.vowels"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "طَالِبٌ",
+        "en": "How is this read?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "ṭa-li-bun"
+            },
+            "errorTag": "long_vs_short_vowel"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "ṭā-li-bun"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "ṭāl-bun"
+            },
+            "errorTag": "syllable_count"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L01.05",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F4.L01.1",
+      "targets": [
+        "g.syllables",
+        "g.shadda"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "مُعَلِّمٌ",
+        "en": "How is this read?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "mu-ʿa-li-mun"
+            },
+            "errorTag": "shadda_missed"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "mu-ʿāl-li-mun"
+            },
+            "errorTag": "long_vs_short_vowel"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "mu-ʿal-li-mun"
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L01.06",
+      "type": "listen_choose",
+      "objective": "obj.L1.F4.L01.1",
+      "targets": [
+        "g.syllables"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "مِفْتَاحٌ",
+          "en": "miftāḥun (a key)",
+          "translit": "mif-tā-ḥun"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "مِفْتَاحٌ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "مِفْتَحٌ",
+              "en": ""
+            },
+            "errorTag": "long_vs_short_vowel"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "مَفْتَاحٌ",
+              "en": ""
+            },
+            "errorTag": "vowel_fatha_kasra"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L01.07",
+      "type": "listen_choose",
+      "objective": "obj.L1.F4.L01.1",
+      "targets": [
+        "g.syllables",
+        "g.shadda"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "كُرْسِيٌّ",
+          "en": "kursiyyun (a chair)",
+          "translit": "kur-siy-yun"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "كُرْسِيٌ",
+              "en": ""
+            },
+            "errorTag": "shadda_missed"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "كُرْسِيٌّ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "كُرْسِي",
+              "en": ""
+            },
+            "errorTag": "missing_tanwin"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L01.08",
+      "type": "listen_choose",
+      "objective": "obj.L1.F4.L01.1",
+      "targets": [
+        "g.syllables",
+        "g.shadda"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "سَيَّارَةٌ",
+          "en": "sayyāratun (a car)",
+          "translit": "say-yā-ra-tun"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "سَيَارَةٌ",
+              "en": ""
+            },
+            "errorTag": "shadda_missed"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "سَيَّرَةٌ",
+              "en": ""
+            },
+            "errorTag": "long_vs_short_vowel"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "سَيَّارَةٌ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L01.09",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F4.L01.2",
+      "targets": [
+        "g.syllables"
+      ],
+      "facet": "analyze",
+      "prompt": {
+        "ar": "تُفَّاحٌ",
+        "en": "How many syllables does this word have?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "two"
+            },
+            "errorTag": "syllable_count"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "three"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "four"
+            },
+            "errorTag": "syllable_count"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L01.10",
+      "type": "read_aloud",
+      "objective": "obj.L1.F4.L01.1",
+      "targets": [
+        "g.syllables"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "بَيْتٌ بَابٌ قَلَمٌ وَلَدٌ",
+        "en": "Read aloud, right to left.",
+        "translit": "bay-tun · bā-bun · qa-la-mun · wa-la-dun"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L01.11",
+      "type": "read_aloud",
+      "objective": "obj.L1.F4.L01.1",
+      "targets": [
+        "g.syllables"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "كِتَابٌ مَسْجِدٌ طَالِبٌ مِفْتَاحٌ",
+        "en": "Read aloud, right to left.",
+        "translit": "ki-tā-bun · mas-ji-dun · ṭā-li-bun · mif-tā-ḥun"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L01.12",
+      "type": "read_aloud",
+      "objective": "obj.L1.F4.L01.1",
+      "targets": [
+        "g.syllables"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "مُعَلِّمٌ سَيَّارَةٌ مَدْرَسَةٌ",
+        "en": "Read aloud, right to left.",
+        "translit": "mu-ʿal-li-mun · say-yā-ra-tun · mad-ra-sa-tun"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L01.13",
+      "type": "listen_choose",
+      "objective": "obj.L1.F4.L01.1",
+      "targets": [
+        "g.syllables"
+      ],
+      "facet": "listen",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "خُبْزٌ",
+          "en": "khubzun (bread)",
+          "translit": "khub-zun"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "خُبْزٌ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "خُبُزٌ",
+              "en": ""
+            },
+            "errorTag": "sukun_missed"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "حُبْزٌ",
+              "en": ""
+            },
+            "errorTag": "hha_vs_kha"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L01.14",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F4.L01.1",
+      "targets": [
+        "g.syllables"
+      ],
+      "facet": "recognize",
+      "role": "exit",
+      "prompt": {
+        "ar": "شَمْسٌ",
+        "en": "How is this read?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "sha-ma-sun"
+            },
+            "errorTag": "sukun_missed"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "sham-sun"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "shām-sun"
+            },
+            "errorTag": "long_vs_short_vowel"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L01.15",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F4.L01.2",
+      "targets": [
+        "g.syllables"
+      ],
+      "facet": "analyze",
+      "role": "exit",
+      "prompt": {
+        "ar": "أُسْتَاذٌ",
+        "en": "How many syllables does this word have?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "two"
+            },
+            "errorTag": "syllable_count"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "three"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "four"
+            },
+            "errorTag": "syllable_count"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    }
+  ],
+  "mastery": {
+    "minAccuracy": 0.85,
+    "minFacets": 2,
+    "requireDelayedRecall": true
+  },
+  "sources": [
+    {
+      "book": "ABY1.1",
+      "locator": "Unit 7 writing, p.187 (reading vowelled words)",
+      "relation": "extends"
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "needsTeacherReview": true,
+    "flags": [
+      "diacritics",
+      "translation",
+      "pronunciation"
+    ],
+    "notes": "Draft note: the words are future Level 1 vocabulary, read here without being taught: بَيْتٌ (a house), بَابٌ (a door), قَلَمٌ (a pen), وَلَدٌ (a boy), كِتَابٌ (a book), مَسْجِدٌ (a mosque), طَالِبٌ (a student), مِفْتَاحٌ (a key), مُعَلِّمٌ (a teacher), سَيَّارَةٌ (a car), مَدْرَسَةٌ (a school), كُرْسِيٌّ (a chair), تُفَّاحٌ (apples), خُبْزٌ (bread), شَمْسٌ (a sun), أُسْتَاذٌ (a teacher, a professor). Wrong options such as مِفْتَحٌ and خُبُزٌ are deliberate misspellings."
+  }
+}

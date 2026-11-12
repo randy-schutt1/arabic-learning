@@ -1,0 +1,630 @@
+{
+  "kind": "lesson",
+  "id": "L1.F4.L04",
+  "schemaVersion": "0.2",
+  "contentVersion": 1,
+  "title": {
+    "ar": "",
+    "en": "Reading short phrases: linking and stopping"
+  },
+  "unit": "L1.F4",
+  "order": 4,
+  "track": "foundations",
+  "estimatedMinutes": 12,
+  "objectives": [
+    {
+      "id": "obj.L1.F4.L04.1",
+      "canDo": "I can read a three- or four-word phrase in one breath, linking the words.",
+      "skill": "reading"
+    },
+    {
+      "id": "obj.L1.F4.L04.2",
+      "canDo": "I can stop on the last word in pausal form.",
+      "skill": "pronunciation"
+    }
+  ],
+  "prerequisites": {
+    "hard": [
+      "L1.F2.L07"
+    ]
+  },
+  "introduces": {
+    "grammar": [
+      "g.phrase.flow"
+    ]
+  },
+  "recycles": [
+    "g.hamzat.wasl",
+    "g.pausal",
+    "g.al.sunmoon",
+    "g.ta.marbuta",
+    "g.long.vowels",
+    "g.syllables"
+  ],
+  "steps": [
+    {
+      "id": "ex.L1.F4.L04.01",
+      "type": "explain",
+      "objective": "obj.L1.F4.L04.1",
+      "targets": [
+        "g.phrase.flow"
+      ],
+      "prompt": {
+        "ar": "الْوَلَدُ فِي الْبَيْتِ",
+        "en": "Read a phrase in one breath: link the words, skip the a of al- after another word, and say a final long vowel short before al-. Stop on the last word in pausal form.",
+        "translit": "al-wa-la-du fil-bayt"
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "فِي الْبَيْتِ",
+            "en": "in the house: fil-bayti, a short i",
+            "translit": "fil-bayti"
+          },
+          {
+            "ar": "عَلَى الْكُرْسِيِّ",
+            "en": "on the chair: ʿala l-kursiyyi, a short a",
+            "translit": "ʿala l-kursiyyi"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F4.L04.02",
+      "type": "explain",
+      "objective": "obj.L1.F4.L04.2",
+      "targets": [
+        "g.phrase.flow",
+        "g.pausal"
+      ],
+      "prompt": {
+        "ar": "",
+        "en": "Stop on the last word in pausal form: drop its final vowel or tanwīn, and ة becomes h."
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "الطَّالِبُ فِي الْمَدْرَسَةِ",
+            "en": "the student is at school: stop as …fil-madrasah",
+            "translit": "aṭ-ṭā-li-bu fil-mad-ra-sah"
+          },
+          {
+            "ar": "بَابُ الْبَيْتِ كَبِيرٌ",
+            "en": "the door of the house is big: stop as …kabīr",
+            "translit": "bā-bu l-bay-ti ka-bīr"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F4.L04.03",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F4.L04.1",
+      "targets": [
+        "g.phrase.flow",
+        "g.hamzat.wasl"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "فِي الْبَيْتِ",
+        "en": "How is this read, linking the words?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "fil-bayti"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "fī al-bayti"
+            },
+            "errorTag": "wasl_pronounced"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "fī l-bayti, with a long ī"
+            },
+            "errorTag": "long_before_wasl"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L04.04",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F4.L04.1",
+      "targets": [
+        "g.phrase.flow"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "عَلَى الْكُرْسِيِّ",
+        "en": "How is this read, linking the words?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "ʿalā al-kursiyyi"
+            },
+            "errorTag": "wasl_pronounced"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "ʿala l-kursiyyi"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "ʿalā l-kursiyyi, with a long ā"
+            },
+            "errorTag": "long_before_wasl"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L04.05",
+      "type": "listen_choose",
+      "objective": "obj.L1.F4.L04.1",
+      "targets": [
+        "g.phrase.flow"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "ذَهَبَ الْوَلَدُ إِلَى الْمَسْجِدِ",
+          "en": "dhahaba l-waladu ila l-masjid (the boy went to the mosque)",
+          "translit": "dha-ha-ba l-wa-la-du i-la l-mas-jid"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "ذَهَبَ الْوَلَدُ إِلَى الْمَسْجِدِ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "ذَهَبَ الْوَلَدُ إِلَى الْمَدْرَسَةِ",
+              "en": ""
+            },
+            "errorTag": "phrase_word"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "ذَهَبَتِ الْبِنْتُ إِلَى الْمَسْجِدِ",
+              "en": ""
+            },
+            "errorTag": "phrase_word"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L04.06",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F4.L04.2",
+      "targets": [
+        "g.phrase.flow",
+        "g.pausal"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "الطَّالِبُ فِي الْمَدْرَسَةِ",
+        "en": "The sentence ends here. How does it end?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "…fil-madrasati"
+            },
+            "errorTag": "pausal_form"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "…fil-madrasat"
+            },
+            "errorTag": "ta_marbuta_pausal"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "…fil-madrasah"
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L04.07",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F4.L04.2",
+      "targets": [
+        "g.phrase.flow",
+        "g.pausal"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "بَابُ الْبَيْتِ كَبِيرٌ",
+        "en": "The sentence ends here. How does it end?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "…kabīr"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "…kabīrun"
+            },
+            "errorTag": "pausal_form"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "…kabīran"
+            },
+            "errorTag": "tanwin_type"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L04.08",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F4.L04.1",
+      "targets": [
+        "g.phrase.flow",
+        "g.hamzat.wasl"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "وَالْكِتَابُ هُنَا",
+        "en": "How does it start?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "wa-al-kitābu"
+            },
+            "errorTag": "wasl_pronounced"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "wal-kitābu"
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L04.09",
+      "type": "read_aloud",
+      "objective": "obj.L1.F4.L04.1",
+      "targets": [
+        "g.phrase.flow"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "الْوَلَدُ فِي الْبَيْتِ",
+        "en": "Read aloud, right to left.",
+        "translit": "al-wa-la-du fil-bayt"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L04.10",
+      "type": "read_aloud",
+      "objective": "obj.L1.F4.L04.1",
+      "targets": [
+        "g.phrase.flow"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "الْكِتَابُ عَلَى الْكُرْسِيِّ",
+        "en": "Read aloud, right to left.",
+        "translit": "al-ki-tā-bu ʿa-la l-kur-siyy"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L04.11",
+      "type": "shadow",
+      "objective": "obj.L1.F4.L04.1",
+      "targets": [
+        "g.phrase.flow"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "ذَهَبَ الْوَلَدُ إِلَى الْمَسْجِدِ",
+        "en": "Listen, then say it straight after.",
+        "translit": "dha-ha-ba l-wa-la-du i-la l-mas-jid"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L04.12",
+      "type": "shadow",
+      "objective": "obj.L1.F4.L04.2",
+      "targets": [
+        "g.phrase.flow",
+        "g.pausal"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "الطَّالِبُ فِي الْمَدْرَسَةِ",
+        "en": "Listen, then say it straight after.",
+        "translit": "aṭ-ṭā-li-bu fil-mad-ra-sah"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L04.13",
+      "type": "read_aloud",
+      "objective": "obj.L1.F4.L04.2",
+      "targets": [
+        "g.phrase.flow",
+        "g.pausal"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "بَابُ الْبَيْتِ كَبِيرٌ",
+        "en": "Read aloud, right to left.",
+        "translit": "bā-bu l-bay-ti ka-bīr"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L04.14",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F4.L04.1",
+      "targets": [
+        "g.phrase.flow"
+      ],
+      "facet": "recognize",
+      "role": "exit",
+      "prompt": {
+        "ar": "إِلَى الْمَدْرَسَةِ",
+        "en": "How is this read, linking the words?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "ilā al-madrasati"
+            },
+            "errorTag": "wasl_pronounced"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "ilā l-madrasati, with a long ā"
+            },
+            "errorTag": "long_before_wasl"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "ila l-madrasati"
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L04.15",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F4.L04.2",
+      "targets": [
+        "g.phrase.flow",
+        "g.pausal"
+      ],
+      "facet": "recognize",
+      "role": "exit",
+      "prompt": {
+        "ar": "وَالْبِنْتُ فِي السَّيَّارَةِ",
+        "en": "The sentence ends here. How does it end?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "…fis-sayyārah"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "…fis-sayyārati"
+            },
+            "errorTag": "pausal_form"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "…fī as-sayyārah"
+            },
+            "errorTag": "wasl_pronounced"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L04.16",
+      "type": "listen_choose",
+      "objective": "obj.L1.F4.L04.1",
+      "targets": [
+        "g.phrase.flow"
+      ],
+      "facet": "listen",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "الشَّمْسُ فِي السَّمَاءِ",
+          "en": "ash-shamsu fis-samāʾ (the sun is in the sky)",
+          "translit": "ash-sham-su fis-sa-māʾ"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "الْقَمَرُ فِي السَّمَاءِ",
+              "en": ""
+            },
+            "errorTag": "phrase_word"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "الشَّمْسُ فِي السَّمَاءِ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "الشَّمْسُ فِي الْبَيْتِ",
+              "en": ""
+            },
+            "errorTag": "phrase_word"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    }
+  ],
+  "mastery": {
+    "minAccuracy": 0.85,
+    "minFacets": 2,
+    "requireDelayedRecall": true
+  },
+  "sources": [
+    {
+      "book": "ABY1.1",
+      "locator": "Unit 7 writing, p.187 (copying set phrases)",
+      "relation": "extends"
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "needsTeacherReview": true,
+    "flags": [
+      "diacritics",
+      "translation",
+      "pronunciation"
+    ],
+    "notes": "Draft note: the phrases are made only to practise linking and stopping, from words met in reading so far: الْوَلَدُ فِي الْبَيْتِ (the boy is in the house), الْكِتَابُ عَلَى الْكُرْسِيِّ (the book is on the chair), ذَهَبَ الْوَلَدُ إِلَى الْمَسْجِدِ (the boy went to the mosque), الطَّالِبُ فِي الْمَدْرَسَةِ (the student is at school), بَابُ الْبَيْتِ كَبِيرٌ (the door of the house is big), وَالْكِتَابُ هُنَا (and the book is here), وَالْبِنْتُ فِي السَّيَّارَةِ (and the girl is in the car), الشَّمْسُ فِي السَّمَاءِ (the sun is in the sky). The generated voices read the full endings; the pausal form is taught in the text and the transliteration."
+  }
+}

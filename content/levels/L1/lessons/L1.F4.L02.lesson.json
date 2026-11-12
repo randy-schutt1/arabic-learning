@@ -1,0 +1,698 @@
+{
+  "kind": "lesson",
+  "id": "L1.F4.L02",
+  "schemaVersion": "0.2",
+  "contentVersion": 1,
+  "title": {
+    "ar": "",
+    "en": "Everyday phrases I: greeting and thanks"
+  },
+  "unit": "L1.F4",
+  "order": 2,
+  "track": "foundations",
+  "estimatedMinutes": 12,
+  "objectives": [
+    {
+      "id": "obj.L1.F4.L02.1",
+      "canDo": "I can read and say السَّلَامُ عَلَيْكُمْ, بِسْمِ اللّٰهِ, الْحَمْدُ لِلّٰهِ, شُكْرًا and عَفْوًا.",
+      "skill": "speaking"
+    },
+    {
+      "id": "obj.L1.F4.L02.2",
+      "canDo": "I can say what each one means, and when to use it.",
+      "skill": "vocabulary"
+    }
+  ],
+  "prerequisites": {
+    "hard": []
+  },
+  "introduces": {
+    "phrases": [
+      "p.assalamu.alaykum",
+      "p.bismillah",
+      "p.alhamdulillah",
+      "p.shukran",
+      "p.afwan"
+    ]
+  },
+  "recycles": [
+    "g.al.sunmoon",
+    "g.hamzat.wasl",
+    "g.tanwin",
+    "g.shadda"
+  ],
+  "steps": [
+    {
+      "id": "ex.L1.F4.L02.01",
+      "type": "explain",
+      "objective": "obj.L1.F4.L02.2",
+      "targets": [
+        "p.assalamu.alaykum",
+        "p.bismillah",
+        "p.alhamdulillah",
+        "p.shukran",
+        "p.afwan"
+      ],
+      "prompt": {
+        "ar": "",
+        "en": "Five phrases you will use every day. Each is fixed: learn it whole, like a word."
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "السَّلَامُ عَلَيْكُمْ",
+            "en": "Peace be upon you (the greeting)"
+          },
+          {
+            "ar": "بِسْمِ اللّٰهِ",
+            "en": "In the name of Allah (before you begin)"
+          },
+          {
+            "ar": "الْحَمْدُ لِلّٰهِ",
+            "en": "Praise be to Allah"
+          },
+          {
+            "ar": "شُكْرًا",
+            "en": "Thank you"
+          },
+          {
+            "ar": "عَفْوًا",
+            "en": "You're welcome (also: excuse me)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F4.L02.02",
+      "type": "learn",
+      "targets": [
+        "p.assalamu.alaykum"
+      ]
+    },
+    {
+      "id": "ex.L1.F4.L02.03",
+      "type": "learn",
+      "targets": [
+        "p.bismillah"
+      ]
+    },
+    {
+      "id": "ex.L1.F4.L02.04",
+      "type": "learn",
+      "targets": [
+        "p.alhamdulillah"
+      ]
+    },
+    {
+      "id": "ex.L1.F4.L02.05",
+      "type": "learn",
+      "targets": [
+        "p.shukran"
+      ]
+    },
+    {
+      "id": "ex.L1.F4.L02.06",
+      "type": "learn",
+      "targets": [
+        "p.afwan"
+      ]
+    },
+    {
+      "id": "ex.L1.F4.L02.07",
+      "type": "listen_choose",
+      "objective": "obj.L1.F4.L02.2",
+      "targets": [
+        "p.assalamu.alaykum"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "What did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "السَّلَامُ عَلَيْكُمْ",
+          "en": "as-salāmu ʿalaykum (peace be upon you)",
+          "translit": "as-sa-lā-mu ʿa-lay-kum"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "Peace be upon you"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "Thank you"
+            },
+            "errorTag": "phrase_meaning"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "In the name of Allah"
+            },
+            "errorTag": "phrase_meaning"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L02.08",
+      "type": "listen_choose",
+      "objective": "obj.L1.F4.L02.2",
+      "targets": [
+        "p.shukran"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "What did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "شُكْرًا",
+          "en": "shukran (thank you)",
+          "translit": "shuk-ran"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "You're welcome"
+            },
+            "errorTag": "phrase_meaning"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "Thank you"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "Praise be to Allah"
+            },
+            "errorTag": "phrase_meaning"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L02.09",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F4.L02.2",
+      "targets": [
+        "p.bismillah"
+      ],
+      "facet": "recall",
+      "prompt": {
+        "ar": "",
+        "en": "What do you say as you start to eat?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "بِسْمِ اللّٰهِ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "الْحَمْدُ لِلّٰهِ",
+              "en": ""
+            },
+            "errorTag": "phrase_use"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "عَفْوًا",
+              "en": ""
+            },
+            "errorTag": "phrase_use"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L02.10",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F4.L02.2",
+      "targets": [
+        "p.afwan"
+      ],
+      "facet": "recall",
+      "prompt": {
+        "ar": "",
+        "en": "Someone thanks you. What do you answer?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "شُكْرًا",
+              "en": ""
+            },
+            "errorTag": "phrase_use"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "عَفْوًا",
+              "en": ""
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "السَّلَامُ عَلَيْكُمْ",
+              "en": ""
+            },
+            "errorTag": "phrase_use"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L02.11",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F4.L02.2",
+      "targets": [
+        "p.alhamdulillah"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "الْحَمْدُ لِلّٰهِ",
+        "en": "What does this mean?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "In the name of Allah"
+            },
+            "errorTag": "phrase_meaning"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "Peace be upon you"
+            },
+            "errorTag": "phrase_meaning"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "Praise be to Allah"
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L02.12",
+      "type": "match",
+      "objective": "obj.L1.F4.L02.2",
+      "targets": [
+        "p.assalamu.alaykum",
+        "p.bismillah",
+        "p.alhamdulillah",
+        "p.shukran",
+        "p.afwan"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "",
+        "en": "Match each phrase to its meaning."
+      },
+      "payload": {
+        "left": [
+          {
+            "id": "l1",
+            "text": {
+              "ar": "السَّلَامُ عَلَيْكُمْ",
+              "en": ""
+            }
+          },
+          {
+            "id": "l2",
+            "text": {
+              "ar": "بِسْمِ اللّٰهِ",
+              "en": ""
+            }
+          },
+          {
+            "id": "l3",
+            "text": {
+              "ar": "الْحَمْدُ لِلّٰهِ",
+              "en": ""
+            }
+          },
+          {
+            "id": "l4",
+            "text": {
+              "ar": "شُكْرًا",
+              "en": ""
+            }
+          },
+          {
+            "id": "l5",
+            "text": {
+              "ar": "عَفْوًا",
+              "en": ""
+            }
+          }
+        ],
+        "right": [
+          {
+            "id": "r1",
+            "text": {
+              "ar": "",
+              "en": "Praise be to Allah"
+            }
+          },
+          {
+            "id": "r2",
+            "text": {
+              "ar": "",
+              "en": "Thank you"
+            }
+          },
+          {
+            "id": "r3",
+            "text": {
+              "ar": "",
+              "en": "You're welcome"
+            }
+          },
+          {
+            "id": "r4",
+            "text": {
+              "ar": "",
+              "en": "Peace be upon you"
+            }
+          },
+          {
+            "id": "r5",
+            "text": {
+              "ar": "",
+              "en": "In the name of Allah"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "l1": "r4",
+        "l2": "r5",
+        "l3": "r1",
+        "l4": "r2",
+        "l5": "r3"
+      },
+      "grading": {
+        "mode": "set_match"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L02.13",
+      "type": "read_aloud",
+      "objective": "obj.L1.F4.L02.1",
+      "targets": [
+        "p.assalamu.alaykum"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "السَّلَامُ عَلَيْكُمْ",
+        "en": "Read aloud, right to left.",
+        "translit": "as-sa-lā-mu ʿa-lay-kum"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L02.14",
+      "type": "shadow",
+      "objective": "obj.L1.F4.L02.1",
+      "targets": [
+        "p.bismillah"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "بِسْمِ اللّٰهِ",
+        "en": "Listen, then say it straight after.",
+        "translit": "bis-mil-lāh"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L02.15",
+      "type": "shadow",
+      "objective": "obj.L1.F4.L02.1",
+      "targets": [
+        "p.alhamdulillah"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "الْحَمْدُ لِلّٰهِ",
+        "en": "Listen, then say it straight after.",
+        "translit": "al-ḥam-du lil-lāh"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L02.16",
+      "type": "read_aloud",
+      "objective": "obj.L1.F4.L02.1",
+      "targets": [
+        "p.shukran",
+        "p.afwan"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "شُكْرًا عَفْوًا",
+        "en": "Read aloud, right to left.",
+        "translit": "shuk-ran · ʿaf-wan"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L02.17",
+      "type": "listen_choose",
+      "objective": "obj.L1.F4.L02.2",
+      "targets": [
+        "p.afwan"
+      ],
+      "facet": "listen",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "What did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "عَفْوًا",
+          "en": "ʿafwan (you're welcome)",
+          "translit": "ʿaf-wan"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "Thank you"
+            },
+            "errorTag": "phrase_meaning"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "Peace be upon you"
+            },
+            "errorTag": "phrase_meaning"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "You're welcome"
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L02.18",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F4.L02.2",
+      "targets": [
+        "p.assalamu.alaykum"
+      ],
+      "facet": "recall",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "You meet someone. What do you say first?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "السَّلَامُ عَلَيْكُمْ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "الْحَمْدُ لِلّٰهِ",
+              "en": ""
+            },
+            "errorTag": "phrase_use"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "شُكْرًا",
+              "en": ""
+            },
+            "errorTag": "phrase_use"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L02.19",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F4.L02.2",
+      "targets": [
+        "p.bismillah",
+        "p.alhamdulillah"
+      ],
+      "facet": "recognize",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "Which phrase means “In the name of Allah”?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "الْحَمْدُ لِلّٰهِ",
+              "en": ""
+            },
+            "errorTag": "phrase_meaning"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "بِسْمِ اللّٰهِ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "عَفْوًا",
+              "en": ""
+            },
+            "errorTag": "phrase_meaning"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    }
+  ],
+  "mastery": {
+    "minAccuracy": 0.85,
+    "minFacets": 2,
+    "requireDelayedRecall": true
+  },
+  "sources": [
+    {
+      "book": "ABY1.1",
+      "locator": "Unit 1 vocabulary and dialogues (greetings); Unit 7 writing, p.187 (set phrases)",
+      "relation": "aligned"
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "needsTeacherReview": true,
+    "flags": [
+      "diacritics",
+      "translation",
+      "pronunciation"
+    ],
+    "notes": "Draft note: بِسْمِ اللّٰهِ and الْحَمْدُ لِلّٰهِ are also runs of Qur'anic words, so they have no generated voice; the phone's own Arabic voice reads them unless a recording is added (a recording replaces all three voices). The reply وَعَلَيْكُمُ السَّلَامُ is left for Unit 1 (greet and reply). Please check harakat, the spelling of اللّٰه, and the glosses."
+  }
+}

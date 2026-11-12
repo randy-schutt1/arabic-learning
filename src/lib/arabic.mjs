@@ -60,6 +60,9 @@ export function articleLamIndex(cs) {
   let i = 0;
   if (letters.length > 3 && 'وفبك'.includes(letters[0]) && cs[0].marks.length && letters[1] === 'ا' && letters[2] === 'ل') i = 1;
   if (letters[i] === 'ا' && letters[i + 1] === 'ل' && letters.length > i + 2) return i + 1;
+  // لِلّٰهِ (lillāh): li- + the name of Allah, written with one doubled lām (shadda and dagger alif)
+  // before ه. That lām is the name's own, not ال before a moon letter, so there is no article to lint.
+  if (letters.join('') === 'لله' && cs[1].marks.includes(SHADDA) && cs[1].marks.includes(DAGGER_ALIF)) return -1;
   // لِلْبَيْتِ: lām of "for" + the article whose alif is dropped.
   if (letters[0] === 'ل' && cs[0].marks.includes(KASRA) && letters[1] === 'ل' && letters.length > 2) return 1;
   return -1;

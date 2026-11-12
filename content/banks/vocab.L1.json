@@ -271,6 +271,244 @@
           "locator": "Unit 1, Dialogue 2, p.4"
         }
       ]
+    },
+    {
+      "id": "p.assalamu.alaykum",
+      "lemma": {
+        "ar": "السَّلَامُ عَلَيْكُمْ",
+        "en": "Peace be upon you (the greeting)"
+      },
+      "pos": "phrase",
+      "gloss": [
+        "Peace be upon you",
+        "hello (the greeting)"
+      ],
+      "register": "msa",
+      "introducedIn": "L1.F4.L02",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1 vocabulary, greetings",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "p.bismillah",
+      "lemma": {
+        "ar": "بِسْمِ اللّٰهِ",
+        "en": "In the name of Allah (before you begin)"
+      },
+      "pos": "phrase",
+      "gloss": [
+        "In the name of Allah"
+      ],
+      "register": "religious_formula",
+      "introducedIn": "L1.F4.L02",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics",
+          "religious_content"
+        ],
+        "notes": "This phrase is also a run of Qur'anic words, so the audio guard gives it no generated voice: the phone's own Arabic voice reads it until someone records it."
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 7 writing, p.187 (set phrases)",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "p.alhamdulillah",
+      "lemma": {
+        "ar": "الْحَمْدُ لِلّٰهِ",
+        "en": "Praise be to Allah"
+      },
+      "pos": "phrase",
+      "gloss": [
+        "Praise be to Allah",
+        "thank God"
+      ],
+      "register": "religious_formula",
+      "introducedIn": "L1.F4.L02",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics",
+          "religious_content"
+        ],
+        "notes": "This phrase is also a run of Qur'anic words, so the audio guard gives it no generated voice: the phone's own Arabic voice reads it until someone records it."
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Units 1–2 greeting formulas",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "p.shukran",
+      "lemma": {
+        "ar": "شُكْرًا",
+        "en": "Thank you"
+      },
+      "pos": "phrase",
+      "gloss": [
+        "Thank you"
+      ],
+      "register": "msa",
+      "introducedIn": "L1.F4.L02",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 5 (ordering politely)",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "p.afwan",
+      "lemma": {
+        "ar": "عَفْوًا",
+        "en": "You're welcome (also: excuse me)"
+      },
+      "pos": "phrase",
+      "gloss": [
+        "You're welcome",
+        "excuse me"
+      ],
+      "register": "msa",
+      "introducedIn": "L1.F4.L02",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 5 (ordering politely)",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "p.inshaallah",
+      "lemma": {
+        "ar": "إِنْ شَاءَ اللّٰهُ",
+        "en": "If Allah wills (about the future)"
+      },
+      "pos": "phrase",
+      "gloss": [
+        "If Allah wills",
+        "God willing"
+      ],
+      "register": "religious_formula",
+      "introducedIn": "L1.F4.L03",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics",
+          "religious_content"
+        ],
+        "notes": "This phrase is also a run of Qur'anic words, so the audio guard gives it no generated voice: the phone's own Arabic voice reads it until someone records it."
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 7 (future plans with إن شاء الله)",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "p.min.fadlik",
+      "lemma": {
+        "ar": "مِنْ فَضْلِكَ",
+        "en": "Please (to a man)"
+      },
+      "pos": "phrase",
+      "gloss": [
+        "Please"
+      ],
+      "feminine": {
+        "ar": "مِنْ فَضْلِكِ",
+        "en": "Please (to a woman)"
+      },
+      "register": "msa",
+      "introducedIn": "L1.F4.L03",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 7 writing, p.187 (set phrases)",
+          "relation": "aligned"
+        }
+      ]
+    },
+    {
+      "id": "p.maa.salama",
+      "lemma": {
+        "ar": "مَعَ السَّلَامَةِ",
+        "en": "Goodbye"
+      },
+      "pos": "phrase",
+      "gloss": [
+        "Goodbye"
+      ],
+      "register": "msa",
+      "introducedIn": "L1.F4.L03",
+      "review": {
+        "status": "draft",
+        "needsTeacherReview": true,
+        "flags": [
+          "translation",
+          "diacritics"
+        ]
+      },
+      "sources": [
+        {
+          "book": "ABY1.1",
+          "locator": "Unit 1 vocabulary, p.5 (مع السلامة)",
+          "relation": "aligned"
+        }
+      ]
     }
   ]
 }

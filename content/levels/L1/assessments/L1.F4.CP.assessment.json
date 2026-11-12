@@ -1,0 +1,229 @@
+{
+  "kind": "assessment",
+  "id": "L1.F4.CP",
+  "type": "checkpoint",
+  "scope": [
+    "L1.F1",
+    "L1.F2",
+    "L1.F3",
+    "L1.F4"
+  ],
+  "blueprint": [
+    {
+      "skill": "pronunciation",
+      "stepTypes": [
+        "listen_choose",
+        "multiple_choice",
+        "match",
+        "minimal_pair"
+      ],
+      "count": 4,
+      "targets": [
+        "s.alif",
+        "s.ba",
+        "s.ta",
+        "s.tha",
+        "s.jim",
+        "s.hha",
+        "s.kha",
+        "s.dal",
+        "s.dhal",
+        "s.ra",
+        "s.zay",
+        "s.sin",
+        "s.shin",
+        "s.sad",
+        "s.dad",
+        "s.tta",
+        "s.zza",
+        "s.ain",
+        "s.ghain",
+        "s.fa",
+        "s.qaf",
+        "s.kaf",
+        "s.lam",
+        "s.mim",
+        "s.nun",
+        "s.ha",
+        "s.waw",
+        "s.ya"
+      ],
+      "area": "letters"
+    },
+    {
+      "skill": "listening",
+      "stepTypes": [
+        "listen_choose",
+        "multiple_choice",
+        "match",
+        "minimal_pair"
+      ],
+      "count": 3,
+      "targets": [
+        "s.alif",
+        "s.ba",
+        "s.ta",
+        "s.tha",
+        "s.jim",
+        "s.hha",
+        "s.kha",
+        "s.dal",
+        "s.dhal",
+        "s.ra",
+        "s.zay",
+        "s.sin",
+        "s.shin",
+        "s.sad",
+        "s.dad",
+        "s.tta",
+        "s.zza",
+        "s.ain",
+        "s.ghain",
+        "s.fa",
+        "s.qaf",
+        "s.kaf",
+        "s.lam",
+        "s.mim",
+        "s.nun",
+        "s.ha",
+        "s.waw",
+        "s.ya"
+      ],
+      "area": "letters"
+    },
+    {
+      "skill": "script",
+      "stepTypes": [
+        "listen_choose",
+        "multiple_choice",
+        "match",
+        "minimal_pair"
+      ],
+      "count": 4,
+      "targets": [
+        "s.alif",
+        "s.ba",
+        "s.ta",
+        "s.tha",
+        "s.jim",
+        "s.hha",
+        "s.kha",
+        "s.dal",
+        "s.dhal",
+        "s.ra",
+        "s.zay",
+        "s.sin",
+        "s.shin",
+        "s.sad",
+        "s.dad",
+        "s.tta",
+        "s.zza",
+        "s.ain",
+        "s.ghain",
+        "s.fa",
+        "s.qaf",
+        "s.kaf",
+        "s.lam",
+        "s.mim",
+        "s.nun",
+        "s.ha",
+        "s.waw",
+        "s.ya"
+      ],
+      "area": "letters"
+    },
+    {
+      "skill": "script",
+      "stepTypes": [
+        "multiple_choice"
+      ],
+      "count": 5,
+      "targets": [
+        "g.letter.forms"
+      ],
+      "area": "forms"
+    },
+    {
+      "skill": "reading",
+      "stepTypes": [
+        "multiple_choice",
+        "listen_choose"
+      ],
+      "count": 6,
+      "targets": [
+        "g.sukun",
+        "g.shadda",
+        "g.tanwin",
+        "g.ta.marbuta",
+        "g.hamza.seats",
+        "g.al.sunmoon",
+        "g.hamzat.wasl",
+        "g.pausal",
+        "g.syllables",
+        "g.phrase.flow"
+      ],
+      "area": "reading"
+    },
+    {
+      "skill": "listening",
+      "stepTypes": [
+        "listen_choose",
+        "minimal_pair"
+      ],
+      "count": 2,
+      "targets": [
+        "g.long.vowels",
+        "g.length.in.flow"
+      ],
+      "area": "vowel_length"
+    },
+    {
+      "skill": "pronunciation",
+      "stepTypes": [
+        "minimal_pair",
+        "multiple_choice"
+      ],
+      "count": 2,
+      "targets": [
+        "g.length.in.flow"
+      ],
+      "area": "vowel_length"
+    },
+    {
+      "skill": "vocabulary",
+      "stepTypes": [
+        "listen_choose",
+        "multiple_choice"
+      ],
+      "count": 2,
+      "targets": [
+        "p.assalamu.alaykum",
+        "p.bismillah",
+        "p.alhamdulillah",
+        "p.shukran",
+        "p.afwan",
+        "p.inshaallah",
+        "p.min.fadlik",
+        "p.maa.salama"
+      ]
+    }
+  ],
+  "passRule": {
+    "overall": 0.8,
+    "perSkillFloor": 0.7,
+    "retakeAfterHours": 24,
+    "onFail": "targeted_remediation",
+    "areaFloors": {
+      "letters": 0.95,
+      "forms": 0.9,
+      "reading": 0.9,
+      "vowel_length": 0.85
+    }
+  },
+  "timeLimitMinutes": 25,
+  "review": {
+    "status": "draft",
+    "needsTeacherReview": true,
+    "notes": "Draft note: the Foundations checkpoint (curriculum 05 § 4.3), drawn fresh from the F1–F4 lessons each time. Not attached to F4 yet: the app has no screen to take a checkpoint, and attaching it would lock Unit 1."
+  }
+}

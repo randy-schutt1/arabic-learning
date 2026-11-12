@@ -53,7 +53,7 @@ test('the queue lists every draft item by lesson, items before their lesson, and
   await expect(page.locator('[data-item]')).toHaveCount(expected);
   await expect(page.getByText(`${expected} of ${expected} items to decide.`)).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Right to left' })).toHaveCount(0);
-  const order = await page.locator('section:has(h2:text("Reading")) [data-item]').evaluateAll((els) => els.map((e) => e.getAttribute('data-item')));
+  const order = await page.locator('section:has(h2:text("sun and moon letters")) [data-item]').evaluateAll((els) => els.map((e) => e.getAttribute('data-item')));
   expect(order).toEqual(['g.al.sunmoon', 'g.hamzat.wasl', 'g.pausal', 'L1.F2.L07']);
   await expect(card(page, 'v.misr')).toContainText('Where are you from?');
   await expect(card(page, 'v.misr').getByRole('button', { name: /Play voice [ABC]/ })).toHaveCount(3);
@@ -104,7 +104,7 @@ test('“approve the rest” approves the undecided items of one lesson, marked 
   await openReview(page);
   await card(page, 'g.al.sunmoon').locator('[data-action="approve"]').click();
   await expect(card(page, 'g.al.sunmoon').locator('[data-decided]')).toBeVisible();
-  const section = page.locator('section:has(h2:text("Reading"))');
+  const section = page.locator('section:has(h2:text("sun and moon letters"))');
   await section.locator('[data-action="approve-rest"]').click();
   await section.locator('[data-action="approve-rest-confirm"]').click();
   await expect(section.locator('[data-decided]')).toHaveCount(4);
@@ -136,7 +136,7 @@ test('when the database can’t be reached, a decision is not shown as saved, an
 
 test('end to end: the teacher approves a lesson in the browser; the pull brings it into the content; the learner build then includes it', async ({ page }) => {
   await openReview(page);
-  const section = page.locator('section:has(h2:text("Reading"))');
+  const section = page.locator('section:has(h2:text("sun and moon letters"))');
   await section.locator('[data-action="approve-rest"]').click();
   await section.locator('[data-action="approve-rest-confirm"]').click();
   await expect(section.locator('[data-decided]')).toHaveCount(4);

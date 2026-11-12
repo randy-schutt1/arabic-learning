@@ -1,0 +1,860 @@
+{
+  "kind": "lesson",
+  "id": "L1.F4.L03",
+  "schemaVersion": "0.2",
+  "contentVersion": 1,
+  "title": {
+    "ar": "",
+    "en": "Everyday phrases II, and the digits ٠–٩"
+  },
+  "unit": "L1.F4",
+  "order": 3,
+  "track": "foundations",
+  "estimatedMinutes": 13,
+  "objectives": [
+    {
+      "id": "obj.L1.F4.L03.1",
+      "canDo": "I can say what إِنْ شَاءَ اللّٰهُ, مِنْ فَضْلِكَ and مَعَ السَّلَامَةِ mean, and when to use them.",
+      "skill": "vocabulary"
+    },
+    {
+      "id": "obj.L1.F4.L03.2",
+      "canDo": "I can read and say them.",
+      "skill": "speaking"
+    },
+    {
+      "id": "obj.L1.F4.L03.3",
+      "canDo": "I can read the digits ٠ to ٩, and two-digit numbers.",
+      "skill": "reading"
+    }
+  ],
+  "prerequisites": {
+    "hard": []
+  },
+  "introduces": {
+    "phrases": [
+      "p.inshaallah",
+      "p.min.fadlik",
+      "p.maa.salama"
+    ],
+    "grammar": [
+      "g.digits"
+    ]
+  },
+  "recycles": [
+    "p.alhamdulillah",
+    "p.shukran",
+    "p.bismillah",
+    "g.al.sunmoon",
+    "g.ta.marbuta"
+  ],
+  "steps": [
+    {
+      "id": "ex.L1.F4.L03.01",
+      "type": "explain",
+      "objective": "obj.L1.F4.L03.1",
+      "targets": [
+        "p.inshaallah",
+        "p.min.fadlik",
+        "p.maa.salama"
+      ],
+      "prompt": {
+        "ar": "",
+        "en": "Three more fixed phrases: one for the future, one for asking politely, and one for leaving."
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "إِنْ شَاءَ اللّٰهُ",
+            "en": "If Allah wills (about the future)"
+          },
+          {
+            "ar": "مِنْ فَضْلِكَ",
+            "en": "Please (to a man)"
+          },
+          {
+            "ar": "مَعَ السَّلَامَةِ",
+            "en": "Goodbye"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F4.L03.02",
+      "type": "learn",
+      "targets": [
+        "p.inshaallah"
+      ]
+    },
+    {
+      "id": "ex.L1.F4.L03.03",
+      "type": "learn",
+      "targets": [
+        "p.min.fadlik"
+      ]
+    },
+    {
+      "id": "ex.L1.F4.L03.04",
+      "type": "learn",
+      "targets": [
+        "p.maa.salama"
+      ]
+    },
+    {
+      "id": "ex.L1.F4.L03.05",
+      "type": "listen_choose",
+      "objective": "obj.L1.F4.L03.1",
+      "targets": [
+        "p.maa.salama"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "What did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "مَعَ السَّلَامَةِ",
+          "en": "maʿa s-salāmah (goodbye)",
+          "translit": "ma-ʿas-sa-lā-mah"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "Goodbye"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "Please"
+            },
+            "errorTag": "phrase_meaning"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "If Allah wills"
+            },
+            "errorTag": "phrase_meaning"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L03.06",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F4.L03.1",
+      "targets": [
+        "p.inshaallah"
+      ],
+      "facet": "recall",
+      "prompt": {
+        "ar": "",
+        "en": "A friend says, “See you tomorrow.” What do you add?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "إِنْ شَاءَ اللّٰهُ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "الْحَمْدُ لِلّٰهِ",
+              "en": ""
+            },
+            "errorTag": "phrase_use"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "مِنْ فَضْلِكَ",
+              "en": ""
+            },
+            "errorTag": "phrase_use"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L03.07",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F4.L03.1",
+      "targets": [
+        "p.min.fadlik"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "مِنْ فَضْلِكَ",
+        "en": "What does this mean?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "Please, to a woman"
+            },
+            "errorTag": "gender_address"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "Please, to a man"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "Thank you"
+            },
+            "errorTag": "phrase_meaning"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L03.08",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F4.L03.1",
+      "targets": [
+        "p.min.fadlik"
+      ],
+      "facet": "recall",
+      "prompt": {
+        "ar": "",
+        "en": "Which do you say to a woman?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "مِنْ فَضْلِكَ",
+              "en": ""
+            },
+            "errorTag": "gender_address"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "مِنْ فَضْلِكِ",
+              "en": ""
+            }
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L03.09",
+      "type": "listen_choose",
+      "objective": "obj.L1.F4.L03.1",
+      "targets": [
+        "p.inshaallah"
+      ],
+      "facet": "listen",
+      "prompt": {
+        "ar": "",
+        "en": "What did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "إِنْ شَاءَ اللّٰهُ",
+          "en": "in shāʾa llāh (if Allah wills)",
+          "translit": "in shā-ʾal-lāh"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "Praise be to Allah"
+            },
+            "errorTag": "phrase_meaning"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "If Allah wills"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "Goodbye"
+            },
+            "errorTag": "phrase_meaning"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L03.10",
+      "type": "read_aloud",
+      "objective": "obj.L1.F4.L03.2",
+      "targets": [
+        "p.maa.salama"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "مَعَ السَّلَامَةِ",
+        "en": "Read aloud, right to left.",
+        "translit": "ma-ʿas-sa-lā-mah"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L03.11",
+      "type": "shadow",
+      "objective": "obj.L1.F4.L03.2",
+      "targets": [
+        "p.min.fadlik"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "مِنْ فَضْلِكَ",
+        "en": "Listen, then say it straight after.",
+        "translit": "min faḍ-li-ka"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L03.12",
+      "type": "shadow",
+      "objective": "obj.L1.F4.L03.2",
+      "targets": [
+        "p.inshaallah"
+      ],
+      "facet": "produce_spoken",
+      "prompt": {
+        "ar": "إِنْ شَاءَ اللّٰهُ",
+        "en": "Listen, then say it straight after.",
+        "translit": "in shā-ʾal-lāh"
+      },
+      "payload": {
+        "allowSelfReport": true
+      },
+      "grading": {
+        "mode": "self_report"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L03.13",
+      "type": "explain",
+      "objective": "obj.L1.F4.L03.3",
+      "targets": [
+        "g.digits"
+      ],
+      "prompt": {
+        "ar": "٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩",
+        "en": "Arabic text often writes numbers with these ten digits: ٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩. They are read from left to right, as in English, even inside Arabic text: ١٢ is twelve.",
+        "diacritics": "none"
+      },
+      "payload": {
+        "examples": [
+          {
+            "ar": "١ ٢ ٣",
+            "en": "1 2 3",
+            "diacritics": "none"
+          },
+          {
+            "ar": "٤ ٥ ٦",
+            "en": "4 5 6",
+            "diacritics": "none"
+          },
+          {
+            "ar": "٧ ٨ ٩",
+            "en": "7 8 9",
+            "diacritics": "none"
+          },
+          {
+            "ar": "٠",
+            "en": "0: a small dot",
+            "diacritics": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex.L1.F4.L03.14",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F4.L03.3",
+      "targets": [
+        "g.digits"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "٥",
+        "en": "Which number is this?",
+        "diacritics": "none"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "5"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "0"
+            },
+            "errorTag": "digit_five_zero"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "6"
+            },
+            "errorTag": "digit_lookalike"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L03.15",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F4.L03.3",
+      "targets": [
+        "g.digits"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "٧",
+        "en": "Which number is this?",
+        "diacritics": "none"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "8"
+            },
+            "errorTag": "digit_seven_eight"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "7"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "6"
+            },
+            "errorTag": "digit_lookalike"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L03.16",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F4.L03.3",
+      "targets": [
+        "g.digits"
+      ],
+      "facet": "recall",
+      "prompt": {
+        "ar": "",
+        "en": "Which is 3?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "٢",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "digit_lookalike"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "٣",
+              "en": "",
+              "diacritics": "none"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "٤",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "digit_lookalike"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L03.17",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F4.L03.3",
+      "targets": [
+        "g.digits"
+      ],
+      "facet": "recognize",
+      "prompt": {
+        "ar": "١٢",
+        "en": "Which number is this?",
+        "diacritics": "none"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "12"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "21"
+            },
+            "errorTag": "digit_order"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "102"
+            },
+            "errorTag": "digit_order"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L03.18",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F4.L03.3",
+      "targets": [
+        "g.digits"
+      ],
+      "facet": "recall",
+      "prompt": {
+        "ar": "",
+        "en": "Which is 0?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "٥",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "digit_five_zero"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "١",
+              "en": "",
+              "diacritics": "none"
+            },
+            "errorTag": "digit_lookalike"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "٠",
+              "en": "",
+              "diacritics": "none"
+            }
+          }
+        ]
+      },
+      "answer": "o3",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L03.19",
+      "type": "listen_choose",
+      "objective": "obj.L1.F4.L03.1",
+      "targets": [
+        "p.min.fadlik"
+      ],
+      "facet": "listen",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "What did you hear?"
+      },
+      "payload": {
+        "say": {
+          "ar": "مِنْ فَضْلِكَ",
+          "en": "min faḍlika (please, to a man)",
+          "translit": "min faḍ-li-ka"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "Goodbye"
+            },
+            "errorTag": "phrase_meaning"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "Please"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "Thank you"
+            },
+            "errorTag": "phrase_meaning"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L03.20",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F4.L03.1",
+      "targets": [
+        "p.maa.salama"
+      ],
+      "facet": "recall",
+      "role": "exit",
+      "prompt": {
+        "ar": "",
+        "en": "You are leaving. What do you say?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "شُكْرًا",
+              "en": ""
+            },
+            "errorTag": "phrase_use"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "مَعَ السَّلَامَةِ",
+              "en": ""
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "بِسْمِ اللّٰهِ",
+              "en": ""
+            },
+            "errorTag": "phrase_use"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L03.21",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F4.L03.3",
+      "targets": [
+        "g.digits"
+      ],
+      "facet": "recognize",
+      "role": "exit",
+      "prompt": {
+        "ar": "٢٥",
+        "en": "Which number is this?",
+        "diacritics": "none"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "25"
+            }
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "52"
+            },
+            "errorTag": "digit_order"
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "20"
+            },
+            "errorTag": "digit_five_zero"
+          }
+        ]
+      },
+      "answer": "o1",
+      "grading": {
+        "mode": "exact"
+      }
+    },
+    {
+      "id": "ex.L1.F4.L03.22",
+      "type": "multiple_choice",
+      "objective": "obj.L1.F4.L03.1",
+      "targets": [
+        "p.inshaallah"
+      ],
+      "facet": "recognize",
+      "role": "exit",
+      "prompt": {
+        "ar": "إِنْ شَاءَ اللّٰهُ",
+        "en": "What does this mean?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "ar": "",
+              "en": "In the name of Allah"
+            },
+            "errorTag": "phrase_meaning"
+          },
+          {
+            "id": "o2",
+            "text": {
+              "ar": "",
+              "en": "If Allah wills"
+            }
+          },
+          {
+            "id": "o3",
+            "text": {
+              "ar": "",
+              "en": "Praise be to Allah"
+            },
+            "errorTag": "phrase_meaning"
+          }
+        ]
+      },
+      "answer": "o2",
+      "grading": {
+        "mode": "exact"
+      }
+    }
+  ],
+  "mastery": {
+    "minAccuracy": 0.85,
+    "minFacets": 2,
+    "requireDelayedRecall": true
+  },
+  "sources": [
+    {
+      "book": "ABY1.1",
+      "locator": "Unit 7 (إن شاء الله, future plans); Unit 1 (مع السلامة); Unit 3 (numbers as digits)",
+      "relation": "aligned"
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "needsTeacherReview": true,
+    "flags": [
+      "diacritics",
+      "translation",
+      "pronunciation"
+    ],
+    "notes": "Draft note: إِنْ شَاءَ اللّٰهُ is also a run of Qur'anic words, so it has no generated voice; the phone's own Arabic voice reads it unless a recording is added. Number words (وَاحِدٌ…) come in Unit 1; here only the digits. Please check harakat and glosses."
+  }
+}

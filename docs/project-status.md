@@ -1,6 +1,6 @@
 # Project Status — Arabic Learning
 
-**Current phase:** live at https://arabic-learning-three.vercel.app. **The review gate is suspended (owner, 2026-11-12):** every written lesson is open to the learners, the owner and his wife, who report problems themselves. 21 lessons: all of F1, F2 and F3, and U01.L05. Review still works but is optional. Next: F4 and the Foundations checkpoint, then the rest of Unit 1, then sync (M8b)
+**Current phase:** live at https://arabic-learning-three.vercel.app. **The review gate is suspended (owner, 2026-11-12):** every written lesson is open to the learners, the owner and his wife, who report problems themselves. 21 lessons: all of F1, F2 and F3, and U01.L05. Review still works but is optional. **F4 (L01–L04) is drafted** on branch `m9-f4-batch5` (2026-11-12), with the checkpoint's content; the checkpoint needs a screen before it can be attached. Next: the checkpoint screen, the rest of Unit 1, then sync (M8b)
 **Overall status:** plan approved 2026-11-10; building
 **Last updated:** 2026-11-12
 

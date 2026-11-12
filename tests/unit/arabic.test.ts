@@ -8,6 +8,8 @@ describe('tashkil completeness and spelling lint', () => {
   it.each([
     'كِتَابٌ', 'الْكِتَابُ', 'الشَّمْسُ', 'السَّيَّارَةُ', 'شُكْرًا', 'هٰذَا', 'فِي', 'عَلَى',
     'وَالْبَيْتُ', 'لِلْبَيْتِ', 'بِالشَّمْسِ', 'اللّٰهُ', 'مَاءٌ', 'مُسْتَشْفًى',
+    // The name of Allah after li- (lillāh): the doubled lām is the name's own, not ال before ه.
+    'لِلّٰهِ', 'بِسْمِ', 'اللّٰهِ',
   ])('accepts the correctly spelled %s', (w) => {
     expect(clean(w)).toEqual([]);
   });
@@ -28,6 +30,8 @@ describe('tashkil completeness and spelling lint', () => {
   it('flags a moon letter with shadda, and a moon-letter lām without sukūn', () => {
     expect(grammarLintProblems('الْقَّمَرُ')).toContain('moon letter ق after ال takes no shadda');
     expect(grammarLintProblems('البَيْتُ')).toContain('lām of ال needs sukūn before moon letter ب');
+    // li- + the article still needs its sukūn: only the name of Allah is exempt.
+    expect(grammarLintProblems('لِلبَيْتِ')).toContain('lām of ال needs sukūn before moon letter ب');
   });
 
   it('flags tanwīn in the middle of a word and two vowels on one letter', () => {
