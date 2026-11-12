@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-### M9 content, batch 3: Foundations F2.L01–L06 (drafts for review; branch `m9-f2-batch3`, not deployed)
+### M9 content, batch 3: Foundations F2.L01–L06 (drafts for review; deployed 2026-11-11)
 - **F2.L01**, sukūn and closed syllables, with the glides ay and aw (مِنْ، بَيْنَ، فَوْقَ): 16 steps.
 - **F2.L02**, long vowels ā ī ū, short against long by ear, and wāw/yā' as vowel or consonant: 19 steps.
 - **F2.L03**, shadda, through pairs that differ only by it (دَرَسَ / دَرَّسَ، كَسَرَ / كَسَّرَ): 16 steps.
@@ -15,6 +15,7 @@
 - **Fix (found by the check):** in WebKit at phone width, an explain example with a long word (سَيَّارَةٌ) pushed its audio label 12 px off-screen. The Arabic and its audio no longer shrink; the English beside them wraps instead (explain examples, and a word's plural on its Learn card). The lesson test failed before the fix.
 - **Review test:** it opens every item's sections at once instead of clicking ~270 one by one, and allows time in proportion to the queue (66 items now). It had timed out at 60 s.
 - Checks (`npm run check`): 207 unit and 106 browser tests pass; all 16 lessons play end to end in both browsers.
+- **Deployed 2026-11-11** at the owner's "Yes, merge and deploy". The first hosted run was cut short when the Mac lost its connection (20 failures, all `ERR_INTERNET_DISCONNECTED` or DNS). The rerun: 89 of 90 pass (2 local-only skipped). The one failure was a race in the backup test: it opened Settings while "Done" was still on its way to Today. The test now waits for Today; the study tests then passed 30 of 30 against the live site and 10 of 10 locally. The live Principle 7 update check passed all 12 checks. Review on the live site (read-only, WebKit): 66 of 66 items to decide, no card faults at phone or desktop width, no decision sent.
 
 ### M9 content, batch 2: Foundations F1.L05–L08 (drafts for the teacher; deployed 2026-11-11)
 - **F1.L05**, ج ح خ and س ش, told apart by their dots, with ḥā'/khā' listening: 5 Learn cards, 26 steps.

@@ -114,6 +114,8 @@ test('a backup saved on one phone restores onto a new phone, and nothing else is
   await page.getByRole('link', { name: 'Start lesson' }).click();
   await playToEnd(page);
   await page.getByRole('link', { name: 'Done' }).click();
+  // Let Done finish arriving on Today first; on the live site it can land after the next goto.
+  await expect(page.getByTestId('today-next')).toBeVisible();
   await page.goto('/settings/');
   const download = page.waitForEvent('download');
   await page.locator('[data-action="export"]').click();
