@@ -14,6 +14,10 @@ import { createWriteStream } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { devices, webkit } from '@playwright/test';
+import { requireCleanMain } from './ensure-clean-main.mjs';
+
+// It publishes the working folder as a second production build, so the folder must be main as on GitHub.
+requireCleanMain();
 
 const SITE = (process.argv[2] ?? '').replace(/\/+$/, '');
 const SCOPE = process.env.VERCEL_SCOPE ?? 'team_ihaEburCSwdCdV97F4wmxHJu';

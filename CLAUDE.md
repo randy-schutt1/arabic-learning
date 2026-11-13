@@ -28,6 +28,7 @@ This is a private, mobile-first, mastery-based MSA course for adult family membe
 - The Supabase project is shared with the owner's other apps. Touch only the `arabic_learning` schema, only **append** to the exposed-schemas list, never run `supabase db push`, and apply each migration only when the owner says yes at the time.
 - Keys and codes never appear in command output. Pass headers as separate arguments.
 - Feature work goes on a branch. Merging to `main` and deploying happen only when the owner asks.
+- **Deploys upload the working folder, not a commit.** `npm run deploy` and `npm run updates:live` (which publishes a second production build) refuse to run unless this folder is a clean `main` equal to `origin/main` (`scripts/ensure-clean-main.mjs`). Never call `vercel deploy --prod` directly. (On 2026-11-13 the live update check was started on the DS3 branch with DS3 uncommitted; it was stopped before the upload.)
 - **One build at a time, and previews never serve `out/`.** The browser tests serve `out/` and rewrite `out/version.json`. `./start.sh preview` serves a copy in `.preview/`. `scripts/build-app.mjs` refuses to start while another build holds `.build.lock`. (On 2026-11-10 a preview started during `npm run check` mixed two builds in `out/`: the pages came from one build and `version.json` from the other, so the open app kept reloading itself.)
 
 ## Reading order for a new session
