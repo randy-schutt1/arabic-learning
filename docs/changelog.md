@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-### Design system DS3: the lesson player and its steps (branch `design-ds3-lesson-player`; not deployed)
+### Design system DS3: the lesson player and its steps (deployed 2026-11-13)
+- **Deployed** at the owner's "Merge and deploy DS3": `main` fast-forwarded to `design-ds3-lesson-player`. Hosted browser tests against production: 132 pass, 2 local-only skipped. Live Principle 7 check: all 12 pass (build `mwfb2kzz`).
 - **Four new components in `src/ui/`**, shown at `/design/`: ChoiceTile (answer and word sizes; idle, selected, and after Check correct, wrong and revealed, each with a ✓ or ✕ as well as the colour), ActionBar and FeedbackSheet (the lesson's bottom bar; after Check it takes the tone, slides up and is the one raised layer), Dialog (a native modal; Stay first, Escape closes).
 - **The lesson player, every step type, speaking practice, the recap, the checkpoint and the route notices now use `src/ui`**: no one-off text sizes, radii, opacity-disabled looks or hand-built buttons are left in them. Style ratchet: 215 → 139 one-off styles, 19 → 10 files.
 - **One Play family**: `lg` for the item a step is about, `sm` (44 px round) beside Arabic in a row, and one source wording ("Generated voice · not yet reviewed") under both; the short wording is gone. A playing clip's button says Stop and stops it.
