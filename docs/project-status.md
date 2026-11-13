@@ -169,4 +169,4 @@ Each milestone ends with a commit on a feature branch, plus checks. Merging to `
 - None.
 
 ## Next action
-- The accounts migration is applied and the redirect list set (2026-11-12). The sign-in screen (nothing shows before signing in) is built and tested locally on `course1-m4-google-sync`, **not yet deployed**: the preview at build `mwe4ljuo` still shows the app before sign-in. Next: the owner's yes for a preview deploy with it, then a real Google sign-in on both phones. Then step 5: the Qur'an Bridge lesson and the Unit 1 test.
+- The accounts migration is applied and the redirect list set (2026-11-12). The sign-in screen (nothing shows before signing in) is on the preview at build `mwedilkr` (https://arabic-learning-iffx83plc-brightwaveai-7821s-projects.vercel.app), 2026-11-12; production is unchanged. Next: a real Google sign-in on both phones (save a backup in the main app first, restore it on the sign-in screen), then the owner's yes to merge and deploy to production. Then step 5: the Qur'an Bridge lesson and the Unit 1 test.
