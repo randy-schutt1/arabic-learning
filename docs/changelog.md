@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Deployed 2026-11-13: Course 1 M1, step 4 (Google sign-in and sync), DS1, DS2
+- At the owner's "merge and deploy", after both phones signed in with Google on the preview. `main` fast-forwarded to `design-ds2-components`; the course spec joins the hosted run.
+- Hosted browser tests against production: 132 pass, 2 local-only skipped. `/design/` returns 404 in production. Live Principle 7 check: all 12 pass (build `mwf7x80d`).
+- **Deploy guard:** `npm run deploy` and `npm run updates:live` refuse unless the folder is a clean `main` equal to `origin/main` (`scripts/ensure-clean-main.mjs`). Vercel uploads the working folder, and the live check had been started from the DS3 branch with DS3 uncommitted; it was stopped before the upload, and production never had it.
+
 ### Design system DS2: core components and the gallery (branch `design-ds2-components`, on DS1; not deployed)
 - **Twelve components in `src/ui/`** (import from `@/ui`): Button and ButtonLink (primary, secondary, quiet, danger; 48 and 56 px; one disabled look; busy keeps its colour and refuses presses), IconButton (44 px, label required), AudioButton and SourceLabel (idle, loading, playing, unavailable, held until Check; the label on one line), ArabicText (letter to small, inline, copybook baseline, transliteration; owns its line height), Card (plain, inset, interactive), PageHeader (with an optional way back), StatusPill (nine states; Mastered in gold on its tint), ProgressBar (lesson and meter, mastery tone), Banner (info, warning, error; no toasts), EmptyState and Skeleton (still, one "Loading" for screen readers). Seven icons added to `src/ui/icons.tsx`.
 - **The gallery at `/design/`**: every component in every state, in the device's light or dark setting, with Arabic samples taken from the course bank. No tab bar, no sign-in. **Production builds leave it out** (`VERCEL_ENV=production`); checked: the production export has no `/design/` files.
