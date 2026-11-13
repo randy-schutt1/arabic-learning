@@ -1,14 +1,4 @@
-import type { ReactNode } from 'react';
-
-export function PageTitle({ children, lead }: { children: ReactNode; lead?: ReactNode }) {
-  return (
-    <header className="mb-6">
-      <h1 className="font-serif text-3xl font-semibold tracking-tight">{children}</h1>
-      {lead ? <p className="mt-2 text-muted">{lead}</p> : null}
-    </header>
-  );
-}
-
-export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <section className={`rounded-xl border border-line bg-surface p-5 ${className}`}>{children}</section>;
-}
+// The two components every screen already used, now from the design system (src/ui, DS2).
+// Same markup as before; screens move to importing '@/ui' directly as they migrate (DS3, DS4).
+export { Card } from '@/ui/Card';
+export { PageHeader as PageTitle } from '@/ui/PageHeader';

@@ -39,6 +39,7 @@ export const PAIRS = [
   { fg: 'wrong', bg: 'paper', min: TEXT, use: 'error text' },
   { fg: 'wrong', bg: 'surface', min: TEXT, use: 'error text on cards, record button' },
   { fg: 'wrong-ink', bg: 'wrong', min: TEXT, use: 'danger button label' },
+  { fg: 'correct', bg: 'paper', min: TEXT, use: 'Familiar / Passed pill on the page' },
   { fg: 'draft', bg: 'paper', min: TEXT, use: 'Draft pill' },
   { fg: 'draft', bg: 'surface', min: TEXT, use: 'Draft pill on cards' },
   // UI parts
@@ -51,7 +52,11 @@ export const PAIRS = [
   { fg: 'mastery', bg: 'surface', min: UI, use: 'mastered gold stroke' },
   { fg: 'mastery', bg: 'mastery-wash', min: UI, use: 'mastered gold stroke on its tint' },
   { fg: 'accent', bg: 'surface-sunk', min: UI, use: 'progress bar fill on its track' },
+  { fg: 'mastery', bg: 'surface-sunk', min: UI, use: 'mastered progress fill on its track' },
+  { fg: 'mastery', bg: 'paper', min: UI, use: 'Mastered pill border on the page' },
+  { fg: 'wrong', bg: 'surface', min: UI, use: 'error banner border, danger outline' },
   // Exempt, reported only
+  { fg: 'disabled-ink', bg: 'paper', min: 0, use: 'disabled outlined control on the page (exempt)' },
   { fg: 'disabled-ink', bg: 'surface-sunk', min: 0, use: 'disabled control (WCAG 1.4.3 exempts inactive controls)' },
   { fg: 'line', bg: 'surface', min: 0, use: 'hairline (decoration; controls carry a label or fill)' },
   { fg: 'rule', bg: 'surface', min: 0, use: 'copybook baseline (decoration)' },

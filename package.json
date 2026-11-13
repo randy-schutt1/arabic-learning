@@ -10,6 +10,7 @@
     "content": "node scripts/content/build.mjs",
     "content:check": "node scripts/content/build.mjs --check",
     "contrast": "node scripts/design/contrast.mjs",
+    "style": "node scripts/design/style-ratchet.mjs",
     "reviews:pull": "node scripts/reviews-pull.mjs",
     "teacher:code": "node scripts/teacher-code.mjs",
     "pretypecheck": "node scripts/content/build.mjs",

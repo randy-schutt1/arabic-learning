@@ -1,6 +1,6 @@
 # Product & Design Package — Arabic Learning
 
-**Status:** approved by the owner 2026-11-13 ("Approve, start DS1"). § C now lives in [`design-system.md`](design-system.md), which governs; this file stays as the record of the audit and the plan. DS1 built 2026-11-13 (branch `design-ds1-foundations`).
+**Status:** approved by the owner 2026-11-13 ("Approve, start DS1"). § C now lives in [`design-system.md`](design-system.md), which governs; this file stays as the record of the audit and the plan. DS1 built 2026-11-13 (branch `design-ds1-foundations`); DS2 built 2026-11-13 (branch `design-ds2-components`, stacked on DS1).
 **Why it exists:** the owner's master instruction (2026-11-13) asks for a Product Blueprint, Visual Direction, Design System, Architecture and Implementation Plan before more significant UI work, so the app reads as one designed product rather than a set of screens.
 
 This app is not greenfield. It is live (30 lessons, two learners), with a design brief from 2026-11-10 (`design-brief.md`), approved requirements and architecture, and a strong engine underneath. So this package does three things:

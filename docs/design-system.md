@@ -4,7 +4,7 @@
 
 **The rule:** new UI is built from `src/ui/` and these tokens. Feature code composes components; it doesn't restyle them. A new pattern is added here first, with its reason, then built once in `src/ui/`.
 
-**Build state:** § 1 foundations are in the theme (DS1, 2026-11-13). The components in § 2 are specified, not yet built (DS2–DS4). Until a screen is migrated it may still use the older one-off classes; the lint rule in § 3 arrives with DS2 and is tightened as screens move.
+**Build state (2026-11-13):** § 1 foundations are in the theme (DS1). The DS2 components in § 2 are built in `src/ui/` and shown at `/design/`: Button, IconButton, AudioButton, SourceLabel, ArabicText, Card, PageHeader, StatusPill, ProgressBar, Banner, EmptyState, Skeleton. The rest (ChoiceTile, SegmentedControl, RadioCard, TextField, ListRow, ActionBar, FeedbackSheet, Dialog, TabBar, DataTable) come with the screens that need them (DS3, DS4). Screens not yet migrated still hold one-off classes; the ratchet in § 3 lets that number only fall.
 
 ---
 
@@ -18,7 +18,7 @@ Semantic roles only. Tailwind names: `bg-surface`, `text-muted`, `border-accent`
 |---|---|---|---|
 | `paper` | #F7F3EA | #15130F | Page background |
 | `surface` | #FFFDF8 | #1E1B16 | Cards, tiles, step canvas |
-| `surface-sunk` | #EFE9DC | #110F0C | Progress tracks, pressed rows, wells; the disabled fill |
+| `surface-sunk` | #EFE9DC | #2C2822 | Progress tracks, pressed rows, wells, skeletons; the disabled fill. In dark it sits a step *above* paper: a darker value (#110F0C, DS1) was indistinguishable from the page (1.03:1), found in the DS2 gallery |
 | `ink` | #1E1B16 | #EFE9DC | Text, Arabic |
 | `muted` | #6B6458 | #A39B8C | Secondary text |
 | `line` | #E4DDCF | #34302A | Hairlines (decoration) |
@@ -46,7 +46,7 @@ Semantic roles only. Tailwind names: `bg-surface`, `text-muted`, `border-accent`
 
 ### 1.2 Typography
 
-**English** (`text-display` … `text-caption`; rem, so Dynamic Type scales it):
+**English** (`text-display` … `text-caption`; rem, so Dynamic Type scales it; line heights are unitless ratios, so an inline badge inside a title keeps its own):
 
 | Token | Size / line | Face | Use |
 |---|---|---|---|
@@ -68,7 +68,7 @@ Semantic roles only. Tailwind names: `bg-surface`, `text-muted`, `border-accent`
 | `ar-small` | 22 | Tiles, dialogue lines, table cells |
 | `quran` | 32 | Tanzil text only, in Amiri Quran (DS5), always with its citation |
 
-- `.ar` sets line height 2, so harakat never clip. It is unlayered CSS, so it also overrides Tailwind `leading-*` utilities on the same element; `ArabicText` (DS2) will own line height per size instead.
+- `.ar` sets line height 2, so harakat never clip. It is unlayered CSS, so it also overrides Tailwind `leading-*` utilities on the same element (the `leading-none` on some older screens has no effect). `ArabicText` doesn't use `.ar`: it sets line height per size (2 for words and sentences, 1.6 for a single letter).
 - The design brief's earlier 34–44 px for a single word was raised to 64–72 px with the pilot layout (M5, Course 1 M1); the table records what was approved in use.
 - Arabic inside an English line uses `.ar-inline` (1.18 em) through `components/Mixed.tsx`.
 
@@ -88,39 +88,39 @@ Content column 640 px max. Phone < 768; tablet 768–1023 is the phone layout wi
 `src/ui/icons.tsx` is the only icon set: 24-unit grid, `currentColor`, `aria-hidden` beside a text label (or inside a control with an `aria-label`). Sizes 14–22 px as used; target stroke 1.8 (a few icons keep their older 2–2.2 until their screen migrates). The Google mark is a brand mark and lives with the sign-in button.
 
 ### 1.8 Motion
-150–200 ms, ease-out, slide and fade only. Allowed: the feedback sheet, dialogs, row expand (the Course chevron). Everything is off under `prefers-reduced-motion`.
+150–200 ms, ease-out, slide and fade only. Allowed: the feedback sheet, dialogs, row expand (the Course chevron), and the busy spinner in Button and AudioButton (it shows work is happening; added DS2). Skeletons stay still. Everything is off under `prefers-reduced-motion`.
 
 ### 1.9 Accessibility
 WCAG 2.2 AA. Targets: 44 px minimum, 48 px for primary actions, 56 px for the lesson action bar and answer tiles. A visible focus ring on everything interactive. Screen-reader labels give the English meaning for Arabic. The app is never mirrored; Arabic runs are isolated.
 
 ---
 
-## 2. Components (specified; built in DS2–DS4)
+## 2. Components
 
-One implementation each, in `src/ui/`.
+One implementation each, in `src/ui/` (import from `@/ui`). `src/ui` imports nothing from features, domain, storage or content: playback decides *what* plays and passes `state` and `source` to AudioButton. A component's `className` prop is for spacing from its neighbours, never colour, size or shape. Built in DS2 (✓) or to come with its screens.
 
 | Component | Variants | States |
 |---|---|---|
-| **Button** | `primary` (one per screen), `secondary` (outlined), `quiet` (text), `danger`; `md` 48 px, `lg` 56 px; `block` | default, hover, active, focus, disabled, busy (spinner, label kept) |
-| **IconButton** | `ghost`, `outlined`; 44 px | as Button |
-| **AudioButton** | `lg` (labelled "Play"), `sm` (44 px round); always with SourceLabel | idle, loading, playing (Stop), unavailable, held until Check |
-| **SourceLabel** | Generated / Device / Recorded / Recitation | one wording each; never wraps |
-| **ArabicText** | `letter`, `hero`, `large`, `medium`, `small`, `inline`, `quran`; copybook baseline on hero and letter | — |
+| **Button** ✓ (+ ButtonLink) | `primary` (one per screen), `secondary` (outlined), `quiet` (text), `danger`; `md` 48 px, `lg` 56 px; `block` | default, hover, active, focus, disabled, busy (spinner, keeps its colour, refuses presses via `aria-disabled`) |
+| **IconButton** ✓ | `ghost`, `outlined`; 44 px; a label is required | default, hover, focus, disabled |
+| **AudioButton** ✓ | `lg` (labelled "Play"), `sm` (44 px round); always with SourceLabel | idle, loading, playing (Stop), unavailable (words, no button), held until Check ("Plays after you check") |
+| **SourceLabel** ✓ | Generated / Device / Recorded / Recitation | one wording each; never wraps |
+| **ArabicText** ✓ | `letter`, `hero`, `large`, `medium`, `small`, `inline` (`quran` is its own component, DS5); copybook baseline on hero and letter; optional transliteration | — |
 | **ChoiceTile** | text, Arabic, letter; single or multi | default, selected, correct, wrong, revealed-correct, disabled |
 | **SegmentedControl** | 2–4 options; scrolls, never wraps | default, selected, focus |
 | **RadioCard** | with a trailing slot (e.g. AudioButton) | default, selected, focus |
 | **TextField** | text, Arabic (RTL, harakat keyboard) | default, focus, error with message, disabled |
-| **Card** | `plain`, `inset`, `interactive` | default, hover/press (interactive) |
+| **Card** ✓ | `plain`, `inset`, `interactive` (with `href`) | default, hover/press (interactive) |
 | **ListRow** | lesson, unit, note; leading mark, title, subtitle, trailing pill or chevron | default, current, locked, familiar, mastered (gold stroke), pressed |
-| **StatusPill** | Open, In progress, Familiar, Mastered, Locked, Draft, Due, Passed | — |
-| **ProgressBar** | lesson (thin, top), meter (in a row) | — |
+| **StatusPill** ✓ | Open, In progress, Due, Familiar, Passed, Mastered (gold border on its tint, ink text), Locked, Not yet, Draft; `label` for detail ("Passed · 85%") | — |
+| **ProgressBar** ✓ | lesson (thin, top), meter (in a row); `mastery` tone; track `surface-sunk` | — |
 | **ActionBar** | lesson bar with one Button, hosting FeedbackSheet | idle, ready, feedback-correct, feedback-wrong |
 | **FeedbackSheet** | correct, wrong, info | — |
 | **Dialog** | confirm (Stay / Leave), info | open, closing |
-| **Banner** | info, warning (offline, unsaved), error (says *not saved*, offers Retry and Export) | dismissible or fixed |
-| **EmptyState** | title, one sentence, at most one Button | — |
-| **Skeleton** | line, block, step canvas | — |
-| **PageHeader** | title + lead; optional back | — |
+| **Banner** ✓ | info, warning (offline, unsaved), error (says *not saved*, offers Retry and Export; `role="alert"`) | dismissible or fixed |
+| **EmptyState** ✓ | title, one sentence, at most one Button | — |
+| **Skeleton** ✓ | line, block, step canvas; one "Loading" for screen readers; still | — |
+| **PageHeader** ✓ | title + lead; optional back link (`PageTitle` in older screens is this component) | — |
 | **TabBar / Rail** | phone bar, desktop rail; at most five destinations (Review the conditional sixth) | active, focus |
 | **DataTable** | grammar tables; stacks into label/value rows under 480 px | — |
 
@@ -128,8 +128,8 @@ One implementation each, in `src/ui/`.
 
 ## 3. Enforcement
 - **Contrast** (live, DS1): `scripts/design/contrast.mjs`, in the build and in `tests/unit/design-contrast.test.ts`.
-- **Gallery** (DS2): a `/design/` route, built only for preview and development, showing every component in every state, light and dark; screenshot-compared in WebKit and Chromium, with the axe and 44 px checks.
-- **Lint** (DS2, tightened through DS4): outside `src/ui/`, no hand-built button recipes, no arbitrary `text-[NNpx]` sizes, no retired radii. An exception carries a comment with its reason.
+- **Gallery** (live, DS2): `/design/` shows every built component in every state; it has no tab bar and needs no sign-in. `scripts/build-app.mjs` removes it from production builds (`VERCEL_ENV=production`), so it exists locally and on previews only. `tests/e2e/design.spec.ts` checks it in WebKit and Chromium, light and dark: every section present, Arabic samples drawn from the bank, fits the screen, 44 px targets, axe clean, no console errors; each section compared with a committed screenshot (`tests/e2e/design.spec.ts-snapshots/`); keyboard focus and hover on desktop. A deliberate change: `npx playwright test design --update-snapshots`, then look at every changed image before committing.
+- **Style ratchet** (live, DS2, `scripts/design/style-ratchet.mjs`, `npm run style`): outside `src/ui/`, counts arbitrary `text-[NNpx]` sizes, retired radii, `disabled:opacity-*`, hand-built filled buttons and inline `<svg>` per file against `scripts/design/style-baseline.json`. A rise or a new file fails the build; a fall also fails until `npm run style -- --update` locks it in. Started at 215 in 19 files; DS3 and DS4 take it towards zero (the Google mark's `<svg>` stays).
 
 ## 4. Navigation and templates
 Five destinations: Today, Course, Notes (later the Library), Progress, Settings; Review only with a teacher code. New features join a destination as a section: the study calendar and Friends inside Progress, placement inside first run and Course. Templates: **Overview** (Today, Progress, Settings), **List → detail** (Course, Notes), **Focus** (lesson, practice, checkpoint: no navigation, one exit with a confirm), **Gate** (sign-in, first run).

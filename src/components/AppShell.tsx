@@ -28,8 +28,8 @@ function isActive(pathname: string, href: string): boolean {
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname() ?? '/';
   const teacher = useTeacherCode();
-  // Lessons, practice and tests run in focus mode: no tab bar (design brief § 4).
-  if (pathname.startsWith('/lesson') || pathname.startsWith('/practice') || pathname.startsWith('/checkpoint')) return <>{children}</>;
+  // Lessons, practice and tests run in focus mode: no tab bar (design brief § 4). The design gallery has none either.
+  if (pathname.startsWith('/lesson') || pathname.startsWith('/practice') || pathname.startsWith('/checkpoint') || pathname.startsWith('/design')) return <>{children}</>;
 
   const tabs = [...TABS, ...(teacher || pathname.startsWith('/review') ? [REVIEW_TAB] : [])].map((tab) => {
     const active = isActive(pathname, tab.href);

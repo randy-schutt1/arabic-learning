@@ -114,3 +114,64 @@ export function IconChevronDown({ size = 18, className }: IconProps) {
     </svg>
   );
 }
+
+// Added in DS2 for the components (target stroke 1.8)
+
+export function IconStop({ size = 16, className }: IconProps) {
+  return (
+    <svg {...solid(size, className)}>
+      <rect x="6" y="6" width="12" height="12" rx="1.5" />
+    </svg>
+  );
+}
+
+export function IconCheck({ size = 16, className }: IconProps) {
+  return (
+    <svg {...stroke(2.4, size, className)}>
+      <path d="M5 12.5l4.5 4.5L19 7.5" />
+    </svg>
+  );
+}
+
+export function IconCross({ size = 16, className }: IconProps) {
+  return (
+    <svg {...stroke(2.4, size, className)}>
+      <path d="M7 7l10 10M17 7L7 17" />
+    </svg>
+  );
+}
+
+export function IconInfo({ size = 20, className }: IconProps) {
+  return (
+    <svg {...stroke(1.8, size, className)}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v5M12 7.5v.01" />
+    </svg>
+  );
+}
+
+export function IconAlert({ size = 20, className }: IconProps) {
+  return (
+    <svg {...stroke(1.8, size, className)}>
+      <path d="M12 3.5l9.5 16.5h-19z" />
+      <path d="M12 10v4.5M12 17.5v.01" />
+    </svg>
+  );
+}
+
+export function IconChevronLeft({ size = 20, className }: IconProps) {
+  return (
+    <svg {...stroke(1.8, size, className)}>
+      <path d="M15 6l-6 6 6 6" />
+    </svg>
+  );
+}
+
+/** The busy mark in Button and AudioButton. It turns (the one motion besides those in § 1.8), and stands still under reduced motion. */
+export function IconSpinner({ size = 16, className = '' }: IconProps) {
+  return (
+    <svg {...stroke(2.2, size, `animate-spin ${className}`)}>
+      <path d="M12 3a9 9 0 1 1-9 9" />
+    </svg>
+  );
+}

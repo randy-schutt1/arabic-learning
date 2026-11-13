@@ -23,7 +23,8 @@ export function AccountGate({ children }: { children: ReactNode }) {
   useLatestBuild();
   const a = useAccount();
   const pathname = usePathname() ?? '/';
-  if (a.state === 'off' || a.state === 'linked') return <>{children}</>;
+  // The design gallery (/design/, not in production builds) shows components only, no learner data.
+  if (a.state === 'off' || a.state === 'linked' || pathname.startsWith('/design')) return <>{children}</>;
   if (a.state === 'signed-out' && a.lapsed && inFocus(pathname)) return <>{children}</>;
   return (
     <div className="flex min-h-dvh flex-col" data-testid="account" data-state={a.state}>

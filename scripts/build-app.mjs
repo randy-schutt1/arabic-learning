@@ -60,6 +60,10 @@ if (content.status !== 0) process.exit(content.status ?? 1);
 const contrast = spawnSync(process.execPath, [join(ROOT, 'scripts', 'design', 'contrast.mjs'), '--quiet'], { cwd: ROOT, stdio: 'inherit' });
 if (contrast.status !== 0) process.exit(contrast.status ?? 1);
 
+// No new one-off styles outside src/ui (scripts/design/style-ratchet.mjs, DS2).
+const style = spawnSync(process.execPath, [join(ROOT, 'scripts', 'design', 'style-ratchet.mjs')], { cwd: ROOT, stdio: 'inherit' });
+if (style.status !== 0) process.exit(style.status ?? 1);
+
 const next = spawnSync(process.execPath, [join(ROOT, 'node_modules', 'next', 'dist', 'bin', 'next'), 'build'], {
   cwd: ROOT,
   stdio: 'inherit',
@@ -78,6 +82,14 @@ function walk(dir) {
     const full = join(dir, name);
     return statSync(full).isDirectory() ? walk(full) : [full];
   });
+}
+
+// The design gallery (/design/) is for development and previews only: a production build
+// (Vercel sets VERCEL_ENV=production) leaves it out. Its components ship anyway; the page doesn't.
+if (process.env.VERCEL_ENV === 'production') {
+  rmSync(join(OUT, 'design'), { recursive: true, force: true });
+  for (const f of readdirSync(OUT)) if (/^design\./.test(f)) rmSync(join(OUT, f), { force: true });
+  console.log('Production build: the design gallery (/design/) is left out.');
 }
 
 // Principle 7: the export must contain no service worker or offline manifest.

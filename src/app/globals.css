@@ -43,7 +43,7 @@
     --wrong-wash: #33201b;
     --correct-ink: #15130f;
     --wrong-ink: #15130f;
-    --surface-sunk: #110f0c;
+    --surface-sunk: #2c2822;
     --accent-wash: #16302d;
     --mastery-wash: #2b2414;
     --disabled-ink: #6d6961;
@@ -75,19 +75,20 @@
   --font-serif: 'IBM Plex Serif', Georgia, serif;
   --font-arabic: 'Noto Naskh Arabic', 'Geeza Pro', serif;
 
-  /* English type scale (design-system.md § 1.2): text-display … text-caption. rem, so Dynamic Type scales it. */
+  /* English type scale (design-system.md § 1.2): text-display … text-caption. rem, so Dynamic Type scales it.
+     Line heights are unitless ratios, as Tailwind's own sizes are, so inline children (a badge in a title) keep their own. */
   --text-display: 1.875rem;
-  --text-display--line-height: 2.25rem;
+  --text-display--line-height: calc(2.25 / 1.875);
   --text-title: 1.375rem;
-  --text-title--line-height: 1.75rem;
+  --text-title--line-height: calc(1.75 / 1.375);
   --text-heading: 1.0625rem;
-  --text-heading--line-height: 1.5rem;
+  --text-heading--line-height: calc(1.5 / 1.0625);
   --text-body: 1rem;
-  --text-body--line-height: 1.5rem;
+  --text-body--line-height: 1.5;
   --text-small: 0.875rem;
-  --text-small--line-height: 1.25rem;
+  --text-small--line-height: calc(1.25 / 0.875);
   --text-caption: 0.75rem;
-  --text-caption--line-height: 1rem;
+  --text-caption--line-height: calc(1 / 0.75);
 
   /* Arabic scale (§ 1.2), at phone size: text-ar-letter … text-ar-small, and text-quran for Tanzil text only.
      Line height comes from .ar (2), so harakat never clip; these sizes are the ones the app already uses. */

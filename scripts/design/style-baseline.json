@@ -1,0 +1,82 @@
+{
+  "src/app/checkpoint/CheckpointRoute.tsx": {
+    "text-size": 7,
+    "disabled-opacity": 1,
+    "button-recipe": 2
+  },
+  "src/app/lesson/LessonRoute.tsx": {
+    "text-size": 1
+  },
+  "src/app/practice/page.tsx": {
+    "text-size": 1
+  },
+  "src/app/preview/page.tsx": {
+    "text-size": 1
+  },
+  "src/features/account/AccountCard.tsx": {
+    "text-size": 4,
+    "disabled-opacity": 2,
+    "svg": 1
+  },
+  "src/features/account/AccountGate.tsx": {
+    "text-size": 7,
+    "disabled-opacity": 3,
+    "button-recipe": 3
+  },
+  "src/features/audio/SpeakPractice.tsx": {
+    "text-size": 6,
+    "radius": 1,
+    "disabled-opacity": 2,
+    "button-recipe": 2
+  },
+  "src/features/audio/VoicePicker.tsx": {
+    "text-size": 1
+  },
+  "src/features/learner/SettingsCards.tsx": {
+    "text-size": 6,
+    "button-recipe": 2
+  },
+  "src/features/learner/screens.tsx": {
+    "text-size": 24,
+    "radius": 2,
+    "disabled-opacity": 1,
+    "button-recipe": 8
+  },
+  "src/features/lesson/LessonPlayer.tsx": {
+    "text-size": 8,
+    "radius": 1,
+    "disabled-opacity": 2,
+    "button-recipe": 5
+  },
+  "src/features/lesson/Recap.tsx": {
+    "text-size": 6,
+    "radius": 2
+  },
+  "src/features/lesson/parts.tsx": {
+    "text-size": 1
+  },
+  "src/features/review/ItemView.tsx": {
+    "text-size": 11,
+    "radius": 1
+  },
+  "src/features/review/ReviewScreen.tsx": {
+    "text-size": 22,
+    "disabled-opacity": 4,
+    "button-recipe": 5
+  },
+  "src/features/steps/Ar.tsx": {
+    "text-size": 10,
+    "button-recipe": 1
+  },
+  "src/features/steps/Steps.tsx": {
+    "text-size": 14,
+    "radius": 2,
+    "button-recipe": 1
+  },
+  "src/features/teaching/NotesScreen.tsx": {
+    "text-size": 8
+  },
+  "src/features/teaching/Teach.tsx": {
+    "text-size": 23
+  }
+}
