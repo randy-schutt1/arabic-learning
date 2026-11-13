@@ -82,3 +82,17 @@ test('leaving asks first, and the draft preview list links to every pilot', asyn
   await page.getByRole('link', { name: 'Leave' }).click();
   await expect(page.getByRole('heading', { name: 'Draft preview' })).toBeVisible();
 });
+
+test('a match step keeps its two columns level: the tiles of each pair share a row and a height', async ({ page }) => {
+  const lesson = draft.lessons.find((l) => l.id === 'L1.F1.L01')!;
+  const match = lesson.steps.find((s) => s.type === 'match')!;
+  await goToStep(page, lesson.id, match.id);
+  const tiles = page.locator('[data-match-grid] [data-match-id]');
+  const n = await tiles.count();
+  expect(n).toBeGreaterThanOrEqual(4);
+  for (let i = 0; i < n; i += 2) {
+    const [a, b] = [(await tiles.nth(i).boundingBox())!, (await tiles.nth(i + 1).boundingBox())!];
+    expect(Math.abs(a.y - b.y), `row ${i / 2 + 1}: tops`).toBeLessThanOrEqual(1);
+    expect(Math.abs(a.height - b.height), `row ${i / 2 + 1}: heights`).toBeLessThanOrEqual(1);
+  }
+});

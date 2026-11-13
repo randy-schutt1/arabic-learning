@@ -173,9 +173,14 @@ export function MatchStep({ step, showTranslit, result, onResponse }: StepProps)
     <>
       <Prompt step={step} showTranslit={showTranslit} audio={!!result} />
       <p className="mb-3 text-small text-muted">Tap a letter or word, then its partner. Tap again to undo.</p>
-      <div className="grid grid-cols-2 gap-3" dir="rtl">
-        <div className="flex flex-col gap-3">{left.map((l) => cell('l', l.id, l.text))}</div>
-        <div className="flex flex-col gap-3">{right.map((r) => cell('r', r.id, r.text))}</div>
+      {/* One grid, a row per pair of tiles, so both tiles in a row are the same height and the two
+          columns stay level however different their contents are (a letter beside a name). In
+          right-to-left order the first column is on the right. */}
+      <div className="grid grid-cols-2 gap-3" dir="rtl" data-match-grid>
+        {Array.from({ length: Math.max(left.length, right.length) }, (_, i) => [
+          left[i] ? cell('l', left[i].id, left[i].text) : <span key={`l${i}`} />,
+          right[i] ? cell('r', right[i].id, right[i].text) : <span key={`r${i}`} />,
+        ])}
       </div>
       {result && !result.correct ? (
         <ul className="mt-4 space-y-1 text-small" aria-label="Correct pairs">
