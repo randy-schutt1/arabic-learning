@@ -56,6 +56,10 @@ delete env.NEXT_DEPLOYMENT_ID;
 const content = spawnSync(process.execPath, [join(ROOT, 'scripts', 'content', 'build.mjs')], { cwd: ROOT, stdio: 'inherit' });
 if (content.status !== 0) process.exit(content.status ?? 1);
 
+// Design tokens: every colour pairing in use meets WCAG AA in light and dark (scripts/design/contrast.mjs, DS1).
+const contrast = spawnSync(process.execPath, [join(ROOT, 'scripts', 'design', 'contrast.mjs'), '--quiet'], { cwd: ROOT, stdio: 'inherit' });
+if (contrast.status !== 0) process.exit(contrast.status ?? 1);
+
 const next = spawnSync(process.execPath, [join(ROOT, 'node_modules', 'next', 'dist', 'bin', 'next'), 'build'], {
   cwd: ROOT,
   stdio: 'inherit',

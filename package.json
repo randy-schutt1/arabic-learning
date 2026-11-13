@@ -9,6 +9,7 @@
     "serve": "node scripts/serve.mjs",
     "content": "node scripts/content/build.mjs",
     "content:check": "node scripts/content/build.mjs --check",
+    "contrast": "node scripts/design/contrast.mjs",
     "reviews:pull": "node scripts/reviews-pull.mjs",
     "teacher:code": "node scripts/teacher-code.mjs",
     "pretypecheck": "node scripts/content/build.mjs",

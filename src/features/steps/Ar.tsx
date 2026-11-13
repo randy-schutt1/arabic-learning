@@ -6,6 +6,7 @@ import { noAudioMessage, playbackPlan, shortLabel } from '@/features/audio/playb
 import { playText, stopAll } from '@/features/audio/player';
 import { useVoiceChoice } from '@/features/audio/voice-choice';
 import { arabicVoice } from './speech';
+import { IconPlay } from '@/ui/icons';
 
 const SIZES = {
   hero: 'text-[64px] sm:text-[72px]',
@@ -74,9 +75,7 @@ export function AudioButton({ text, quranic = false, recitation, label = 'Play',
           aria-label={`${label}${text?.en ? `: ${text.en}` : ''}`}
           className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-accent text-accent hover:bg-accent hover:text-accent-ink"
         >
-          <svg width={14} height={14} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-            <path d="M8 5v14l11-7z" />
-          </svg>
+          <IconPlay size={14} />
         </button>
         <span className="mt-0.5 max-w-24 text-center text-[11px] leading-tight text-muted" data-audio-source={plan.kind === 'file' ? plan.source : 'device'}>
           {shortLabel(plan)}
@@ -92,9 +91,7 @@ export function AudioButton({ text, quranic = false, recitation, label = 'Play',
         aria-pressed={playing}
         className={`inline-flex items-center gap-2 rounded-full border border-accent text-accent hover:bg-accent hover:text-accent-ink ${big ? 'min-h-14 px-7 text-lg font-medium' : 'min-h-11 px-4 text-sm'}`}
       >
-        <svg width={big ? 22 : 16} height={big ? 22 : 16} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-          <path d="M8 5v14l11-7z" />
-        </svg>
+        <IconPlay size={big ? 22 : 16} />
         {label}
       </button>
       <span className="text-[12px] text-muted" data-audio-source={plan.kind === 'file' ? plan.source : 'device'}>

@@ -6,6 +6,7 @@
 import type { VoiceOption } from '@/content/types';
 import { playUrl } from './player';
 import { setVoiceChoice, useVoiceChoice } from './voice-choice';
+import { IconPlay } from '@/ui/icons';
 
 export function VoicePicker({ voices, sampleNote }: { voices: VoiceOption[]; sampleNote?: string }) {
   const chosen = useVoiceChoice();
@@ -24,9 +25,7 @@ export function VoicePicker({ voices, sampleNote }: { voices: VoiceOption[]; sam
             </button>
             {v.sample ? (
               <button type="button" aria-label={`Hear ${v.label}`} onClick={() => void playUrl(`/${v.sample}`)} className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-accent text-accent hover:bg-accent hover:text-accent-ink">
-                <svg width={14} height={14} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-                  <path d="M8 5v14l11-7z" />
-                </svg>
+                <IconPlay size={14} />
               </button>
             ) : null}
           </div>

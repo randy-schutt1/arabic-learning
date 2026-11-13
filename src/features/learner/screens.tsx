@@ -16,6 +16,7 @@ import type { LessonView, TestView, UnitView } from './view';
 import { FocusList, lessonHref, useLessonPlan } from '@/features/lesson/Recap';
 import { Mixed } from '@/components/Mixed';
 import { SyncLine } from '@/features/account/AccountCard';
+import { IconChevronDown, IconClock, IconLock } from '@/ui/icons';
 
 const GOALS: SettingsRow['dailyGoalMinutes'][] = [10, 15, 20];
 const LEVELS = ['New', 'Introduced', 'Learning', 'Familiar', 'Mastered', 'Retained'];
@@ -293,10 +294,7 @@ function LessonNext({ lessonId }: { lessonId: string }) {
       </ul>
       {lesson.estimatedMinutes ? (
         <p className="mt-3 flex items-center gap-2 text-[15px] text-muted" data-testid="lesson-minutes">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
-            <circle cx="12" cy="12" r="9" />
-            <path d="M12 7v5l3 2" />
-          </svg>
+          <IconClock size={16} />
           About {lesson.estimatedMinutes} minutes
         </p>
       ) : null}
@@ -429,10 +427,7 @@ function PathRow({ x, current, last, showReason }: { x: LessonView; current: boo
     <span aria-hidden className="h-9 w-9 rounded-full border-2 border-accent bg-surface" />
   ) : (
     <span aria-hidden className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-dashed border-line bg-surface text-muted">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-        <rect x="5" y="11" width="14" height="9" rx="2" />
-        <path d="M8 11V8a4 4 0 0 1 8 0v3" />
-      </svg>
+      <IconLock size={14} />
     </span>
   );
   const body = (
@@ -551,9 +546,7 @@ function PathBody() {
                   <span className={`block font-medium ${later && !complete ? 'text-muted' : ''}`}>{u.title}</span>
                   <span className="block text-[14px] text-muted">{summaryNote}</span>
                 </span>
-                <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="shrink-0 text-muted transition-transform group-open:rotate-180">
-                  <path d="M6 9l6 6 6-6" />
-                </svg>
+                <IconChevronDown size={18} className="shrink-0 text-muted transition-transform group-open:rotate-180" />
               </summary>
               <div className="px-4 pb-4">
                 <UnitPath u={u} />

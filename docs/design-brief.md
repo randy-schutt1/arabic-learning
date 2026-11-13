@@ -1,6 +1,8 @@
 # Design Brief — Arabic Learning v0.1
 
-**Status:** draft plan · **Date:** 2026-11-10 · The `frontend-design` skill will be applied when the UI is built (an `apps/` requirement).
+**Status:** tone and direction approved; built since M1 · **Date:** 2026-11-10, updated 2026-11-13 · The `frontend-design` skill will be applied when the UI is built (an `apps/` requirement).
+
+> **Exact values now live in [`design-system.md`](design-system.md)** (approved 2026-11-13): tokens, type scales, radii, components and the checks that enforce them. This brief keeps the *why* and the tone; where the two differ, the design system wins.
 
 ## 1. Direction: "a quiet study desk"
 
@@ -29,8 +31,8 @@ Every pairing must pass WCAG AA. Colour is never the only signal.
 
 | Role | Typeface | Size (phone) | Notes |
 |---|---|---|---|
-| Arabic: study text | **Noto Naskh Arabic** (OFL, self-hosted) | 34–44 px for a single word, 26–30 px for sentences | Clear letterforms; harakat render reliably; line-height ≥ 1.9 |
-| Arabic: Qur'anic text | **Amiri Quran** (OFL, self-hosted) | 30–36 px | Used only for Tanzil text in Qur'an Bridge steps |
+| Arabic: study text | **Noto Naskh Arabic** (OFL, self-hosted) | 64–72 px for a single word, 28–30 px for sentences (raised from 34–44 with the pilot layout; see design-system § 1.2) | Clear letterforms; harakat render reliably; line-height ≥ 1.9 |
+| Arabic: Qur'anic text | **Amiri Quran** (OFL, self-hosted) | 30–36 px | Used only for Tanzil text in Qur'an Bridge steps. Not loaded yet: arrives with the Qur'an Bridge lesson (design-system DS5) |
 | Latin: UI and English | **IBM Plex Sans** (OFL) | 15–17 px | Neutral, legible, with a slight technical precision |
 | Latin: headings | **IBM Plex Serif** | 20–28 px | Gives the study-desk tone |
 | Transliteration | Plex Sans Italic | 15 px, `muted` | Only where the curriculum allows it |
@@ -39,13 +41,13 @@ Every Arabic run gets `lang="ar" dir="rtl"`. The app is never mirrored as a whol
 
 ## 4. Layout and navigation
 
-- **Phone first (375 px).** A bottom tab bar with **Today · Path · Progress · Settings**, and **Review** added only in teacher mode.
+- **Phone first (375 px).** A bottom tab bar with **Today · Course · Notes · Progress · Settings** (Notes added in M7b; Path renamed Course in Course 1 M1), and **Review** added only in teacher mode. New features join one of these five as a section, not a new tab (design-system § 4).
 - **Lesson player:**
   - A full-screen focus mode with no tab bar.
   - A thin progress bar at the top and a close (×) button that asks for confirmation.
   - The step canvas sits in the centre.
   - A fixed **bottom action bar** holds "Check" / "Continue". Feedback slides up into this bar: correct or wrong, the message, the correct answer, and a ▶ audio button.
-- **Path:** a vertical list of units, each expanding into lesson rows. Each row shows its state icon, title and a small mastery meter. Lock reasons are written out in words.
+- **Course** (was Path): a vertical list of units, each expanding into lesson rows. Each row shows its state icon, title and a small mastery meter. Lock reasons are written out in words.
 - **Tablet and desktop:** the content column is centred with a maximum width of about 640 px, and the tab bar becomes a left rail at 1024 px and above.
 
 ## 5. Components and density

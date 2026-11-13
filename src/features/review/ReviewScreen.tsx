@@ -155,7 +155,7 @@ function DecisionForm({ item, decided, onSave }: { item: ReviewItem; decided?: D
                 Approve with these edits
               </button>
             ) : (
-              <button type="button" data-action="save-return" disabled={saving || !note.trim()} onClick={() => void save('return')} className="min-h-12 rounded-xl bg-wrong text-[15px] font-medium text-white disabled:opacity-40">
+              <button type="button" data-action="save-return" disabled={saving || !note.trim()} onClick={() => void save('return')} className="min-h-12 rounded-xl bg-wrong text-[15px] font-medium text-wrong-ink disabled:opacity-40">
                 Return it
               </button>
             )}

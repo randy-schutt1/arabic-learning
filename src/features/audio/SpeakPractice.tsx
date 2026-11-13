@@ -107,7 +107,7 @@ export function SpeakPractice({ model, respond = false }: { model?: ArabicText; 
           <div className="flex flex-col items-center gap-1">
             <span className="text-[13px] font-medium text-muted">You</span>
             {phase === 'recording' ? (
-              <button type="button" data-rec="stop" onClick={() => void stop()} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-wrong px-5 text-sm font-medium text-white">
+              <button type="button" data-rec="stop" onClick={() => void stop()} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-wrong px-5 text-sm font-medium text-wrong-ink">
                 <span aria-hidden className="h-3 w-3 rounded-sm bg-white" />
                 Stop
               </button>

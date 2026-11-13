@@ -17,6 +17,7 @@ import { SELF_SUBMITTING, STEP_COMPONENTS } from '@/features/steps/Steps';
 import { advance, firstTryScore, progress, replayQueue, startQueue, type Queue, type RunEntry } from './queue';
 import type { LessonSink } from './sink';
 import { PartStrip, partOf, withWarmup } from './parts';
+import { IconClose } from '@/ui/icons';
 
 type Phase = 'loading' | 'answer' | 'feedback' | 'done';
 
@@ -204,9 +205,7 @@ export function LessonPlayer({
     <div data-hold-updates className="mx-auto flex min-h-dvh max-w-[640px] flex-col">
       <header className="sticky top-0 z-10 flex items-center gap-3 bg-paper/95 px-2 pb-2 pt-[max(env(safe-area-inset-top),0.5rem)] backdrop-blur">
         <button type="button" aria-label={test ? 'Leave test' : 'Leave lesson'} onClick={() => leave.current?.showModal()} className="flex h-11 w-11 items-center justify-center rounded-full text-muted hover:text-ink">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
+          <IconClose size={22} />
         </button>
         <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-line" role="progressbar" aria-label={test ? 'Test progress' : 'Lesson progress'} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress(queue) * 100)}>
           <div className="h-full rounded-full bg-accent transition-[width] duration-200" style={{ width: `${progress(queue) * 100}%` }} />
@@ -246,7 +245,7 @@ export function LessonPlayer({
         <div className="mx-auto max-w-[640px] px-4 pt-4">
           {phase === 'feedback' && result ? (
             <div role="status" className="mb-3 flex items-start gap-3">
-              <span aria-hidden className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-white ${result.correct ? 'bg-correct' : 'bg-wrong'}`}>
+              <span aria-hidden className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${result.correct ? 'bg-correct text-correct-ink' : 'bg-wrong text-wrong-ink'}`}>
                 {result.correct ? '✓' : '✕'}
               </span>
               <div>

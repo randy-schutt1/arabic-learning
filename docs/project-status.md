@@ -2,7 +2,12 @@
 
 **Current phase:** live at https://arabic-learning-three.vercel.app. **The review gate is suspended (owner, 2026-11-12):** every written lesson is open to the learners, the owner and his wife, who report problems themselves. 30 lessons live: all of Foundations (F1–F4), and all six Unit 1 lessons. Review still works but is optional. **F4 (L01–L04) is live** (2026-11-12), and **the Foundations checkpoint is live** (deployed 2026-11-12): passing it opens Unit 1. **Unit 1 L01–L04 and L06 are live** (batch 6, deployed 2026-11-12), so Unit 1 has all six lessons. Next: the Qur'an Bridge 1 lesson and the Unit 1 test, then sync (M8b)
 **Overall status:** plan approved 2026-11-10; building. **Course 1 upgrades** (owner's brief, 2026-11-12) under way: Milestone 1 built and checked locally on branch `course1-m1-resume-path`, not merged or deployed
-**Last updated:** 2026-11-12
+**Last updated:** 2026-11-13
+
+## Design system (owner's master instruction, approved 2026-11-13)
+`docs/design-package.md` (audit and plan) and `docs/design-system.md` (governs). Milestones DS1–DS5 move every screen onto one component layer in `src/ui/`; each is a branch, merged and deployed only at the owner's yes.
+- **DS1 foundations, built and checked locally** on `design-ds1-foundations` (stacked on `course1-m4-google-sync`): colour and type tokens, the build's contrast check, the dark-mode badge fix, the icon set. Not merged or deployed.
+- **Next: DS2**, the core components in `src/ui/` and the `/design/` gallery with its screenshot test.
 
 ## Course 1 upgrades (owner's brief, 2026-11-12)
 Order: (1) lesson resume, (2) an actionable exit check, (3) the pilot phone layout on F1.L01 and F2.L01 — together **Milestone 1**; then (4) Google sign-in and individual sync, (5) finish Greetings & Introductions (the Qur'an Bridge lesson and the Unit 1 test), (6) placement and partial test-out, (7) the Library and study calendar, (8) private Friends progress. Merging, deploying, any migration on the shared Supabase project and any live provider setting each need the owner's yes at the time.

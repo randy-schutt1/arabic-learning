@@ -109,7 +109,7 @@ export function LessonRecap({ lesson, mode, score, round = 0 }: { lesson: Lesson
         <Mixed text={mode === 'lesson' ? lesson.title.en : mode === 'practice' ? `Practice · ${lesson.title.en}` : `Recheck · ${lesson.title.en}`} />
       </p>
       <div className="mt-2 flex items-start gap-3">
-        <span aria-hidden className={`mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-lg text-white ${r.ready ? 'bg-correct' : 'bg-accent'}`}>
+        <span aria-hidden className={`mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-lg ${r.ready ? 'bg-correct text-correct-ink' : 'bg-accent text-accent-ink'}`}>
           {r.ready ? '✓' : '→'}
         </span>
         <h1 className="font-serif text-3xl font-semibold leading-tight">{r.ready ? 'Ready for the next lesson' : 'Not ready to move on yet'}</h1>
