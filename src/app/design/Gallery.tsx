@@ -1,15 +1,19 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { approvedBundle } from '@/content/source';
 import {
+  ActionBar,
   ArabicText,
   AudioButton,
   Banner,
   Button,
   ButtonLink,
   Card,
+  ChoiceTile,
+  Dialog,
   EmptyState,
+  FeedbackSheet,
   IconAlert,
   IconButton,
   IconCheck,
@@ -35,6 +39,7 @@ import {
   SkeletonStep,
   Skeleton,
   StatusPill,
+  TileGap,
   type ArabicSize,
   type Status,
 } from '@/ui';
@@ -100,6 +105,7 @@ function Specimen({ name, children }: { name: string; children: ReactNode }) {
 
 export function Gallery() {
   const noop = () => undefined;
+  const [dialog, setDialog] = useState(false);
   return (
     <main className="mx-auto w-full max-w-[640px] px-4 pb-16 pt-6">
       <PageHeader lead="Every component in every state, in this device's light or dark setting. Built from docs/design-system.md; not part of the learner app.">Design system</PageHeader>
@@ -201,7 +207,7 @@ export function Gallery() {
         </Specimen>
       </Section>
 
-      <Section id="audio" title="Audio button" note="Every playable button carries its source, on one line.">
+      <Section id="audio" title="Audio button" note="Every playable button carries its source in one wording: one line under lg, two at most under sm.">
         <div className="space-y-5">
           <Specimen name="lg: idle · loading · playing">
             <AudioButton source="Generated voice · not yet reviewed" onPress={noop} />
@@ -212,12 +218,152 @@ export function Gallery() {
             <AudioButton state="held" onPress={noop} />
             <AudioButton state="unavailable" unavailableText="No Arabic voice on this device" />
           </Specimen>
+          <Specimen name="sm: the same wording, in two lines at most">
+            <AudioButton size="sm" meaning="a student" source="Generated voice · not yet reviewed" onPress={noop} />
+          </Specimen>
           <Specimen name="sm: idle · playing · held">
             <AudioButton size="sm" meaning="a student" source="Device voice" onPress={noop} />
             <AudioButton size="sm" state="playing" meaning="a student" source="Recorded · reviewed" onPress={noop} />
             <AudioButton size="sm" state="held" meaning="a student" onPress={noop} />
           </Specimen>
         </div>
+      </Section>
+
+      <Section id="choice" title="Choice tile" note="Every answer the learner taps. After Check a mark is drawn as well as the colour.">
+        <div className="space-y-5">
+          <Specimen name="answer: idle · selected">
+            <div className="grid w-full grid-cols-3 gap-3">
+              <ChoiceTile onClick={noop}>
+                <ArabicText size="large">{SAMPLE.letter}</ArabicText>
+              </ChoiceTile>
+              <ChoiceTile state="selected" onClick={noop}>
+                <ArabicText size="large">{SAMPLE.letter}</ArabicText>
+              </ChoiceTile>
+              <ChoiceTile disabled>
+                <ArabicText size="large">{SAMPLE.letter}</ArabicText>
+              </ChoiceTile>
+            </div>
+          </Specimen>
+          <Specimen name="after Check: correct · wrong · revealed">
+            <div className="grid w-full grid-cols-3 gap-3">
+              <ChoiceTile state="correct" disabled>
+                <ArabicText size="large">{SAMPLE.letter}</ArabicText>
+              </ChoiceTile>
+              <ChoiceTile state="wrong" disabled>
+                <ArabicText size="large">{SAMPLE.letter}</ArabicText>
+              </ChoiceTile>
+              <ChoiceTile state="revealed" disabled>
+                <ArabicText size="large">{SAMPLE.letter}</ArabicText>
+              </ChoiceTile>
+            </div>
+          </Specimen>
+          <Specimen name="answer, English: idle · selected · with a pair number">
+            <div className="flex w-full flex-col gap-3">
+              <ChoiceTile align="start" onClick={noop}>
+                <span className="text-heading">a student</span>
+              </ChoiceTile>
+              <ChoiceTile align="start" state="selected" onClick={noop}>
+                <span className="text-heading">a student</span>
+              </ChoiceTile>
+              <ChoiceTile badge="1" onClick={noop}>
+                <ArabicText size="small">{SAMPLE.word}</ArabicText>
+              </ChoiceTile>
+            </div>
+          </Specimen>
+          <Specimen name="word: idle · placed · gap · correct · wrong">
+            <div dir="rtl" className="flex flex-wrap gap-3 px-2 pt-2">
+              <ChoiceTile size="word" onClick={noop}>
+                <ArabicText size="small">{SAMPLE.word}</ArabicText>
+              </ChoiceTile>
+              <ChoiceTile size="word" state="selected" onClick={noop}>
+                <ArabicText size="small">{SAMPLE.word}</ArabicText>
+              </ChoiceTile>
+              <TileGap />
+              <ChoiceTile size="word" state="correct" disabled>
+                <ArabicText size="small">{SAMPLE.word}</ArabicText>
+              </ChoiceTile>
+              <ChoiceTile size="word" state="wrong" disabled>
+                <ArabicText size="small">{SAMPLE.word}</ArabicText>
+              </ChoiceTile>
+            </div>
+          </Specimen>
+        </div>
+      </Section>
+
+      <Section id="feedback" title="Action bar and feedback" note="Fixed to the bottom of the lesson; drawn in place here. After Check it is the one raised layer.">
+        <div className="space-y-5">
+          <Specimen name="idle: ready to check · nothing chosen yet">
+            <div className="w-full overflow-hidden rounded-xl border border-line">
+              <ActionBar docked={false}>
+                <Button size="lg" block onClick={noop}>
+                  Check
+                </Button>
+              </ActionBar>
+            </div>
+            <div className="w-full overflow-hidden rounded-xl border border-line">
+              <ActionBar docked={false}>
+                <Button size="lg" block disabled>
+                  Check
+                </Button>
+              </ActionBar>
+            </div>
+          </Specimen>
+          <Specimen name="correct · wrong (with the answer) · info (self-rated)">
+            <div className="w-full overflow-hidden rounded-xl border border-line">
+              <ActionBar tone="correct" docked={false}>
+                <FeedbackSheet tone="correct" title="Correct." />
+                <Button size="lg" block onClick={noop}>
+                  Continue
+                </Button>
+              </ActionBar>
+            </div>
+            <div className="w-full overflow-hidden rounded-xl border border-line">
+              <ActionBar tone="wrong" docked={false}>
+                <FeedbackSheet tone="wrong" title="Not quite. Here is the answer:">
+                  <div className="flex items-center gap-3">
+                    <ArabicText size="medium">{SAMPLE.word}</ArabicText>
+                    <AudioButton size="sm" meaning="a student" source="Generated voice · not yet reviewed" onPress={noop} />
+                  </div>
+                </FeedbackSheet>
+                <Button size="lg" block onClick={noop}>
+                  Continue
+                </Button>
+              </ActionBar>
+            </div>
+            <div className="w-full overflow-hidden rounded-xl border border-line">
+              <ActionBar tone="info" docked={false}>
+                <FeedbackSheet tone="info" title="Noted." />
+                <Button size="lg" block onClick={noop}>
+                  Continue
+                </Button>
+              </ActionBar>
+            </div>
+          </Specimen>
+        </div>
+      </Section>
+
+      <Section id="dialog" title="Dialog" note="A native modal dialog: focus stays inside, Escape closes it. The safe choice comes first.">
+        <Specimen name="confirm">
+          <Button variant="secondary" onClick={() => setDialog(true)}>
+            Open the leave dialog
+          </Button>
+          <Dialog
+            open={dialog}
+            onClose={() => setDialog(false)}
+            label="Leave lesson"
+            heading="Leave this lesson?"
+            actions={
+              <>
+                <Button variant="secondary" onClick={() => setDialog(false)}>
+                  Stay
+                </Button>
+                <Button onClick={() => setDialog(false)}>Leave</Button>
+              </>
+            }
+          >
+            Your answers so far are saved. You can pick up where you left off.
+          </Dialog>
+        </Specimen>
       </Section>
 
       <Section id="status" title="Status pill">

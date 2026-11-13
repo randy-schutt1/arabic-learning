@@ -45,8 +45,8 @@ export const PAIRS = [
   // UI parts
   { fg: 'accent', bg: 'paper', min: UI, use: 'focus ring, selected border' },
   { fg: 'accent', bg: 'surface', min: UI, use: 'focus ring, selected border on cards' },
-  { fg: 'correct', bg: 'correct-wash', min: UI, use: 'correct tile border' },
-  { fg: 'wrong', bg: 'wrong-wash', min: UI, use: 'wrong tile border' },
+  { fg: 'correct', bg: 'correct-wash', min: UI, use: 'correct tile border and its ✓ mark' },
+  { fg: 'wrong', bg: 'wrong-wash', min: UI, use: 'wrong tile border and its ✕ mark' },
   { fg: 'correct-ink', bg: 'correct', min: UI, use: 'check mark in the correct badge' },
   { fg: 'wrong-ink', bg: 'wrong', min: UI, use: 'cross in the wrong badge' },
   { fg: 'mastery', bg: 'surface', min: UI, use: 'mastered gold stroke' },

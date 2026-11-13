@@ -2,28 +2,29 @@
 
 import { useEffect, useState } from 'react';
 import type { ArabicText, Clip } from '@/content/types';
-import { noAudioMessage, playbackPlan, shortLabel } from '@/features/audio/playback';
+import { noAudioMessage, playbackPlan } from '@/features/audio/playback';
 import { playText, stopAll } from '@/features/audio/player';
 import { useVoiceChoice } from '@/features/audio/voice-choice';
+import { AudioButton as AudioLook, SourceLabel, type AudioState } from '@/ui/AudioButton';
+import { cx } from '@/ui/cx';
 import { arabicVoice } from './speech';
-import { IconPlay } from '@/ui/icons';
 
 const SIZES = {
-  hero: 'text-[64px] sm:text-[72px]',
-  large: 'text-[40px] sm:text-[44px]',
-  medium: 'text-[28px] sm:text-[30px]',
-  small: 'text-[22px]',
+  hero: 'text-ar-hero sm:text-ar-hero-wide',
+  large: 'text-ar-large sm:text-ar-large-wide',
+  medium: 'text-ar-medium sm:text-ar-medium-wide',
+  small: 'text-ar-small',
 } as const;
 
-/** Arabic, right to left, with harakat room; optionally on the copybook baseline, with transliteration under it. */
+/** Arabic, right to left, with harakat room (.ar); optionally on the copybook baseline, with transliteration under it. */
 export function Ar({ text, size = 'medium', rule = false, translit = false, className = '' }: { text: ArabicText | string; size?: keyof typeof SIZES; rule?: boolean; translit?: boolean; className?: string }) {
   const t = typeof text === 'string' ? { ar: text, en: '' } : text;
   return (
-    <span className={`inline-flex flex-col items-center ${className}`}>
-      <span lang="ar" dir="rtl" className={`ar ${SIZES[size]} ${rule ? 'copybook' : ''}`}>
+    <span className={cx('inline-flex flex-col items-center', className)}>
+      <span lang="ar" dir="rtl" className={cx('ar', SIZES[size], rule && 'copybook')}>
         {t.ar}
       </span>
-      {translit && t.translit ? <span className="-mt-1 text-[15px] italic text-muted">{t.translit}</span> : null}
+      {translit && t.translit ? <span className="-mt-1 text-small italic text-muted">{t.translit}</span> : null}
     </span>
   );
 }
@@ -41,11 +42,17 @@ export function useArabicVoice(): SpeechSynthesisVoice | null | undefined {
   return voice;
 }
 
+type AudioInput = { text?: ArabicText | null; quranic?: boolean; recitation?: Clip };
+
+/** What src/ui's AudioButton needs for one text: 'pending' while the device voice is still being looked for, null when there is nothing to say. */
+type Audio = 'pending' | null | { state: AudioState; source?: string; sourceKind?: string; unavailableText?: string; onPress?: () => void };
+
 /**
  * Plays Arabic by the chain in features/audio/playback.ts: the clip file, else the device's Arabic
- * voice, else it says there is none. The label under the button names the source actually used.
+ * voice, else it says there is none. The source label names the source actually used. While a
+ * clip plays the button says Stop, and pressing it stops.
  */
-export function AudioButton({ text, quranic = false, recitation, label = 'Play', big = false, compact = false }: { text?: ArabicText | null; quranic?: boolean; recitation?: Clip; label?: string; big?: boolean; compact?: boolean }) {
+export function useAudio({ text, quranic = false, recitation }: AudioInput): Audio {
   const voice = useArabicVoice();
   const [failed, setFailed] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -53,50 +60,46 @@ export function AudioButton({ text, quranic = false, recitation, label = 'Play',
   const plan = playbackPlan({ text, voice: chosenVoice, quranic, recitation, deviceVoice: !!voice, fileFailed: failed });
   useEffect(() => () => stopAll(), []);
   // Still finding out whether the device has an Arabic voice, and nothing else can play.
-  if (plan.kind !== 'file' && voice === undefined && !quranic) return <span className={`inline-block ${big ? 'h-14 w-40' : 'h-11 w-24'}`} aria-hidden />;
+  if (plan.kind !== 'file' && voice === undefined && !quranic) return 'pending';
   if (plan.kind === 'none') {
     const message = noAudioMessage(plan.reason);
-    return message ? <span className="text-sm text-muted" data-audio-source="none">{message}</span> : null;
+    return message ? { state: 'unavailable', unavailableText: message } : null;
   }
-  const play = async () => {
+  const onPress = async () => {
+    if (playing) {
+      stopAll();
+      setPlaying(false);
+      return;
+    }
     setPlaying(true);
     await playText({ text, voice: chosenVoice, quranic, recitation, deviceVoice: !!voice, fileFailed: failed }, 1, (used) => {
       if (plan.kind === 'file' && used.kind !== 'file') setFailed(true);
     });
     setPlaying(false);
   };
-  if (compact) {
-    return (
-      <span className="inline-flex shrink-0 flex-col items-center">
-        <button
-          type="button"
-          onClick={() => void play()}
-          aria-pressed={playing}
-          aria-label={`${label}${text?.en ? `: ${text.en}` : ''}`}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-accent text-accent hover:bg-accent hover:text-accent-ink"
-        >
-          <IconPlay size={14} />
-        </button>
-        <span className="mt-0.5 max-w-24 text-center text-[11px] leading-tight text-muted" data-audio-source={plan.kind === 'file' ? plan.source : 'device'}>
-          {shortLabel(plan)}
-        </span>
-      </span>
-    );
-  }
-  return (
-    <span className="inline-flex flex-col items-center gap-1">
-      <button
-        type="button"
-        onClick={() => void play()}
-        aria-pressed={playing}
-        className={`inline-flex items-center gap-2 rounded-full border border-accent text-accent hover:bg-accent hover:text-accent-ink ${big ? 'min-h-14 px-7 text-lg font-medium' : 'min-h-11 px-4 text-sm'}`}
-      >
-        <IconPlay size={big ? 22 : 16} />
-        {label}
-      </button>
-      <span className="text-[12px] text-muted" data-audio-source={plan.kind === 'file' ? plan.source : 'device'}>
-        {plan.label}
-      </span>
-    </span>
-  );
+  return { state: playing ? 'playing' : 'idle', source: plan.label, sourceKind: plan.kind === 'file' ? plan.source : 'device', onPress: () => void onPress() };
+}
+
+/**
+ * The one Play family (design-system § 2): `lg` (labelled, under the word a step is about) or `sm`
+ * (44 px round, beside Arabic in a row). Both carry the source label in the same wording.
+ */
+export function AudioButton({ text, quranic, recitation, label = 'Play', size = 'lg' }: AudioInput & { label?: string; size?: 'lg' | 'sm' }) {
+  const a = useAudio({ text, quranic, recitation });
+  if (a === 'pending') return <span className={cx('inline-block', size === 'lg' ? 'h-20 w-32' : 'h-11 w-11')} aria-hidden />;
+  if (!a) return null;
+  return <AudioLook size={size} label={label} meaning={text?.en || undefined} {...a} />;
+}
+
+/** The source label on its own, for a layout that places it apart from its button (dialogue lines). */
+export function AudioSource({ audio }: { audio: Audio }) {
+  if (!audio || audio === 'pending' || !audio.source) return null;
+  return <SourceLabel source={audio.sourceKind}>{audio.source}</SourceLabel>;
+}
+
+/** A small Play with no label under it; its label is placed by the caller with AudioSource. */
+export function BareAudioButton({ audio, meaning }: { audio: Audio; meaning?: string }) {
+  if (audio === 'pending') return <span className="inline-block h-11 w-11" aria-hidden />;
+  if (!audio) return null;
+  return <AudioLook size="sm" meaning={meaning} {...audio} source={undefined} />;
 }

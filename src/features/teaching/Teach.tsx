@@ -25,7 +25,7 @@ function Said({ t, big = false, showTranslit }: { t: ArabicText; big?: boolean; 
   return (
     <div className="flex flex-col items-center gap-3">
       <Ar text={t} size={big ? 'hero' : 'large'} rule={big} translit={showTranslit} />
-      {isSpeakable(t) ? <AudioButton text={t} big={big} /> : null}
+      {isSpeakable(t) ? <AudioButton text={t} /> : null}
     </div>
   );
 }
@@ -104,7 +104,7 @@ export function WordCard({ item, showTranslit }: { item: BankItem; showTranslit:
             <span className="min-w-0 text-[16px]">{item.feminine.en}</span>
             <span className="flex min-w-0 flex-wrap items-center justify-end gap-3">
               <Ar text={item.feminine} size="medium" translit={showTranslit} />
-              {isSpeakable(item.feminine) ? <AudioButton text={item.feminine} compact /> : null}
+              {isSpeakable(item.feminine) ? <AudioButton text={item.feminine} size="sm" /> : null}
             </span>
           </div>
         </div>
@@ -114,7 +114,7 @@ export function WordCard({ item, showTranslit }: { item: BankItem; showTranslit:
           <span className="min-w-0 text-[15px] text-muted">Plural</span>
           <span className="flex shrink-0 items-center gap-3">
             <Ar text={item.plural} size="medium" translit={showTranslit} />
-            {isSpeakable(item.plural) ? <AudioButton text={item.plural} compact /> : null}
+            {isSpeakable(item.plural) ? <AudioButton text={item.plural} size="sm" /> : null}
           </span>
         </div>
       ) : null}
@@ -145,7 +145,7 @@ function Cell({ c }: { c: string | ArabicText }) {
   return (
     <span className="inline-flex flex-col items-center gap-1">
       <Ar text={c} size="small" />
-      {isSpeakable(c) ? <AudioButton text={c} compact /> : null}
+      {isSpeakable(c) ? <AudioButton text={c} size="sm" /> : null}
     </span>
   );
 }
@@ -259,7 +259,7 @@ export function LessonSummary({ lesson, heading = 'You can now' }: { lesson: Pic
                     ) : t?.ar ? (
                       <Ar text={t} size="small" />
                     ) : null}
-                    {t && isSpeakable(t) ? <AudioButton text={t} compact /> : null}
+                    {t && isSpeakable(t) ? <AudioButton text={t} size="sm" /> : null}
                   </span>
                 </li>
               );

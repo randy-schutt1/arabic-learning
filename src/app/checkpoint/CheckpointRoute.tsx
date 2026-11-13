@@ -4,7 +4,6 @@
 // Before: what it covers and the pass marks. During: the player in test mode (no feedback, no
 // repeats; leaving keeps the attempt). After: the result by area, and what opens or what to do next.
 
-import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useMemo, useState } from 'react';
 import { approvedBundle } from '@/content/source';
@@ -16,6 +15,9 @@ import { deviceStore, useLearner } from '@/features/learner/LearnerProvider';
 import { BankProvider } from '@/features/teaching/bank';
 import { finishAttempt, prepareAttempt, type PreparedAttempt } from '@/services/assessment';
 import { StorageError } from '@/storage/db';
+import { Banner } from '@/ui/Banner';
+import { Button, ButtonLink } from '@/ui/Button';
+import { IconCheck, IconCross } from '@/ui/icons';
 
 /** Learner-facing names of the Foundations checkpoint's areas (curriculum 05 § 4.3). */
 const AREA: Record<string, { name: string; tip: string }> = {
@@ -94,9 +96,9 @@ export function CheckpointRoute() {
   const floors = a.passRule?.areaFloors ?? {};
   return (
     <main data-hold-updates className="mx-auto max-w-[640px] px-4 pb-10 pt-10">
-      <h1 className="font-serif text-3xl font-semibold">{test.title}</h1>
-      {test.intro ? <p className="mt-3 text-[17px]">{test.intro}</p> : null}
-      <ul className="mt-5 space-y-2 text-[16px]">
+      <h1 className="font-serif text-display font-semibold">{test.title}</h1>
+      {test.intro ? <p className="mt-3 text-heading">{test.intro}</p> : null}
+      <ul className="mt-5 space-y-2 text-body">
         <li>
           {test.items} questions, about {Math.max(5, Math.round((test.items * 18) / 60))} minutes.
         </li>
@@ -105,16 +107,16 @@ export function CheckpointRoute() {
         <li>If you don&rsquo;t pass, you can try again the next day, after some practice.</li>
       </ul>
       {error ? (
-        <p role="alert" className="mt-5 rounded-xl border border-wrong bg-wrong-wash p-3 text-[15px]">
+        <Banner tone="error" className="mt-5">
           {error}
-        </p>
+        </Banner>
       ) : null}
-      <button type="button" onClick={() => void begin()} disabled={busy} className="mt-8 min-h-14 w-full rounded-xl bg-accent font-medium text-accent-ink disabled:opacity-50">
+      <Button size="lg" block busy={busy} onClick={() => void begin()} className="mt-8">
         {state.status === 'in_progress' ? 'Carry on' : 'Start'}
-      </button>
-      <Link href="/" className="mt-3 inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-line">
+      </Button>
+      <ButtonLink href="/" variant="secondary" block className="mt-3">
         Not now
-      </Link>
+      </ButtonLink>
     </main>
   );
 }
@@ -124,8 +126,8 @@ function Result({ a, passed, overall, byArea, retakeAt }: { a: ContentAssessment
   const short = Object.entries(floors).filter(([k, v]) => (byArea[k] ?? 0) < v);
   return (
     <main className="mx-auto max-w-[640px] px-4 pb-10 pt-10" data-test-result={passed ? 'passed' : 'not-passed'}>
-      <h1 className="font-serif text-3xl font-semibold">{passed ? 'Passed' : 'Not yet'}</h1>
-      <p className="mt-3 text-[17px]">
+      <h1 className="font-serif text-display font-semibold">{passed ? 'Passed' : 'Not yet'}</h1>
+      <p className="mt-3 text-heading">
         {a.title?.en ?? 'Test'}: {pct(overall)} overall.{' '}
         {passed ? 'Well done. The next unit is open.' : retakeAt ? `You can try again from ${when(retakeAt)}.` : ''}
       </p>
@@ -137,10 +139,11 @@ function Result({ a, passed, overall, byArea, retakeAt }: { a: ContentAssessment
             <li key={k} data-area={k} className="flex items-center justify-between gap-3 rounded-xl border border-line bg-surface px-4 py-3">
               <span className="min-w-0">
                 <span className="block font-medium">{AREA[k]?.name ?? k}</span>
-                <span className="block text-[14px] text-muted">Needed {pct(min)}</span>
+                <span className="block text-small text-muted">Needed {pct(min)}</span>
               </span>
-              <span className={`shrink-0 font-semibold ${ok ? 'text-correct' : 'text-wrong'}`}>
-                {pct(got)} {ok ? '✓' : '✕'}
+              <span className={`inline-flex shrink-0 items-center gap-1.5 font-semibold ${ok ? 'text-correct' : 'text-wrong'}`}>
+                {pct(got)} {ok ? <IconCheck size={16} /> : <IconCross size={16} />}
+                <span className="sr-only">{ok ? '(enough)' : '(not enough)'}</span>
               </span>
             </li>
           );
@@ -148,17 +151,17 @@ function Result({ a, passed, overall, byArea, retakeAt }: { a: ContentAssessment
       </ul>
       {!passed && short.length ? (
         <div className="mt-6">
-          <h2 className="font-serif text-xl font-semibold">What to practise</h2>
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-[16px]">
+          <h2 className="font-serif text-title font-semibold">What to practise</h2>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-body">
             {short.map(([k]) => (
               <li key={k}>{AREA[k]?.tip ?? 'Practise this area.'}</li>
             ))}
           </ul>
         </div>
       ) : null}
-      <Link href="/" className="mt-8 inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-accent font-medium text-accent-ink">
+      <ButtonLink href="/" size="lg" block className="mt-8">
         Done
-      </Link>
+      </ButtonLink>
     </main>
   );
 }
@@ -166,10 +169,10 @@ function Result({ a, passed, overall, byArea, retakeAt }: { a: ContentAssessment
 function Notice({ text, href }: { text: string; href: string }) {
   return (
     <main className="mx-auto max-w-[640px] px-4 pt-10">
-      <p className="text-[17px]">{text}</p>
-      <Link href={href} className="mt-6 inline-flex min-h-12 items-center rounded-xl border border-line px-5">
+      <p className="text-heading">{text}</p>
+      <ButtonLink href={href} variant="secondary" className="mt-6">
         Back
-      </Link>
+      </ButtonLink>
     </main>
   );
 }

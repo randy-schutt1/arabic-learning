@@ -7,7 +7,6 @@
 // run, and every new item Familiar. Nothing here decides progress; it reads the saved answers
 // again (learner.refresh) and says what they show.
 
-import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { approvedBundle } from '@/content/source';
 import type { BankItem, Lesson } from '@/content/types';
@@ -18,6 +17,9 @@ import { useBank } from '@/features/teaching/bank';
 import { LessonSummary } from '@/features/teaching/Teach';
 import { Ar } from '@/features/steps/Ar';
 import { Mixed } from '@/components/Mixed';
+import { ButtonLink } from '@/ui/Button';
+import { Card } from '@/ui/Card';
+import { IconCheck, IconChevronLeft } from '@/ui/icons';
 
 export type RecapMode = 'lesson' | 'practice' | 'recheck';
 
@@ -48,7 +50,7 @@ export function FocusList({ lesson, objectives, items }: { lesson: Lesson; objec
       {skills.length ? (
         <ul className="space-y-2">
           {skills.map((o) => (
-            <li key={o.id} className="flex gap-2 text-[17px]" data-focus-objective={o.id}>
+            <li key={o.id} className="flex gap-2 text-heading" data-focus-objective={o.id}>
               <span aria-hidden className="mt-[5px] h-4 w-4 shrink-0 rounded-full border-2 border-accent" />
               <span>
                 <Mixed text={plain(o.canDo)} />
@@ -62,13 +64,13 @@ export function FocusList({ lesson, objectives, items }: { lesson: Lesson; objec
           {shown.map((it) => (
             <li key={it.id} className="flex min-h-12 items-center gap-2 rounded-xl border border-line bg-paper px-3" data-focus-item={it.id}>
               {it.kind === 'sound' ? (
-                <span lang="ar" dir="rtl" className="ar text-[28px] leading-none">
+                <span lang="ar" dir="rtl" className="ar text-ar-medium">
                   {it.letter}
                 </span>
               ) : it.lemma?.ar ? (
                 <Ar text={it.lemma} size="small" />
               ) : null}
-              <span className="text-[14px] text-muted">{it.kind === 'sound' ? it.name?.en : it.kind === 'grammar' ? it.name?.en : it.lemma?.en}</span>
+              <span className="text-small text-muted">{it.kind === 'sound' ? it.name?.en : it.kind === 'grammar' ? it.name?.en : it.lemma?.en}</span>
             </li>
           ))}
         </ul>
@@ -77,8 +79,9 @@ export function FocusList({ lesson, objectives, items }: { lesson: Lesson; objec
   );
 }
 
-const buttonPrimary = 'inline-flex min-h-14 w-full items-center justify-center rounded-xl bg-accent px-5 text-center font-medium text-accent-ink';
-const buttonSecondary = 'inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-accent px-5 text-center font-medium text-accent';
+/** The recap's way on: one primary (56 px), anything else outlined. */
+const primary = { size: 'lg', block: true } as const;
+const secondary = { variant: 'secondary', block: true } as const;
 
 export function LessonRecap({ lesson, mode, score, round = 0 }: { lesson: Lesson; mode: RecapMode; score: { right: number; total: number }; round?: number }) {
   const l = useLearner();
@@ -105,16 +108,16 @@ export function LessonRecap({ lesson, mode, score, round = 0 }: { lesson: Lesson
 
   return (
     <main data-hold-updates data-testid="recap" data-ready={r.ready ? 'yes' : 'no'} className="mx-auto flex min-h-dvh max-w-[640px] flex-col px-4 pb-10 pt-10">
-      <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-muted">
+      <p className="text-caption font-semibold uppercase tracking-[0.08em] text-muted">
         <Mixed text={mode === 'lesson' ? lesson.title.en : mode === 'practice' ? `Practice · ${lesson.title.en}` : `Recheck · ${lesson.title.en}`} />
       </p>
       <div className="mt-2 flex items-start gap-3">
-        <span aria-hidden className={`mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-lg ${r.ready ? 'bg-correct text-correct-ink' : 'bg-accent text-accent-ink'}`}>
-          {r.ready ? '✓' : '→'}
+        <span aria-hidden className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${r.ready ? 'bg-correct text-correct-ink' : 'bg-accent text-accent-ink'}`}>
+          {r.ready ? <IconCheck size={18} /> : <IconChevronLeft size={20} className="rotate-180" />}
         </span>
-        <h1 className="font-serif text-3xl font-semibold leading-tight">{r.ready ? 'Ready for the next lesson' : 'Not ready to move on yet'}</h1>
+        <h1 className="font-serif text-display font-semibold">{r.ready ? 'Ready for the next lesson' : 'Not ready to move on yet'}</h1>
       </div>
-      <p className="mt-3 text-[17px]" data-testid="score">
+      <p className="mt-3 text-heading" data-testid="score">
         {scoreLine}
       </p>
       <p className="mt-1 text-muted">
@@ -128,7 +131,7 @@ export function LessonRecap({ lesson, mode, score, round = 0 }: { lesson: Lesson
       </p>
 
       {!r.ready ? (
-        <section className="mt-6 rounded-2xl border border-line bg-surface p-4" aria-labelledby="focus-h">
+        <section className="mt-6 rounded-xl border border-line bg-surface p-5" aria-labelledby="focus-h">
           <h2 id="focus-h" className="mb-3 font-semibold">
             What to practise
           </h2>
@@ -139,47 +142,47 @@ export function LessonRecap({ lesson, mode, score, round = 0 }: { lesson: Lesson
       <div className="mt-6 flex flex-col gap-3">
         {r.ready ? (
           following && (following.status === 'available' || following.status === 'in_progress') ? (
-            <Link href={href(following.id)} className={buttonPrimary} data-action="next-lesson">
+            <ButtonLink href={href(following.id)} {...primary} data-action="next-lesson">
               <span>
                 Next lesson: <Mixed text={following.title} />
               </span>
-            </Link>
+            </ButtonLink>
           ) : (
-            <Link href="/" className={buttonPrimary}>
+            <ButtonLink href="/" {...primary}>
               Back to Today
-            </Link>
+            </ButtonLink>
           )
         ) : (
           <>
             {plan.practiceSteps ? (
-              <Link href={href(lesson.id, 'practice', round + 1)} className={mode === 'practice' && !r.exitPassed ? buttonSecondary : buttonPrimary} data-action="practice">
+              <ButtonLink href={href(lesson.id, 'practice', round + 1)} {...(mode === 'practice' && !r.exitPassed ? secondary : primary)} data-action="practice">
                 {mode === 'practice' ? 'Practise again' : 'Practise these'} · about {minutes} min
-              </Link>
+              </ButtonLink>
             ) : null}
             {!r.exitPassed ? (
-              <Link href={href(lesson.id, 'recheck', round + 1)} className={mode === 'practice' || !plan.practiceSteps ? buttonPrimary : buttonSecondary} data-action="recheck">
+              <ButtonLink href={href(lesson.id, 'recheck', round + 1)} {...(mode === 'practice' || !plan.practiceSteps ? primary : secondary)} data-action="recheck">
                 Take the check again · {r.missedExit.length ? `${lesson.steps.filter((s) => s.role === 'exit').length} questions` : 'a few questions'}
-              </Link>
+              </ButtonLink>
             ) : null}
             {!plan.practiceSteps && r.exitPassed ? (
-              <Link href={href(lesson.id, undefined, round + 1)} className={buttonPrimary}>
+              <ButtonLink href={href(lesson.id, undefined, round + 1)} {...primary}>
                 Go through the lesson again
-              </Link>
+              </ButtonLink>
             ) : null}
           </>
         )}
         {!r.ready || (following && (following.status === 'available' || following.status === 'in_progress')) ? (
-          <Link href="/" className="inline-flex min-h-12 items-center justify-center rounded-xl px-5 text-muted underline-offset-4 hover:underline">
+          <ButtonLink href="/" variant="quiet">
             Back to Today
-          </Link>
+          </ButtonLink>
         ) : null}
       </div>
 
       {mode === 'lesson' ? (
-        <div className="mt-8 rounded-2xl border border-line bg-surface p-4">
+        <Card className="mt-8">
           <LessonSummary lesson={lesson} />
-          <p className="mt-4 text-[14px] text-muted">This summary stays in Notes.</p>
-        </div>
+          <p className="mt-4 text-small text-muted">This summary stays in Notes.</p>
+        </Card>
       ) : null}
     </main>
   );

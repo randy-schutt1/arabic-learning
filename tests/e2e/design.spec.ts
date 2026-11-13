@@ -8,7 +8,7 @@ import { scrollsSideways, smallTargets } from './helpers';
 //   npx playwright test design --update-snapshots
 // and look at every changed image before committing it.
 
-const SECTIONS = ['colour', 'type', 'arabic', 'button', 'icon-button', 'audio', 'status', 'progress', 'card', 'banner', 'empty', 'skeleton', 'header', 'icons'];
+const SECTIONS = ['colour', 'type', 'arabic', 'button', 'icon-button', 'audio', 'choice', 'feedback', 'dialog', 'status', 'progress', 'card', 'banner', 'empty', 'skeleton', 'header', 'icons'];
 const SCHEMES = ['light', 'dark'] as const;
 
 async function openGallery(page: Page, colorScheme: 'light' | 'dark') {
@@ -64,4 +64,17 @@ test('the busy button refuses presses and says so', async ({ page }) => {
   const busy = page.getByRole('button', { name: 'Saving' });
   await expect(busy).toBeDisabled();
   await expect(busy).toHaveAttribute('aria-busy', 'true');
+});
+
+test('the dialog opens modally, keeps focus inside, and closes with Escape', async ({ page }) => {
+  for (const scheme of SCHEMES) {
+    await openGallery(page, scheme);
+    await page.getByRole('button', { name: 'Open the leave dialog' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Leave lesson' });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole('button', { name: 'Stay' })).toBeFocused();
+    await expect(dialog).toHaveScreenshot(`dialog-open-${scheme}.png`);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+  }
 });

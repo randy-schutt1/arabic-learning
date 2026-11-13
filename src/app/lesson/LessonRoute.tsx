@@ -96,7 +96,7 @@ export function LessonRoute() {
 function Notice({ text, href }: { text: string; href: string }) {
   return (
     <main className="mx-auto max-w-[640px] px-4 pt-10">
-      <p className="text-[17px]">{text}</p>
+      <p className="text-heading">{text}</p>
       <Link href={href} className="mt-6 inline-flex min-h-12 items-center rounded-xl border border-line px-5">
         Back
       </Link>

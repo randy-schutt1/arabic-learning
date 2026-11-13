@@ -5,14 +5,15 @@ import { IconPlay, IconSpinner, IconStop } from './icons';
 // where, is decided by features/audio (playback.ts) and passed in as `state` and `source`.
 //
 // lg: the labelled Play under the word a step is about. sm: a 44 px round button for inline use.
-// Every playable button carries its source label, on one line.
+// Every playable button carries its source label in one wording per source: on one line under lg,
+// in at most two balanced lines under sm (so a row of Arabic never has to make room for it).
 
 export type AudioState = 'idle' | 'loading' | 'playing' | 'unavailable' | 'held';
 
-/** The clip's source in words, e.g. "Generated voice · not yet reviewed". Never wraps. */
-export function SourceLabel({ children, source }: { children: string; source?: string }) {
+/** The clip's source in words, e.g. "Generated voice · not yet reviewed". `narrow`: two balanced lines at most, under a small button. */
+export function SourceLabel({ children, source, narrow = false }: { children: string; source?: string; narrow?: boolean }) {
   return (
-    <span className="whitespace-nowrap text-caption text-muted" data-audio-source={source}>
+    <span className={narrow ? 'max-w-32 text-balance text-center text-caption text-muted' : 'whitespace-nowrap text-caption text-muted'} data-audio-source={source}>
       {children}
     </span>
   );
@@ -60,7 +61,13 @@ export function AudioButton({ size = 'lg', state = 'idle', label = 'Play', meani
         {icon}
         {size === 'lg' ? word : null}
       </button>
-      {state === 'held' ? <SourceLabel>Plays after you check</SourceLabel> : source ? <SourceLabel source={sourceKind}>{source}</SourceLabel> : null}
+      {state === 'held' ? (
+        <SourceLabel narrow={size === 'sm'}>Plays after you check</SourceLabel>
+      ) : source ? (
+        <SourceLabel source={sourceKind} narrow={size === 'sm'}>
+          {source}
+        </SourceLabel>
+      ) : null}
     </span>
   );
 }

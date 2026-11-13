@@ -11,9 +11,9 @@ export type ArabicSize = 'letter' | 'hero' | 'large' | 'medium' | 'small' | 'inl
 
 const SIZE: Record<ArabicSize, string> = {
   letter: 'text-ar-letter leading-[1.6]',
-  hero: 'text-ar-hero leading-[2] sm:text-[4.5rem]',
-  large: 'text-ar-large leading-[2] sm:text-[2.75rem]',
-  medium: 'text-ar-medium leading-[2] sm:text-[1.875rem]',
+  hero: 'text-ar-hero leading-[2] sm:text-ar-hero-wide',
+  large: 'text-ar-large leading-[2] sm:text-ar-large-wide',
+  medium: 'text-ar-medium leading-[2] sm:text-ar-medium-wide',
   small: 'text-ar-small leading-[2]',
   inline: 'ar-inline',
 };

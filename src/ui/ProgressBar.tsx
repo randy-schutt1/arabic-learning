@@ -25,7 +25,7 @@ export function ProgressBar({ value, max = 100, label, variant = 'meter', tone =
       aria-valuenow={value}
       className={cx('overflow-hidden rounded-full bg-surface-sunk', variant === 'lesson' ? 'h-1.5 flex-1' : 'h-1.5 w-full', className)}
     >
-      <div className={cx('h-full rounded-full', tone === 'mastery' ? 'bg-mastery' : 'bg-accent')} style={{ width: `${share * 100}%` }} />
+      <div className={cx('h-full rounded-full', tone === 'mastery' ? 'bg-mastery' : 'bg-accent', variant === 'lesson' && 'transition-[width] duration-200')} style={{ width: `${share * 100}%` }} />
     </div>
   );
 }

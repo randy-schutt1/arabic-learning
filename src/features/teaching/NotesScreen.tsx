@@ -101,7 +101,7 @@ export function NotesScreen() {
                           <span className="min-w-0 text-[15px] text-muted">{e.en}</span>
                           <span className="flex min-w-0 flex-wrap items-center justify-end gap-3">
                             <Ar text={e} size="medium" />
-                            {isSpeakable(e) ? <AudioButton text={e} compact /> : null}
+                            {isSpeakable(e) ? <AudioButton text={e} size="sm" /> : null}
                           </span>
                         </li>
                       ))}
@@ -130,7 +130,7 @@ export function NotesScreen() {
                   </span>
                   <span className="flex min-w-0 flex-wrap items-center justify-end gap-3">
                     {w.lemma ? <Ar text={w.lemma} size="small" /> : null}
-                    {w.lemma && isSpeakable(w.lemma) ? <AudioButton text={w.lemma} compact /> : null}
+                    {w.lemma && isSpeakable(w.lemma) ? <AudioButton text={w.lemma} size="sm" /> : null}
                   </span>
                 </li>
               ))}

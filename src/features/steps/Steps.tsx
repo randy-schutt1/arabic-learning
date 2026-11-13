@@ -8,7 +8,9 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { GradeResult, Response } from '@/domain';
 import type { ArabicText, Option, Step } from '@/content/types';
 import { isSpeakable } from '@/lib/arabic.mjs';
-import { Ar, AudioButton, useArabicVoice } from './Ar';
+import { Button } from '@/ui/Button';
+import { ChoiceTile, TileGap, type TileState } from '@/ui/ChoiceTile';
+import { Ar, AudioButton, AudioSource, BareAudioButton, useArabicVoice, useAudio } from './Ar';
 import { SpeakPractice } from '@/features/audio/SpeakPractice';
 import { useBank } from '@/features/teaching/bank';
 import { GrammarMore, LearnCard } from '@/features/teaching/Teach';
@@ -36,7 +38,7 @@ export function Prompt({ step, showTranslit, hero = 'large', audio = true }: { s
   const p = step.prompt;
   return (
     <div className="mb-6">
-      {p?.en ? <p className="text-[17px] leading-relaxed">{p.en}</p> : null}
+      {p?.en ? <p className="text-heading leading-relaxed">{p.en}</p> : null}
       {hasArabic(p) ? (
         <div className="mt-5 flex flex-col items-center gap-3">
           <Ar text={p!} size={hero} rule translit={showTranslit} />
@@ -52,10 +54,10 @@ function Listen({ say, showTranslit }: { say: ArabicText; showTranslit: boolean 
   const voice = useArabicVoice();
   return (
     <div className="mb-6 flex flex-col items-center gap-3">
-      <AudioButton text={say} label="Play" big />
+      <AudioButton text={say} />
       {voice === null && !say.clips ? (
         <>
-          <p className="text-sm text-muted">Read it instead:</p>
+          <p className="text-small text-muted">Read it instead:</p>
           <Ar text={say} size="large" rule translit={showTranslit} />
         </>
       ) : null}
@@ -65,16 +67,13 @@ function Listen({ say, showTranslit }: { say: ArabicText; showTranslit: boolean 
 
 function OptionFace({ o, showTranslit }: { o: Option; showTranslit: boolean }) {
   if (o.text && hasArabic(o.text)) return <Ar text={o.text} size={o.text.diacritics === 'none' ? 'large' : 'medium'} translit={showTranslit} />;
-  return <span className="text-[17px]">{o.text?.en}</span>;
+  return <span className="text-heading">{o.text?.en}</span>;
 }
 
-function mark(state: 'idle' | 'chosen' | 'right' | 'wrong') {
-  return {
-    idle: 'border-line bg-surface hover:border-accent',
-    chosen: 'border-accent bg-surface ring-2 ring-accent',
-    right: 'border-correct bg-correct-wash',
-    wrong: 'border-wrong bg-wrong-wash',
-  }[state];
+/** A tile's look after Check: the learner's own pick is correct or wrong; the right answer they missed is revealed. */
+function checked(isAnswer: boolean, isPick: boolean): TileState {
+  if (isAnswer) return isPick ? 'correct' : 'revealed';
+  return isPick ? 'wrong' : 'idle';
 }
 
 /** listen_choose, multiple_choice, image_choose, minimal_pair, quran_spot. */
@@ -89,24 +88,24 @@ export function ChoiceStep({ step, showTranslit, result, onResponse }: StepProps
       {step.payload?.say ? <Listen say={step.payload.say} showTranslit={showTranslit} /> : null}
       <div role="radiogroup" aria-label="Answers" className={arabicOptions ? 'grid grid-cols-3 gap-3' : 'flex flex-col gap-3'}>
         {options.map((o) => {
-          const state = result ? (o.id === answer ? 'right' : o.id === chosen ? 'wrong' : 'idle') : o.id === chosen ? 'chosen' : 'idle';
+          const state = result ? checked(o.id === answer, o.id === chosen) : o.id === chosen ? 'selected' : 'idle';
           return (
-            <button
+            <ChoiceTile
               key={o.id}
-              type="button"
               role="radio"
               aria-checked={o.id === chosen}
               aria-label={o.text?.en || undefined}
               data-option-id={o.id}
               disabled={!!result}
+              state={state}
+              align={arabicOptions ? 'center' : 'start'}
               onClick={() => {
                 setChosen(o.id);
                 onResponse({ choice: o.id });
               }}
-              className={`flex min-h-16 items-center justify-center rounded-xl border px-4 py-2 transition-colors ${arabicOptions ? '' : 'justify-start text-left'} ${mark(state)}`}
             >
               <OptionFace o={o} showTranslit={showTranslit} />
-            </button>
+            </ChoiceTile>
           );
         })}
       </div>
@@ -155,32 +154,31 @@ export function MatchStep({ step, showTranslit, result, onResponse }: StepProps)
     const leftId = side === 'l' ? id : pairedLeftOf(id);
     const n = leftId && pairs[leftId] ? number(leftId) : null;
     const wrong = result && leftId && pairs[leftId] && answer[leftId] !== pairs[leftId];
-    const state = result ? (wrong ? 'wrong' : 'right') : side === 'l' && pick === id ? 'chosen' : 'idle';
+    const state: TileState = result ? (wrong ? 'wrong' : 'correct') : side === 'l' && pick === id ? 'selected' : 'idle';
     return (
-      <button
+      <ChoiceTile
         key={id}
-        type="button"
         data-match-id={id}
         aria-pressed={!!n || pick === id}
         disabled={!!result}
+        state={state}
         onClick={() => choose(side, id)}
-        className={`relative flex min-h-16 items-center justify-center rounded-xl border px-3 py-1 ${mark(state)}`}
+        badge={n ? <span aria-label={`pair ${n}`}>{n}</span> : undefined}
       >
         {hasArabic(text) ? <Ar text={text} size={text.diacritics === 'none' ? 'large' : 'small'} translit={showTranslit} /> : <span>{text.en}</span>}
-        {n ? <span className="absolute left-2 top-1.5 text-[12px] font-semibold text-accent" aria-label={`pair ${n}`}>{n}</span> : null}
-      </button>
+      </ChoiceTile>
     );
   };
   return (
     <>
       <Prompt step={step} showTranslit={showTranslit} audio={!!result} />
-      <p className="mb-3 text-sm text-muted">Tap a letter or word, then its partner. Tap again to undo.</p>
+      <p className="mb-3 text-small text-muted">Tap a letter or word, then its partner. Tap again to undo.</p>
       <div className="grid grid-cols-2 gap-3" dir="rtl">
         <div className="flex flex-col gap-3">{left.map((l) => cell('l', l.id, l.text))}</div>
         <div className="flex flex-col gap-3">{right.map((r) => cell('r', r.id, r.text))}</div>
       </div>
       {result && !result.correct ? (
-        <ul className="mt-4 space-y-1 text-sm" aria-label="Correct pairs">
+        <ul className="mt-4 space-y-1 text-small" aria-label="Correct pairs">
           {left.map((l) => (
             <li key={l.id} className="flex items-center gap-3" dir="rtl">
               <Ar text={l.text} size="small" /> ←→ <Ar text={right.find((r) => r.id === answer[l.id])!.text} size="small" />
@@ -206,19 +204,19 @@ export function TilesStep({ step, showTranslit, result, onResponse }: StepProps)
       <Prompt step={step} showTranslit={showTranslit} audio={!!result} />
       <div dir="rtl" aria-label="Your answer" className={`mb-5 flex min-h-20 flex-wrap items-center gap-2 rounded-xl border-b-2 border-dashed px-2 py-3 ${tone}`}>
         {placed.map((i) => (
-          <button key={i} type="button" data-tile={tiles[i]} disabled={!!result} onClick={() => update(placed.filter((x) => x !== i))} className="min-h-12 min-w-14 rounded-lg border border-accent bg-surface px-3">
+          <ChoiceTile key={i} size="word" data-tile={tiles[i]} disabled={!!result} state={result ? (result.correct ? 'correct' : 'wrong') : 'selected'} onClick={() => update(placed.filter((x) => x !== i))}>
             <Ar text={tiles[i]} size="small" />
-          </button>
+          </ChoiceTile>
         ))}
       </div>
       <div dir="rtl" aria-label="Words" className="flex flex-wrap justify-center gap-2">
         {tiles.map((t, i) =>
           placed.includes(i) ? (
-            <span key={i} className="min-h-12 min-w-16 rounded-lg border border-dashed border-line" aria-hidden />
+            <TileGap key={i} />
           ) : (
-            <button key={i} type="button" data-tile={t} disabled={!!result} onClick={() => update([...placed, i])} className="min-h-12 min-w-14 rounded-lg border border-line bg-surface px-3 hover:border-accent">
+            <ChoiceTile key={i} size="word" data-tile={t} disabled={!!result} onClick={() => update([...placed, i])}>
               <Ar text={t} size="small" />
-            </button>
+            </ChoiceTile>
           ),
         )}
       </div>
@@ -234,27 +232,27 @@ export function FillStep({ step, showTranslit, result, onResponse }: StepProps) 
   return (
     <>
       <Prompt step={step} showTranslit={showTranslit} audio={!!result} />
-      <p dir="rtl" lang="ar" className="ar mb-6 text-center text-[32px]">
+      <p dir="rtl" lang="ar" className="ar mb-6 text-center text-ar-medium sm:text-ar-medium-wide">
         {before}
         <span className={`mx-2 inline-block min-w-24 border-b-2 border-rule ${tone}`}>{chosen ?? ' '}</span>
         {after}
       </p>
       <div dir="rtl" className="flex flex-wrap justify-center gap-2">
         {(step.payload?.bank ?? []).map((w) => (
-          <button
+          <ChoiceTile
             key={w}
-            type="button"
+            size="word"
             data-bank={w}
             aria-pressed={chosen === w}
             disabled={!!result}
+            state={result ? checked(w === String(step.answer), w === chosen) : chosen === w ? 'selected' : 'idle'}
             onClick={() => {
               setChosen(w);
               onResponse({ text: w });
             }}
-            className={`min-h-12 min-w-14 rounded-lg border px-3 ${chosen === w ? 'border-accent ring-2 ring-accent' : 'border-line hover:border-accent'} bg-surface`}
           >
             <Ar text={w} size="small" />
-          </button>
+          </ChoiceTile>
         ))}
       </div>
     </>
@@ -263,13 +261,14 @@ export function FillStep({ step, showTranslit, result, onResponse }: StepProps) 
 
 function SelfRate({ submit, good, again }: { submit: StepProps['submit']; good: string; again: string }) {
   return (
+    // The two answers weigh the same, so neither is the easy one to press: rating is honest by design.
     <div className="mt-6 grid grid-cols-2 gap-3">
-      <button type="button" data-self="again" onClick={() => submit({ selfRating: 'again' })} className="min-h-14 rounded-xl border border-line bg-surface px-3 hover:border-wrong">
+      <Button variant="secondary" size="lg" data-self="again" onClick={() => submit({ selfRating: 'again' })}>
         {again}
-      </button>
-      <button type="button" data-self="good" onClick={() => submit({ selfRating: 'good' })} className="min-h-14 rounded-xl border border-accent bg-surface px-3 font-medium text-accent hover:bg-accent hover:text-accent-ink">
+      </Button>
+      <Button variant="secondary" size="lg" data-self="good" onClick={() => submit({ selfRating: 'good' })}>
         {good}
-      </button>
+      </Button>
     </div>
   );
 }
@@ -287,7 +286,7 @@ export function SpeakStep({ step, showTranslit, submit }: StepProps) {
       {speaking ? (
         <SpeakPractice model={hasArabic(step.prompt) ? step.prompt : undefined} respond={respond} />
       ) : (
-        <p className="text-sm text-muted">Say it to yourself, then be honest.</p>
+        <p className="text-small text-muted">Say it to yourself, then be honest.</p>
       )}
       <SelfRate submit={submit} good={respond ? 'I answered well' : 'I said it well'} again="Not yet" />
     </>
@@ -324,7 +323,7 @@ export function TraceStep({ step, showTranslit, submit }: StepProps) {
       <div className="relative mx-auto aspect-[4/3] w-full max-w-sm overflow-hidden rounded-xl border border-line bg-surface">
         <div aria-hidden className="pointer-events-none absolute inset-x-4 top-[38%] border-t border-dashed border-rule" />
         <div aria-hidden className="pointer-events-none absolute inset-x-4 top-[66%] border-t-2 border-rule" />
-        <span aria-hidden lang="ar" className="ar pointer-events-none absolute inset-0 flex items-center justify-center text-[150px] text-ink opacity-15">
+        <span aria-hidden lang="ar" className="ar pointer-events-none absolute inset-0 flex items-center justify-center text-ar-trace text-ink opacity-15">
           {letter}
         </span>
         <canvas
@@ -355,19 +354,18 @@ export function TraceStep({ step, showTranslit, submit }: StepProps) {
         />
       </div>
       <div className="mt-3 flex justify-center">
-        <button
-          type="button"
+        <Button
+          variant="quiet"
           onClick={() => {
             const c = canvas.current!;
             c.getContext('2d')!.clearRect(0, 0, c.width, c.height);
             setDrawn(false);
           }}
-          className="min-h-11 px-4 text-sm text-muted underline"
         >
           Clear
-        </button>
+        </Button>
       </div>
-      {drawn ? <SelfRate submit={submit} good="Looks right" again="Not yet" /> : <p className="mt-6 text-center text-sm text-muted">Trace the letter to continue.</p>}
+      {drawn ? <SelfRate submit={submit} good="Looks right" again="Not yet" /> : <p className="mt-6 text-center text-small text-muted">Trace the letter to continue.</p>}
     </>
   );
 }
@@ -391,10 +389,10 @@ export function ExplainStep({ step, showTranslit, roomy }: StepProps) {
           {examples.map((e, i) => (
             <li key={i} className="flex items-center justify-between gap-3 border-b border-line pb-3">
               {/* The Arabic and its audio never shrink; the English wraps (WebKit otherwise squeezes the audio label off-screen). */}
-              <span className="min-w-0 text-[15px] text-muted">{e.en}</span>
+              <span className="min-w-0 text-small text-muted">{e.en}</span>
               <span className="flex shrink-0 items-center gap-3">
                 <Ar text={e} size={e.diacritics === 'none' ? 'large' : 'medium'} translit={showTranslit} />
-                {isSpeakable(e) ? <AudioButton text={e} compact /> : null}
+                {isSpeakable(e) ? <AudioButton text={e} size="sm" /> : null}
               </span>
             </li>
           ))}
@@ -416,27 +414,27 @@ function RoomyExplain({ step, showTranslit, examples: all, more }: { step: Step;
   const examples = all.filter((e) => e.ar !== p?.ar);
   return (
     <div data-layout="roomy">
-      <p className="mb-2 text-[13px] font-semibold uppercase tracking-[0.08em] text-accent">The rule</p>
-      {p?.en ? <p className="text-[19px] leading-[1.6]">{p.en}</p> : null}
+      <p className="mb-2 text-caption font-semibold uppercase tracking-[0.08em] text-accent">The rule</p>
+      {p?.en ? <p className="text-heading leading-relaxed">{p.en}</p> : null}
       {hasArabic(p) ? (
-        <figure className="mt-7 rounded-2xl border border-line bg-surface px-4 pb-5 pt-4" data-worked-example>
-          <figcaption className="mb-1 text-[13px] font-semibold uppercase tracking-[0.08em] text-muted">Worked example</figcaption>
+        <figure className="mt-7 rounded-xl border border-line bg-surface px-4 pb-5 pt-4" data-worked-example>
+          <figcaption className="mb-1 text-caption font-semibold uppercase tracking-[0.08em] text-muted">Worked example</figcaption>
           <div className="flex flex-col items-center gap-4">
             <Ar text={p!} size="hero" rule translit={showTranslit} />
-            {isSpeakable(p!) ? <AudioButton text={p} big label="Hear it" /> : null}
+            {isSpeakable(p!) ? <AudioButton text={p} label="Hear it" /> : null}
           </div>
         </figure>
       ) : null}
       {examples.length ? (
         <>
-          <p className="mb-3 mt-8 text-[13px] font-semibold uppercase tracking-[0.08em] text-muted">{examples.length === 1 ? 'Example' : 'Examples'}</p>
+          <p className="mb-3 mt-8 text-caption font-semibold uppercase tracking-[0.08em] text-muted">{examples.length === 1 ? 'Example' : 'Examples'}</p>
           <ul className="grid gap-3">
             {examples.map((e, i) => (
-              <li key={i} className="flex items-center justify-between gap-4 rounded-2xl border border-line bg-surface px-4 py-3">
-                <span className="min-w-0 text-[16px] text-muted">{e.en}</span>
+              <li key={i} className="flex items-center justify-between gap-4 rounded-xl border border-line bg-surface px-4 py-3">
+                <span className="min-w-0 text-body text-muted">{e.en}</span>
                 <span className="flex shrink-0 items-center gap-3">
                   <Ar text={e} size="large" translit={showTranslit} />
-                  {isSpeakable(e) ? <AudioButton text={e} compact /> : null}
+                  {isSpeakable(e) ? <AudioButton text={e} size="sm" /> : null}
                 </span>
               </li>
             ))}
@@ -448,30 +446,49 @@ function RoomyExplain({ step, showTranslit, examples: all, more }: { step: Step;
   );
 }
 
-/** dialogue: lines with the speaker, each playable; the meaning shows on tap. Not graded. */
+/**
+ * dialogue: lines with the speaker, each playable; the meaning shows on tap. Not graded.
+ * Each speaker keeps one side, by order of first appearance (the first on the right, as Arabic
+ * reads), and the small Play sits beside the line on the inner side, with its source label under
+ * it on the same side, so every line lines up the same way.
+ */
 export function DialogueStep({ step, showTranslit }: StepProps) {
   const [shown, setShown] = useState<number[]>([]);
+  const lines = step.payload?.lines ?? [];
+  const speakers = [...new Set(lines.map((l) => l.speaker))];
   return (
     <>
-      <p className="mb-5 text-[17px]">Listen to the conversation. Tap a line to see what it means.</p>
+      <p className="mb-5 text-heading">Listen to the conversation. Tap a line to see what it means.</p>
       <ol className="space-y-5">
-        {(step.payload?.lines ?? []).map((l, i) => (
-          <li key={i} className={`flex flex-col gap-1 ${i % 2 ? 'items-start' : 'items-end'}`}>
-            <span className="text-[13px] font-medium text-muted">{l.speaker}</span>
-            <button
-              type="button"
-              aria-expanded={shown.includes(i)}
-              onClick={() => setShown((s) => (s.includes(i) ? s.filter((x) => x !== i) : [...s, i]))}
-              className="max-w-full rounded-xl border border-line bg-surface px-4 py-1 text-right"
-            >
-              <Ar text={l.text} size="small" translit={showTranslit} />
-            </button>
-            {shown.includes(i) ? <span className="text-[15px] text-muted">{l.text.en}</span> : null}
-            <AudioButton text={l.text} />
-          </li>
+        {lines.map((l, i) => (
+          <DialogueLine
+            key={i}
+            line={l}
+            right={speakers.indexOf(l.speaker) % 2 === 0}
+            open={shown.includes(i)}
+            toggle={() => setShown((s) => (s.includes(i) ? s.filter((x) => x !== i) : [...s, i]))}
+            showTranslit={showTranslit}
+          />
         ))}
       </ol>
     </>
+  );
+}
+
+function DialogueLine({ line, right, open, toggle, showTranslit }: { line: { speaker: string; text: ArabicText }; right: boolean; open: boolean; toggle: () => void; showTranslit: boolean }) {
+  const audio = useAudio({ text: line.text });
+  return (
+    <li data-side={right ? 'right' : 'left'} className={`flex flex-col gap-1 ${right ? 'items-end' : 'items-start'}`}>
+      <span className="text-caption font-medium text-muted">{line.speaker}</span>
+      <div className={`flex max-w-full items-center gap-2 ${right ? 'flex-row-reverse' : ''}`}>
+        <button type="button" aria-expanded={open} onClick={toggle} className="min-w-0 rounded-xl border border-line bg-surface px-4 py-1 text-right">
+          <Ar text={line.text} size="small" translit={showTranslit} />
+        </button>
+        <BareAudioButton audio={audio} meaning={line.text.en} />
+      </div>
+      {open ? <span className="text-small text-muted">{line.text.en}</span> : null}
+      <AudioSource audio={audio} />
+    </li>
   );
 }
 

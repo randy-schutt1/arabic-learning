@@ -50,7 +50,7 @@ function ArabicRow({ t }: { t: ArabicText }) {
             ))}
           </span>
         ) : t.ar && t.diacritics !== 'none' ? (
-          <AudioButton text={t} compact />
+          <AudioButton text={t} size="sm" />
         ) : null}
       </div>
     </div>
@@ -60,7 +60,7 @@ function ArabicRow({ t }: { t: ArabicText }) {
 /** The teacher hears every voice a learner can choose, not only their own. */
 function AudioVoice({ t, voice, n }: { t: ArabicText; voice: string; n: number }) {
   const only = { ...t, clips: { tts: t.clips!.tts.filter((c) => c.voice === voice) } };
-  return <AudioButton text={only} compact label={`Play voice ${String.fromCharCode(65 + n)}`} />;
+  return <AudioButton text={only} size="sm" label={`Play voice ${String.fromCharCode(65 + n)}`} />;
 }
 
 const isTable = (v: unknown): v is GrammarTable => !!v && typeof v === 'object' && Array.isArray((v as GrammarTable).head) && Array.isArray((v as GrammarTable).rows);

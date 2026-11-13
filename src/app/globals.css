@@ -98,6 +98,12 @@
   --text-ar-medium: 1.75rem;
   --text-ar-small: 1.375rem;
   --text-quran: 2rem;
+  /* From 640 px (sm:), hero, large and medium step up one notch (DS3: tokens, not text-[NNrem]). */
+  --text-ar-hero-wide: 4.5rem;
+  --text-ar-large-wide: 2.75rem;
+  --text-ar-medium-wide: 1.875rem;
+  /* The faint guide letter in the tracing box only. */
+  --text-ar-trace: 9.375rem;
 }
 
 html {

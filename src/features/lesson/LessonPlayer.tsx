@@ -4,7 +4,6 @@
 // Check / Continue in a fixed bottom bar, and feedback that slides up after Check.
 // The whole player holds back app updates while it is open (data-hold-updates; M1).
 
-import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { GradeResult, Response } from '@/domain';
 import { isGraded } from '@/domain/content-index';
@@ -17,7 +16,15 @@ import { SELF_SUBMITTING, STEP_COMPONENTS } from '@/features/steps/Steps';
 import { advance, firstTryScore, progress, replayQueue, startQueue, type Queue, type RunEntry } from './queue';
 import type { LessonSink } from './sink';
 import { PartStrip, partOf, withWarmup } from './parts';
+import { ActionBar, FeedbackSheet } from '@/ui/ActionBar';
+import { Banner } from '@/ui/Banner';
+import { Button, ButtonLink } from '@/ui/Button';
+import { Card } from '@/ui/Card';
+import { Dialog } from '@/ui/Dialog';
+import { IconButton } from '@/ui/IconButton';
 import { IconClose } from '@/ui/icons';
+import { ProgressBar } from '@/ui/ProgressBar';
+import { StatusPill } from '@/ui/StatusPill';
 
 type Phase = 'loading' | 'answer' | 'feedback' | 'done';
 
@@ -83,7 +90,7 @@ export function LessonPlayer({
   const [saving, setSaving] = useState(false);
   const [entries, setEntries] = useState<RunEntry[]>([]);
   const shownAt = useRef(0);
-  const leave = useRef<HTMLDialogElement>(null);
+  const [leaving, setLeaving] = useState(false);
 
   useEffect(() => {
     let live = true;
@@ -174,8 +181,8 @@ export function LessonPlayer({
   if (phase === 'done') {
     return (
       <main data-hold-updates data-testid="recap" className="mx-auto flex min-h-dvh max-w-[640px] flex-col px-4 pb-10 pt-10">
-        <h1 className="font-serif text-3xl font-semibold">{lesson.id.startsWith('practice:') ? 'Practice finished' : 'Lesson finished'}</h1>
-        <p className="mt-3 text-[17px]">
+        <h1 className="font-serif text-display font-semibold">{lesson.id.startsWith('practice:') ? 'Practice finished' : 'Lesson finished'}</h1>
+        <p className="mt-3 text-heading">
           {firstTry.right} of {firstTry.total} right the first time.
         </p>
         <p className="mt-2 text-muted">
@@ -183,13 +190,13 @@ export function LessonPlayer({
             ? 'This was a draft preview: nothing was saved, and none of it counts as progress.'
             : 'Your answers are saved. These words come back for review in a couple of days; that is when they can become mastered.'}
         </p>
-        <div className="mt-6 rounded-xl border border-line bg-surface p-4">
+        <Card className="mt-6">
           <LessonSummary lesson={lesson} />
-          <p className="mt-4 text-[14px] text-muted">This summary stays in Notes.</p>
-        </div>
-        <Link href={exitHref} className="mt-8 inline-flex min-h-12 items-center justify-center rounded-xl bg-accent px-6 font-medium text-accent-ink">
+          <p className="mt-4 text-small text-muted">This summary stays in Notes.</p>
+        </Card>
+        <ButtonLink href={exitHref} size="lg" className="mt-8">
           Done
-        </Link>
+        </ButtonLink>
       </main>
     );
   }
@@ -200,32 +207,33 @@ export function LessonPlayer({
   const answerText = result && !result.correct ? correctAnswerText(step) : undefined;
   const again = queue.repeated.includes(step.id) && entries.some((e) => e.stepId === step.id && e.correct === false);
   const warm = warmFrom.get(step.id);
+  // Self-rated steps aren't marked right or wrong by the app (curriculum 05 § 7): their sheet is neutral.
+  const tone = phase === 'feedback' && result ? (selfSubmits ? 'info' : result.correct ? 'correct' : 'wrong') : 'idle';
+  const note = 'mb-4 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-small text-muted';
 
   return (
     <div data-hold-updates className="mx-auto flex min-h-dvh max-w-[640px] flex-col">
       <header className="sticky top-0 z-10 flex items-center gap-3 bg-paper/95 px-2 pb-2 pt-[max(env(safe-area-inset-top),0.5rem)] backdrop-blur">
-        <button type="button" aria-label={test ? 'Leave test' : 'Leave lesson'} onClick={() => leave.current?.showModal()} className="flex h-11 w-11 items-center justify-center rounded-full text-muted hover:text-ink">
+        <IconButton label={test ? 'Leave test' : 'Leave lesson'} onClick={() => setLeaving(true)}>
           <IconClose size={22} />
-        </button>
-        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-line" role="progressbar" aria-label={test ? 'Test progress' : 'Lesson progress'} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress(queue) * 100)}>
-          <div className="h-full rounded-full bg-accent transition-[width] duration-200" style={{ width: `${progress(queue) * 100}%` }} />
-        </div>
+        </IconButton>
+        <ProgressBar variant="lesson" label={test ? 'Test progress' : 'Lesson progress'} value={Math.round(progress(queue) * 100)} />
         {test ? (
-          <span className="shrink-0 text-[14px] text-muted" data-testid="test-count">
+          <span className="shrink-0 text-small text-muted" data-testid="test-count">
             {queue.done + 1} of {queue.done + queue.pending.length}
           </span>
         ) : null}
-        {sink.mode === 'preview' ? <span className="rounded-full border border-draft px-2 py-0.5 text-[12px] text-draft">Draft</span> : null}
+        {sink.mode === 'preview' ? <StatusPill status="draft" /> : null}
       </header>
       {pilot && !test ? <PartStrip lesson={lesson} current={partOf(lesson, step)} /> : null}
 
       <main data-step-id={step.id} data-step-type={step.type} data-view={queue.done} className="flex-1 px-4 pb-48 pt-4">
         {warm ? (
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-[14px] text-muted" data-note="warmup">
+          <p className={note} data-note="warmup">
             Warm-up from &ldquo;{warm}&rdquo;
           </p>
         ) : again ? (
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-[14px] text-muted" data-note="again">
+          <p className={note} data-note="again">
             Once more: you missed this one earlier
           </p>
         ) : null}
@@ -235,56 +243,52 @@ export function LessonPlayer({
           <p>This exercise type ({step.type}) isn&rsquo;t available yet.</p>
         )}
         {error ? (
-          <p role="alert" className="mt-6 rounded-xl border border-wrong bg-wrong-wash p-3 text-[15px]">
+          <Banner tone="error" className="mt-6">
             {error}
-          </p>
+          </Banner>
         ) : null}
       </main>
 
-      <footer className={`fixed inset-x-0 bottom-0 border-t border-line pb-[max(env(safe-area-inset-bottom),1rem)] ${result ? (result.correct ? 'bg-correct-wash' : 'bg-wrong-wash') : 'bg-paper'} ${phase === 'feedback' ? 'sheet-up' : ''}`}>
-        <div className="mx-auto max-w-[640px] px-4 pt-4">
-          {phase === 'feedback' && result ? (
-            <div role="status" className="mb-3 flex items-start gap-3">
-              <span aria-hidden className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${result.correct ? 'bg-correct text-correct-ink' : 'bg-wrong text-wrong-ink'}`}>
-                {result.correct ? '✓' : '✕'}
-              </span>
-              <div>
-                <p className="font-semibold">{selfSubmits ? 'Noted.' : feedbackMessage(step, result)}</p>
-                {answerText ? (
-                  <div className="flex items-center gap-3">
-                    <Ar text={answerText} size="medium" />
-                    {typeof answerText !== 'string' && isSpeakable(answerText) ? <AudioButton text={answerText} compact /> : null}
-                  </div>
-                ) : null}
+      <ActionBar tone={tone}>
+        {tone !== 'idle' && result ? (
+          <FeedbackSheet tone={tone} title={selfSubmits ? 'Noted.' : feedbackMessage(step, result)}>
+            {answerText ? (
+              <div className="flex items-center gap-3">
+                <Ar text={answerText} size="medium" />
+                {typeof answerText !== 'string' && isSpeakable(answerText) ? <AudioButton text={answerText} size="sm" /> : null}
               </div>
-            </div>
-          ) : null}
-          {phase === 'feedback' || !graded ? (
-            <button type="button" onClick={() => void next()} disabled={saving} className="min-h-14 w-full rounded-xl bg-accent font-medium text-accent-ink disabled:opacity-50">
-              Continue
-            </button>
-          ) : selfSubmits ? (
-            <p className="min-h-14 py-4 text-center text-sm text-muted">Rate yourself above to continue.</p>
-          ) : (
-            <button type="button" onClick={() => response && void check(response)} disabled={!response || saving} className="min-h-14 w-full rounded-xl bg-accent font-medium text-accent-ink disabled:opacity-40">
-              {error ? 'Try again' : test ? 'Next' : 'Check'}
-            </button>
-          )}
-        </div>
-      </footer>
+            ) : null}
+          </FeedbackSheet>
+        ) : null}
+        {phase === 'feedback' || !graded ? (
+          <Button size="lg" block busy={saving} onClick={() => void next()}>
+            Continue
+          </Button>
+        ) : selfSubmits ? (
+          <p className="min-h-14 py-4 text-center text-small text-muted">Rate yourself above to continue.</p>
+        ) : (
+          <Button size="lg" block disabled={!response} busy={saving} onClick={() => response && void check(response)}>
+            {error ? 'Try again' : test ? 'Next' : 'Check'}
+          </Button>
+        )}
+      </ActionBar>
 
-      <dialog ref={leave} aria-label={test ? 'Leave test' : 'Leave lesson'} className="m-auto max-w-sm rounded-2xl border border-line bg-surface p-6 text-ink backdrop:bg-black/40">
-        <p className="font-semibold">{test ? 'Leave the test?' : 'Leave this lesson?'}</p>
-        <p className="mt-2 text-[15px] text-muted">{sink.mode === 'preview' ? 'This is a preview; nothing is saved.' : test ? 'Your answers so far are saved. You can finish it later, from the question you stopped at.' : 'Your answers so far are saved. You can pick up where you left off.'}</p>
-        <div className="mt-5 grid grid-cols-2 gap-3">
-          <button type="button" onClick={() => leave.current?.close()} className="min-h-12 rounded-xl border border-line">
-            Stay
-          </button>
-          <Link href={exitHref} className="flex min-h-12 items-center justify-center rounded-xl bg-accent font-medium text-accent-ink">
-            Leave
-          </Link>
-        </div>
-      </dialog>
+      <Dialog
+        open={leaving}
+        onClose={() => setLeaving(false)}
+        label={test ? 'Leave test' : 'Leave lesson'}
+        heading={test ? 'Leave the test?' : 'Leave this lesson?'}
+        actions={
+          <>
+            <Button variant="secondary" onClick={() => setLeaving(false)}>
+              Stay
+            </Button>
+            <ButtonLink href={exitHref}>Leave</ButtonLink>
+          </>
+        }
+      >
+        {sink.mode === 'preview' ? 'This is a preview; nothing is saved.' : test ? 'Your answers so far are saved. You can finish it later, from the question you stopped at.' : 'Your answers so far are saved. You can pick up where you left off.'}
+      </Dialog>
     </div>
   );
 }

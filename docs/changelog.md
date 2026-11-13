@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Design system DS3: the lesson player and its steps (branch `design-ds3-lesson-player`; not deployed)
+- **Four new components in `src/ui/`**, shown at `/design/`: ChoiceTile (answer and word sizes; idle, selected, and after Check correct, wrong and revealed, each with a ✓ or ✕ as well as the colour), ActionBar and FeedbackSheet (the lesson's bottom bar; after Check it takes the tone, slides up and is the one raised layer), Dialog (a native modal; Stay first, Escape closes).
+- **The lesson player, every step type, speaking practice, the recap, the checkpoint and the route notices now use `src/ui`**: no one-off text sizes, radii, opacity-disabled looks or hand-built buttons are left in them. Style ratchet: 215 → 139 one-off styles, 19 → 10 files.
+- **One Play family**: `lg` for the item a step is about, `sm` (44 px round) beside Arabic in a row, and one source wording ("Generated voice · not yet reviewed") under both; the short wording is gone. A playing clip's button says Stop and stops it.
+- **Dialogue**: each speaker keeps one side (the first on the right), and the small Play sits beside each line on the inner side with its source under it.
+- **Self-rated steps** (speaking, tracing) get a neutral "Noted." sheet, and their two answers weigh the same.
+- **Tokens**: `ar-hero-wide`, `ar-large-wide`, `ar-medium-wide` (the 640 px step-up, used by `ArabicText` and `Ar`), and `ar-trace` for the tracing guide.
 ### Deployed 2026-11-13: Course 1 M1, step 4 (Google sign-in and sync), DS1, DS2
 - At the owner's "merge and deploy", after both phones signed in with Google on the preview. `main` fast-forwarded to `design-ds2-components`; the course spec joins the hosted run.
 - Hosted browser tests against production: 132 pass, 2 local-only skipped. `/design/` returns 404 in production. Live Principle 7 check: all 12 pass (build `mwf7x80d`).

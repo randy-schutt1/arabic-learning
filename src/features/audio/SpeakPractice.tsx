@@ -7,6 +7,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { ArabicText } from '@/content/types';
 import { AudioButton, useArabicVoice } from '@/features/steps/Ar';
+import { Button } from '@/ui/Button';
+import { IconStop } from '@/ui/icons';
 import { playText, playUrl, stopAll } from './player';
 import { readVoiceChoice } from './voice-choice';
 import { browserRecordPlatform, captureMessage, Recorder, type CaptureFailure } from './recorder';
@@ -89,7 +91,7 @@ export function SpeakPractice({ model, respond = false }: { model?: ArabicText; 
   const modelName = respond ? 'Question' : 'Model';
   return (
     <section aria-label="Speaking practice" className="mt-2 rounded-xl border border-line bg-surface p-4">
-      <p className="text-[15px] text-muted">
+      <p className="text-small text-muted">
         {respond
           ? 'Hear the question, answer aloud, and record your answer if you like. Then play them one after the other.'
           : 'Say it aloud. Record yourself, then play the model and your recording one after the other.'}
@@ -98,17 +100,18 @@ export function SpeakPractice({ model, respond = false }: { model?: ArabicText; 
       <div className="mt-4 flex flex-wrap items-start justify-center gap-x-8 gap-y-4">
         {model ? (
           <div className="flex flex-col items-center gap-1">
-            <span className="text-[13px] font-medium text-muted">{modelName}</span>
+            <span className="text-caption font-medium text-muted">{modelName}</span>
             <AudioButton text={model} label="Hear it" />
           </div>
         ) : null}
 
         {supported ? (
           <div className="flex flex-col items-center gap-1">
-            <span className="text-[13px] font-medium text-muted">You</span>
+            <span className="text-caption font-medium text-muted">You</span>
+            {/* The recorder's buttons are the same size and shape as the Play beside them (one audio family). */}
             {phase === 'recording' ? (
-              <button type="button" data-rec="stop" onClick={() => void stop()} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-wrong px-5 text-sm font-medium text-wrong-ink">
-                <span aria-hidden className="h-3 w-3 rounded-sm bg-white" />
+              <button type="button" data-rec="stop" onClick={() => void stop()} className="inline-flex min-h-14 items-center gap-2 rounded-full border border-wrong bg-wrong-wash px-6 text-heading font-medium text-ink">
+                <IconStop size={18} className="text-wrong" />
                 Stop
               </button>
             ) : (
@@ -117,13 +120,13 @@ export function SpeakPractice({ model, respond = false }: { model?: ArabicText; 
                 data-rec="start"
                 disabled={phase === 'asking'}
                 onClick={() => void record()}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-wrong px-5 text-sm font-medium text-wrong hover:bg-wrong-wash disabled:opacity-50"
+                className="inline-flex min-h-14 items-center gap-2 rounded-full border border-wrong px-6 text-heading font-medium text-wrong hover:bg-wrong-wash disabled:cursor-not-allowed disabled:border-line disabled:text-disabled-ink"
               >
                 <span aria-hidden className="h-3 w-3 rounded-full bg-wrong" />
                 {url ? 'Record again' : 'Record'}
               </button>
             )}
-            <span className="text-[12px] text-muted" aria-live="polite">
+            <span className="text-caption text-muted" aria-live="polite">
               {phase === 'recording' ? 'Recording…' : phase === 'asking' ? 'Asking for the microphone…' : url ? 'Recorded' : ' '}
             </span>
           </div>
@@ -132,19 +135,19 @@ export function SpeakPractice({ model, respond = false }: { model?: ArabicText; 
 
       {url && phase !== 'recording' ? (
         <div className="mt-4 grid grid-cols-2 gap-3">
-          <button type="button" data-rec="mine" onClick={() => void playUrl(url)} className="min-h-11 rounded-xl border border-line px-3 text-sm hover:border-accent">
+          <Button variant="secondary" data-rec="mine" onClick={() => void playUrl(url)}>
             Play mine
-          </button>
-          <button type="button" data-rec="both" onClick={() => void both()} disabled={!model} className="min-h-11 rounded-xl border border-accent px-3 text-sm font-medium text-accent hover:bg-accent hover:text-accent-ink disabled:opacity-40">
+          </Button>
+          <Button variant="secondary" data-rec="both" onClick={() => void both()} disabled={!model}>
             {modelName}, then mine
-          </button>
+          </Button>
         </div>
       ) : null}
 
-      <p className="mt-3 text-[14px]" aria-live="polite" data-rec-problem={problem ?? ''}>
+      <p className="mt-3 text-small" aria-live="polite" data-rec-problem={problem ?? ''}>
         {problem ? captureMessage(problem) : !supported ? captureMessage('unsupported') : ''}
       </p>
-      <p className="mt-1 text-[12px] text-muted">Your recording stays on this page and is gone when you move on. Nothing is uploaded or saved.</p>
+      <p className="mt-1 text-caption text-muted">Your recording stays on this page and is gone when you move on. Nothing is uploaded or saved.</p>
     </section>
   );
 }

@@ -4,7 +4,7 @@
 
 **The rule:** new UI is built from `src/ui/` and these tokens. Feature code composes components; it doesn't restyle them. A new pattern is added here first, with its reason, then built once in `src/ui/`.
 
-**Build state (2026-11-13):** § 1 foundations are in the theme (DS1). The DS2 components in § 2 are built in `src/ui/` and shown at `/design/`: Button, IconButton, AudioButton, SourceLabel, ArabicText, Card, PageHeader, StatusPill, ProgressBar, Banner, EmptyState, Skeleton. The rest (ChoiceTile, SegmentedControl, RadioCard, TextField, ListRow, ActionBar, FeedbackSheet, Dialog, TabBar, DataTable) come with the screens that need them (DS3, DS4). Screens not yet migrated still hold one-off classes; the ratchet in § 3 lets that number only fall.
+**Build state (2026-11-13):** § 1 foundations are in the theme (DS1). The DS2 components in § 2 are built in `src/ui/` and shown at `/design/`: Button, IconButton, AudioButton, SourceLabel, ArabicText, Card, PageHeader, StatusPill, ProgressBar, Banner, EmptyState, Skeleton. DS3 added ChoiceTile, ActionBar, FeedbackSheet and Dialog, and moved the lesson player, every step type, speaking practice, the recap and the checkpoint onto `src/ui` (no one-off styles left in them). The rest (SegmentedControl, RadioCard, TextField, ListRow, TabBar, DataTable) come with the screens that need them (DS4); TextField moved there because no lesson step takes typed input yet. Screens not yet migrated still hold one-off classes; the ratchet in § 3 lets that number only fall.
 
 ---
 
@@ -57,7 +57,7 @@ Semantic roles only. Tailwind names: `bg-surface`, `text-muted`, `border-accent`
 | `small` | 14 / 20 | Plex Sans 400/500 | Secondary lines, lock reasons, row buttons |
 | `caption` | 12 / 16 | Plex Sans 500 | Source labels; with `uppercase tracking-wide` it is the eyebrow ("NEW PHRASE") |
 
-**Arabic** (`text-ar-*`, always with `.ar`, `lang="ar" dir="rtl"`). These are the sizes the app already uses at phone width; from 640 px the `ArabicText` component (DS2) steps hero, large and medium up one notch (72, 44, 30), as `Ar.tsx` does today.
+**Arabic** (`text-ar-*`, always with `.ar`, `lang="ar" dir="rtl"`). These are the sizes the app already uses at phone width; from 640 px hero, large and medium step up one notch (72, 44, 30) through the `-wide` tokens (`sm:text-ar-hero-wide` …), in `ArabicText` and in `Ar.tsx`. `ar-trace` (150) is the faint guide letter in the tracing box and nothing else.
 
 | Token | Phone size | Use |
 |---|---|---|
@@ -103,20 +103,20 @@ One implementation each, in `src/ui/` (import from `@/ui`). `src/ui` imports not
 |---|---|---|
 | **Button** ✓ (+ ButtonLink) | `primary` (one per screen), `secondary` (outlined), `quiet` (text), `danger`; `md` 48 px, `lg` 56 px; `block` | default, hover, active, focus, disabled, busy (spinner, keeps its colour, refuses presses via `aria-disabled`) |
 | **IconButton** ✓ | `ghost`, `outlined`; 44 px; a label is required | default, hover, focus, disabled |
-| **AudioButton** ✓ | `lg` (labelled "Play"), `sm` (44 px round); always with SourceLabel | idle, loading, playing (Stop), unavailable (words, no button), held until Check ("Plays after you check") |
-| **SourceLabel** ✓ | Generated / Device / Recorded / Recitation | one wording each; never wraps |
+| **AudioButton** ✓ | `lg` (labelled "Play", for the item a step is about: the prompt, a listening step, a learn card, a worked example, the speaking model), `sm` (44 px round, beside Arabic in a row: examples, the answer in feedback, dialogue lines); always with SourceLabel. In feature code, `features/steps/Ar.tsx` `AudioButton` (or `useAudio` for a layout that places the label apart) is the only way to play | idle, loading, playing (Stop), unavailable (words, no button), held until Check ("Plays after you check") |
+| **SourceLabel** ✓ | Generated / Device / Recorded / Recitation | one wording per source, the same under both sizes ("Generated voice · not yet reviewed"); one line under `lg`, at most two balanced lines under `sm` (DS3: a single line under a 44 px button squeezed the row it sat in) |
 | **ArabicText** ✓ | `letter`, `hero`, `large`, `medium`, `small`, `inline` (`quran` is its own component, DS5); copybook baseline on hero and letter; optional transliteration | — |
-| **ChoiceTile** | text, Arabic, letter; single or multi | default, selected, correct, wrong, revealed-correct, disabled |
+| **ChoiceTile** ✓ | `answer` (64 px, rounded-xl), `word` (48 px, rounded-lg; with TileGap for a moved word); `align` start for English answers; optional corner `badge` (match pair number) | idle, selected (accent ring), correct (your right pick: ring + ✓), wrong (your wrong pick: ring + ✕), revealed (the right answer you missed: wash + ✓); disabled after Check keeps its look |
 | **SegmentedControl** | 2–4 options; scrolls, never wraps | default, selected, focus |
 | **RadioCard** | with a trailing slot (e.g. AudioButton) | default, selected, focus |
-| **TextField** | text, Arabic (RTL, harakat keyboard) | default, focus, error with message, disabled |
+| **TextField** (DS4) | text, Arabic (RTL, harakat keyboard) | default, focus, error with message, disabled |
 | **Card** ✓ | `plain`, `inset`, `interactive` (with `href`) | default, hover/press (interactive) |
 | **ListRow** | lesson, unit, note; leading mark, title, subtitle, trailing pill or chevron | default, current, locked, familiar, mastered (gold stroke), pressed |
 | **StatusPill** ✓ | Open, In progress, Due, Familiar, Passed, Mastered (gold border on its tint, ink text), Locked, Not yet, Draft; `label` for detail ("Passed · 85%") | — |
 | **ProgressBar** ✓ | lesson (thin, top), meter (in a row); `mastery` tone; track `surface-sunk` | — |
-| **ActionBar** | lesson bar with one Button, hosting FeedbackSheet | idle, ready, feedback-correct, feedback-wrong |
-| **FeedbackSheet** | correct, wrong, info | — |
-| **Dialog** | confirm (Stay / Leave), info | open, closing |
+| **ActionBar** ✓ | lesson bar with one `lg` Button (Check, Next, Continue), hosting FeedbackSheet; fixed above the safe area | idle (paper), correct, wrong, info (surface): after Check it takes the tone, slides up and casts the one soft shadow |
+| **FeedbackSheet** ✓ | correct (✓), wrong (✕, with the right answer and its `sm` Play), info ("Noted." for self-rated steps, which the app never marks right or wrong) | the only `role="status"` on a lesson screen |
+| **Dialog** ✓ | confirm (Stay, the safe choice, first; then Leave) | a native modal `<dialog>`: focus stays inside, Escape closes |
 | **Banner** ✓ | info, warning (offline, unsaved), error (says *not saved*, offers Retry and Export; `role="alert"`) | dismissible or fixed |
 | **EmptyState** ✓ | title, one sentence, at most one Button | — |
 | **Skeleton** ✓ | line, block, step canvas; one "Loading" for screen readers; still | — |
@@ -129,7 +129,7 @@ One implementation each, in `src/ui/` (import from `@/ui`). `src/ui` imports not
 ## 3. Enforcement
 - **Contrast** (live, DS1): `scripts/design/contrast.mjs`, in the build and in `tests/unit/design-contrast.test.ts`.
 - **Gallery** (live, DS2): `/design/` shows every built component in every state; it has no tab bar and needs no sign-in. `scripts/build-app.mjs` removes it from production builds (`VERCEL_ENV=production`), so it exists locally and on previews only. `tests/e2e/design.spec.ts` checks it in WebKit and Chromium, light and dark: every section present, Arabic samples drawn from the bank, fits the screen, 44 px targets, axe clean, no console errors; each section compared with a committed screenshot (`tests/e2e/design.spec.ts-snapshots/`); keyboard focus and hover on desktop. A deliberate change: `npx playwright test design --update-snapshots`, then look at every changed image before committing.
-- **Style ratchet** (live, DS2, `scripts/design/style-ratchet.mjs`, `npm run style`): outside `src/ui/`, counts arbitrary `text-[NNpx]` sizes, retired radii, `disabled:opacity-*`, hand-built filled buttons and inline `<svg>` per file against `scripts/design/style-baseline.json`. A rise or a new file fails the build; a fall also fails until `npm run style -- --update` locks it in. Started at 215 in 19 files; DS3 and DS4 take it towards zero (the Google mark's `<svg>` stays).
+- **Style ratchet** (live, DS2, `scripts/design/style-ratchet.mjs`, `npm run style`): outside `src/ui/`, counts arbitrary `text-[NNpx]` sizes, retired radii, `disabled:opacity-*`, hand-built filled buttons and inline `<svg>` per file against `scripts/design/style-baseline.json`. A rise or a new file fails the build; a fall also fails until `npm run style -- --update` locks it in. Started at 215 in 19 files; after DS3, 139 in 10 files (the lesson player, steps, speaking practice, recap and checkpoint are at zero); DS4 takes the rest towards zero (the Google mark's `<svg>` stays).
 
 ## 4. Navigation and templates
 Five destinations: Today, Course, Notes (later the Library), Progress, Settings; Review only with a teacher code. New features join a destination as a section: the study calendar and Friends inside Progress, placement inside first run and Course. Templates: **Overview** (Today, Progress, Settings), **List → detail** (Course, Notes), **Focus** (lesson, practice, checkpoint: no navigation, one exit with a confirm), **Gate** (sign-in, first run).

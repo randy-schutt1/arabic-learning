@@ -25,7 +25,7 @@ export default function PracticePage() {
   if (!session || !sink) {
     return (
       <main className="mx-auto max-w-[640px] px-4 pt-10">
-        <p className="text-[17px]">Nothing is due for review right now.</p>
+        <p className="text-heading">Nothing is due for review right now.</p>
         <Link href="/" className="mt-6 inline-flex min-h-12 items-center rounded-xl border border-line px-5">
           Back to Today
         </Link>

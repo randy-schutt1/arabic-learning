@@ -9,6 +9,7 @@
 
 import type { Lesson, Step } from '@/content/types';
 import { exitSteps, isGraded } from '@/domain/content-index';
+import { IconCheck } from '@/ui/icons';
 
 /** The lessons that use the new layout for now: the first letters lesson, and the first reading-mechanics lesson. */
 export const PILOT_LESSONS: ReadonlySet<string> = new Set(['L1.F1.L01', 'L1.F2.L01']);
@@ -45,7 +46,7 @@ export function PartStrip({ lesson, current }: { lesson: Lesson; current: Part }
   const shown = PARTS.filter((p) => has.has(p.id));
   const at = shown.findIndex((p) => p.id === current);
   return (
-    <ol aria-label="Parts of this lesson" className="mx-auto flex w-full max-w-[640px] items-center gap-1 px-4 pb-2 text-[14px]" data-part={current}>
+    <ol aria-label="Parts of this lesson" className="mx-auto flex w-full max-w-[640px] items-center gap-1 px-4 pb-2 text-small" data-part={current}>
       {shown.map((p, i) => {
         const state = i < at ? 'done' : i === at ? 'now' : 'later';
         return (
@@ -55,7 +56,7 @@ export function PartStrip({ lesson, current }: { lesson: Lesson; current: Part }
                 state === 'now' ? 'border-accent bg-accent text-accent-ink' : state === 'done' ? 'border-accent text-accent' : 'border-line text-muted'
               }`}
             >
-              {state === 'done' ? <span aria-hidden>✓</span> : null}
+              {state === 'done' ? <IconCheck size={14} /> : null}
               {p.label}
               {state === 'done' ? <span className="sr-only"> (done)</span> : null}
             </span>
