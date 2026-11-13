@@ -94,7 +94,7 @@
 ### 4.1 Profiles and identity
 - **FR-001** A device can hold several profiles. Each profile has a display name and keeps its own progress, settings and review schedule.
 - **FR-002** Creating a profile asks for a name and a daily goal (5, 10, 15 or 20 minutes; default 15). Transliteration is shown according to the curriculum rule and can be changed in Settings.
-- **FR-003** *(Revised 2026-11-12, owner: Google sign-in supersedes the passphrase.)* Syncing a profile requires **signing in with Google** (Supabase Auth). Each person has their own account, which holds one profile: they choose which profile on the device goes into it, or bring the account's profile to a new device. A profile that is never put in an account stays local only.
+- **FR-003** *(Revised 2026-11-12, owner: Google sign-in supersedes the passphrase.)* Syncing a profile requires **signing in with Google** (Supabase Auth). Each person has their own account, which holds one profile: they choose which profile on the device goes into it, or bring the account's profile to a new device. A profile that is never put in an account stays local only. *(Revised 2026-11-12, owner: sign in like a regular app.)* When the build has the account service, **nothing but the sign-in screen shows until the person has signed in** and their profile is in their account: no tabs, no profile form. A copy with no account service opens straight into the app. A sign-in that ends by itself during a lesson, practice or test waits until the person leaves it.
 - **FR-004** Switching profile takes at most two taps from Settings. The active profile's name is always visible on the Today screen.
 
 ### 4.2 Today screen and navigation

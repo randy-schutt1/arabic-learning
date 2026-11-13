@@ -123,3 +123,13 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* The sign-in screen's "One moment…" appears only if checking the account takes a moment. */
+.gate-wait {
+  animation: gate-wait 0.2s ease-out 0.5s both;
+}
+@keyframes gate-wait {
+  from {
+    opacity: 0;
+  }
+}

@@ -15,8 +15,7 @@ import { BackupCard } from './SettingsCards';
 import type { LessonView, TestView, UnitView } from './view';
 import { FocusList, lessonHref, useLessonPlan } from '@/features/lesson/Recap';
 import { Mixed } from '@/components/Mixed';
-import { SignInButton, SyncLine } from '@/features/account/AccountCard';
-import { useAccount } from '@/features/account/AccountProvider';
+import { SyncLine } from '@/features/account/AccountCard';
 
 const GOALS: SettingsRow['dailyGoalMinutes'][] = [10, 15, 20];
 const LEVELS = ['New', 'Introduced', 'Learning', 'Familiar', 'Mastered', 'Retained'];
@@ -94,24 +93,8 @@ function FirstRun() {
   return (
     <div className="space-y-4">
       <WelcomeCard />
-      <AccountStart />
       <BackupCard />
     </div>
-  );
-}
-
-/** First open: someone with an account (a new or reset phone, or starting fresh with Google) signs in instead. */
-function AccountStart() {
-  const a = useAccount();
-  if (a.state === 'off') return null;
-  return (
-    <Card>
-      <h2 className="font-serif text-xl font-semibold">Use your Google account</h2>
-      <p className="mt-2 text-muted">Sign in to start your own account, or to bring your progress from another phone or computer.</p>
-      <div className="mt-4">
-        <SignInButton />
-      </div>
-    </Card>
   );
 }
 

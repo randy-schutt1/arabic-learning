@@ -14,6 +14,7 @@ import { CLOUD_PORT, TEACHER_CODE, TEACHER_NAME } from './cloud';
 // Test routes:
 //   POST /__test/google?email=…    the Google account the next sign-in uses (?deny=1: the person cancels)
 //   POST /__test/expire-tokens     every access token issued so far expires (the app must refresh)
+//   POST /__test/end-sessions      every sign-in ends: access tokens expire and refreshing is refused
 //   GET  /__test/account?email=…   what that account holds: its learner, and counts of events and docs
 //   POST /__test/reset             a fresh database with the test teacher registered
 //   GET  /__test/reviews           every stored decision (as the project owner reads them)
@@ -91,6 +92,11 @@ export default async function globalSetup(): Promise<() => Promise<void>> {
         }
         if (url.pathname === '/__test/expire-tokens' && req.method === 'POST') {
           for (const t of access.values()) t.expired = true;
+          return send(200, { ok: true });
+        }
+        if (url.pathname === '/__test/end-sessions' && req.method === 'POST') {
+          for (const t of access.values()) t.expired = true;
+          refresh.clear();
           return send(200, { ok: true });
         }
         if (url.pathname === '/__test/account') {

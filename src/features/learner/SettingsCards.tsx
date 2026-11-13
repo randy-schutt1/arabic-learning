@@ -3,7 +3,7 @@
 // Settings → You, and Settings → Backup (requirements FR-002, FR-081). Until sync (M9), a learner's
 // progress lives only on their device, so a backup file is how it survives a lost or reset phone.
 
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { Card } from "@/components/ui";
 import {
   BackupError,
@@ -92,7 +92,7 @@ function download(text: string, fileName: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export function BackupCard() {
+export function BackupCard({ restoreOnly = false }: { restoreOnly?: boolean } = {}) {
   const l = useLearner();
   const input = useRef<HTMLInputElement>(null);
   const [pending, setPending] = useState<{
@@ -103,12 +103,16 @@ export function BackupCard() {
     null,
   );
   if (l.status === "loading" || l.status === "error") return null;
-  const hasProfile = l.status === "ready" && !!l.profile;
+  const hasProfile = !restoreOnly && l.status === "ready" && !!l.profile;
+  // On the sign-in screen it sits inside a disclosure, so it drops its own frame and heading.
+  const Frame = restoreOnly ? Plain : Card;
   return (
-    <Card className="mb-4">
-      <h2 className="font-serif text-xl font-semibold">Backup</h2>
-      <p className="mt-2 text-muted">
-        {hasProfile
+    <Frame className="mb-4">
+      {restoreOnly ? null : <h2 className="font-serif text-xl font-semibold">Backup</h2>}
+      <p className={`${restoreOnly ? "" : "mt-2 "}text-muted`}>
+        {restoreOnly
+          ? "Restore the backup you saved from this app, then put that profile in your account."
+          : hasProfile
           ? "Your progress is kept on this device only. Save a backup now and then, and keep the file somewhere safe (Files, iCloud Drive, email to yourself)."
           : "New phone? Restore your progress from a backup file you saved before."}
       </p>
@@ -233,6 +237,10 @@ export function BackupCard() {
           {message.text}
         </p>
       ) : null}
-    </Card>
+    </Frame>
   );
+}
+
+function Plain({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <div className={className}>{children}</div>;
 }

@@ -10,6 +10,7 @@ import './globals.css';
 import { AppShell } from '@/components/AppShell';
 import { LearnerProvider } from '@/features/learner/LearnerProvider';
 import { AccountProvider } from '@/features/account/AccountProvider';
+import { AccountGate } from '@/features/account/AccountGate';
 
 export const metadata: Metadata = {
   title: 'Arabic Learning',
@@ -34,7 +35,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <LearnerProvider>
           <AccountProvider>
-            <AppShell>{children}</AppShell>
+            <AccountGate>
+              <AppShell>{children}</AppShell>
+            </AccountGate>
           </AccountProvider>
         </LearnerProvider>
       </body>

@@ -39,6 +39,22 @@ export function cloudConfig(): CloudConfig | null {
 }
 
 /**
+ * Browser tests that aren't about accounts switch the sign-in screen off with this key in local
+ * storage (playwright.config.ts, scripts/check-live-update.mjs). The account tests leave it unset.
+ */
+export const TESTS_WITHOUT_ACCOUNTS = 'arabic-learning:test-without-accounts';
+
+/** Whether this copy of the app asks each person to sign in (Course 1 step 4). Browser only. */
+export function accountsEnabled(): boolean {
+  if (!cloudConfig()) return false;
+  try {
+    return window.localStorage.getItem(TESTS_WITHOUT_ACCOUNTS) !== '1';
+  } catch {
+    return true;
+  }
+}
+
+/**
  * Calls a function of the arabic_learning schema. `as`: a teacher code (sent in its header, as the
  * anon role), or a signed-in learner's access token (as the authenticated role; Course 1 step 4).
  */

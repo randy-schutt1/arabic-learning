@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
-import { useLatestBuild } from './use-latest-build';
 import { useTeacherCode } from '@/features/review/teacher-code';
 
 type Tab = { href: string; label: string; icon: ReactNode };
@@ -28,7 +27,6 @@ function isActive(pathname: string, href: string): boolean {
 
 /** Bottom tab bar on phones, left rail from 1024px (docs/design-brief.md § 4). */
 export function AppShell({ children }: { children: ReactNode }) {
-  useLatestBuild();
   const pathname = usePathname() ?? '/';
   const teacher = useTeacherCode();
   // Lessons, practice and tests run in focus mode: no tab bar (design brief § 4).

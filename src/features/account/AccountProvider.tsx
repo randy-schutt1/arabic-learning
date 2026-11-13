@@ -9,10 +9,10 @@
 //    minutes, after leaving a lesson, and on "Sync now". A failure never stops studying: the
 //    saves wait in the outbox, and the count of them is shown.
 
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { finishSignIn, readSession, signOut as endSession, startGoogleSignIn, validSession, type Session } from '@/services/auth';
-import { CloudError, callCloud, cloudConfig } from '@/services/cloud';
+import { CloudError, accountsEnabled, callCloud } from '@/services/cloud';
 import { SyncError, SyncService, type Remote, type RemoteDoc } from '@/services/sync';
 import type { LinkRow } from '@/storage/db';
 import { deviceStore, useLearner } from '@/features/learner/LearnerProvider';
@@ -40,6 +40,8 @@ export interface Account {
   /** The last problem, in words; studying carries on regardless. */
   problem?: string;
   offline: boolean;
+  /** The sign-in ended by itself (it could not be renewed), not by signing out. */
+  lapsed: boolean;
   signIn: () => Promise<void>;
   signOut: () => Promise<void>;
   importProfile: (profileId: string) => Promise<void>;
@@ -92,15 +94,19 @@ const isOffline = (e: unknown) => e instanceof CloudError && (e.kind === 'offlin
 export function AccountProvider({ children }: { children: ReactNode }) {
   const learner = useLearner();
   const pathname = usePathname();
-  const configured = !!cloudConfig();
+  const router = useRouter();
+  // Signing in comes back to Settings (the address Supabase allows); once the profile is in place, go to Today.
+  const toToday = useCallback(() => router.replace('/'), [router]);
   const [session, setSession] = useState<Session | null>(null);
-  const [state, setState] = useState<AccountState>(configured ? 'checking' : 'off');
+  // 'checking' until the first look on this device, so the static page and the first render agree.
+  const [state, setState] = useState<AccountState>('checking');
   const [link, setLink] = useState<LinkRow>();
   const [held, setHeld] = useState<{ profile_id: string; name: string }>();
   const [syncing, setSyncing] = useState(false);
   const [pending, setPending] = useState(0);
   const [problem, setProblem] = useState<string>();
   const [offline, setOffline] = useState(false);
+  const [lapsed, setLapsed] = useState(false);
   const chooseRef = useRef(learner.choose);
   const refreshRef = useRef(learner.refresh);
   useEffect(() => {
@@ -110,7 +116,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
 
   /** Where this signed-in account stands on this device. `justSignedIn`: put its profile in front. */
   const settle = useCallback(async (s: Session | null, justSignedIn = false) => {
-    if (!configured) return setState('off');
+    if (!accountsEnabled()) return setState('off');
     if (!s) {
       setLink(undefined);
       setHeld(undefined);
@@ -121,7 +127,10 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     if (mine) {
       setLink(mine);
       setState('linked');
-      if (justSignedIn) chooseRef.current(mine.profileId);
+      if (justSignedIn) {
+        chooseRef.current(mine.profileId);
+        toToday();
+      }
       return;
     }
     try {
@@ -133,6 +142,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
         setLink(l);
         setState('linked');
         chooseRef.current(l.profileId);
+        if (justSignedIn) toToday();
       } else if (account) {
         setHeld(account);
         setState('bring-here');
@@ -143,19 +153,19 @@ export function AccountProvider({ children }: { children: ReactNode }) {
       setOffline(isOffline(e));
       setState('choose-profile');
     }
-  }, [configured]);
+  }, [toToday]);
 
   // On opening: finish a sign-in that just came back, else pick up the saved one.
   useEffect(() => {
-    if (!configured) return;
-    const url = new URL(window.location.href);
-    const code = url.searchParams.get('code');
-    const failed = url.searchParams.get('error_description') ?? url.searchParams.get('error');
-    if (code || failed) {
-      for (const k of ['code', 'error', 'error_code', 'error_description', 'state']) url.searchParams.delete(k);
-      window.history.replaceState(null, '', url.pathname + (url.search || '') + url.hash);
-    }
-    void (async () => {
+    const open = async () => {
+      if (!accountsEnabled()) return setState('off');
+      const url = new URL(window.location.href);
+      const code = url.searchParams.get('code');
+      const failed = url.searchParams.get('error_description') ?? url.searchParams.get('error');
+      if (code || failed) {
+        for (const k of ['code', 'error', 'error_code', 'error_description', 'state']) url.searchParams.delete(k);
+        window.history.replaceState(null, '', url.pathname + (url.search || '') + url.hash);
+      }
       if (failed) setProblem(`Google sign-in didn’t finish: ${failed}`);
       if (code) {
         try {
@@ -170,8 +180,10 @@ export function AccountProvider({ children }: { children: ReactNode }) {
       const s = readSession();
       setSession(s);
       await settle(s);
-    })();
-  }, [configured, settle]);
+    };
+    const t = window.setTimeout(() => void open(), 0);
+    return () => window.clearTimeout(t);
+  }, [settle]);
 
   const countPending = useCallback(async (profileId?: string) => {
     const p = await (profileId ? syncService().pending(profileId) : Promise.resolve({ events: 0, docs: 0 }));
@@ -197,6 +209,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
       setOffline(isOffline(e));
       setProblem(isOffline(e) ? undefined : words(e));
       if (e instanceof CloudError && e.kind === 'denied' && !readSession()) {
+        setLapsed(true);
         setSession(null);
         await settle(null);
       }
@@ -250,6 +263,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
       lastSyncedAt: link?.lastSyncedAt,
       problem,
       offline,
+      lapsed,
       signIn: async () => {
         setProblem(undefined);
         try {
@@ -259,6 +273,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
         }
       },
       signOut: async () => {
+        setLapsed(false);
         await endSession();
         setSession(null);
         await settle(null);
@@ -271,6 +286,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
           setLink(l);
           setState('linked');
           chooseRef.current(profileId);
+          toToday();
         } catch (e) {
           setProblem(words(e));
         }
@@ -286,6 +302,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
           setState('linked');
           chooseRef.current(l.profileId);
           await refreshRef.current();
+          toToday();
         } catch (e) {
           setProblem(words(e));
           setOffline(isOffline(e));
@@ -295,7 +312,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
       },
       syncNow,
     }),
-    [state, session, link, held, syncing, pending, problem, offline, settle, syncNow],
+    [state, session, link, held, syncing, pending, problem, offline, lapsed, settle, syncNow, toToday],
   );
   return <AccountContext.Provider value={value}>{children}</AccountContext.Provider>;
 }

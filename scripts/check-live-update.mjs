@@ -67,7 +67,11 @@ function deploy() {
 
 const browser = await webkit.launch();
 try {
-  const context = await browser.newContext({ ...devices['iPhone 14'] });
+  // The sign-in screen is switched off for this check (src/services/cloud.ts): it is about updates.
+  const context = await browser.newContext({
+    ...devices['iPhone 14'],
+    storageState: { cookies: [], origins: [{ origin: new URL(SITE).origin, localStorage: [{ name: 'arabic-learning:test-without-accounts', value: '1' }] }] },
+  });
   const today = await context.newPage();
   const lesson = await context.newPage();
   const before = await liveBuild();

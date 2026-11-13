@@ -169,4 +169,4 @@ Each milestone ends with a commit on a feature branch, plus checks. Merging to `
 - None.
 
 ## Next action
-- The owner tries Milestone 1 on the preview. For step 4's live test, the owner's yes to apply the accounts migration and to the Supabase and Google settings in `supabase/README.md`. Meanwhile, step 5: the Qur'an Bridge lesson and the Unit 1 test.
+- The accounts migration is applied and the redirect list set (2026-11-12). The sign-in screen (nothing shows before signing in) is built and tested locally on `course1-m4-google-sync`, **not yet deployed**: the preview at build `mwe4ljuo` still shows the app before sign-in. Next: the owner's yes for a preview deploy with it, then a real Google sign-in on both phones. Then step 5: the Qur'an Bridge lesson and the Unit 1 test.

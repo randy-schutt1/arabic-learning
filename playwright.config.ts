@@ -6,6 +6,10 @@ const PORT = Number(process.env.E2E_PORT ?? 3047);
 const HOSTED = process.env.E2E_BASE_URL;
 // A protected Vercel preview: the short-lived development token from `vercel env pull` (never
 // committed or printed), sent as Vercel's Trusted Sources header. Unset for local runs and production.
+// Every test that isn't about accounts runs with the sign-in screen switched off (src/services/cloud.ts);
+// tests/e2e/account.spec.ts opens its phones without it.
+const BASE_URL = HOSTED ?? `http://localhost:${PORT}`;
+const WITHOUT_ACCOUNTS = { cookies: [], origins: [{ origin: new URL(BASE_URL).origin, localStorage: [{ name: 'arabic-learning:test-without-accounts', value: '1' }] }] };
 const PROTECTION = HOSTED && process.env.VERCEL_OIDC_TOKEN ? { 'x-vercel-trusted-oidc-idp-token': process.env.VERCEL_OIDC_TOKEN } : undefined;
 
 export default defineConfig({
@@ -20,7 +24,8 @@ export default defineConfig({
   reporter: [['list']],
   outputDir: 'test-results',
   use: {
-    baseURL: HOSTED ?? `http://localhost:${PORT}`,
+    baseURL: BASE_URL,
+    storageState: WITHOUT_ACCOUNTS,
     trace: 'retain-on-failure',
     serviceWorkers: 'allow',
     locale: 'en-US',
