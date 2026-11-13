@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Match step rows stay level (branch `fix-match-rows`; not deployed)
+- The match step was two separate columns, so a name with its transliteration made a shorter tile than the letter beside it and the rows drifted apart (owner, 2026-11-13). It is now one grid with a row per pair: both tiles in a row share its height. New browser test: in every row the two tiles' tops and heights agree to within 1 px. Before and after: `docs/design-reviews/ds3/match-rows.png`.
+
 ### Design system DS3: the lesson player and its steps (deployed 2026-11-13)
 - **Deployed** at the owner's "Merge and deploy DS3": `main` fast-forwarded to `design-ds3-lesson-player`. Hosted browser tests against production: 132 pass, 2 local-only skipped. Live Principle 7 check: all 12 pass (build `mwfb2kzz`).
 - **Four new components in `src/ui/`**, shown at `/design/`: ChoiceTile (answer and word sizes; idle, selected, and after Check correct, wrong and revealed, each with a ✓ or ✕ as well as the colour), ActionBar and FeedbackSheet (the lesson's bottom bar; after Check it takes the tone, slides up and is the one raised layer), Dialog (a native modal; Stay first, Escape closes).
