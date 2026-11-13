@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-### Match step rows stay level (branch `fix-match-rows`; not deployed)
+### Match step rows stay level (deployed 2026-11-13)
+- **Deployed** at the owner's "Merge and deploy it". Hosted browser tests against production: 134 pass (the new match test included), 2 local-only skipped. Live Principle 7 check: all 12 pass (build `mwfg2aq9`).
 - The match step was two separate columns, so a name with its transliteration made a shorter tile than the letter beside it and the rows drifted apart (owner, 2026-11-13). It is now one grid with a row per pair: both tiles in a row share its height. New browser test: in every row the two tiles' tops and heights agree to within 1 px. Before and after: `docs/design-reviews/ds3/match-rows.png`.
 
 ### Design system DS3: the lesson player and its steps (deployed 2026-11-13)
